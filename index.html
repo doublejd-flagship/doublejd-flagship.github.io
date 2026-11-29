@@ -1330,8 +1330,15 @@
   .emoai div { display:flex; gap:4px; } .emoai button { flex:1; min-height:28px; border:1px solid var(--line); border-radius:6px; background:#1d1d21; color:var(--ink); cursor:pointer; }
   .emoai button:disabled { opacity:.35; }
   /* 풍선 천호 활강 */
-  #flyby { position:fixed; left:0; top:0; z-index:60; pointer-events:none; will-change:transform; filter:drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+  #flyby { position:fixed; left:0; top:0; z-index:60; cursor:pointer; will-change:transform; filter:drop-shadow(0 6px 10px rgba(0,0,0,.35)); -webkit-tap-highlight-color:transparent; }
+  .chcall { cursor:pointer; font:inherit; padding:0; }
+  @media (max-width:430px) { .b1 { display:none; } .hcard .open { white-space:nowrap; } }
+  .chcall.blow svg { animation:chblow .5s ease; }
+  .chcall.nope { animation:chnope .35s ease; }
+  @keyframes chblow { 30% { transform:rotate(-14deg) scale(1.15); } 60% { transform:rotate(8deg); } }
+  @keyframes chnope { 25% { transform:translateX(-3px); } 75% { transform:translateX(3px); } }
   .loading.big #ldimg { width:170px; height:170px; object-fit:contain; }
+  @media (max-width:430px) { .hact { gap:4px; flex:none; } .hact .icb, .hact .inst { width:32px; height:32px; } .hb { gap:8px; } .trow .brand { min-width:0; flex:1 1 auto; } .trow .brand .bt { min-width:0; } }
 </style>
 </head>
 <body>
@@ -1461,7 +1468,7 @@
   var STK_PRESET = [['xmas-bear', '산타 곰돌이'], ['tree-bear', '트리 곰돌이'], ['holidays', 'HAPPY HOLIDAYS'], ['newyear', 'HAPPY 2027']];
   function stkSrc(id) { return /^d:/.test(id) ? img(id.slice(2), 240) : 'assets/stk/' + id + '.png'; }
   function stkTag() { var k = D && D.stk; return k && k.on && k.id ? '<img class="hstk' + (/bear/.test(k.id) || /^d:/.test(k.id) ? ' big' : '') + '" src="' + esc(stkSrc(k.id)) + '" alt="">' : ''; }
-  function openLine() { var o = openInfo(); return '<span class="open' + (o.on ? ' on' : '') + '"><i></i>' + o.t + (o.on ? ' · B1' : '') + '<span class="lsw' + (typeof NT !== 'undefined' && NT.dark ? '' : ' on') + '" role="switch" tabindex="0" aria-label="백화점 몰래 전등 켜기"><span class="lever"></span></span></span>'; }
+  function openLine() { var o = openInfo(); return '<span class="open' + (o.on ? ' on' : '') + '"><i></i>' + o.t + (o.on ? '<span class="b1"> · B1</span>' : '') + '<span class="lsw' + (typeof NT !== 'undefined' && NT.dark ? '' : ' on') + '" role="switch" tabindex="0" aria-label="백화점 몰래 전등 켜기"><span class="lever"></span></span></span>'; }
 
   // ---------- 색상 점 · 재고 사이즈 ----------
   var COLOR_HEX = { BK:'#151515', WH:'#f4f4f4', IV:'#efe8d8', CR:'#eadfc6', BE:'#cdb48e', CA:'#b07b45', BR:'#6b4428', KH:'#6b6b3a', GN:'#3f7a46', BG:'#1f7f78', SB:'#9cc7e6', BL:'#3a63b8', NV:'#1f2a4a', PU:'#7b4fa8', PK:'#f0a3c0', RE:'#c8323a', WI:'#6e1f2b', OR:'#e8772e', YE:'#f2cf3a', MU:'#c9a227', GY:'#9a9a9a', LG:'#c9c9c9', CH:'#4a4a4f', MG:'#b8b8b8' };
@@ -1481,7 +1488,7 @@
     if (!document.getElementById('content')) {
       app.innerHTML =
         '<div class="topwrap hcard"><header class="top"><div class="trow"><a class="brand hb" href="#/" aria-label="더블제이디 현대백화점 천호점"><span class="av"><img src="assets/store-sign.jpg" alt=""></span><span class="bt"><span class="lgrow"><img src="assets/logo-white.png" alt="DOUBLEJD"><span class="fskw"><i class="fsk">플래그십(자칭)</i></span></span><b class="hstore">현대백화점 천호점</b>' + openLine() + '</span></a>' +
-        '<div class="hact"><button class="inst" id="inst" hidden>' + ICON_DL + '<span>앱 설치</span></button>' + wishBtn() + '<a class="icb" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a></div></div></header></div>' +
+        '<div class="hact"><button class="inst" id="inst" hidden>' + ICON_DL + '<span>앱 설치</span></button>' + callBtn() + wishBtn() + '<a class="icb" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a></div></div></header></div>' +
         '<div class="ticker" id="ticker" aria-hidden="true"></div><div class="stories hs" id="stories"></div>' +
         '<div id="hometop"></div>' +
         '<nav class="catbar" id="catbar" aria-label="품목"><div class="chips hs" id="cats"></div></nav>' +
@@ -1930,25 +1937,49 @@
   var rollCh = Math.floor(Math.random() * CH_ACT.length);
   function rollBear() { return '<div class="roll bear ch" aria-hidden="true"><img src="' + chSrc(rollCh) + '" alt="" onerror="this.src=\'assets/bear-cap.png\';this.parentNode.classList.remove(\'ch\')"></div>'; }
   // 사이트 들어올 때 한 번(세션당): 왼쪽 아래에서 천호가 일하는 모습 + 한마디
-  // 풍선 탄 천호: 가끔(45~150초) 화면을 완만한 곡선으로 활강해서 지나감. 작게, 눌리지 않게
-  function flyby() {
-    var next = function () { window.__flyT = setTimeout(flyby, 45000 + Math.random() * 105000); };
+  // 풍선 탄 천호: 가끔(45~150초) 매번 다른 곡선으로 두둥실 지나감. 한 번에 한 마리, 누르면 천호 페이지
+  var ICON_CALL = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h10.5a5.5 5.5 0 1 1-5.4 6.5H5a2 2 0 0 1-2-2z"/><path d="M13 10V7h7v3"/><circle cx="13.6" cy="15.6" r="1.3"/><path d="M16.8 3.4l-.5 1.7M20.6 4.6l-1.3 1.2"/></svg>';
+  function callBtn() { return '<button class="icb chcall" type="button" aria-label="천호 부르기" title="천호 부르기">' + ICON_CALL + '</button>'; }
+  function flyby(forced) {
+    var next = function () { clearTimeout(window.__flyT); window.__flyT = setTimeout(flyby, 45000 + Math.random() * 105000); };
+    if (window.__flyOn) { if (!forced) next(); return false; }
     var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (rm || document.hidden || (typeof NT !== 'undefined' && NT.dark) || document.body.dataset.r === 'admin' || document.querySelector('.ov, #layer.on')) { next(); return; }
-    var W = innerWidth, H = innerHeight, sz = W < 600 ? 58 : 76, ltr = Math.random() < .5;
-    var y0 = H * (.14 + Math.random() * .3), drop = H * (.08 + Math.random() * .14), dur = 9000 + Math.random() * 5000, t0 = 0;
-    var el = document.createElement('img'); el.id = 'flyby'; el.alt = ''; el.setAttribute('aria-hidden', 'true'); el.src = 'assets/chunho/balloon.gif';
-    el.style.width = el.style.height = sz + 'px';
-    var x0 = ltr ? -sz - 10 : W + 10, x1 = ltr ? W + 10 : -sz - 10, ph = Math.random() * 6.28;
-    var step = function (ts) {
-      if (!t0) t0 = ts; var t = Math.min(1, (ts - t0) / dur), e = t * t * (3 - 2 * t) * .35 + t * .65;
-      var x = x0 + (x1 - x0) * e, y = y0 + drop * Math.pow(t, 1.4) + Math.sin(t * 9.4 + ph) * 9, r = Math.sin(t * 6.3 + ph) * 4 + (ltr ? 3 : -3);
-      el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(1) + 'deg)';
-      if (t < 1) requestAnimationFrame(step); else { el.remove(); next(); }
+    if (!forced && (rm || document.hidden || (typeof NT !== 'undefined' && NT.dark) || document.body.dataset.r === 'admin' || document.querySelector('.ov'))) { next(); return false; }
+    clearTimeout(window.__flyT); window.__flyOn = true;
+    var W = innerWidth, H = innerHeight, sz = W < 600 ? 86 : 112, R2 = Math.random;
+    var off = function (side) {   // 화면 밖 시작·끝 점
+      if (side === 0) return [-sz - 20, H * (.08 + R2() * .55)];
+      if (side === 1) return [W + 20, H * (.08 + R2() * .55)];
+      return [W * (.1 + R2() * .8) - sz / 2, -sz - 20];
     };
-    el.onload = function () { document.body.appendChild(el); requestAnimationFrame(step); };
-    el.onerror = next;
+    var a = Math.floor(R2() * 3), b = a === 2 ? (R2() < .5 ? 0 : 1) : (R2() < .75 ? 1 - a : 2);
+    var p0 = off(a), p3 = off(b);
+    if (b === 2) p3[1] = -sz - 20;
+    var p1 = [W * (.1 + R2() * .8) - sz / 2, H * (.12 + R2() * .5)], p2 = [W * (.1 + R2() * .8) - sz / 2, H * (.12 + R2() * .5)];
+    var dur = 10000 + R2() * 5000, ph = R2() * 6.28, bobF = 1.6 + R2() * 1.2, t0 = 0, done = false;
+    var el = document.createElement('img'); el.id = 'flyby'; el.alt = '천호 페이지 열기'; el.src = 'assets/chunho/balloon.gif'; el.title = '천호 보러 가기';
+    el.style.width = el.style.height = sz + 'px';
+    var bz = function (k, t) { var u = 1 - t; return u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]; };
+    var fin = function () { if (done) return; done = true; el.remove(); window.__flyOn = false; next(); };
+    var step = function (ts) {
+      if (done) return;
+      if (!t0) t0 = ts; var t = Math.min(1, (ts - t0) / dur);
+      var x = bz(0, t), y = bz(1, t) + Math.sin(t * 6.283 * bobF * (dur / 6000) + ph) * 13, dx = bz(0, Math.min(1, t + .01)) - x;
+      var r = Math.max(-7, Math.min(7, dx * .9)) + Math.sin(t * 9 + ph) * 2.5;
+      el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(1) + 'deg)';
+      if (t < 1) requestAnimationFrame(step); else fin();
+    };
+    el.onclick = function () { fin(); location.hash = '#/ep'; };
+    el.onload = function () { el.style.transform = 'translate3d(' + p0[0] + 'px,' + p0[1] + 'px,0)'; document.body.appendChild(el); requestAnimationFrame(step); };
+    el.onerror = function () { window.__flyOn = false; next(); };
+    return true;
   }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.chcall'); if (!b) return;
+    e.preventDefault();
+    if (!flyby(true)) { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); }
+    else { b.classList.remove('blow'); void b.offsetWidth; b.classList.add('blow'); }
+  });
   function chunhoPop() {
     try { if (sessionStorage.getItem('dj_chpop')) return; sessionStorage.setItem('dj_chpop', '1'); } catch (e) {}
     if (typeof NT !== 'undefined' && NT.dark) return;
@@ -2004,7 +2035,7 @@
     }
     var fitHtml = '<div class="fit fit2"><div class="fitin">' +
       '<div class="topwrap hcard"><header class="top"><div class="trow"><a class="brand hb" href="#/" aria-label="더블제이디 현대백화점 천호점 메인으로"><span class="av"><img src="assets/store-sign.jpg" alt=""></span><span class="bt"><span class="lgrow"><img src="assets/logo-white.png" alt="DOUBLEJD"><span class="fskw"><i class="fsk">플래그십(자칭)</i></span></span><b class="hstore">현대백화점 천호점</b>' + openLine() + '</span></a>' +
-      '<div class="hact">' + wishBtn() + '<a class="icb" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a></div></div></header></div>' +
+      '<div class="hact">' + callBtn() + wishBtn() + '<a class="icb" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a></div></div></header></div>' +
       '<div class="fith2"><a class="ib" href="#/" aria-label="메인으로">' + chev('l') + '</a><b>코디해보기</b><button class="pill sm" data-rnd="all">' + ICON_DICE + '전체 랜덤</button></div>' +
       '<div class="fstage">' +
       half(t, 't', st.fitT, L.tops.length, recs(t, isBot, 3), '추천 하의', b.c) +
