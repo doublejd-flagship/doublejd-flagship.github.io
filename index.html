@@ -1287,6 +1287,11 @@
   .card, .pc, .sty, .lkc { transition:transform .12s ease; }
   .card:active, .pc:active, .sty:active, .lkc:active { transform:scale(.97); }
   .epwait { position:absolute; left:0; right:0; bottom:16px; margin:0; text-align:center; font-size:13px; color:#d8d8dc; }
+  /* 관리자 ↔ 고객 화면 전환 (관리자 로그인 브라우저만) */
+  #admsw { position:fixed; top:calc(4px + env(safe-area-inset-top)); right:4px; z-index:9000; display:inline-flex; align-items:center; gap:3px; height:22px; padding:0 8px; border-radius:11px; font-size:10.5px; font-weight:700; letter-spacing:-.01em; text-decoration:none; color:#e8e8ec; background:rgba(13,13,15,.72); border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); opacity:.75; transition:opacity .15s; }
+  #admsw:hover, #admsw:focus-visible { opacity:1; }
+  #admsw span { font-size:10px; }
+  #admsw.to-cust { color:#1a1b1d; background:#ffd84d; border-color:#ffd84d; opacity:.95; }
 </style>
 </head>
 <body>
@@ -2111,6 +2116,18 @@
   }
   // 노선 선: 첫 동그라미 가운데 ~ 천호(핑크) ~ 끝 동그라미 가운데(퍼플)
   // 관리자 화면은 자물쇠 곰 파비콘
+  // 관리자 로그인된 브라우저: 오른쪽 위 끝 작은 전환 버튼 (관리자 ↔ 고객 화면)
+  function admSw(adm) {
+    var b = document.getElementById('admsw'), on = false;
+    try { on = !!localStorage.getItem('dj_admin_key'); } catch (e) {}
+    if (!on) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('a'); b.id = 'admsw'; document.body.appendChild(b); }
+    var back = '#/'; try { back = sessionStorage.getItem('dj_last') || '#/'; } catch (e) {}
+    b.href = adm ? back : '#/admin';
+    b.className = adm ? 'to-cust' : 'to-adm';
+    b.innerHTML = adm ? '<span>👀</span>고객 화면' : '<span>🔒</span>관리자';
+    b.setAttribute('aria-label', adm ? '고객용 페이지로' : '관리자 모드로');
+  }
   function favFor(adm) {
     [].forEach.call(document.querySelectorAll('link[rel="icon"]'), function (l) {
       var m = (l.getAttribute('sizes') || '').match(/^(16|32)x/); if (!m) return;
@@ -2324,7 +2341,7 @@
   }
   function admWrap(inner) { return '<div class="fit" style="overflow-y:auto;display:block" id="admscroll"><div class="app adm">' + inner + '</div></div>'; }
   function admScroll() { var el = document.getElementById('admscroll'); return el ? el.scrollTop : 0; }
-  function admLogout() { A.epOpen = false; A.stkOpen = null; A.stats = null; A.igOpen = false; A.key = ''; A.items = null; A.edit = null; A.order = null; try { localStorage.removeItem('dj_admin_key'); } catch (e) {} renderAdmin(); }
+  function admLogout() { A.epOpen = false; A.stkOpen = null; A.stats = null; A.igOpen = false; A.key = ''; A.items = null; A.edit = null; A.order = null; try { localStorage.removeItem('dj_admin_key'); } catch (e) {} admSw(true); renderAdmin(); }
   function admName(p) { return p.rename || p.nm || p.it; }
   function renderAdmin() {
     var layer = document.getElementById('layer');
@@ -2333,7 +2350,7 @@
       layer.innerHTML = admWrap(admHead('비밀번호를 넣어 주세요') + '<div class="body"><div class="fld"><label for="pw">관리자 비밀번호</label><input id="pw" type="password" inputmode="numeric" autocomplete="current-password"></div><button class="pill dark" id="pwok" style="min-height:48px">들어가기</button><p class="meta">이 기기에서는 한 번만 입력하면 돼요.</p></div>');
       var go = function () {
         A.key = document.getElementById('pw').value.trim();
-        post({ op: 'hpadmin' }).then(function (j) { try { localStorage.setItem('dj_admin_key', A.key); } catch (e) {} A.items = j.items; A.ig = j.ig || []; A.stk = j.stk; A.ep = j.ep || []; A.order = null; renderAdmin(); })
+        post({ op: 'hpadmin' }).then(function (j) { try { localStorage.setItem('dj_admin_key', A.key); } catch (e) {} admSw(true); A.items = j.items; A.ig = j.ig || []; A.stk = j.stk; A.ep = j.ep || []; A.order = null; renderAdmin(); })
           .catch(function (e) { A.key = ''; toast(e.message); });
       };
       document.getElementById('pwok').onclick = go;
@@ -3168,7 +3185,8 @@
     [].forEach.call(document.querySelectorAll('body > .guide'), function (g) { g.remove(); });   // 화면을 옮기면 떠 있던 아래 창은 닫음
     var r = h.indexOf('#/admin') === 0 ? 'admin' : h === '#/visit' ? 'visit' : h.indexOf('#/p/') === 0 ? 'detail' : h.indexOf('#/fit') === 0 ? 'fit' : h === '#/search' ? 'search' : h === '#/wish' ? 'wish' : h.indexOf('#/look') === 0 ? 'look' : h.indexOf('#/ep') === 0 ? 'ep' : 'home';
     document.body.dataset.r = r; markTab(); setTimeout(ntSync, 0);
-    favFor(r === 'admin');
+    favFor(r === 'admin'); admSw(r === 'admin');
+    if (r !== 'admin') { try { sessionStorage.setItem('dj_last', h || '#/'); } catch (e) {} }
     if (r === 'admin') { if (h === '#/admin') A.edit = null; renderAdmin(); return; }
     if (!D) return;
     if (r === 'visit') { renderVisit(); return; }
