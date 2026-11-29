@@ -1329,11 +1329,14 @@
   .emoai input { font-size:12px; padding:5px 6px; min-height:0; }
   .emoai div { display:flex; gap:4px; } .emoai button { flex:1; min-height:28px; border:1px solid var(--line); border-radius:6px; background:#1d1d21; color:var(--ink); cursor:pointer; }
   .emoai button:disabled { opacity:.35; }
+  /* 풍선 천호 활강 */
+  #flyby { position:fixed; left:0; top:0; z-index:60; pointer-events:none; will-change:transform; filter:drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+  .loading.big #ldimg { width:170px; height:170px; object-fit:contain; }
 </style>
 </head>
 <body>
-<div class="app" id="app"><div class="loading big" id="boot"><div class="ldbear"><img src="assets/bear-cap.png" alt=""></div><div class="ldt">HOLD ON<b>!</b></div><span class="ldm" id="ldm">오늘의 옷장 여는 중…</span><i class="ldbar"></i></div></div>
-<script>(function(){var m=["오늘의 옷장 여는 중…","행거에서 신상 꺼내는 중…","컬러별로 줄 세우는 중…","곰돌이가 사이즈 맞추는 중…"],i=0,t=setInterval(function(){var e=document.getElementById("ldm");if(!e){clearInterval(t);return;}i=(i+1)%m.length;e.style.opacity=0;setTimeout(function(){e.textContent=m[i];e.style.opacity=1;},180);},1700);})();</script>
+<div class="app" id="app"><div class="loading big" id="boot"><div class="ldbear"><img id="ldimg" alt=""></div><i class="ldbar"></i></div></div>
+<script>(function(){var b="https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261129_",l=["041549_9a8931c0-a547-4a62-beb6-7c2f52da7467", "041549_0211aac2-64b3-4928-bdbb-fc8f97ab2101", "041552_f8a1f816-be91-493d-845a-6f6ee3ec4fa4", "041551_f39fb543-de46-401c-a9ca-4162451cb72f", "041551_3848aff1-d01c-4d34-ad3a-9d02e5915a73", "041551_0d46bde9-bf41-41cf-8d49-033688c39092", "041551_f9c94dc3-989e-4caa-b5c3-99b375680bd9", "041552_a017bcd2-aa67-4349-aba6-c1e31958a542", "041549_f7c48475-f6b8-41e7-b87b-09e9902456da"],im=document.getElementById("ldimg");if(!im)return;im.onerror=function(){im.onerror=null;im.src="assets/bear-cap.png";};im.src=b+l[Math.floor(Math.random()*l.length)]+".gif";})();</script>
 <div id="layer"></div>
 
 <script>
@@ -1473,7 +1476,7 @@
 
   // ---------- 메인 ----------
   function renderHome() {
-    if (!window.__chT) window.__chT = setTimeout(function () { if ((document.body.dataset.r || 'home') === 'home') chunhoPop(); }, 1600);
+    if (!window.__flyT) window.__flyT = setTimeout(flyby, 18000 + Math.random() * 22000);
     var app = document.getElementById('app');
     if (!document.getElementById('content')) {
       app.innerHTML =
@@ -1925,8 +1928,27 @@
   ];
   function chSrc(i) { return CH_BASE + CH_ACT[i][0] + '.gif'; }
   var rollCh = Math.floor(Math.random() * CH_ACT.length);
-  function rollBear() { return '<div class="roll bear ch" aria-hidden="true"><img src="' + chSrc(rollCh) + '" alt="" onerror="this.src=\'assets/bear-cap.png\';this.parentNode.classList.remove(\'ch\')"><em class="rmsg">' + ROLL_MSG[rollIx % ROLL_MSG.length] + '</em></div>'; }
+  function rollBear() { return '<div class="roll bear ch" aria-hidden="true"><img src="' + chSrc(rollCh) + '" alt="" onerror="this.src=\'assets/bear-cap.png\';this.parentNode.classList.remove(\'ch\')"></div>'; }
   // 사이트 들어올 때 한 번(세션당): 왼쪽 아래에서 천호가 일하는 모습 + 한마디
+  // 풍선 탄 천호: 가끔(45~150초) 화면을 완만한 곡선으로 활강해서 지나감. 작게, 눌리지 않게
+  function flyby() {
+    var next = function () { window.__flyT = setTimeout(flyby, 45000 + Math.random() * 105000); };
+    var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm || document.hidden || (typeof NT !== 'undefined' && NT.dark) || document.body.dataset.r === 'admin' || document.querySelector('.ov, #layer.on')) { next(); return; }
+    var W = innerWidth, H = innerHeight, sz = W < 600 ? 58 : 76, ltr = Math.random() < .5;
+    var y0 = H * (.14 + Math.random() * .3), drop = H * (.08 + Math.random() * .14), dur = 9000 + Math.random() * 5000, t0 = 0;
+    var el = document.createElement('img'); el.id = 'flyby'; el.alt = ''; el.setAttribute('aria-hidden', 'true'); el.src = 'assets/chunho/balloon.gif';
+    el.style.width = el.style.height = sz + 'px';
+    var x0 = ltr ? -sz - 10 : W + 10, x1 = ltr ? W + 10 : -sz - 10, ph = Math.random() * 6.28;
+    var step = function (ts) {
+      if (!t0) t0 = ts; var t = Math.min(1, (ts - t0) / dur), e = t * t * (3 - 2 * t) * .35 + t * .65;
+      var x = x0 + (x1 - x0) * e, y = y0 + drop * Math.pow(t, 1.4) + Math.sin(t * 9.4 + ph) * 9, r = Math.sin(t * 6.3 + ph) * 4 + (ltr ? 3 : -3);
+      el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(1) + 'deg)';
+      if (t < 1) requestAnimationFrame(step); else { el.remove(); next(); }
+    };
+    el.onload = function () { document.body.appendChild(el); requestAnimationFrame(step); };
+    el.onerror = next;
+  }
   function chunhoPop() {
     try { if (sessionStorage.getItem('dj_chpop')) return; sessionStorage.setItem('dj_chpop', '1'); } catch (e) {}
     if (typeof NT !== 'undefined' && NT.dark) return;
