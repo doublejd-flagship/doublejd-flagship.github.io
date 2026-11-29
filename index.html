@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#0d0d0f">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icon-chunho-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-chunho-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-chunho-192.png">
-<link rel="apple-touch-icon" href="assets/icon-chunho-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app-chunho-v2-192.png">
+<link rel="apple-touch-icon" href="assets/app-chunho-v2-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DBJD 천호">
@@ -1292,6 +1292,43 @@
   #admsw:hover, #admsw:focus-visible { opacity:1; }
   #admsw span { font-size:10px; }
   #admsw.to-cust { color:#1a1b1d; background:#ffd84d; border-color:#ffd84d; opacity:.95; }
+  /* 261129 상단 스위치 A안: 스테인리스 토글 (켜짐 = 퍼플 트랙 + 초록 LED) */
+  .lsw, #lswg { display:inline-block; position:relative; width:44px; height:20px; margin-left:8px; vertical-align:-5px; border-radius:10px; flex-direction:row; background:linear-gradient(180deg, #3a3a40, #1e1e22); box-shadow:inset 0 1px 2px rgba(0,0,0,.7), 0 0 0 1px #4a4a52; cursor:pointer; }
+  #lswg { position:fixed; margin:0; display:none; }
+  #lswg.show { display:inline-block; }
+  .lsw .lever, #lswg .lever { position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:linear-gradient(145deg, #f2f2f4, #9a9aa2 60%, #d6d6da); box-shadow:0 1px 3px rgba(0,0,0,.6); transform:none; transition:left .18s ease; }
+  .lsw .lever::after, #lswg .lever::after { content:''; position:absolute; inset:5px; border-radius:50%; background:#555; transition:background .18s, box-shadow .18s; }
+  .lsw.on .lever, #lswg.on .lever { left:26px; transform:none; }
+  .lsw.on .lever::after, #lswg.on .lever::after { background:#3ddc84; box-shadow:0 0 6px #3ddc84; }
+  .lsw::after, #lswg::after { content:'OFF'; position:absolute; right:6px; top:0; line-height:20px; font-size:8.5px; font-weight:800; letter-spacing:.05em; color:#77777f; }
+  .lsw.on::after, #lswg.on::after { content:'ON'; right:auto; left:7px; color:#e9d8f2; }
+  .lsw.on, #lswg.on { background:linear-gradient(180deg, #5a3a6a, #2d1d36); box-shadow:inset 0 1px 2px rgba(0,0,0,.6), 0 0 0 1px #996CAC; }
+  #lswg { box-shadow:inset 0 1px 2px rgba(0,0,0,.7), 0 0 0 1px #6a6a74, 0 0 10px rgba(153,108,172,.7), 0 0 22px rgba(153,108,172,.35); }
+  .lsw:hover { box-shadow:inset 0 1px 2px rgba(0,0,0,.7), 0 0 0 1px #996CAC; }
+  /* 천호 GIF */
+  .roll.bear.ch img { width:112px; animation:none; filter:drop-shadow(0 6px 14px rgba(0,0,0,.55)); }
+  #chpop { position:fixed; left:10px; bottom:calc(var(--tab-h, 64px) + 12px + env(safe-area-inset-bottom)); z-index:8500; display:flex; align-items:flex-end; gap:2px; pointer-events:auto; cursor:pointer; transform:translateX(-130%); opacity:0; transition:transform .45s cubic-bezier(.3,1.3,.5,1), opacity .3s; }
+  #chpop.on { transform:none; opacity:1; }
+  #chpop img { width:112px; height:112px; display:block; filter:drop-shadow(0 6px 14px rgba(0,0,0,.6)); }
+  #chpop span { margin-bottom:62px; padding:7px 11px; border-radius:12px 12px 12px 3px; background:rgba(16,15,18,.92); border:1px solid rgba(153,108,172,.5); color:#f0eef3; font-size:12.5px; font-weight:600; white-space:nowrap; box-shadow:0 6px 18px rgba(0,0,0,.4); }
+  @media (prefers-reduced-motion: reduce) { #chpop { transition:opacity .3s; transform:none; } }
+  /* 천호 이모티콘 */
+  .emo { max-width:720px; margin:18px auto 0; padding:0 16px; }
+  .emoh { display:flex; align-items:baseline; gap:8px; margin-bottom:10px; }
+  .emoh b { font-size:15px; } .emoh small { font-size:11.5px; color:var(--mute); }
+  .emog { display:grid; grid-template-columns:repeat(auto-fill, minmax(96px, 1fr)); gap:8px; }
+  .emog button { position:relative; padding:6px 6px 8px; border:1px solid var(--line); border-radius:10px; background:#141417; color:var(--sub); font:inherit; font-size:11px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; transition:transform .12s, border-color .15s; }
+  .emog button:hover { border-color:var(--p5); } .emog button:active { transform:scale(.96); }
+  .emog img { width:100%; aspect-ratio:1; object-fit:contain; display:block; }
+  .emog i { position:absolute; top:5px; right:6px; font-style:normal; font-size:11px; color:#c9a6dc; opacity:.8; }
+  .emoadm { margin-top:18px; padding-top:14px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:10px; }
+  .emoadm h4 { margin:0; font-size:15px; } .emoadm h4 small { font-weight:500; font-size:11.5px; color:var(--mute); margin-left:6px; }
+  .emoag { display:grid; grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); gap:8px; }
+  .emoai { border:1px solid var(--line); border-radius:8px; padding:6px; display:flex; flex-direction:column; gap:5px; background:#141417; }
+  .emoai img { width:100%; aspect-ratio:1; object-fit:contain; background:#0d0d0f; border-radius:6px; }
+  .emoai input { font-size:12px; padding:5px 6px; min-height:0; }
+  .emoai div { display:flex; gap:4px; } .emoai button { flex:1; min-height:28px; border:1px solid var(--line); border-radius:6px; background:#1d1d21; color:var(--ink); cursor:pointer; }
+  .emoai button:disabled { opacity:.35; }
 </style>
 </head>
 <body>
@@ -1421,7 +1458,7 @@
   var STK_PRESET = [['xmas-bear', '산타 곰돌이'], ['tree-bear', '트리 곰돌이'], ['holidays', 'HAPPY HOLIDAYS'], ['newyear', 'HAPPY 2027']];
   function stkSrc(id) { return /^d:/.test(id) ? img(id.slice(2), 240) : 'assets/stk/' + id + '.png'; }
   function stkTag() { var k = D && D.stk; return k && k.on && k.id ? '<img class="hstk' + (/bear/.test(k.id) || /^d:/.test(k.id) ? ' big' : '') + '" src="' + esc(stkSrc(k.id)) + '" alt="">' : ''; }
-  function openLine() { var o = openInfo(); return '<span class="open' + (o.on ? ' on' : '') + '"><i></i>' + o.t + ' · B1<span class="lsw' + (typeof NT !== 'undefined' && NT.dark ? '' : ' on') + '" role="switch" tabindex="0" aria-label="백화점 몰래 전등 켜기"><span class="lever"></span></span></span>'; }
+  function openLine() { var o = openInfo(); return '<span class="open' + (o.on ? ' on' : '') + '"><i></i>' + o.t + (o.on ? ' · B1' : '') + '<span class="lsw' + (typeof NT !== 'undefined' && NT.dark ? '' : ' on') + '" role="switch" tabindex="0" aria-label="백화점 몰래 전등 켜기"><span class="lever"></span></span></span>'; }
 
   // ---------- 색상 점 · 재고 사이즈 ----------
   var COLOR_HEX = { BK:'#151515', WH:'#f4f4f4', IV:'#efe8d8', CR:'#eadfc6', BE:'#cdb48e', CA:'#b07b45', BR:'#6b4428', KH:'#6b6b3a', GN:'#3f7a46', BG:'#1f7f78', SB:'#9cc7e6', BL:'#3a63b8', NV:'#1f2a4a', PU:'#7b4fa8', PK:'#f0a3c0', RE:'#c8323a', WI:'#6e1f2b', OR:'#e8772e', YE:'#f2cf3a', MU:'#c9a227', GY:'#9a9a9a', LG:'#c9c9c9', CH:'#4a4a4f', MG:'#b8b8b8' };
@@ -1436,6 +1473,7 @@
 
   // ---------- 메인 ----------
   function renderHome() {
+    if (!window.__chT) window.__chT = setTimeout(function () { if ((document.body.dataset.r || 'home') === 'home') chunhoPop(); }, 1600);
     var app = document.getElementById('app');
     if (!document.getElementById('content')) {
       app.innerHTML =
@@ -1872,8 +1910,36 @@
   var ICON_DL = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
   var ICON_DICE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>';
   var ROLL_MSG = ['오늘의 옷장 여는 중…', '행거에서 신상 꺼내는 중…', '컬러별로 줄 세우는 중…', '곰돌이가 사이즈 맞추는 중…', '거울 앞에서 대보는 중…', '어울리는 짝 찾는 중…', '매장 한 바퀴 도는 중…'], rollIx = Math.floor(Math.random() * 7);
-  function rollBear() { return '<div class="roll bear" aria-hidden="true"><img src="assets/bear-cap.png" alt=""><em class="rmsg">' + ROLL_MSG[rollIx % ROLL_MSG.length] + '</em></div>'; }
-  function rollTick() { rollIx++; setTimeout(function () { rollIx++; [].forEach.call(document.querySelectorAll('.roll .rmsg'), function (e) { e.style.opacity = 0; setTimeout(function () { e.textContent = ROLL_MSG[rollIx % ROLL_MSG.length]; e.style.opacity = 1; }, 140); }); }, 560); }
+  // 천호 일하는 모습 (힉스필드 투명 GIF 9종) — 사이트 진입 인사 · 코디 랜덤에 무작위
+  var CH_BASE = 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261129_';
+  var CH_ACT = [
+    ['041549_9a8931c0-a547-4a62-beb6-7c2f52da7467', '행거 간격 맞추는 중… 각 잡았어요'],
+    ['041549_0211aac2-64b3-4928-bdbb-fc8f97ab2101', '옷 개는 중! 반듯반듯'],
+    ['041552_f8a1f816-be91-493d-845a-6f6ee3ec4fa4', '이거랑 이거? 코디 고민 중'],
+    ['041551_f39fb543-de46-401c-a9ca-4162451cb72f', '사이즈 찾았다!'],
+    ['041551_3848aff1-d01c-4d34-ad3a-9d02e5915a73', '스팀 중… 앗 뜨거'],
+    ['041551_0d46bde9-bf41-41cf-8d49-033688c39092', '삑! 입고 완료'],
+    ['041551_f9c94dc3-989e-4caa-b5c3-99b375680bd9', '천호점 오픈했어요!'],
+    ['041552_a017bcd2-aa67-4349-aba6-c1e31958a542', '실측 재는 중… 정확하게'],
+    ['041549_f7c48475-f6b8-41e7-b87b-09e9902456da', '빼꼼… 구경 오셨어요?']
+  ];
+  function chSrc(i) { return CH_BASE + CH_ACT[i][0] + '.gif'; }
+  var rollCh = Math.floor(Math.random() * CH_ACT.length);
+  function rollBear() { return '<div class="roll bear ch" aria-hidden="true"><img src="' + chSrc(rollCh) + '" alt="" onerror="this.src=\'assets/bear-cap.png\';this.parentNode.classList.remove(\'ch\')"><em class="rmsg">' + ROLL_MSG[rollIx % ROLL_MSG.length] + '</em></div>'; }
+  // 사이트 들어올 때 한 번(세션당): 왼쪽 아래에서 천호가 일하는 모습 + 한마디
+  function chunhoPop() {
+    try { if (sessionStorage.getItem('dj_chpop')) return; sessionStorage.setItem('dj_chpop', '1'); } catch (e) {}
+    if (typeof NT !== 'undefined' && NT.dark) return;
+    var i = Math.floor(Math.random() * CH_ACT.length), el = document.createElement('div');
+    el.id = 'chpop'; el.setAttribute('role', 'status');
+    el.innerHTML = '<img src="' + chSrc(i) + '" alt="일하는 천호"><span>' + CH_ACT[i][1] + '</span>';
+    var img = el.querySelector('img'), gone = false;
+    var bye = function () { if (gone) return; gone = true; el.classList.remove('on'); setTimeout(function () { el.remove(); }, 400); };
+    img.onerror = function () { el.remove(); };
+    img.onload = function () { document.body.appendChild(el); requestAnimationFrame(function () { el.classList.add('on'); }); setTimeout(bye, 5200); };
+    el.onclick = bye;
+  }
+  function rollTick() { rollCh = (rollCh + 1 + Math.floor(Math.random() * (CH_ACT.length - 1))) % CH_ACT.length; rollIx++; setTimeout(function () { rollIx++; [].forEach.call(document.querySelectorAll('.roll .rmsg'), function (e) { e.style.opacity = 0; setTimeout(function () { e.textContent = ROLL_MSG[rollIx % ROLL_MSG.length]; e.style.opacity = 1; }, 140); }); }, 560); }
   var ROLL_MS = 1150;
   var ICON_SEARCH = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
   var TAB_ICON = {
@@ -2062,6 +2128,16 @@
   //  D.ep = [{ n:'EP.0', t:제목, d:설명, v:영상(assets/…·드라이브 ID·https), th:썸네일, at }] — 앱스 스크립트가 아직 안 주면 EP.0 기본값
   var EP_DEFAULT = [{ n: 'EP.0', t: '천호가 나타났다', d: '천호점에 수상한 곰이 이사 왔대요. 정체는 다음 화에서!', v: 'assets/chunho/ep0.mp4', th: 'assets/chunho/ep0.jpg', at: '' }];
   function epList() { return D && D.ep && D.ep.length ? D.ep : EP_DEFAULT; }
+  // 천호 이모티콘: D.emo = [{u, t}] (앱스 스크립트가 아직 저장 안 했으면 기본 9종)
+  function emoDefault() { return CH_ACT.map(function (x, i) { return { u: chSrc(i), t: ['행거 정리', '옷 개기', '코디 고민', '사이즈 찾기', '스팀', '바코드', '오픈', '실측', '빼꼼'][i] || '천호' }; }); }
+  function emoList() { return D && Array.isArray(D.emo) ? D.emo : emoDefault(); }
+  function emoGet(x) {
+    var ext = (String(x.u).match(/\.(gif|webp|png)(\?|$)/i) || [0, 'gif'])[1].toLowerCase(), name = '천호_' + String(x.t || '이모티콘').replace(/[\\/:*?"<>|\s]+/g, '_') + '.' + ext;
+    fetch(x.u).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+      var a = document.createElement('a'), u = URL.createObjectURL(b); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 4000); toast('천호 이모티콘을 저장했어요');
+    }).catch(function () { window.open(x.u, '_blank'); });
+  }
   function epSrc(v) { return /^(assets\/|https:\/\/)/.test(v) ? v : 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(v) + '&export=download'; }
   function epThumb(x) { return !x.th ? 'assets/bear-cap.png' : /^(assets\/|https:\/\/)/.test(x.th) ? x.th : img(x.th, 400); }
   function renderEp(i) {
@@ -2072,9 +2148,11 @@
       '<div class="ephd"><span class="av"><img src="' + esc(epThumb(eps[0])) + '" alt=""></span><b>천호 에피소드</b><small>천호점 캐릭터</small><button class="x" data-epclose="1" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
       '<div class="epbox"><video id="epvid" src="' + esc(epSrc(x.v)) + '" poster="' + esc(epThumb(x)) + '" playsinline controls preload="metadata"></video><button class="epsound" id="epsound" hidden>🔈 소리 켜기</button></div>' +
       '<div class="epinfo"><span class="stk pink">' + esc(x.n || 'EP') + '</span><b>' + esc(x.t || '') + '</b>' + (x.d ? '<p>' + esc(x.d) + '</p>' : '') + '</div>' +
+      (emoList().length ? '<div class="emo"><div class="emoh"><b>천호 이모티콘</b><small>눌러서 저장 · 폰은 사진을 꾹 눌러도 돼요</small></div><div class="emog">' + emoList().map(function (y, k) { return '<button data-emo="' + k + '" title="' + esc(y.t || '') + ' 저장"><img src="' + esc(y.u) + '" alt="' + esc(y.t || '천호') + '" loading="lazy"><span>' + esc(y.t || '') + '</span><i aria-hidden="true">↓</i></button>'; }).join('') + '</div></div>' : '') +
       (eps.length > 1 ? '<div class="eplist">' + eps.map(function (y, k) { return '<button class="' + (k === i ? 'on' : '') + '" data-ep="' + k + '"><span><img src="' + esc(epThumb(y)) + '" alt="" loading="lazy"></span><em>' + esc(y.n || '') + '</em><small>' + esc(y.t || '') + '</small></button>'; }).join('') + '</div>' : '') +
       '</div>';
     document.body.style.overflow = 'hidden';
+    [].forEach.call(layer.querySelectorAll('[data-emo]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var y = emoList()[+b.dataset.emo]; if (y) emoGet(y); }; });
     var v = document.getElementById('epvid'), snd = document.getElementById('epsound');
     v.addEventListener('error', function () {   // 드라이브 영상을 바로 못 틀면 드라이브 보기 화면으로
       if (/^assets\//.test(x.v)) { v.removeAttribute('src'); v.load(); v.insertAdjacentHTML('afterend', '<p class="epwait">영상 준비 중이에요. 1~2분 뒤에 다시 열어 주세요</p>'); return; }
@@ -2350,7 +2428,7 @@
       layer.innerHTML = admWrap(admHead('비밀번호를 넣어 주세요') + '<div class="body"><div class="fld"><label for="pw">관리자 비밀번호</label><input id="pw" type="password" inputmode="numeric" autocomplete="current-password"></div><button class="pill dark" id="pwok" style="min-height:48px">들어가기</button><p class="meta">이 기기에서는 한 번만 입력하면 돼요.</p></div>');
       var go = function () {
         A.key = document.getElementById('pw').value.trim();
-        post({ op: 'hpadmin' }).then(function (j) { try { localStorage.setItem('dj_admin_key', A.key); } catch (e) {} admSw(true); A.items = j.items; A.ig = j.ig || []; A.stk = j.stk; A.ep = j.ep || []; A.order = null; renderAdmin(); })
+        post({ op: 'hpadmin' }).then(function (j) { try { localStorage.setItem('dj_admin_key', A.key); } catch (e) {} admSw(true); A.items = j.items; A.ig = j.ig || []; A.stk = j.stk; A.ep = j.ep || []; A.emo = j.emo; A.emoForm = null; A.order = null; renderAdmin(); })
           .catch(function (e) { A.key = ''; toast(e.message); });
       };
       document.getElementById('pwok').onclick = go;
@@ -2359,7 +2437,7 @@
     }
     if (!A.items) {
       layer.innerHTML = admWrap(admHead('불러오는 중') + '<div class="loading"><img src="assets/bear-cap.png" alt=""><span>불러오는 중…</span></div>');
-      post({ op: 'hpadmin' }).then(function (j) { A.items = j.items; A.ig = j.ig || []; A.stk = j.stk; A.ep = j.ep || []; A.order = null; renderAdmin(); }).catch(function (e) { toast(e.message); if (/비밀번호/.test(e.message)) admLogout(); });
+      post({ op: 'hpadmin' }).then(function (j) { A.items = j.items; A.ig = j.ig || []; A.stk = j.stk; A.ep = j.ep || []; A.emo = j.emo; A.emoForm = null; A.order = null; renderAdmin(); }).catch(function (e) { toast(e.message); if (/비밀번호/.test(e.message)) admLogout(); });
       return;
     }
     if (A.edit) return renderEdit();
@@ -2565,6 +2643,7 @@
           '<div class="igx"><button data-epmv="' + i + ':-1"' + (i ? '' : ' disabled') + ' aria-label="위로">↑</button><button data-epmv="' + i + ':1"' + (i < F.length - 1 ? '' : ' disabled') + ' aria-label="아래로">↓</button><button data-epdel="' + i + '" aria-label="빼기">✕</button></div></div>';
       }).join('') +
       '<button class="pill dark" id="epsave" style="min-height:52px;font-size:15px">' + (A.busy ? '처리 중…' : '저장') + '</button>' +
+      emoAdmHtml() +
       '<button class="pill" id="epback" style="min-height:44px">목록으로</button></div>');
     document.getElementById('admscroll').scrollTop = y;
     var sync = function () {
@@ -2581,6 +2660,7 @@
     layer.querySelectorAll('[data-epfile]').forEach(function (el) { el.onchange = function (e) { var f = (e.target.files || [])[0]; if (f) epUpVideo(+el.dataset.epfile, f); }; });
     document.getElementById('logout').onclick = admLogout;
     document.getElementById('epback').onclick = function () { A.epOpen = false; renderAdmin(); };
+    emoAdmBind(layer);
     document.getElementById('epsave').onclick = function () {
       sync(); if (A.busy) return;
       var list = F.filter(function (x) { return x.v || x.t; });
@@ -2594,6 +2674,43 @@
     var ov = document.createElement('div'); ov.className = 'busy';
     ov.innerHTML = '<div><img src="assets/bear-cap.png" alt=""><b>' + t + '</b><span>창을 닫지 말고 잠시 기다려 주세요</span><i><em style="width:60%"></em></i></div>';
     document.body.appendChild(ov); return ov;
+  }
+  // ---- 관리자: 천호 이모티콘 (움직이는 GIF·WebP·PNG, 홈페이지 저장소에 올림) ----
+  function emoForm() { if (!A.emoForm) A.emoForm = (Array.isArray(A.emo) ? A.emo : emoDefault()).map(function (x) { return { u: x.u, t: x.t || '' }; }); return A.emoForm; }
+  function emoAdmHtml() {
+    var E = emoForm();
+    return '<div class="emoadm"><h4>천호 이모티콘 <small>' + E.length + '개 · 손님은 에피소드 화면 아래에서 눌러서 저장</small></h4>' +
+      '<div class="emoag">' + E.map(function (x, i) { return '<div class="emoai" data-emi="' + i + '"><img src="' + esc(x.u) + '" alt=""><input data-emt="' + i + '" value="' + esc(x.t) + '" placeholder="이름" maxlength="40"><div><button data-emmv="' + i + '" ' + (i ? '' : 'disabled') + ' aria-label="앞으로">←</button><button data-emdel="' + i + '" aria-label="빼기">✕</button></div></div>'; }).join('') + '</div>' +
+      '<div style="display:flex;gap:8px"><label class="pill" style="flex:1;min-height:44px;cursor:pointer;border-style:dashed">+ 이모티콘 올리기 (GIF·WebP·PNG, 여러 개)<input type="file" id="emofile" accept="image/gif,image/webp,image/png" multiple style="display:none"></label>' +
+      '<button class="pill dark" id="emosave" style="flex:none;min-height:44px">이모티콘 저장</button></div></div>';
+  }
+  function emoAdmBind(layer) {
+    var E = emoForm(), sync = function () { layer.querySelectorAll('[data-emt]').forEach(function (el) { E[+el.dataset.emt].t = el.value.trim(); }); };
+    layer.querySelectorAll('[data-emt]').forEach(function (el) { el.addEventListener('input', sync); });
+    layer.querySelectorAll('[data-emmv]').forEach(function (el) { el.onclick = function () { sync(); A.epSync && A.epSync(); var i = +el.dataset.emmv, t = E[i]; E[i] = E[i - 1]; E[i - 1] = t; renderEpAdm(); }; });
+    layer.querySelectorAll('[data-emdel]').forEach(function (el) { el.onclick = function () { sync(); A.epSync && A.epSync(); E.splice(+el.dataset.emdel, 1); renderEpAdm(); }; });
+    var fi = document.getElementById('emofile');
+    if (fi) fi.onchange = function (e) {
+      var fs = [].slice.call(e.target.files || []); if (!fs.length) return;
+      sync(); A.epSync && A.epSync(); A.busy = true; var ov = epBusy('이모티콘 올리는 중'), n = 0;
+      fs.reduce(function (pr, f) {
+        return pr.then(function () {
+          if (f.size > 8 * 1024 * 1024) { toast(f.name + ' 은(는) 8MB가 넘어요'); return; }
+          return new Promise(function (ok, no) { var rd = new FileReader(); rd.onload = function () { ok(String(rd.result).split(',')[1]); }; rd.onerror = no; rd.readAsDataURL(f); })
+            .then(function (b64) { return post({ op: 'hpemofile', data: b64, mime: f.type || 'image/gif' }); })
+            .then(function (j) { E.push({ u: j.u, t: f.name.replace(/\.[^.]+$/, '').slice(0, 40) }); n++; });
+        });
+      }, Promise.resolve())
+        .then(function () { if (n) toast(n + '개 올렸어요. "이모티콘 저장"을 누르면 1~2분 뒤 손님 화면에 보여요'); })
+        .catch(function (er) { toast(er.message || '올리지 못했어요'); })
+        .then(function () { ov.remove(); A.busy = false; renderEpAdm(); });
+    };
+    var sv = document.getElementById('emosave');
+    if (sv) sv.onclick = function () {
+      sync(); if (A.busy) return; A.busy = true;
+      post({ op: 'hpemo', list: E }).then(function (j) { A.emo = j.emo; A.emoForm = null; if (D) D.emo = j.emo; toast('이모티콘을 저장했어요'); })
+        .catch(function (er) { toast(er.message); }).then(function () { A.busy = false; renderEpAdm(); });
+    };
   }
   function epUpThumb(i, file) {
     A.epSync && A.epSync(); A.busy = true; var ov = epBusy('썸네일 올리는 중');
