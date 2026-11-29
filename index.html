@@ -1258,19 +1258,18 @@
   /* 1 스토리 노선: 천호 왼쪽 8호선 핑크, 오른쪽 5호선 퍼플, 천호 = 환승역(두 줄 테두리) */
   .stories.line .sty { position:relative; }
   .stories.line .sty .ring { position:relative; z-index:1; }
-  .stories.line { background:linear-gradient(90deg, transparent var(--la), rgba(231,78,109,.75) var(--la), rgba(231,78,109,.75) var(--lm), rgba(153,108,172,.75) var(--lm), rgba(153,108,172,.75) var(--lb), transparent var(--lb)) no-repeat 0 50px / var(--lw, 100%) 2px; background-attachment:local; }
+  .stories.line.noline { background:linear-gradient(90deg, transparent var(--la), rgba(231,78,109,.75) var(--la), rgba(231,78,109,.75) var(--lm), rgba(153,108,172,.75) var(--lm), rgba(153,108,172,.75) var(--lb), transparent var(--lb)) no-repeat 0 50px / var(--lw, 100%) 2px; background-attachment:local; }
   .stories.line .sty.l8 .ring { background:var(--pink); padding:2px; }
   .stories.line .sty.l5 .ring { background:var(--p5); padding:2px; }
-  .stories.line .sty.xfer .ring { background:#fff; padding:2px; box-shadow:0 0 0 2px var(--pink), 0 0 0 4px var(--p5); }
+  .stories.line .sty.xfer .ring { background:linear-gradient(90deg, var(--pink), var(--p5)); padding:2px; }
   .stories.line .sty.seen.l8 .ring { background:rgba(231,78,109,.4); }
   .stories.line .sty.seen.l5 .ring { background:rgba(153,108,172,.4); }
-  .stories.line .sty.seen.xfer .ring { background:rgba(255,255,255,.6); }
+  .stories.line .sty.seen.xfer .ring { background:linear-gradient(90deg, rgba(231,78,109,.4), rgba(153,108,172,.4)); }
   /* 2 전광판 띠 광고 */
   .ticker { position:relative; }
   .ticker::after { content:''; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(18,17,19,.22) 0 1px, transparent 1px 2px), repeating-linear-gradient(90deg, rgba(18,17,19,.12) 0 1px, transparent 1px 2px); }
   .ticker .tk { text-shadow:0 0 3px currentColor; }
   .ticker span { text-shadow:0 0 3px rgba(255,255,255,.25); }
-  .stories.line .sty.xfer { margin:0 5px; }
   /* 261129b 띠 광고·스토리 좌우 끝 = 아래 상자 끝(10px) */
   .ticker { margin-left:10px; margin-right:10px; border-radius:4px; border-left:1px solid rgba(255,255,255,.06); border-right:1px solid rgba(255,255,255,.06); }
   .stories { position:relative; padding-left:10px; padding-right:10px; justify-content:space-between; }
@@ -2111,6 +2110,14 @@
     }).join('');
   }
   // 노선 선: 첫 동그라미 가운데 ~ 천호(핑크) ~ 끝 동그라미 가운데(퍼플)
+  // 관리자 화면은 자물쇠 곰 파비콘
+  function favFor(adm) {
+    [].forEach.call(document.querySelectorAll('link[rel="icon"]'), function (l) {
+      var m = (l.getAttribute('sizes') || '').match(/^(16|32)x/); if (!m) return;
+      var h = 'assets/icon-' + (adm ? 'admin' : 'chunho') + '-' + m[1] + '.png';
+      if (l.getAttribute('href') !== h) l.setAttribute('href', h);
+    });
+  }
   function storyLine() {
     var el = document.getElementById('stories'); if (!el || !el.classList.contains('line')) return;
     var b = el.querySelectorAll('.sty'), x = el.querySelector('.sty.xfer'); if (b.length < 2 || !x) return;
@@ -3161,6 +3168,7 @@
     [].forEach.call(document.querySelectorAll('body > .guide'), function (g) { g.remove(); });   // 화면을 옮기면 떠 있던 아래 창은 닫음
     var r = h.indexOf('#/admin') === 0 ? 'admin' : h === '#/visit' ? 'visit' : h.indexOf('#/p/') === 0 ? 'detail' : h.indexOf('#/fit') === 0 ? 'fit' : h === '#/search' ? 'search' : h === '#/wish' ? 'wish' : h.indexOf('#/look') === 0 ? 'look' : h.indexOf('#/ep') === 0 ? 'ep' : 'home';
     document.body.dataset.r = r; markTab(); setTimeout(ntSync, 0);
+    favFor(r === 'admin');
     if (r === 'admin') { if (h === '#/admin') A.edit = null; renderAdmin(); return; }
     if (!D) return;
     if (r === 'visit') { renderVisit(); return; }
