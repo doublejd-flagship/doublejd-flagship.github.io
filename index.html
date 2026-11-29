@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>더블제이디 현대백화점 천호점</title>
+<title>DBJD 천호</title>
+<meta name="application-name" content="DBJD 천호">
 <meta name="description" content="더블제이디 현대백화점 천호점 — 인기 순위, 신상품, 코디">
 <meta name="theme-color" content="#0d0d0f">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/icon-chunho-16.png">
@@ -1266,14 +1267,17 @@
   .stories.line .sty.seen.xfer .ring { background:rgba(255,255,255,.6); }
   /* 2 전광판 띠 광고 */
   .ticker { position:relative; }
-  .ticker::after { content:''; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(18,17,19,.32) 0 1px, transparent 1px 2px), repeating-linear-gradient(90deg, rgba(18,17,19,.22) 0 1px, transparent 1px 2px); }
-  .ticker .tk, .ticker span { text-shadow:0 0 6px currentColor; }
+  .ticker::after { content:''; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(18,17,19,.22) 0 1px, transparent 1px 2px), repeating-linear-gradient(90deg, rgba(18,17,19,.12) 0 1px, transparent 1px 2px); }
+  .ticker .tk { text-shadow:0 0 3px currentColor; }
+  .ticker span { text-shadow:0 0 3px rgba(255,255,255,.25); }
+  .stories.line .sty.xfer { margin:0 5px; }
   /* 261129b 띠 광고·스토리 좌우 끝 = 아래 상자 끝(10px) */
   .ticker { margin-left:10px; margin-right:10px; border-radius:4px; border-left:1px solid rgba(255,255,255,.06); border-right:1px solid rgba(255,255,255,.06); }
   .stories { position:relative; padding-left:10px; padding-right:10px; justify-content:space-between; }
   .ring img { border:0; }
   .topwrap.hcard::before { content:''; position:absolute; top:0; right:0; width:70%; height:150px; background:var(--plate); opacity:.09; -webkit-mask-image:radial-gradient(120% 100% at 100% 0, #000, transparent 70%); mask-image:radial-gradient(120% 100% at 100% 0, #000, transparent 70%); pointer-events:none; z-index:0; }
-  .ticker, .ticker .tk { font-family:'DJDisplay', sans-serif; letter-spacing:.04em; }
+  .ticker .tk { font-family:'DJDisplay', sans-serif; letter-spacing:.04em; }
+  .ticker { font-weight:600; letter-spacing:.01em; font-variant-numeric:tabular-nums; }
   /* 3 체크판(진열대 철판) 질감: 상자 오른쪽 위 */
   .box { position:relative; }
   .box::before { content:''; position:absolute; top:0; right:0; width:70%; height:150px; background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cg%20fill%3D%22white%22%3E%3Cellipse%20cx%3D%226%22%20cy%3D%226%22%20rx%3D%225%22%20ry%3D%221.3%22%20transform%3D%22rotate%2835%206%206%29%22/%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%2218%22%20rx%3D%225%22%20ry%3D%221.3%22%20transform%3D%22rotate%2835%2018%2018%29%22/%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%226%22%20rx%3D%225%22%20ry%3D%221.3%22%20transform%3D%22rotate%28-35%2018%206%29%22/%3E%3Cellipse%20cx%3D%226%22%20cy%3D%2218%22%20rx%3D%225%22%20ry%3D%221.3%22%20transform%3D%22rotate%28-35%206%2018%29%22/%3E%3C/g%3E%3C/svg%3E"); opacity:.09; -webkit-mask-image:radial-gradient(120% 100% at 100% 0, #000, transparent 70%); mask-image:radial-gradient(120% 100% at 100% 0, #000, transparent 70%); pointer-events:none; }
@@ -2532,7 +2536,8 @@
           '<label class="igp' + (th ? ' has' : '') + '">' + (th ? '<img src="' + esc(th) + '" alt="">' : '썸네일') + '<input type="file" accept="image/*" data-epth="' + i + '" style="display:none"></label>' +
           '<div class="igf"><div style="display:flex;gap:6px"><input data-epn="' + i + '" value="' + esc(x.n) + '" placeholder="EP.1" style="width:76px;flex:none"><input data-ept="' + i + '" value="' + esc(x.t) + '" placeholder="제목" maxlength="60"></div>' +
           '<input data-epd="' + i + '" value="' + esc(x.d) + '" placeholder="한 줄 설명 (비워도 돼요)" maxlength="300">' +
-          '<div style="display:flex;gap:6px;align-items:center"><input data-epv="' + i + '" value="' + esc(x.v) + '" placeholder="영상 주소 또는 아래 버튼으로 올리기" autocomplete="off"><label class="pill sm" style="flex:none;cursor:pointer">영상 올리기<input type="file" accept="video/mp4,video/quicktime,video/webm,video/*" data-epfile="' + i + '" style="display:none"></label></div></div>' +
+          '<div style="display:flex;gap:6px;align-items:center"><input data-epv="' + i + '" value="' + esc(x.v) + '" placeholder="영상 주소 또는 아래 버튼으로 올리기" autocomplete="off"><label class="pill sm" style="flex:none;cursor:pointer">영상 올리기<input type="file" accept="video/mp4,video/quicktime,video/webm,video/*" data-epfile="' + i + '" style="display:none"></label></div>' +
+          '<div style="display:flex;gap:6px;align-items:center"><input data-epsec="' + i + '" type="number" step="0.1" min="0" inputmode="decimal" placeholder="썸네일 장면 (초)" style="width:150px;flex:none"><button class="pill sm" type="button" data-epshot="' + i + '" style="flex:none">이 장면을 썸네일로</button></div></div>' +
           '<div class="igx"><button data-epmv="' + i + ':-1"' + (i ? '' : ' disabled') + ' aria-label="위로">↑</button><button data-epmv="' + i + ':1"' + (i < F.length - 1 ? '' : ' disabled') + ' aria-label="아래로">↓</button><button data-epdel="' + i + '" aria-label="빼기">✕</button></div></div>';
       }).join('') +
       '<button class="pill dark" id="epsave" style="min-height:52px;font-size:15px">' + (A.busy ? '처리 중…' : '저장') + '</button>' +
@@ -2548,6 +2553,7 @@
     layer.querySelectorAll('[data-epmv]').forEach(function (el) { el.onclick = function () { sync(); var a = el.dataset.epmv.split(':'), i = +a[0], j = i + +a[1]; var t = F[i]; F[i] = F[j]; F[j] = t; renderEpAdm(); }; });
     layer.querySelectorAll('[data-epdel]').forEach(function (el) { el.onclick = function () { sync(); var i = +el.dataset.epdel; if ((F[i].v || F[i].t) && !confirm('이 에피소드를 뺄까요?')) return; F.splice(i, 1); renderEpAdm(); }; });
     layer.querySelectorAll('[data-epth]').forEach(function (el) { el.onchange = function (e) { var f = (e.target.files || [])[0]; if (f) epUpThumb(+el.dataset.epth, f); }; });
+    layer.querySelectorAll('[data-epshot]').forEach(function (el) { el.onclick = function () { var i = +el.dataset.epshot, t = parseFloat((layer.querySelector('[data-epsec="' + i + '"]') || {}).value); epShot(i, isNaN(t) ? 1 : t); }; });
     layer.querySelectorAll('[data-epfile]').forEach(function (el) { el.onchange = function (e) { var f = (e.target.files || [])[0]; if (f) epUpVideo(+el.dataset.epfile, f); }; });
     document.getElementById('logout').onclick = admLogout;
     document.getElementById('epback').onclick = function () { A.epOpen = false; renderAdmin(); };
@@ -2571,6 +2577,17 @@
       .then(function (j) { A.epForm[i].th = j.id; }).catch(function (er) { toast(er.message); })
       .then(function () { ov.remove(); A.busy = false; renderEpAdm(); });
   }
+  // 올린 영상의 원하는 장면(초) → 정사각형 썸네일 (홈페이지 저장소 영상만 가능)
+  function epShot(i, t) {
+    A.epSync && A.epSync(); var x = A.epForm[i]; if (!x || !x.v) { toast('영상을 먼저 넣어 주세요'); return; }
+    if (!/^assets\//.test(x.v)) { toast('드라이브 영상은 장면을 뽑을 수 없어요. 썸네일 사진을 직접 올려 주세요'); return; }
+    A.busy = true; var ov = epBusy(t + '초 장면 뽑는 중');
+    epGrab(epSrc(x.v), t, true).then(function (b) { if (!b) throw new Error('장면을 못 뽑았어요 (영상 준비 중이면 1~2분 뒤에)'); return shrink(b); })
+      .then(function (data) { return post({ op: 'hpigimg', data: data }); })
+      .then(function (j) { x.th = j.id; toast(t + '초 장면을 썸네일로 넣었어요. 저장을 눌러 주세요'); })
+      .catch(function (er) { toast(er.message); })
+      .then(function () { ov.remove(); A.busy = false; renderEpAdm(); });
+  }
   function epUpVideo(i, file) {
     if (file.size > EP_MAX_MB * 1024 * 1024) { toast('영상이 ' + Math.round(file.size / 1048576) + 'MB예요. ' + EP_MAX_MB + 'MB 아래로 줄여 주세요'); return; }
     A.epSync && A.epSync(); A.busy = true; var ov = epBusy('영상 올리는 중');
@@ -2586,15 +2603,17 @@
       .then(function () { ov.remove(); A.busy = false; renderEpAdm(); });
   }
   // 영상 1초 장면 → 썸네일 사진
-  function epGrab(file) {
+  function epGrab(file, at, sq) {
     return new Promise(function (ok) {
-      var v = document.createElement('video'), u = URL.createObjectURL(file);
-      v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = u;
-      var done = function (b) { URL.revokeObjectURL(u); ok(b); };
-      v.onloadeddata = function () { try { v.currentTime = Math.min(1, (v.duration || 2) / 2); } catch (e) { done(null); } };
-      v.onseeked = function () { var c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); c.toBlob(function (b) { done(b); }, 'image/jpeg', .85); };
+      var v = document.createElement('video'), isUrl = typeof file === 'string', u = isUrl ? file : URL.createObjectURL(file), fin = false;
+      v.muted = true; v.playsInline = true; v.preload = 'auto'; if (isUrl) v.crossOrigin = 'anonymous'; v.src = u;
+      var done = function (b) { if (fin) return; fin = true; if (!isUrl) URL.revokeObjectURL(u); ok(b); };
+      v.onloadeddata = function () { try { v.currentTime = at != null ? Math.min(at, Math.max(0, (v.duration || 1) - .05)) : Math.min(1, (v.duration || 2) / 2); } catch (e) { done(null); } };
+      v.onseeked = function () { var c = document.createElement('canvas'), w = v.videoWidth, h = v.videoHeight, s2 = Math.min(w, h);
+        if (sq) { c.width = c.height = s2; c.getContext('2d').drawImage(v, (w - s2) / 2, (h - s2) / 2, s2, s2, 0, 0, s2, s2); } else { c.width = w; c.height = h; c.getContext('2d').drawImage(v, 0, 0); }
+        try { c.toBlob(function (b) { done(b); }, 'image/jpeg', .9); } catch (e) { done(null); } };
       v.onerror = function () { done(null); };
-      setTimeout(function () { done(null); }, 8000);
+      setTimeout(function () { done(null); }, 15000);
     });
   }
   function setIgRow(i) {
