@@ -6,6 +6,7 @@
 <title>더블제이디 현대백화점 천호점</title>
 <meta name="description" content="더블제이디 현대백화점 천호점 — 인기 순위, 신상품, 코디">
 <meta name="theme-color" content="#0d0d0f">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/icon-chunho-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-chunho-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-chunho-192.png">
 <link rel="apple-touch-icon" href="assets/icon-chunho-180.png">
@@ -1227,7 +1228,7 @@
   body[data-r="wish"] #nbar, body[data-r="visit"] #nbar { --nb:calc(var(--tab-h) + 14px + env(safe-area-inset-bottom)); }
   body.ntclosed:not([data-r="look"]) .toast { margin-bottom:56px; }   /* 알림은 몰래 구경 줄 위로 */
   /* 261128 천호점 시그니처: 5호선 퍼플·8호선 핑크를 포인트로만. 나머지 흰·회색, 배경 그래피티와 검정 상자는 그대로 */
-  :root { --pink:#E74E6D; --p5:#996CAC; }
+  :root { --pink:#E74E6D; --p5:#996CAC; --plate:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Cg%20fill%3D%22white%22%3E%3Cellipse%20cx%3D%226%22%20cy%3D%226%22%20rx%3D%225%22%20ry%3D%221.3%22%20transform%3D%22rotate%2835%206%206%29%22/%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%2218%22%20rx%3D%225%22%20ry%3D%221.3%22%20transform%3D%22rotate%2835%2018%2018%29%22/%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%226%22%20rx%3D%225%22%20ry%3D%221.3%22%20transform%3D%22rotate%28-35%2018%206%29%22/%3E%3Cellipse%20cx%3D%226%22%20cy%3D%2218%22%20rx%3D%225%22%20ry%3D%221.3%22%20transform%3D%22rotate%28-35%206%2018%29%22/%3E%3C/g%3E%3C/svg%3E"); }
   .ring { background:linear-gradient(135deg, var(--p5), var(--pink)); padding:2px; }
   .sty.seen .ring { background:rgba(255,255,255,.16); }
   .ticker { transform:none; margin:12px 0 0; height:30px; background:#121113; color:#d8d8dc; box-shadow:none; border-top:1px solid rgba(153,108,172,.7); border-bottom:1px solid rgba(231,78,109,.5); }
@@ -1256,19 +1257,22 @@
   /* 1 스토리 노선: 천호 왼쪽 8호선 핑크, 오른쪽 5호선 퍼플, 천호 = 환승역(두 줄 테두리) */
   .stories.line .sty { position:relative; }
   .stories.line .sty .ring { position:relative; z-index:1; }
-  .stories.line .sty:not(:last-child)::after { content:''; position:absolute; z-index:0; top:32px; left:50%; width:calc(100% + 14px); height:2px; }
-  .stories.line .sty.l8::after { background:rgba(231,78,109,.75); }
-  .stories.line .sty.xfer::after, .stories.line .sty.l5::after { background:rgba(153,108,172,.75); }
+  .stories.line { background:linear-gradient(90deg, transparent var(--la), rgba(231,78,109,.75) var(--la), rgba(231,78,109,.75) var(--lm), rgba(153,108,172,.75) var(--lm), rgba(153,108,172,.75) var(--lb), transparent var(--lb)) no-repeat 0 50px / var(--lw, 100%) 2px; background-attachment:local; }
   .stories.line .sty.l8 .ring { background:var(--pink); padding:2px; }
   .stories.line .sty.l5 .ring { background:var(--p5); padding:2px; }
   .stories.line .sty.xfer .ring { background:#fff; padding:2px; box-shadow:0 0 0 2px var(--pink), 0 0 0 4px var(--p5); }
   .stories.line .sty.seen.l8 .ring { background:rgba(231,78,109,.4); }
   .stories.line .sty.seen.l5 .ring { background:rgba(153,108,172,.4); }
   .stories.line .sty.seen.xfer .ring { background:rgba(255,255,255,.6); }
-  .stories.line { padding-left:20px; padding-right:20px; }
   /* 2 전광판 띠 광고 */
   .ticker { position:relative; }
-  .ticker::after { content:''; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(18,17,19,.55) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(18,17,19,.45) 0 1px, transparent 1px 3px); }
+  .ticker::after { content:''; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(18,17,19,.32) 0 1px, transparent 1px 2px), repeating-linear-gradient(90deg, rgba(18,17,19,.22) 0 1px, transparent 1px 2px); }
+  .ticker .tk, .ticker span { text-shadow:0 0 6px currentColor; }
+  /* 261129b 띠 광고·스토리 좌우 끝 = 아래 상자 끝(10px) */
+  .ticker { margin-left:10px; margin-right:10px; border-radius:4px; border-left:1px solid rgba(255,255,255,.06); border-right:1px solid rgba(255,255,255,.06); }
+  .stories { position:relative; padding-left:10px; padding-right:10px; justify-content:space-between; }
+  .ring img { border:0; }
+  .topwrap.hcard::before { content:''; position:absolute; top:0; right:0; width:70%; height:150px; background:var(--plate); opacity:.09; -webkit-mask-image:radial-gradient(120% 100% at 100% 0, #000, transparent 70%); mask-image:radial-gradient(120% 100% at 100% 0, #000, transparent 70%); pointer-events:none; z-index:0; }
   .ticker, .ticker .tk { font-family:'DJDisplay', sans-serif; letter-spacing:.04em; }
   /* 3 체크판(진열대 철판) 질감: 상자 오른쪽 위 */
   .box { position:relative; }
@@ -2096,11 +2100,21 @@
     var sl = storyList(), ci = -1;
     sl.forEach(function (x, i) { if (x.a === 'ep') ci = i; });
     el.classList.toggle('line', ci >= 0);
+    setTimeout(storyLine, 0);
     el.innerHTML = sl.map(function (x, i) {
       var ln = ci < 0 ? '' : i < ci ? ' l8' : i > ci ? ' l5' : ' xfer';   // 천호 왼쪽 8호선 핑크, 오른쪽 5호선 퍼플, 천호 = 환승역
       return '<button class="sty' + ln + (seen[x.k] ? ' seen' : '') + '" data-story="' + esc(x.a) + '" data-sk="' + esc(x.k) + '"><span class="ring"><img src="' + esc(x.img) + '" alt="" loading="lazy"></span><span>' + esc(x.t) + '</span></button>';
     }).join('');
   }
+  // 노선 선: 첫 동그라미 가운데 ~ 천호(핑크) ~ 끝 동그라미 가운데(퍼플)
+  function storyLine() {
+    var el = document.getElementById('stories'); if (!el || !el.classList.contains('line')) return;
+    var b = el.querySelectorAll('.sty'), x = el.querySelector('.sty.xfer'); if (b.length < 2 || !x) return;
+    var c = function (n) { return n.offsetLeft + n.offsetWidth / 2; };
+    el.style.setProperty('--la', c(b[0]) + 'px'); el.style.setProperty('--lm', c(x) + 'px');
+    el.style.setProperty('--lb', c(b[b.length - 1]) + 'px'); el.style.setProperty('--lw', el.scrollWidth + 'px');
+  }
+  addEventListener('resize', function () { storyLine(); });
   function openStory(a, k) {
     markSeen(k); renderStories();
     if (a === 'look') { location.hash = '#/look/0'; return; }
