@@ -1669,6 +1669,16 @@
 
   .dexsep.rX i { color:#ffe27a; text-shadow:0 0 6px rgba(255,210,90,.8); } .dexsep.rS i { color:#ffd36e; } .dexsep.rA i { color:#ff8fa6; } .dexsep.rB i { color:#b9a4d6; } .dexsep.rC i { color:#8a8a92; }
   .dexsep i { font-style:normal; letter-spacing:-1px; }
+  .dexh1 { margin-top:2px; } .dx { padding-bottom:6px; }
+
+  /* v68 에피소드 날짜·다운로드 / 저장 묻기 큰 미리보기 */
+  .epmeta { max-width:720px; margin:8px auto 0; padding:0 16px; display:flex; justify-content:flex-end; align-items:center; gap:10px; font-size:11.5px; color:#8a8a92; }
+  .epdl { display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 12px; border-radius:15px !important; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:#e6e6ea; font:600 12px/1 inherit; cursor:pointer; }
+  .epdl svg { width:14px; height:14px; }
+  #chdl.tall img { width:auto; height:min(54vh, 440px); aspect-ratio:9/16; object-fit:cover; border-radius:10px !important; }
+  #chdl.wide .chdlc { max-width:min(560px, 92vw); }
+  #chdl.wide img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:10px !important; }
+  #chdl.tall .chdlc { max-width:min(320px, 92vw); }
 </style>
 </head>
 <body>
@@ -2385,12 +2395,12 @@
     { id: 'airport', u: CH_HF + '114034_a0027b3c-327d-4a8a-be34-bd97e5023283.gif', k: 'walk', w: 1.5, flip: true, sp: 72, sz: [100, 124] },
     { id: 'heli', u: CH_HF + '105706_5a46be67-ae99-43e0-9fd9-3478220a80c0.gif', k: 'swim', w: 1.5, flip: true, sp: 105, amp: 30, sz: [100, 124], depth: .25 },
     { id: 'arrest', u: CH_HF + '122624_73885f0d-fb58-4c8e-9f39-55c40d6b0793.gif', spin: CH_HF + '122818_242d3b38-d29a-4718-b327-aee31d8d3c78.gif', spinMs: 3840, k: 'walkspin', w: 1.5, flip: true, sp: 62, sz: [104, 130], dex: CH_HF + '122818_242d3b38-d29a-4718-b327-aee31d8d3c78.gif' },
-    { id: 'moon', u: CH_HF + '105708_d198f739-9fbc-41f1-8aeb-a7a51ca12282.gif', k: 'moon', w: 1.5, flip: false, cyc: 1000, hit: .55, sz: [104, 130] },
+    { id: 'moon', u: CH_HF + '105708_d198f739-9fbc-41f1-8aeb-a7a51ca12282.gif', k: 'moon', w: 1.5, flip: false, cyc: 1000, hit: .6, sz: [104, 130] },
     { id: 'matador', u: CH_HF + '105715_18240a17-62c0-49b8-9949-fe2a1734c787.gif', k: 'walk', w: 1.5, flip: true, sp: 120, bob: 3, sz: [110, 138] },
     { id: 'caveman', u: CH_HF + '105713_ad4360a7-09fe-4bcb-b3e7-e5e1b25a4b9d.gif', k: 'walk', w: 1.5, flip: true, sp: 100, bob: 2, sz: [110, 138] },
     { id: 'brachio', u: CH_HF + '105707_8d053f39-a840-48b8-8938-aa6324e11e33.gif', k: 'brachio', w: 1.5, flip: true, sp: 45, stomp: 1400, sz: [170, 230] },
     { id: 'outfield', u: CH_HF + '105711_f3af9f5e-deba-4877-8a12-75260c90cf67.gif', k: 'walk', w: 1.5, flip: true, sp: 130, sz: [100, 124] },
-    { id: 'crash', u: CH_HF + '105722_54f23559-5681-457a-b7a6-f0827ed81fd0.gif', seq: CH_HF + '105727_34594c62-ccb3-434c-b03f-32abf1b39c7a.gif', leak: CH_HF + '105721_ef20ea0a-02ba-45ff-8d0e-72e6eeb05f33.gif', ms: 1320, k: 'crash', w: 1.5, flip: false, sz: [100, 124] },
+    { id: 'crash', u: CH_HF + '105722_54f23559-5681-457a-b7a6-f0827ed81fd0.gif', seq: CH_HF + '124802_a2e57305-d5d5-4bb0-8114-901267d5154c.gif', leak: CH_HF + '105721_ef20ea0a-02ba-45ff-8d0e-72e6eeb05f33.gif', ms: 2400, k: 'crash', w: 1.5, flip: false, sz: [100, 124] },
     { id: 'hiker', u: CH_HF + '105720_ee9efd4b-a3af-41a7-8256-4aebdb520d49.gif', walk: CH_HF + '105728_412fc2f9-8777-446e-9be8-810b708b7320.gif', k: 'stairs', w: 1.5, flip: true, cyc: 1200, sp: 60, sz: [100, 124] },
     { id: 'chair', u: CH_HF + '105719_c038a365-b6c7-4c15-b1a5-7c0143b1c7a3.gif', k: 'walk', w: 1.5, flip: false, sp: 85, sz: [100, 124] },
     { id: 'rappel', u: CH_HF + '105721_f675b625-b600-43ad-8bbc-24759a38471e.gif', k: 'rappel', w: 1.5, flip: false, sz: [96, 120] },
@@ -2447,17 +2457,19 @@
     var wx = chWeather(), tot = 0, nd = new Date(), xm = (nd.getMonth() === 10 && nd.getDate() >= 20) || nd.getMonth() === 11, ws = CH_MOVES.map(function (m) { var w = m.w; if (xm && m.xmas) w = Math.max(w, m.xmas); if (wx && m[wx]) w = Math.max(w, 1) * m[wx]; w *= chRare(m.id); if (m.need && !m.need()) w = 0; if (m.id === window.__flyLast) w *= .3; tot += w; return w; });
     var r = Math.random() * tot; for (var i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) return CH_MOVES[i]; } return CH_MOVES[0];
   }
-  var CH_NAME = { balloon: '풍선그네', plane: '종이비행기', rocket: '로켓', umbrella: '우산', headspin: '헤드스핀', skate: '스케이트', shopping: '쇼핑백', run: '아장아장', hanger: '옷걸이', wave: '빼꼼', tarzan: '타잔', moto: '오토바이', hopscotch: '깽깽이', glass: '유리바닥', skydive: '스카이다이빙', mermaid: '인어', tiny: '소인', mirror: '거울', clown: '광대', ninja: '닌자', pirate: '해적', chef: '요리사', ballet: '발레리나', pajama: '잠옷', mail: '우체부', hide: '숨바꼭질', hang: '매달리기', mole: '두더지', fold: '종이접기', gum: '풍선껌', box: '택배상자', ufo: 'UFO', bubble: '비눗방울', snowman: '눈사람', dj: 'DJ', ljump: '멀리뛰기', cowboy: '카우보이', mime: '마임', police: '경찰관', cart: '쇼핑카트', bee: '꿀벌', robot: '로봇박사', icewiz: '얼음마법사', guard: '보디가드', leaf: '나뭇잎', runner: '러닝크루', airport: '공항패션', heli: '프로펠러', arrest: '체포댄스', moon: '달토끼', matador: '투우사', caveman: '원시인', brachio: '브라키오', outfield: '외야수', crash: '콰당', hiker: '등산객', chair: '빙글의자', rappel: '특수부대', cloak: '투명망토', climb: '암벽등반', magic: '마법사', elev: '엘리베이터', tramp: '트램펄린', army: '군인', tango: '탱고', hero: '슈퍼히어로', space: '우주유영', wuxia: '무협', sled: '눈썰매', santa: '산타', snowball: '눈싸움' };
+  var CH_NAME = { balloon: '풍선그네', plane: '종이비행기', rocket: '로켓', umbrella: '우산', headspin: '헤드스핀', skate: '스케이트', shopping: '쇼핑백', run: '아장아장', hanger: '옷걸이', wave: '빼꼼', tarzan: '타잔', moto: '오토바이', hopscotch: '깽깽이', glass: '유리바닥', skydive: '스카이다이빙', mermaid: '인어', tiny: '소인', mirror: '거울', clown: '광대', ninja: '닌자', pirate: '해적', chef: '요리사', ballet: '발레리나', pajama: '잠옷', mail: '우체부', hide: '숨바꼭질', hang: '매달리기', mole: '두더지', fold: '종이접기', gum: '풍선껌', box: '택배상자', ufo: 'UFO', bubble: '비눗방울', snowman: '눈사람', dj: 'DJ', ljump: '멀리뛰기', cowboy: '카우보이', mime: '마임', police: '경찰관', cart: '쇼핑카트', bee: '꿀벌', robot: '로봇박사', icewiz: '얼음마법사', guard: '보디가드', leaf: '나뭇잎', runner: '러닝크루', airport: '공항패션', heli: '프로펠러', arrest: '체포하겠어', moon: '달토끼', matador: '투우사', caveman: '원시인', brachio: '브라키오', outfield: '외야수', crash: '콰당', hiker: '등산객', chair: '빙글의자', rappel: '특수부대', cloak: '투명망토', climb: '암벽등반', magic: '마법사', elev: '엘리베이터', tramp: '트램펄린', army: '군인', tango: '탱고', hero: '슈퍼히어로', space: '우주유영', wuxia: '무협', sled: '눈썰매', santa: '산타', snowball: '눈싸움' };
   // 지나가는 천호를 누르면: 이 천호 저장할지 물어봄(원래 화질 파일로 저장)
-  function chDlAsk(mv) {
+  function chDlAsk(mv) { var nm = CH_NAME[mv.id] || '천호'; chSaveAsk({ u: mv.dl || mv.u, t: nm, q: nm + ' 천호를 저장할까요?', sub: '움직이는 이모티콘(GIF)으로 저장돼요', ep: true }); }
+  // 크게 보여주고 '저장할까요?' 묻기 (지나가는 천호·매장 천호·배경화면 공통)
+  function chSaveAsk(o) {
     var old = document.getElementById('chdl'); if (old) old.remove();
-    var nm = CH_NAME[mv.id] || '천호', src = mv.dl || mv.u, w = document.createElement('div');
-    w.id = 'chdl'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', nm + ' 천호 저장');
-    w.innerHTML = '<div class="chdlc"><img src="' + esc(src) + '" alt="' + esc(nm) + ' 천호"><b>' + esc(nm) + ' 천호를 저장할까요?</b><small>움직이는 이모티콘(GIF)으로 저장돼요</small>' +
-      '<div class="chdlb"><button class="pill" data-chdl="no">닫기</button><button class="pill dark" data-chdl="yes">저장</button></div><a href="#/ep" data-chdl="ep">천호 에피소드 보러 가기 ›</a></div>';
+    var w = document.createElement('div');
+    w.id = 'chdl'; w.className = o.wide ? 'wide' : o.tall ? 'tall' : ''; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', o.q);
+    w.innerHTML = '<div class="chdlc"><img src="' + esc(o.pv || o.u) + '" alt="' + esc(o.t) + '"><b>' + esc(o.q) + '</b>' + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') +
+      '<div class="chdlb"><button class="pill" data-chdl="no">닫기</button><button class="pill dark" data-chdl="yes">저장</button></div>' + (o.ep ? '<a href="#/ep" data-chdl="ep">천호 에피소드 보러 가기 ›</a>' : '') + '</div>';
     var close = function () { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 200); };
     w.addEventListener('click', function (e) { var b = e.target.closest('[data-chdl]'); if (e.target === w) { close(); return; } if (!b) return;
-      if (b.dataset.chdl === 'yes') emoGet({ u: src, t: nm }); close(); });
+      if (b.dataset.chdl === 'yes') emoGet({ u: o.u, t: o.t }); close(); });
     document.body.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
     var x = w.querySelector('[data-chdl="yes"]'); if (x) x.focus();
   }
@@ -2675,9 +2687,9 @@
       var lft = R2() < .5, xin = lft ? rnd(4, 30) : W - sz - rnd(4, 30), xout = lft ? -sz - 20 : W + 20, ts2 = 700; dur = ts2 * 2 + mv.ms; var q1 = ts2 / dur, q2 = (ts2 + mv.ms) / dur; flip = false;
       path = function (t) { if (t < q1) { var k = t / q1; k = 1 - Math.pow(1 - k, 3); return [xout + (xin - xout) * k, ground]; } if (t < q2) return [xin, ground]; var k2 = (t - q2) / (1 - q2); k2 = k2 * k2; return [xin + (xout - xin) * k2, ground]; };
     } else if (mv.k === 'moon') {   // 초승달 절구: 위에서 내려와 → 쿵쿵 찧을 때마다 달이 한 칸씩 내려앉아 하단 메뉴 뒤로 사라짐
-      popTop = tr ? tr.top : H; var xmn = rnd(.1, .7) * W - sz / 2, y0m = H * rnd(.12, .25), stM = sz * .58, nM = Math.ceil((popTop - y0m) / stM) + 1, tin = 800; dur = tin + nM * mv.cyc; var mi = tin / dur;
-      path = function (t) { if (t < mi) { var k = t / mi; k = 1 - Math.pow(1 - k, 3); return [xmn, -sz + (y0m + sz) * k]; } var c = (t - mi) * dur / mv.cyc, i = Math.floor(c), f = c - i, e2 = f < mv.hit ? 0 : Math.min(1, (f - mv.hit) / .12); if (f >= mv.hit && moonN !== i) { moonN = i; landX = true; }
-        return [xmn, y0m + (i + e2) * stM]; };
+      popTop = tr ? tr.top : H; var xmn = rnd(.1, .7) * W - sz / 2, y0m = H * rnd(.12, .25), stM = sz * .78, nM = Math.ceil((popTop - y0m) / stM) + 1, tin = 800; dur = tin + nM * mv.cyc + 400; var mi = tin / dur, hitP = (((mv.hit * mv.cyc - tin) % mv.cyc) + mv.cyc) % mv.cyc / mv.cyc;
+      path = function (t) { if (t < mi) { var k = t / mi; k = 1 - Math.pow(1 - k, 3); return [xmn, -sz + (y0m + sz) * k]; } var c = (t - mi) * dur / mv.cyc - hitP, i = Math.floor(c), dt = (c - i) * mv.cyc, e2 = i < 0 ? 0 : 1 - Math.exp(-dt / 45) * Math.cos(dt / 34); if (i >= 0 && moonN !== i) { moonN = i; landX = true; }
+        return [xmn, i < 0 ? y0m : y0m + (i + e2) * stM]; };
       clipTop = true;
     } else if (mv.k === 'brachio') {   // 브라키오: 하단 메뉴 뒤에서 머리·목만 쑥, 성큼성큼 지나감(걸음마다 쿵)
       gH = sz * 1.5; popTop = tr ? tr.top : H; var ybr = popTop - gH * .86; dur = (W + sz + 40) / mv.sp * 1000;
@@ -2990,16 +3002,16 @@
   }
   // ---------- 261127 천호(천호점 캐릭터) 에피소드 ----------
   //  D.ep = [{ n:'EP.0', t:제목, d:설명, v:영상(assets/…·드라이브 ID·https), th:썸네일, at }] — 앱스 스크립트가 아직 안 주면 EP.0 기본값
-  var EP_DEFAULT = [{ n: 'EP.0', t: '천호가 나타났다', d: '천호점에 수상한 곰이 이사 왔대요. 정체는 다음 화에서!', v: 'assets/chunho/ep0.mp4', th: 'assets/chunho/ep0.jpg', at: '' }];
+  var EP_DEFAULT = [{ n: 'EP.0', t: '천호가 나타났다', d: '천호점에 수상한 곰이 이사 왔대요. 정체는 다음 화에서!', v: 'assets/chunho/ep0.mp4', th: 'assets/chunho/ep0.jpg', at: '2026.11.29' }];
   function epList() { return D && D.ep && D.ep.length ? D.ep : EP_DEFAULT; }
   // 천호 이모티콘: D.emo = [{u, t}] (앱스 스크립트가 아직 저장 안 했으면 기본 9종)
   function emoDefault() { return CH_ACT.map(function (x, i) { return { u: chSrc(i), t: ['행거 정리', '옷 개기', '코디 고민', '사이즈 찾기', '스팀', '바코드', '오픈', '실측', '빼꼼'][i] || '천호' }; }); }
   function emoList() { return D && Array.isArray(D.emo) ? D.emo : emoDefault(); }
   function emoGet(x) {
-    var ext = (String(x.u).match(/\.(gif|webp|png)(\?|$)/i) || [0, 'gif'])[1].toLowerCase(), name = '천호_' + String(x.t || '이모티콘').replace(/[\\/:*?"<>|\s]+/g, '_') + '.' + ext;
+    var ext = (String(x.u).match(/\.(gif|webp|png|jpe?g|mp4|mov)(\?|$)/i) || [0, 'gif'])[1].toLowerCase(), name = '천호_' + String(x.t || '이모티콘').replace(/[\\/:*?"<>|\s]+/g, '_') + '.' + ext;
     fetch(x.u).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
       var a = document.createElement('a'), u = URL.createObjectURL(b); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(u); }, 4000); toast('천호 이모티콘을 저장했어요');
+      setTimeout(function () { URL.revokeObjectURL(u); }, 4000); toast(ext === 'mp4' || ext === 'mov' ? '영상을 저장했어요' : ext === 'gif' ? '천호 이모티콘을 저장했어요' : '이미지를 저장했어요');
     }).catch(function () { window.open(x.u, '_blank'); });
   }
   function epSrc(v) { return /^(assets\/|https:\/\/)/.test(v) ? v : 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(v) + '&export=download'; }
@@ -3020,19 +3032,20 @@
     var body = '';
     if (tab === 'ep') {
       body = (x.v ? '<div class="epbox"><video id="epvid" src="' + esc(epSrc(x.v)) + '" poster="' + esc(epThumb(x)) + '" playsinline controls preload="metadata"></video><button class="epsound" id="epsound" hidden>🔈 소리 켜기</button></div>' +
+        '<div class="epmeta">' + (x.at ? '<span>업로드 ' + esc(String(x.at).replace(/-/g, '.').slice(0, 10)) + '</span>' : '') + '<button class="epdl" data-epdl="1">' + ICON_DL + '<span>다운로드</span></button></div>' +
         '<div class="epinfo"><span class="stk pink">' + esc(x.n || 'EP') + '</span><b>' + esc(x.t || '') + '</b>' + (x.d ? '<p>' + esc(x.d) + '</p>' : '') + '</div>' : '<p class="epwait">에피소드 준비 중이에요</p>') +
         (eps.length > 1 ? '<div class="eplist">' + eps.map(function (y, k) { return '<button class="' + (k === i ? 'on' : '') + '" data-ep="' + k + '"><span><img src="' + esc(epThumb(y)) + '" alt="" loading="lazy"></span><em>' + esc(y.n || '') + '</em><small>' + esc(y.t || '') + '</small></button>'; }).join('') + '</div>' : '');
     } else if (tab === 'dex') {
       var seen = chDex(), mv2 = CH_MOVES.slice().sort(function (a, b) { var ra = CH_RANK.indexOf(a.id), rb = CH_RANK.indexOf(b.id); return (rb < 0 ? 999 : rb) - (ra < 0 ? 999 : ra); }),
         got = mv2.filter(function (m) { return seen.indexOf(m.id) >= 0; }).length, star = { X: '★★★★★', S: '★★★★', A: '★★★', B: '★★', C: '★' };
-      body = '<div class="dexh"><b>매장 천호</b><small>매장에서 일하는 공식 천호 · 눌러서 저장</small></div><div class="dexg off">' +
-        emoList().map(function (y, k) { return '<button class="dx" data-emo="' + k + '" title="' + esc(y.t || '') + ' 저장"><span class="dxi"><img src="' + esc(y.u) + '" alt="' + esc(y.t || '천호') + '" loading="lazy"></span><em>' + esc(y.t || '천호') + '</em></button>'; }).join('') + '</div>' +
-        '<div class="dexsep"><span>일상 천호</span></div>' +
+      body = '<div class="dexh dexh1"><b>일상 천호</b></div>' +
         '<div class="dexh"><b>' + got + ' <i>/ ' + mv2.length + '</i></b><small>홈 화면에 놀러 온 천호가 하나씩 채워져요 · 만난 천호는 눌러서 불러오기</small></div><div class="dexbar"><i style="width:' + Math.round(got / mv2.length * 100) + '%"></i></div>' +
-        [['X', '특별 기획'], ['S', '전설'], ['A', '희귀'], ['B', '특이'], ['C', '일상']].map(function (g) { var ms = mv2.filter(function (m) { return chTier(m.id) === g[0]; }); if (!ms.length) return '';
+        [['C', '일상'], ['B', '특이'], ['A', '희귀'], ['S', '전설'], ['X', '특별 기획']].map(function (g) { var ms = mv2.filter(function (m) { return chTier(m.id) === g[0]; }); if (!ms.length) return '';
           var gg = ms.filter(function (m) { return seen.indexOf(m.id) >= 0; }).length;
           return '<div class="dexsep r' + g[0] + '"><span><i>' + star[g[0]] + '</i> ' + g[1] + ' · ' + gg + '/' + ms.length + '</span></div><div class="dexg">' + ms.map(function (m) { var on = seen.indexOf(m.id) >= 0, tr = chTier(m.id), sm = m.dex || m.u;
-          return '<button class="dx' + (on ? '' : ' un') + (tr === 'X' ? ' sp' : '') + '" ' + (on ? 'data-dexcall="' + esc(m.id) + '"' : 'disabled') + ' aria-label="' + (on ? esc(CH_NAME[m.id] || '천호') + ' 천호 불러오기' : '아직 못 만난 천호') + '"><span class="dxi"><img src="' + esc(sm) + '" alt="" loading="lazy"></span><em>' + (on ? esc(CH_NAME[m.id] || '천호') : '???') + '</em>' + (star[tr] ? '<s class="t' + tr + '">' + star[tr] + '</s>' : '') + '</button>'; }).join('') + '</div>'; }).join('');
+          return '<button class="dx' + (on ? '' : ' un') + (tr === 'X' ? ' sp' : '') + '" ' + (on ? 'data-dexcall="' + esc(m.id) + '"' : 'disabled') + ' aria-label="' + (on ? esc(CH_NAME[m.id] || '천호') + ' 천호 불러오기' : '아직 못 만난 천호') + '"><span class="dxi"><img src="' + esc(sm) + '" alt="" loading="lazy"></span>' + (star[tr] ? '<s class="t' + tr + '">' + star[tr] + '</s>' : '') + '</button>'; }).join('') + '</div>'; }).join('') +
+        '<div class="dexsep"><span>매장 천호</span></div><div class="dexh"><small>매장에서 일하는 공식 천호 · 눌러서 크게 보고 저장</small></div><div class="dexg off">' +
+        emoList().map(function (y, k) { return '<button class="dx" data-emo="' + k + '" aria-label="매장 천호 저장"><span class="dxi"><img src="' + esc(y.u) + '" alt="" loading="lazy"></span></button>'; }).join('') + '</div>';
     } else {
       var card = function (w) { return '<button class="wl ' + w.k + '" data-wall="' + WALLS.indexOf(w) + '"><img src="' + esc(w.s || w.u) + '" alt="' + esc(w.t) + '" loading="lazy"><span>' + esc(w.t) + '<i>저장</i></span></button>'; },
         grp = function (g) { var ph = WALLS.filter(function (w) { return w.g === g && w.k === 'phone'; }), pc = WALLS.filter(function (w) { return w.g === g && w.k === 'pc'; });
@@ -3044,9 +3057,10 @@
       '<div class="ephd"><span class="av"><img src="' + esc(eps[0] ? epThumb(eps[0]) : CH_GLASS) + '" alt=""></span><b>천호</b><small>천호점 캐릭터</small><button class="x" data-epclose="1" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
       tabs + '<div class="eptab ' + tab + '">' + body + '</div></div>';
     document.body.style.overflow = 'hidden';
-    [].forEach.call(layer.querySelectorAll('[data-emo]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var y = emoList()[+b.dataset.emo]; if (y) emoGet(y); }; });
+    [].forEach.call(layer.querySelectorAll('[data-emo]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var y = emoList()[+b.dataset.emo]; if (y) chSaveAsk({ u: y.u, t: y.t || '천호', q: '매장 천호를 저장할까요?', sub: '움직이는 이모티콘(GIF)으로 저장돼요' }); }; });
     [].forEach.call(layer.querySelectorAll('[data-dexcall]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); chSummon(b.dataset.dexcall); }; });
-    [].forEach.call(layer.querySelectorAll('[data-wall]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var w = WALLS[+b.dataset.wall]; if (w) emoGet({ u: w.u, t: '배경화면_' + w.t }); }; });
+    [].forEach.call(layer.querySelectorAll('[data-wall]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var w = WALLS[+b.dataset.wall]; if (w) chSaveAsk({ u: w.u, pv: w.s || w.u, t: '배경화면_' + w.t, q: w.t + ' 배경화면을 저장할까요?', sub: '원본 화질로 저장돼요', wide: w.k === 'pc', tall: w.k !== 'pc' }); }; });
+    var dl = layer.querySelector('[data-epdl]'); if (dl) dl.onclick = function (e) { e.preventDefault(); e.stopPropagation(); emoGet({ u: epSrc(x.v), t: (x.n || 'EP') + '_' + (x.t || '천호') }); };
     if (tab !== 'ep') return;
     var v = document.getElementById('epvid'), snd = document.getElementById('epsound'); if (!v) return;
     v.addEventListener('error', function () {   // 드라이브 영상을 바로 못 틀면 드라이브 보기 화면으로
@@ -3667,7 +3681,7 @@
     new Promise(function (ok, no) { rd.onload = function () { ok(String(rd.result).split(',')[1]); }; rd.onerror = no; rd.readAsDataURL(file); })
       .then(function (b64) { return post({ op: 'hpepfile', data: b64, mime: file.type || 'video/mp4' }); })
       .then(function (j) {
-        A.epForm[i].v = j.id; toast(j.gh ? '영상을 홈페이지에 올렸어요. 저장을 누르면 1~2분 뒤 손님 화면에서 재생돼요' : (j.ghErr ? '홈페이지 저장소에 못 올려서(' + j.ghErr + ') 드라이브에 올렸어요. ' : '') + '저장을 눌러야 손님 화면에 보여요');
+        A.epForm[i].v = j.id; var nd = new Date(); A.epForm[i].at = nd.getFullYear() + '.' + String(nd.getMonth() + 1).padStart(2, '0') + '.' + String(nd.getDate()).padStart(2, '0'); toast(j.gh ? '영상을 홈페이지에 올렸어요. 저장을 누르면 1~2분 뒤 손님 화면에서 재생돼요' : (j.ghErr ? '홈페이지 저장소에 못 올려서(' + j.ghErr + ') 드라이브에 올렸어요. ' : '') + '저장을 눌러야 손님 화면에 보여요');
         if (A.epForm[i].th) return;
         return epGrab(file).then(function (blob) { return blob ? shrink(blob).then(function (data) { return post({ op: 'hpigimg', data: data }); }).then(function (k) { A.epForm[i].th = k.id; }) : null; }).catch(function () {});
       })
