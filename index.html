@@ -1666,6 +1666,9 @@
   #chbond.press::after { content:''; position:absolute; left:50%; top:10px; width:34px; height:34px; margin-left:-17px; border-radius:50% !important; border:2px solid var(--pink); animation:hring .55s ease-out forwards; pointer-events:none; }
   #chbond.nope { animation:chnope .35s ease; }
   .tabbar > div > * { flex:1 1 0 !important; min-width:0; padding-left:0; padding-right:0; }
+
+  .dexsep.rX i { color:#ffe27a; text-shadow:0 0 6px rgba(255,210,90,.8); } .dexsep.rS i { color:#ffd36e; } .dexsep.rA i { color:#ff8fa6; } .dexsep.rB i { color:#b9a4d6; } .dexsep.rC i { color:#8a8a92; }
+  .dexsep i { font-style:normal; letter-spacing:-1px; }
 </style>
 </head>
 <body>
@@ -3025,9 +3028,11 @@
       body = '<div class="dexh"><b>매장 천호</b><small>매장에서 일하는 공식 천호 · 눌러서 저장</small></div><div class="dexg off">' +
         emoList().map(function (y, k) { return '<button class="dx" data-emo="' + k + '" title="' + esc(y.t || '') + ' 저장"><span class="dxi"><img src="' + esc(y.u) + '" alt="' + esc(y.t || '천호') + '" loading="lazy"></span><em>' + esc(y.t || '천호') + '</em></button>'; }).join('') + '</div>' +
         '<div class="dexsep"><span>일상 천호</span></div>' +
-        '<div class="dexh"><b>' + got + ' <i>/ ' + mv2.length + '</i></b><small>홈 화면에 놀러 온 천호가 하나씩 채워져요 · 만난 천호는 눌러서 불러오기</small></div><div class="dexbar"><i style="width:' + Math.round(got / mv2.length * 100) + '%"></i></div><div class="dexg">' +
-        mv2.map(function (m) { var on = seen.indexOf(m.id) >= 0, tr = chTier(m.id), sm = m.dex || m.u;
-          return '<button class="dx' + (on ? '' : ' un') + (tr === 'X' ? ' sp' : '') + '" ' + (on ? 'data-dexcall="' + esc(m.id) + '"' : 'disabled') + ' aria-label="' + (on ? esc(CH_NAME[m.id] || '천호') + ' 천호 불러오기' : '아직 못 만난 천호') + '"><span class="dxi"><img src="' + esc(sm) + '" alt="" loading="lazy"></span><em>' + (on ? esc(CH_NAME[m.id] || '천호') : '???') + '</em>' + (star[tr] ? '<s class="t' + tr + '">' + star[tr] + '</s>' : '') + '</button>'; }).join('') + '</div>';
+        '<div class="dexh"><b>' + got + ' <i>/ ' + mv2.length + '</i></b><small>홈 화면에 놀러 온 천호가 하나씩 채워져요 · 만난 천호는 눌러서 불러오기</small></div><div class="dexbar"><i style="width:' + Math.round(got / mv2.length * 100) + '%"></i></div>' +
+        [['X', '특별 기획'], ['S', '전설'], ['A', '희귀'], ['B', '특이'], ['C', '일상']].map(function (g) { var ms = mv2.filter(function (m) { return chTier(m.id) === g[0]; }); if (!ms.length) return '';
+          var gg = ms.filter(function (m) { return seen.indexOf(m.id) >= 0; }).length;
+          return '<div class="dexsep r' + g[0] + '"><span><i>' + star[g[0]] + '</i> ' + g[1] + ' · ' + gg + '/' + ms.length + '</span></div><div class="dexg">' + ms.map(function (m) { var on = seen.indexOf(m.id) >= 0, tr = chTier(m.id), sm = m.dex || m.u;
+          return '<button class="dx' + (on ? '' : ' un') + (tr === 'X' ? ' sp' : '') + '" ' + (on ? 'data-dexcall="' + esc(m.id) + '"' : 'disabled') + ' aria-label="' + (on ? esc(CH_NAME[m.id] || '천호') + ' 천호 불러오기' : '아직 못 만난 천호') + '"><span class="dxi"><img src="' + esc(sm) + '" alt="" loading="lazy"></span><em>' + (on ? esc(CH_NAME[m.id] || '천호') : '???') + '</em>' + (star[tr] ? '<s class="t' + tr + '">' + star[tr] + '</s>' : '') + '</button>'; }).join('') + '</div>'; }).join('');
     } else {
       var card = function (w) { return '<button class="wl ' + w.k + '" data-wall="' + WALLS.indexOf(w) + '"><img src="' + esc(w.s || w.u) + '" alt="' + esc(w.t) + '" loading="lazy"><span>' + esc(w.t) + '<i>저장</i></span></button>'; },
         grp = function (g) { var ph = WALLS.filter(function (w) { return w.g === g && w.k === 'phone'; }), pc = WALLS.filter(function (w) { return w.g === g && w.k === 'pc'; });
