@@ -1540,6 +1540,22 @@
 
   #app.quake2 { animation:quake2 .3s ease-out; }
   @keyframes quake2 { 25% { transform:translate3d(0,3px,0); } 50% { transform:translate3d(0,-2px,0); } 75% { transform:translate3d(0,1px,0); } }
+
+  /* v59 눈덩이 철퍼덕·군인 펑 */
+  .snowsplat { position:fixed; width:0; height:0; z-index:9600; pointer-events:none; }
+  .snowsplat::before { content:''; position:absolute; left:-95px; top:-85px; width:190px; height:170px; background:radial-gradient(circle at 45% 40%, #fff 0 52%, #eef5ff 60%, rgba(220,235,255,.0) 70%); border-radius:48% 52% 44% 56% / 52% 46% 54% 48% !important; animation:splat2 1.85s cubic-bezier(.2,1.4,.4,1) forwards; filter:drop-shadow(0 4px 10px rgba(0,0,0,.25)); }
+  .snowsplat b { position:absolute; left:0; top:0; width:34px; height:34px; margin:-17px; background:#fff; border-radius:50% !important; animation:splatb 1.85s ease-out forwards; }
+  .snowsplat b:nth-child(1) { --tx:-110px; --ty:-60px; } .snowsplat b:nth-child(2) { --tx:105px; --ty:-75px; width:26px; height:26px; } .snowsplat b:nth-child(3) { --tx:-95px; --ty:70px; width:22px; height:22px; }
+  .snowsplat b:nth-child(4) { --tx:115px; --ty:55px; } .snowsplat b:nth-child(5) { --tx:10px; --ty:-115px; width:20px; height:20px; } .snowsplat b:nth-child(6) { --tx:-20px; --ty:110px; width:28px; height:28px; }
+  @keyframes splat2 { 0% { transform:scale(.2); opacity:1; } 14% { transform:scale(1.15); } 22% { transform:scale(1); opacity:1; } 70% { transform:scale(1) translateY(10px); opacity:.95; } 100% { transform:scale(1.02) translateY(60px); opacity:0; } }
+  @keyframes splatb { 0% { transform:translate(0,0) scale(.3); opacity:1; } 18% { transform:translate(var(--tx),var(--ty)) scale(1); opacity:1; } 70% { transform:translate(var(--tx),calc(var(--ty) + 14px)) scale(1); opacity:.9; } 100% { transform:translate(var(--tx),calc(var(--ty) + 70px)) scale(.9); opacity:0; } }
+  .cboom { position:fixed; width:0; height:0; z-index:61; pointer-events:none; }
+  .cboom b { position:absolute; left:0; top:0; width:16px; height:16px; margin:-8px; border-radius:50% !important; background:#ffd36e; animation:cboom .75s cubic-bezier(.2,1,.4,1) forwards; }
+  .cboom b:nth-child(2n) { background:#ff8fa6; width:12px; height:12px; margin:-6px; } .cboom b:nth-child(3n) { background:#fff3c4; }
+  .cboom b:nth-child(1) { --a:0deg; } .cboom b:nth-child(2) { --a:45deg; } .cboom b:nth-child(3) { --a:90deg; } .cboom b:nth-child(4) { --a:135deg; } .cboom b:nth-child(5) { --a:180deg; } .cboom b:nth-child(6) { --a:225deg; } .cboom b:nth-child(7) { --a:270deg; } .cboom b:nth-child(8) { --a:315deg; }
+  .cboom span { position:absolute; left:-20px; top:-12px; width:40px; text-align:center; font:900 14px/1 'Pretendard Variable', sans-serif; color:#ff6b3d; -webkit-text-stroke:3px #fff; paint-order:stroke fill; animation:cboomt .8s cubic-bezier(.3,1.8,.5,1) forwards; }
+  @keyframes cboom { 0% { transform:rotate(var(--a)) translateX(0) scale(.4); opacity:1; } 60% { opacity:1; } 100% { transform:rotate(var(--a)) translateX(30px) scale(.1); opacity:0; } }
+  @keyframes cboomt { 0% { transform:scale(.2); opacity:0; } 30% { transform:scale(1.25); opacity:1; } 70% { transform:scale(1); opacity:1; } 100% { transform:scale(.9) translateY(-8px); opacity:0; } }
 </style>
 </head>
 <body>
@@ -2212,7 +2228,7 @@
     { id: 'hanger', u: CH_HF + '065632_569f2a1b-1a33-4145-9403-2b3db371b367.gif', k: 'rail', w: 1.5, flip: true, slope: .18 },
     { id: 'wave', u: CH_HF + '021028_f3f4f3c2-1799-4553-b17b-96e657cc9cf3.gif', k: 'wall', w: 1.5, flip: true, sz: [110, 136], ms: 1560 },
     { id: 'tramp', u: CH_HF + '065632_97306ae5-2c51-4df9-9b41-b9893862f543.gif', air: CH_HF + '065633_0f28bb7b-68b1-47c0-9e0f-fc6809dd4753.gif', k: 'hop', w: 1.5, flip: true, gMs: 640, aMs: 950, step: [120, 160], sz: [96, 120] },
-    { id: 'army', u: CH_HF + '064425_54e38e33-fd5f-41cb-81bd-0291361b4210.gif', k: 'walk', w: 1.5, flip: true, sp: 45, sz: [96, 120] },
+    { id: 'army', u: CH_HF + '064425_54e38e33-fd5f-41cb-81bd-0291361b4210.gif', k: 'walk', w: 1.5, flip: true, sp: 45, sz: [96, 120], foot: .17, booms: true },
     { id: 'tango', u: CH_HF + '074143_6e0d57f3-8c26-42d5-9fbe-2111fce50ce0.gif', k: 'walk', w: 1.5, flip: true, sp: 60 },
     { id: 'hero', u: CH_HF + '064422_348060c9-bfa8-4ed8-b8f6-d6a1db37e930.gif', k: 'dash', w: 1.5, flip: true },
     { id: 'space', u: CH_HF + '064421_acc8eedc-7867-49a8-a03d-0ecc3a4d4509.gif', k: 'drift', w: 1.5, flip: false },
@@ -2238,7 +2254,6 @@
     { id: 'hide', u: CH_HF + '082807_5fc040be-8557-4bb0-8f10-dc9601fdcc19.gif', k: 'hide', w: 1.5, flip: false, sz: [84, 104], need: function () { return [].some.call(document.querySelectorAll('#app .ph, #app .th, #app .card img'), function (e) { var r = e.getBoundingClientRect(); return r.width > 60 && r.top > 70 && r.bottom < innerHeight - 90 && r.right < innerWidth - 10; }); } },
     { id: 'hang', u: CH_HF + '082808_0a9a7e60-9118-4707-9426-e87060300778.gif', k: 'hang', w: 1.5, flip: false, hangMs: 2600, sz: [84, 104], need: function () { return chHangTargets().length > 0; } },
     { id: 'mole', u: CH_HF + '082807_0e8b6dd9-9de6-4fad-8845-693a6df08486.gif', k: 'mole', w: 1.5, flip: false, ms: 1400, sz: [88, 108] },
-    { id: 'fold', u: CH_HF + '082807_5fc040be-8557-4bb0-8f10-dc9601fdcc19.gif', k: 'fold', w: 1.5, flip: false, sz: [92, 116] },
     { id: 'gum', u: CH_HF + '082808_6f66849e-a06b-423d-ac79-028ffcbab194.gif', fly: CH_HF + '082808_b5076be0-ad3e-4aa7-9601-5c7c3a72f651.gif', blowMs: 1540, k: 'gum', w: 1.5, flip: false, sz: [100, 124] },
     { id: 'box', u: CH_HF + '083450_c4729c75-f8b5-4448-80aa-3eb44844ed0c.gif', run: CH_HF + '083450_6dd76c2d-72f4-4c36-9a01-a7e81550bed6.gif', ms: 1920, k: 'box', w: 1.5, flip: false, sp: 170, sz: [92, 114] },
     { id: 'ufo', u: CH_HF + '083455_27ed1640-76a0-42c5-9f0a-00c5d14e7cef.gif', down: CH_HF + '083452_539d2526-8eed-4f14-b92c-68a1ebb53a26.gif', up: CH_HF + '083456_7e014c29-f74e-48a1-88b1-88cac7514ccf.gif', ms: 1920, k: 'ufo', w: 1.5, flip: false, sz: [120, 150] },
@@ -2247,7 +2262,7 @@
     { id: 'dj', u: CH_HF + '083454_27940981-17be-4c8d-abe5-45d27d31e76b.gif', k: 'pop', w: 1.5, flip: false, ms: 3200, sz: [100, 124] },
     { id: 'sumo', u: CH_HF + '083452_39328041-709a-4671-abcd-292e7afe532d.gif', k: 'walk', w: 1.5, flip: false, sp: 32, stomp: 1200, sz: [100, 124] },
     { id: 'cowboy', u: CH_HF + '083454_e929702c-782b-4d96-b3d0-6c96b2317fde.gif', k: 'walk', w: 1.5, flip: true, sp: 95, bob: 4, sz: [100, 124] },
-    { id: 'mime', u: CH_HF + '083459_bf19fd0b-16f7-49bc-9e73-7de3e2a3ffbc.gif', wall: CH_HF + '083500_34156e93-5795-4298-827b-842240fd53e6.gif', wallMs: 2600, k: 'mime', w: 1.5, flip: true, sp: 55, sz: [100, 124] },
+    { id: 'mime', u: CH_HF + '091310_08cfb68d-bbba-4bab-a0a3-e5ae90bc0b7a.gif', wall: CH_HF + '083500_34156e93-5795-4298-827b-842240fd53e6.gif', wallMs: 2600, k: 'mime', w: 1.5, flip: true, sp: 42, sz: [100, 124] },
     { id: 'police', u: CH_HF + '083501_4678406b-4500-467c-b234-569b211c6d66.gif', k: 'walk', w: 1.5, flip: true, sp: 60, sz: [100, 124] },
     { id: 'cart', u: CH_HF + '083458_2c3f9fa6-7888-4f97-ba03-4e191452e7a7.gif', k: 'walk', w: 1.5, flip: true, sp: 200, wobR: 2.5, sz: [100, 124] },
     { id: 'bee', u: CH_HF + '083458_1e78a35a-01fb-4534-86f4-aafe758f76ed.gif', k: 'bee', w: 1.5, flip: false, sz: [76, 94], need: function () { return [].some.call(document.querySelectorAll('#app .ph, #app .th, #app .card img'), function (e) { var r = e.getBoundingClientRect(); return r.width > 60 && r.top > 70 && r.bottom < innerHeight - 90; }); } },
@@ -2256,7 +2271,7 @@
     { id: 'snowball', u: CH_HF + '065633_fda37397-9a25-40c1-b576-261593f1092f.gif', k: 'pop', w: 0, xmas: 2, snow: 6, flip: false, sz: [96, 118], ms: 1320, throwAt: .42 },
   ];
   // 기발함 순위(1이 가장 특이) → 등급 S·A·B·C. 특이할수록 처음엔 드물게, 천호를 많이 만날수록(등장·부르기 누적) 자주
-  var CH_RANK = ['mirror', 'elev', 'magic', 'ufo', 'fold', 'hide', 'box', 'wuxia', 'glass', 'mime', 'bee', 'hang', 'ninja', 'hero', 'clown', 'gum', 'mole', 'bubble', 'pajama', 'chef', 'snowman', 'sumo', 'dj', 'tiny', 'space', 'mermaid', 'tarzan', 'army', 'skydive', 'tango', 'pirate', 'ballet', 'mail', 'cowboy', 'police', 'cart', 'rocket', 'snowball', 'santa', 'moto', 'skate', 'tramp', 'hopscotch', 'hanger', 'climb', 'headspin', 'umbrella', 'sled', 'plane', 'run', 'shopping', 'wave', 'balloon'];
+  var CH_RANK = ['mirror', 'elev', 'magic', 'ufo', 'hide', 'box', 'wuxia', 'glass', 'mime', 'bee', 'hang', 'ninja', 'hero', 'clown', 'gum', 'mole', 'bubble', 'pajama', 'chef', 'snowman', 'sumo', 'dj', 'tiny', 'space', 'mermaid', 'tarzan', 'army', 'skydive', 'tango', 'pirate', 'ballet', 'mail', 'cowboy', 'police', 'cart', 'rocket', 'snowball', 'santa', 'moto', 'skate', 'tramp', 'hopscotch', 'hanger', 'climb', 'headspin', 'umbrella', 'sled', 'plane', 'run', 'shopping', 'wave', 'balloon'];
   var CH_TIER = { S: [[0, .03], [15, .3], [40, 1.5], [80, 3.5]], A: [[0, .12], [25, 1.2], [60, 2.2]], B: [[0, .5], [12, 1], [40, 1.3]], C: [[0, 1], [20, .6], [40, .25], [80, .08]] };   // [만난 횟수, 배율] 사이를 이어서 계산 — 처음엔 흔한 천호, 갈수록 특이한 천호만
   function chTier(id) { var i = CH_RANK.indexOf(id); return i < 0 ? 'C' : i < 10 ? 'S' : i < 25 ? 'A' : i < 39 ? 'B' : 'C'; }
   function chSeen(add) { var n = 0; try { n = +localStorage.getItem('dj_chn') || 0; if (add) { n += add; localStorage.setItem('dj_chn', n); } } catch (e) {} if (add) setTimeout(function () { chBond(true, add); }, 600); return n; }
@@ -2316,13 +2331,18 @@
     for (var i = 0; i < (mini ? 4 : 7); i++) (function (i) { var d = document.createElement('i'); d.className = 'gdust'; d.style.left = (x + (i - 3) * 22) + 'px'; d.style.top = (gy - 10) + 'px'; d.style.setProperty('--dx', ((i - 3) * 16) + 'px'); document.body.appendChild(d); setTimeout(function () { d.remove(); }, 800); })(i);
   }
   function chMirror() { var m = document.createElement('i'); m.id = 'mirfx'; document.body.appendChild(m); setTimeout(function () { m.remove(); }, 1300); }
-  function snowball(x, y) {   // 눈싸움 천호가 던진 눈덩이: 포물선으로 날아가 퍽
+  function snowball(x, y) {   // 눈싸움 천호가 던진 눈덩이: 화면 쪽으로 날아오며 커지다가 퍽! 크게 철퍼덕
     var b = document.createElement('i'); b.className = 'snowb'; document.body.appendChild(b);
-    var W = innerWidth, tx = Math.random() * W * .8 + W * .1, ty = innerHeight * (.15 + Math.random() * .3), t0 = 0, D = 700;
-    var st2 = function (ts) { if (!t0) t0 = ts; var t = Math.min(1, (ts - t0) / D), px = x + (tx - x) * t, py = y + (ty - y) * t - Math.sin(t * 3.1416) * 120, sc = 1 + t * 1.6;
+    var W = innerWidth, H = innerHeight, tx = W * (.2 + Math.random() * .6), ty = H * (.42 + Math.random() * .22), t0 = 0, D = 620;
+    var st2 = function (ts) { if (!t0) t0 = ts; var t = Math.min(1, (ts - t0) / D), px = x + (tx - x) * t, py = y + (ty - y) * t - Math.sin(t * 3.1416) * 60, sc = 1 + t * t * 5;
       b.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) scale(' + sc.toFixed(2) + ')';
-      if (t < 1) requestAnimationFrame(st2); else { b.classList.add('splat'); setTimeout(function () { b.remove(); }, 650); } };
+      if (t < 1) requestAnimationFrame(st2); else { b.remove(); var sp = document.createElement('i'); sp.className = 'snowsplat'; sp.style.left = tx + 'px'; sp.style.top = ty + 'px';
+        sp.innerHTML = '<b></b><b></b><b></b><b></b><b></b><b></b>'; document.body.appendChild(sp); setTimeout(function () { sp.remove(); }, 1900); } };
     requestAnimationFrame(st2);
+  }
+  function chBoom(x, y) {   // 군인 천호 옆 귀여운 펑!
+    var e = document.createElement('i'); e.className = 'cboom'; e.style.left = x + 'px'; e.style.top = y + 'px';
+    e.innerHTML = '<b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><span>펑!</span>'; document.body.appendChild(e); setTimeout(function () { e.remove(); }, 900);
   }
   function flyby(forced) {
     var next = function () { clearTimeout(window.__flyT); var f = chWeather() === 'rain' || chWeather() === 'snow' ? .6 : 1; window.__flyT = setTimeout(flyby, (45000 + Math.random() * 105000) * f); };
@@ -2334,7 +2354,8 @@
     var W = innerWidth, H = innerHeight, small = W < 600, R2 = Math.random, ltr = mv.ltr || R2() < .5;
     var sz = mv.sz ? mv.sz[small ? 0 : 1] : mv.k === 'walk' || mv.k === 'walkspin' ? (small ? 100 : 124) : (small ? 86 : 112);
     var tb = document.querySelector('.tabbar'), tr = tb && getComputedStyle(tb).display !== 'none' ? tb.getBoundingClientRect() : null;
-    var ground = (tr ? tr.top : H) - sz + sz * .06;   // 발이 하단 메뉴 위에 닿게
+    var ground = (tr ? tr.top : H) - sz + sz * (mv.foot != null ? mv.foot : .06);   // 발이 하단 메뉴 위에 닿게
+    var booms = mv.booms ? [.2 + R2() * .25, .55 + R2() * .25].slice(0, R2() < .5 ? 1 : 2) : [];
     var path, dur, bob = 0, ph = R2() * 6.28, t0 = 0, done = false, flip = mv.flip && !ltr, phases = null, topDir = null, spinR = 0, hopAir = false, popTop = 0, thrown = false, throwT = 2, fixRot = null, swingF = 0, gH = 0, quakeAt = 2, mirAt = 2, scl = 1, elev = null, mailAt = 2, hideT = null, hideFrom = null, hideSw = 0, hideClip = 0, hangT = null, hangDrop = 2, moleI = -1, fold = null, foldDo = null, gumAt = 2, seqI = 0, fadeAt = 2, fadeIn = 0, mimeBack = false, beeF = null, stompN = -1;
     var L = -sz - 20, Rr = W + 20, xs = ltr ? L : Rr, xe = ltr ? Rr : L;
     var bz3 = function (a, b, c, d) { return function (t) { var u = 1 - t; return [u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t*t*t*d[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1]]; }; };
@@ -2520,6 +2541,7 @@
       if (mv.k === 'hide') el.style.clipPath = 'inset(0 0 0 ' + hideClip.toFixed(1) + 'px)';
       if (mv.k === 'hang' && t > hangDrop) r = (t - hangDrop) * 120;
       if (mv.k === 'gum' && t > gumAt) r = (t - gumAt) * 900 * (flip ? -1 : 1);
+      if (booms.length && t >= booms[0]) { booms.shift(); chBoom(p[0] + sz * (R2() < .5 ? -.1 : .9), p[1] + sz * (.2 + R2() * .4)); }
       if (t >= mailAt) { mailAt = 2; chLetter(p[0] + sz * .4, p[1] + sz * .3); }
       if (mv.wobR) r += Math.sin(t * dur / 1000 * 5.5 + ph) * mv.wobR;
       if (elev) { var ms2 = t * dur, o = ms2 < mv.oMs ? ms2 / mv.oMs : ms2 > dur - mv.oMs ? (dur - ms2) / mv.oMs : 1; o = Math.max(0, o); o = o * o * (3 - 2 * o); var ow = sz * 1.15 * o; elev.style.width = ow.toFixed(1) + 'px'; var cx2 = Math.max(0, (sz - ow) / 2); el.style.clipPath = 'inset(0 ' + cx2.toFixed(1) + 'px 0 ' + cx2.toFixed(1) + 'px)'; elev.classList.toggle('press', ms2 > mv.pressMs && ms2 < mv.pressMs + 700); }
