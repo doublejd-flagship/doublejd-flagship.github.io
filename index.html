@@ -1745,7 +1745,7 @@
     var facts = (p.low ? '<span class="fk low">품절 임박</span>' : '') + (p.ro && p.ro <= 10 ? '<span class="fk rk">천호점 ' + p.ro + '위</span>' : '') + (p.ra && p.ra <= 10 ? '<span class="fk rk">전국 ' + p.ra + '위</span>' : '') +
       (p.fit && !scaleOf(p).fit ? '<span class="fk"><em>핏</em>' + esc(p.fit) + '</span>' : '') + (p.thick && !scaleOf(p).thick ? '<span class="fk"><em>두께감</em>' + esc(p.thick) + '</span>' : '');
     if (facts) h += '<div class="facts">' + facts + '</div>';
-    if (p.intro) h += '<div class="say"><span class="chav"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261130_031223_fdb58262-1358-4aff-96c7-f9b1d5734006.png" alt="천호" onerror="this.src=\'assets/bear-cap.png\'"></span><div class="bub"><small>천호의 한마디</small><p class="intro">' + esc(p.intro) + '</p></div></div>';
+    if (p.intro) h += '<div class="say"><span class="chav"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261130_031459_8180afcb-2451-46c3-9859-51a302d76c90.png" alt="천호" onerror="this.src=\'assets/bear-cap.png\'"></span><div class="bub"><small>천호의 한마디</small><p class="intro">' + esc(p.intro) + '</p></div></div>';
     h += scaleHtml(p);
     var rows = '', s2 = sizeJson(p.size);
     if (s2) rows += '<div class="stockrow"><dt>실측 사이즈</dt><dd>' + sizeTable(s2) + '</dd></div>';
