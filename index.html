@@ -1519,6 +1519,14 @@
   @keyframes cbplus { 0% { opacity:0; transform:translate(-50%, 6px); } 20% { opacity:1; } 100% { opacity:0; transform:translate(-50%, -26px); } }
   @media (max-width:699px) { #chbond { right:3px; bottom:calc(env(safe-area-inset-bottom) + 9px); gap:3px; z-index:45; opacity:.9; } #chbond .cbt { height:36px; width:3.5px; } #chbond .cbl { font-size:7.5px; } #chbond .cbh svg { width:9px; height:9px; } #chbond .cbtip { bottom:46px; right:4px; } #chbond .cbplus { top:-14px; } }
   @media (min-width:700px) { #chbond { right:calc(50% - 280px - 40px); bottom:calc(var(--tabbarH, 62px) + 40px); } #chbond .cbt { height:110px; } }
+
+  /* v55 엘리베이터 천호 */
+  .elev { position:fixed; z-index:59; width:0; transform:translateX(-50%); pointer-events:none; background:radial-gradient(ellipse at 50% 18%, #fff4d6 0%, #c9b07a 38%, #3a3226 100%); box-shadow:0 0 0 2px #8c9199, 0 0 0 5px #c9ced6, 0 0 0 7px #55595f, 0 10px 30px rgba(0,0,0,.5); border-radius:2px !important; }
+  .elev .ed { position:absolute; top:0; bottom:0; width:10px; background:linear-gradient(90deg, #6b7078, #d9dde3, #8a8f97); }
+  .elev .ed.l { left:-10px; } .elev .ed.r { right:-10px; }
+  .elev .ebtn { position:absolute; right:-34px; top:42%; width:18px; padding:4px 3px; background:#2b2d31; border:1px solid #9aa0a8; display:flex; flex-direction:column; gap:4px; align-items:center; border-radius:3px !important; }
+  .elev .ebtn i { width:10px; height:10px; border-radius:50% !important; background:#55595f; box-shadow:inset 0 1px 0 rgba(255,255,255,.3); transition:background .15s, box-shadow .15s; }
+  .elev.press .ebtn i:last-child { background:#ffb347; box-shadow:0 0 8px #ffb347; }
 </style>
 </head>
 <body>
@@ -2204,12 +2212,16 @@
     { id: 'mermaid', u: CH_HF + '072117_e1abb02c-9050-4a1b-8ab6-9ae6d6fda1a6.gif', k: 'swim', w: 1.5, flip: true, sz: [108, 136] },
     { id: 'tiny', u: CH_HF + '074143_c10b2b43-1e9c-439b-b403-c601782c3a1b.gif', k: 'walk', w: 1.5, flip: true, sp: 230, sz: [26, 32] },
     { id: 'mirror', u: CH_HF + '072127_1770aeb5-260a-48ea-abe9-5141bde4b9ec.gif', shock: CH_HF + '072127_98065def-931e-4464-8672-5eea67433050.gif', back: CH_HF + '072126_1771fb19-ef80-4a6b-b763-f46f17456c20.gif', shockMs: 900, k: 'mirror', w: 1.5, flip: false, sz: [110, 140] },
+    { id: 'clown', u: CH_HF + '081556_fbb5bb9d-938c-4891-b564-1304e44d6346.gif', k: 'walk', w: 1.5, flip: true, sp: 70, wobR: 5, sz: [96, 120] },
+    { id: 'climb', u: CH_HF + '081558_4a7e8c0d-57dc-48a6-89f3-1abf05fdc1b7.gif', k: 'climb', w: 1.5, flip: false, sz: [84, 104] },
+    { id: 'magic', u: CH_HF + '081556_8597d93c-fc36-46d5-852e-494f4fcc21dc.gif', k: 'spot', w: 1.5, flip: false, ms: 2400, sz: [120, 150] },
+    { id: 'elev', u: CH_HF + '081556_592468be-d1cd-4437-96d4-2472a209ac3c.gif', k: 'elev', w: 1.5, flip: false, oMs: 450, stay: 1700, pressMs: 1380, sz: [110, 136] },
     { id: 'sled', u: CH_HF + '065632_02ef93c8-f251-4d9e-9b59-c3be40080961.gif', k: 'glide', w: 0, snow: 8, xmas: 1, flip: true, sp: 170, sz: [110, 140] },
     { id: 'santa', u: CH_HF + '065633_87e97d0c-da50-408f-98d9-a09a99fa0151.gif', k: 'walk', w: 0, xmas: 3, flip: true, sp: 105, sz: [116, 146] },
     { id: 'snowball', u: CH_HF + '065633_fda37397-9a25-40c1-b576-261593f1092f.gif', k: 'pop', w: 0, xmas: 2, snow: 6, flip: false, sz: [96, 118], ms: 1320, throwAt: .42 },
   ];
   // 기발함 순위(1이 가장 특이) → 등급 S·A·B·C. 특이할수록 처음엔 드물게, 천호를 많이 만날수록(등장·부르기 누적) 자주
-  var CH_RANK = ['mirror', 'wuxia', 'glass', 'hero', 'tiny', 'space', 'mermaid', 'tarzan', 'army', 'skydive', 'tango', 'rocket', 'snowball', 'santa', 'moto', 'skate', 'tramp', 'hopscotch', 'hanger', 'headspin', 'umbrella', 'sled', 'plane', 'run', 'shopping', 'wave', 'balloon'];
+  var CH_RANK = ['mirror', 'elev', 'magic', 'wuxia', 'glass', 'hero', 'clown', 'tiny', 'space', 'mermaid', 'tarzan', 'army', 'skydive', 'tango', 'rocket', 'snowball', 'santa', 'moto', 'skate', 'tramp', 'hopscotch', 'hanger', 'climb', 'headspin', 'umbrella', 'sled', 'plane', 'run', 'shopping', 'wave', 'balloon'];
   var CH_TIER = { S: [0.08, 40], A: [0.3, 25], B: [0.7, 12] };   // [처음 배율, 이만큼 만나면 원래 확률]
   function chTier(id) { var i = CH_RANK.indexOf(id); return i < 0 ? 'C' : i < 5 ? 'S' : i < 12 ? 'A' : i < 19 ? 'B' : 'C'; }
   function chSeen(add) { var n = 0; try { n = +localStorage.getItem('dj_chn') || 0; if (add) { n += add; localStorage.setItem('dj_chn', n); } } catch (e) {} if (add) setTimeout(function () { chBond(true, add); }, 600); return n; }
@@ -2240,7 +2252,7 @@
     var wx = chWeather(), tot = 0, nd = new Date(), xm = (nd.getMonth() === 10 && nd.getDate() >= 20) || nd.getMonth() === 11, ws = CH_MOVES.map(function (m) { var w = m.w; if (xm && m.xmas) w = Math.max(w, m.xmas); if (wx && m[wx]) w = Math.max(w, 1) * m[wx]; w *= chRare(m.id); if (m.id === window.__flyLast) w *= .3; tot += w; return w; });
     var r = Math.random() * tot; for (var i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) return CH_MOVES[i]; } return CH_MOVES[0];
   }
-  var CH_NAME = { balloon: '풍선그네', plane: '종이비행기', rocket: '로켓', umbrella: '우산', headspin: '헤드스핀', skate: '스케이트', shopping: '쇼핑백', run: '아장아장', hanger: '옷걸이', wave: '빼꼼', tarzan: '타잔', moto: '오토바이', hopscotch: '깽깽이', glass: '유리바닥', skydive: '스카이다이빙', mermaid: '인어', tiny: '소인', mirror: '거울', tramp: '트램펄린', army: '군인', tango: '탱고', hero: '슈퍼히어로', space: '우주유영', wuxia: '무협', sled: '눈썰매', santa: '산타', snowball: '눈싸움' };
+  var CH_NAME = { balloon: '풍선그네', plane: '종이비행기', rocket: '로켓', umbrella: '우산', headspin: '헤드스핀', skate: '스케이트', shopping: '쇼핑백', run: '아장아장', hanger: '옷걸이', wave: '빼꼼', tarzan: '타잔', moto: '오토바이', hopscotch: '깽깽이', glass: '유리바닥', skydive: '스카이다이빙', mermaid: '인어', tiny: '소인', mirror: '거울', clown: '광대', climb: '암벽등반', magic: '마법사', elev: '엘리베이터', tramp: '트램펄린', army: '군인', tango: '탱고', hero: '슈퍼히어로', space: '우주유영', wuxia: '무협', sled: '눈썰매', santa: '산타', snowball: '눈싸움' };
   // 지나가는 천호를 누르면: 이 천호 저장할지 물어봄(원래 화질 파일로 저장)
   function chDlAsk(mv) {
     var old = document.getElementById('chdl'); if (old) old.remove();
@@ -2279,7 +2291,7 @@
     var sz = mv.sz ? mv.sz[small ? 0 : 1] : mv.k === 'walk' || mv.k === 'walkspin' ? (small ? 100 : 124) : (small ? 86 : 112);
     var tb = document.querySelector('.tabbar'), tr = tb && getComputedStyle(tb).display !== 'none' ? tb.getBoundingClientRect() : null;
     var ground = (tr ? tr.top : H) - sz + sz * .06;   // 발이 하단 메뉴 위에 닿게
-    var path, dur, bob = 0, ph = R2() * 6.28, t0 = 0, done = false, flip = mv.flip && !ltr, phases = null, topDir = null, spinR = 0, hopAir = false, popTop = 0, thrown = false, throwT = 2, fixRot = null, swingF = 0, gH = 0, quakeAt = 2, mirAt = 2, scl = 1;
+    var path, dur, bob = 0, ph = R2() * 6.28, t0 = 0, done = false, flip = mv.flip && !ltr, phases = null, topDir = null, spinR = 0, hopAir = false, popTop = 0, thrown = false, throwT = 2, fixRot = null, swingF = 0, gH = 0, quakeAt = 2, mirAt = 2, scl = 1, elev = null;
     var L = -sz - 20, Rr = W + 20, xs = ltr ? L : Rr, xe = ltr ? Rr : L;
     var bz3 = function (a, b, c, d) { return function (t) { var u = 1 - t; return [u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t*t*t*d[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1]]; }; };
     var rnd = function (a, b) { return a + R2() * (b - a); };
@@ -2347,6 +2359,14 @@
       phases = [[m1, mv.shock], [m2, mv.back]];
       path = function (t) { scl = t < m1 ? .22 + .78 * Math.pow(t / m1, 1.6) : t < m2 ? 1 : Math.max(.15, 1 - .85 * Math.pow((t - m2) / (1 - m2), .8)); return [mx, my + (1 - scl) * sz * -.3]; };
       mirAt = m1 + (m2 - m1) * .15;
+    } else if (mv.k === 'climb') {   // 암벽등반: 아래에서 위로 영차영차(멈칫·쭉)
+      var xc = rnd(.06, .8) * W, kc = rnd(4, 6); path = function (t) { var f = t - Math.sin(t * 6.283 * kc) / (6.283 * kc) * .85; return [xc + Math.sin(t * 6.283 * kc) * 3, H + 20 - (H + sz + 40) * f]; }; dur = (H + sz + 40) / 55 * 1000;
+    } else if (mv.k === 'spot') {   // 아무 데서나 그 자리에서 한 번(포털 마법사 등)
+      var xq = rnd(.04, .8) * W, yq = H * rnd(.14, .66); path = function () { return [xq, yq]; }; dur = mv.ms - 90; flip = R2() < .5;
+    } else if (mv.k === 'elev') {   // 엘리베이터: 화면이 갈라지듯 문이 열리고, 천호가 닫힘 버튼 누르면 닫힘
+      var xe2 = W / 2 - sz / 2, ye2 = H * rnd(.22, .45); dur = mv.oMs * 2 + mv.stay; path = function () { return [xe2, ye2]; };
+      elev = document.createElement('div'); elev.className = 'elev'; elev.innerHTML = '<i class="ed l"></i><i class="ed r"></i><b class="ebtn"><i></i><i></i></b>';
+      elev.style.left = (W / 2) + 'px'; elev.style.top = (ye2 - sz * .4) + 'px'; elev.style.height = (sz * 1.44) + 'px'; elev.style.setProperty('--sz', sz + 'px'); document.body.appendChild(elev);
     } else if (mv.k === 'hop') {   // 트램펄린: 트램펄린 위 콩콩(제자리) → 트램펄린 사라지고 높이 개구리 점프 → 다음 자리에 트램펄린과 함께 착지
       var stp = mv.step[small ? 0 : 1], nh = Math.ceil((W + sz + 40) / stp), cyc = mv.gMs + mv.aMs, jh = Math.min(H * .22, 170);
       dur = nh * cyc + mv.gMs; var preA = new Image(); preA.src = mv.air;
@@ -2368,7 +2388,7 @@
     }
     var el = document.createElement('img'); el.id = 'flyby'; el.alt = '천호 이모티콘 저장'; el.title = '눌러서 이 천호 저장'; el.src = mv.u;
     el.style.width = el.style.height = sz + 'px'; el.style.objectFit = 'contain'; if (gH) el.style.height = gH + 'px'; if (mv.mask) { el.style.webkitMaskImage = el.style.maskImage = 'linear-gradient(to bottom, transparent 0%, transparent 18%, #000 46%)'; }
-    var fin = function () { if (done) return; done = true; el.remove(); window.__flyOn = false; next(); };
+    var fin = function () { if (done) return; done = true; el.remove(); if (elev) elev.remove(); window.__flyOn = false; next(); };
     var place = function (t) {
       var p = path(t), y = p[1] + (bob ? Math.sin(t * 6.283 * 1.8 * (dur / 6000) + ph) * bob : 0), r = 0;
       if (mv.k === 'fly' || mv.k === 'fall') { var q = path(Math.min(1, t + .01)); r = Math.max(-7, Math.min(7, (q[0] - p[0]) * .9)) + Math.sin(t * 9 + ph) * 2.5; }
@@ -2376,6 +2396,8 @@
       if (topDir != null) { var q3 = path(Math.min(1, t + .01)), dx3 = q3[0] - p[0], dy3 = q3[1] - p[1]; r = Math.atan2(-dx3, dy3) * 57.3; }
       if (spinR) r = spinR * Math.sin(t * 3.1416 * 1.5);
       if (fixRot != null) r = fixRot;
+      if (mv.wobR) r += Math.sin(t * dur / 1000 * 5.5 + ph) * mv.wobR;
+      if (elev) { var ms2 = t * dur, o = ms2 < mv.oMs ? ms2 / mv.oMs : ms2 > dur - mv.oMs ? (dur - ms2) / mv.oMs : 1; o = Math.max(0, o); o = o * o * (3 - 2 * o); var ow = sz * 1.15 * o; elev.style.width = ow.toFixed(1) + 'px'; var cx2 = Math.max(0, (sz - ow) / 2); el.style.clipPath = 'inset(0 ' + cx2.toFixed(1) + 'px 0 ' + cx2.toFixed(1) + 'px)'; elev.classList.toggle('press', ms2 > mv.pressMs && ms2 < mv.pressMs + 700); }
       if (mv.k === 'swing') r = (.5 - swingF) * 56 * (ltr ? 1 : -1);
       if (mv.k === 'dive') r = Math.sin(t * 7 + ph) * 8;
       if (mv.k === 'swim') { var q4 = path(Math.min(1, t + .01)); r = Math.max(-14, Math.min(14, (q4[1] - p[1]) * 2.2)) * (ltr ? 1 : -1); }
