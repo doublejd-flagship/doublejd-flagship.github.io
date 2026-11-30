@@ -1707,6 +1707,21 @@
   #peek .chp { display:block; width:120px; height:120px; margin-bottom:-14px; }
   #peek em { bottom:84%; left:66%; }
   #peek.bye em { opacity:0 !important; transition:opacity .15s; }
+  /* v70 상품 카드: 색 점은 품명 줄 오른쪽 */
+  .cnm { align-items:flex-start; }
+  .cnm > b { flex:1; min-width:0; }
+  .cnm .sw { margin-top:4px !important; }
+  /* v70 도감에서 부를 때 반투명 검정 깔기 */
+  #chdim { position:fixed; inset:0; z-index:58; background:rgba(0,0,0,.62); opacity:0; transition:opacity .22s; cursor:pointer; }
+  #chdim.on { opacity:1; }
+  body.chdim .rope, body.chdim .elev, body.chdim .fold, body.chdim .icetrail, body.chdim .mound { z-index:59 !important; }
+  /* v70 저장·다운로드 버튼 모서리 덜 둥글게, EP 번호는 업로드 날짜 줄로 */
+  .epdl { border-radius:6px !important; }
+  .wl span i { border-radius:4px !important; }
+  #chdl .chdlb .pill { border-radius:8px !important; }
+  .epmeta .stk { margin:0; }
+  .epmeta .epsp { flex:1; }
+  .epinfo { padding-top:10px; }
 </style>
 </head>
 <body>
@@ -1777,7 +1792,7 @@
     opt = opt || {};
     var ph2 = p.img && (p.ph || [])[0];
     return '<button class="card" data-p="' + esc(p.c) + '"><div class="ph">' + imgTag(p.img, 400, name(p)) + (ph2 ? imgTag(ph2, 400, '', 'ph2') : '') + (opt.isNew && isNew(p) ? '<span class="nw">NEW</span>' : '') + (p.low ? '<span class="lowb">품절 임박</span>' : '') + heart(p.c) + '</div>' +
-      '<span class="cn"><span class="cnr">' + badge(p.it) + swatches(p) + '</span><b>' + esc(name(p)) + '</b></span></button>';
+      '<span class="cn"><span class="cnr">' + badge(p.it) + '</span><span class="cnr cnm"><b>' + esc(name(p)) + '</b>' + swatches(p) + '</span></span></button>';
   }
   // ---------- 찜 (관심 상품, 이 기기에만 저장) ----------
   var ICON_HEART = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
@@ -2474,10 +2489,19 @@
     try { if (localStorage.getItem('dj_admin_key')) return CH_MOVES.map(function (m) { return m.id; }); } catch (e) {}
     try { return JSON.parse(localStorage.getItem('dj_chdex') || '[]') || []; } catch (e) { return []; } }
   function chDexAdd(id) { var a = chDex(); if (a.indexOf(id) < 0) { a.push(id); try { localStorage.setItem('dj_chdex', JSON.stringify(a)); } catch (e) {} } }
+  function chDimOn() {   // 도감에서 부를 때 뒤를 반투명 검정으로(배경 천호들에 묻히지 않게), 배경 누르면 멈추고 목록으로
+    var d = document.getElementById('chdim');
+    if (!d) { d = document.createElement('div'); d.id = 'chdim'; d.setAttribute('aria-label', '닫기'); document.body.appendChild(d);
+      d.addEventListener('click', function () { if (window.__flyFin) window.__flyFin(); chDimOff(); }); }
+    document.body.classList.add('chdim'); requestAnimationFrame(function () { d.classList.add('on'); });
+  }
+  function chDimOff() { var d = document.getElementById('chdim'); document.body.classList.remove('chdim'); if (d) { d.classList.remove('on'); setTimeout(function () { if (!d.classList.contains('on')) d.remove(); }, 250); } }
+  window.__chDimOff = chDimOff;
   function chSummon(id) {   // 도감에서 부르기: 도감 화면 그대로 그 위에 등장(상품 사진·제목이 필요한 천호만 홈으로)
     window.__chForce = id; var needHome = ['hide', 'hang', 'bee'].indexOf(id) >= 0;
     if (needHome && location.hash && location.hash !== '#/' && location.hash !== '#') location.hash = '#/';
     if (window.__flyOn && window.__flyFin) window.__flyFin();
+    if (!needHome) chDimOn();
     setTimeout(function () { flyby(true); }, needHome ? 650 : 60);
   }
   function chWeather() { var c = WX && WX.code; if (c == null) return ''; if ((c >= 71 && c <= 77) || c === 85 || c === 86) return 'snow'; if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return 'rain'; return ''; }
@@ -2766,7 +2790,7 @@
     if (mv.bob) bob = mv.bob;
     var el = document.createElement('img'); el.id = 'flyby'; el.alt = '천호 이모티콘 저장'; el.title = '눌러서 이 천호 저장'; el.src = mv.k === 'gum' ? mv.walk : mv.u;
     el.style.width = el.style.height = sz + 'px'; el.style.objectFit = 'contain'; if (gH) el.style.height = gH + 'px'; if (mv.mask) { el.style.webkitMaskImage = el.style.maskImage = 'linear-gradient(to bottom, transparent 0%, transparent 18%, #000 46%)'; }
-    var fin = function () { if (done) return; done = true; el.remove(); if (elev) elev.remove(); if (fold) fold.remove(); if (moundEl) moundEl.remove(); if (rope) { var rp = rope; rp.classList.add('bye'); setTimeout(function () { rp.remove(); }, 500); } if (iceEl) { var ie = iceEl; ie.classList.add('melt'); setTimeout(function () { ie.remove(); }, 1300); } window.__flyOn = false; window.__flyFin = null; next(); };
+    var fin = function () { if (done) return; done = true; el.remove(); if (elev) elev.remove(); if (fold) fold.remove(); if (moundEl) moundEl.remove(); if (rope) { var rp = rope; rp.classList.add('bye'); setTimeout(function () { rp.remove(); }, 500); } if (iceEl) { var ie = iceEl; ie.classList.add('melt'); setTimeout(function () { ie.remove(); }, 1300); } window.__flyOn = false; window.__flyFin = null; if (window.__chDimOff) window.__chDimOff(); next(); };
     window.__flyFin = fin;
     var place = function (t) {
       var p = path(t), y = p[1] + (bob ? Math.sin(t * 6.283 * 1.8 * (dur / 6000) + ph) * bob : 0), r = 0;
@@ -3060,8 +3084,8 @@
     var body = '';
     if (tab === 'ep') {
       body = (x.v ? '<div class="epbox"><video id="epvid" src="' + esc(epSrc(x.v)) + '" poster="' + esc(epThumb(x)) + '" playsinline controls preload="metadata"></video><button class="epsound" id="epsound" hidden>🔈 소리 켜기</button></div>' +
-        '<div class="epmeta">' + (x.at ? '<span>업로드 ' + esc(String(x.at).replace(/-/g, '.').slice(0, 10)) + '</span>' : '') + '<button class="epdl" data-epdl="1">' + ICON_DL + '<span>다운로드</span></button></div>' +
-        '<div class="epinfo"><span class="stk pink">' + esc(x.n || 'EP') + '</span><b>' + esc(x.t || '') + '</b>' + (x.d ? '<p>' + esc(x.d) + '</p>' : '') + '</div>' : '<p class="epwait">에피소드 준비 중이에요</p>') +
+        '<div class="epmeta"><span class="stk pink">' + esc(x.n || 'EP') + '</span><i class="epsp"></i>' + (x.at ? '<span>업로드 ' + esc(String(x.at).replace(/-/g, '.').slice(0, 10)) + '</span>' : '') + '<button class="epdl" data-epdl="1">' + ICON_DL + '<span>다운로드</span></button></div>' +
+        '<div class="epinfo"><b>' + esc(x.t || '') + '</b>' + (x.d ? '<p>' + esc(x.d) + '</p>' : '') + '</div>' : '<p class="epwait">에피소드 준비 중이에요</p>') +
         (eps.length > 1 ? '<div class="eplist">' + eps.map(function (y, k) { return '<button class="' + (k === i ? 'on' : '') + '" data-ep="' + k + '"><span><img src="' + esc(epThumb(y)) + '" alt="" loading="lazy"></span><em>' + esc(y.n || '') + '</em><small>' + esc(y.t || '') + '</small></button>'; }).join('') + '</div>' : '');
     } else if (tab === 'dex') {
       var seen = chDex(), mv2 = CH_MOVES.slice().sort(function (a, b) { var ra = CH_RANK.indexOf(a.id), rb = CH_RANK.indexOf(b.id); return (rb < 0 ? 999 : rb) - (ra < 0 ? 999 : ra); }),
