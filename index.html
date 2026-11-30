@@ -2192,7 +2192,7 @@
     { id: 'wave', u: CH_HF + '021028_f3f4f3c2-1799-4553-b17b-96e657cc9cf3.gif', k: 'wall', w: 1.5, flip: true, sz: [110, 136], ms: 1560 },
     { id: 'tramp', u: CH_HF + '065632_97306ae5-2c51-4df9-9b41-b9893862f543.gif', air: CH_HF + '065633_0f28bb7b-68b1-47c0-9e0f-fc6809dd4753.gif', k: 'hop', w: 1.5, flip: true, gMs: 640, aMs: 950, step: [120, 160], sz: [96, 120] },
     { id: 'army', u: CH_HF + '064425_54e38e33-fd5f-41cb-81bd-0291361b4210.gif', k: 'walk', w: 1.5, flip: true, sp: 45, sz: [96, 120] },
-    { id: 'tango', u: CH_HF + '064421_6a6a36e8-7842-4e7b-9206-2f351aa4b62f.gif', k: 'walk', w: 1.5, flip: true, sp: 60 },
+    { id: 'tango', u: CH_HF + '074143_6e0d57f3-8c26-42d5-9fbe-2111fce50ce0.gif', k: 'walk', w: 1.5, flip: true, sp: 60 },
     { id: 'hero', u: CH_HF + '064422_348060c9-bfa8-4ed8-b8f6-d6a1db37e930.gif', k: 'dash', w: 1.5, flip: true },
     { id: 'space', u: CH_HF + '064421_acc8eedc-7867-49a8-a03d-0ecc3a4d4509.gif', k: 'drift', w: 1.5, flip: false },
     { id: 'wuxia', u: CH_HF + '064422_22ce40e1-e87d-4b38-9468-20cf3247acfc.gif', k: 'air', w: 1.5, flip: true },
@@ -2202,15 +2202,14 @@
     { id: 'glass', u: CH_HF + '072121_ccbfbc27-1216-4613-9d05-671789efdf08.gif', look: CH_HF + '072120_5394cf20-172b-4a4c-825d-957843741d2e.gif', k: 'below', w: 1.5, flip: false, sp: 150, lookMs: 1320, sz: [84, 104] },
     { id: 'skydive', u: CH_HF + '072123_56a228f4-1432-49cd-82f8-341debad4ea6.gif', k: 'dive', w: 1.5, flip: false, sz: [90, 112] },
     { id: 'mermaid', u: CH_HF + '072117_e1abb02c-9050-4a1b-8ab6-9ae6d6fda1a6.gif', k: 'swim', w: 1.5, flip: true, sz: [108, 136] },
-    { id: 'giant', u: CH_HF + '072617_4ab076c4-4d4f-47b6-9553-51c8c55a2b95.png', k: 'giant', w: 1.5, flip: true, ar: .753, sz: [330, 440], mask: true },
-    { id: 'tiny', u: CH_HF + '072123_a8590b70-d619-4fae-9b17-621875ab3429.gif', k: 'walk', w: 1.5, flip: true, sp: 230, sz: [26, 32] },
+    { id: 'tiny', u: CH_HF + '074143_c10b2b43-1e9c-439b-b403-c601782c3a1b.gif', k: 'walk', w: 1.5, flip: true, sp: 230, sz: [26, 32] },
     { id: 'mirror', u: CH_HF + '072127_1770aeb5-260a-48ea-abe9-5141bde4b9ec.gif', shock: CH_HF + '072127_98065def-931e-4464-8672-5eea67433050.gif', back: CH_HF + '072126_1771fb19-ef80-4a6b-b763-f46f17456c20.gif', shockMs: 900, k: 'mirror', w: 1.5, flip: false, sz: [110, 140] },
     { id: 'sled', u: CH_HF + '065632_02ef93c8-f251-4d9e-9b59-c3be40080961.gif', k: 'glide', w: 0, snow: 8, xmas: 1, flip: true, sp: 170, sz: [110, 140] },
     { id: 'santa', u: CH_HF + '065633_87e97d0c-da50-408f-98d9-a09a99fa0151.gif', k: 'walk', w: 0, xmas: 3, flip: true, sp: 105, sz: [116, 146] },
     { id: 'snowball', u: CH_HF + '065633_fda37397-9a25-40c1-b576-261593f1092f.gif', k: 'pop', w: 0, xmas: 2, snow: 6, flip: false, sz: [96, 118], ms: 1320, throwAt: .42 },
   ];
   // 기발함 순위(1이 가장 특이) → 등급 S·A·B·C. 특이할수록 처음엔 드물게, 천호를 많이 만날수록(등장·부르기 누적) 자주
-  var CH_RANK = ['mirror', 'giant', 'wuxia', 'glass', 'hero', 'tiny', 'space', 'mermaid', 'tarzan', 'army', 'skydive', 'tango', 'rocket', 'snowball', 'santa', 'moto', 'skate', 'tramp', 'hopscotch', 'hanger', 'headspin', 'umbrella', 'sled', 'plane', 'run', 'shopping', 'wave', 'balloon'];
+  var CH_RANK = ['mirror', 'wuxia', 'glass', 'hero', 'tiny', 'space', 'mermaid', 'tarzan', 'army', 'skydive', 'tango', 'rocket', 'snowball', 'santa', 'moto', 'skate', 'tramp', 'hopscotch', 'hanger', 'headspin', 'umbrella', 'sled', 'plane', 'run', 'shopping', 'wave', 'balloon'];
   var CH_TIER = { S: [0.08, 40], A: [0.3, 25], B: [0.7, 12] };   // [처음 배율, 이만큼 만나면 원래 확률]
   function chTier(id) { var i = CH_RANK.indexOf(id); return i < 0 ? 'C' : i < 5 ? 'S' : i < 12 ? 'A' : i < 19 ? 'B' : 'C'; }
   function chSeen(add) { var n = 0; try { n = +localStorage.getItem('dj_chn') || 0; if (add) { n += add; localStorage.setItem('dj_chn', n); } } catch (e) {} if (add) setTimeout(function () { chBond(true, add); }, 600); return n; }
@@ -2241,7 +2240,7 @@
     var wx = chWeather(), tot = 0, nd = new Date(), xm = (nd.getMonth() === 10 && nd.getDate() >= 20) || nd.getMonth() === 11, ws = CH_MOVES.map(function (m) { var w = m.w; if (xm && m.xmas) w = Math.max(w, m.xmas); if (wx && m[wx]) w = Math.max(w, 1) * m[wx]; w *= chRare(m.id); if (m.id === window.__flyLast) w *= .3; tot += w; return w; });
     var r = Math.random() * tot; for (var i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) return CH_MOVES[i]; } return CH_MOVES[0];
   }
-  var CH_NAME = { balloon: '풍선그네', plane: '종이비행기', rocket: '로켓', umbrella: '우산', headspin: '헤드스핀', skate: '스케이트', shopping: '쇼핑백', run: '아장아장', hanger: '옷걸이', wave: '빼꼼', tarzan: '타잔', moto: '오토바이', hopscotch: '깽깽이', glass: '유리바닥', skydive: '스카이다이빙', mermaid: '인어', giant: '거인', tiny: '소인', mirror: '거울', tramp: '트램펄린', army: '군인', tango: '탱고', hero: '슈퍼히어로', space: '우주유영', wuxia: '무협', sled: '눈썰매', santa: '산타', snowball: '눈싸움' };
+  var CH_NAME = { balloon: '풍선그네', plane: '종이비행기', rocket: '로켓', umbrella: '우산', headspin: '헤드스핀', skate: '스케이트', shopping: '쇼핑백', run: '아장아장', hanger: '옷걸이', wave: '빼꼼', tarzan: '타잔', moto: '오토바이', hopscotch: '깽깽이', glass: '유리바닥', skydive: '스카이다이빙', mermaid: '인어', tiny: '소인', mirror: '거울', tramp: '트램펄린', army: '군인', tango: '탱고', hero: '슈퍼히어로', space: '우주유영', wuxia: '무협', sled: '눈썰매', santa: '산타', snowball: '눈싸움' };
   // 지나가는 천호를 누르면: 이 천호 저장할지 물어봄(원래 화질 파일로 저장)
   function chDlAsk(mv) {
     var old = document.getElementById('chdl'); if (old) old.remove();
