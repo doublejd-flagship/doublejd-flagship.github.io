@@ -1549,13 +1549,20 @@
   .snowsplat b:nth-child(4) { --tx:115px; --ty:55px; } .snowsplat b:nth-child(5) { --tx:10px; --ty:-115px; width:20px; height:20px; } .snowsplat b:nth-child(6) { --tx:-20px; --ty:110px; width:28px; height:28px; }
   @keyframes splat2 { 0% { transform:scale(.2); opacity:1; } 14% { transform:scale(1.15); } 22% { transform:scale(1); opacity:1; } 70% { transform:scale(1) translateY(10px); opacity:.95; } 100% { transform:scale(1.02) translateY(60px); opacity:0; } }
   @keyframes splatb { 0% { transform:translate(0,0) scale(.3); opacity:1; } 18% { transform:translate(var(--tx),var(--ty)) scale(1); opacity:1; } 70% { transform:translate(var(--tx),calc(var(--ty) + 14px)) scale(1); opacity:.9; } 100% { transform:translate(var(--tx),calc(var(--ty) + 70px)) scale(.9); opacity:0; } }
+
+  /* v61 만화 폭발 */
   .cboom { position:fixed; width:0; height:0; z-index:61; pointer-events:none; }
-  .cboom b { position:absolute; left:0; top:0; width:16px; height:16px; margin:-8px; border-radius:50% !important; background:#ffd36e; animation:cboom .75s cubic-bezier(.2,1,.4,1) forwards; }
-  .cboom b:nth-child(2n) { background:#ff8fa6; width:12px; height:12px; margin:-6px; } .cboom b:nth-child(3n) { background:#fff3c4; }
-  .cboom b:nth-child(1) { --a:0deg; } .cboom b:nth-child(2) { --a:45deg; } .cboom b:nth-child(3) { --a:90deg; } .cboom b:nth-child(4) { --a:135deg; } .cboom b:nth-child(5) { --a:180deg; } .cboom b:nth-child(6) { --a:225deg; } .cboom b:nth-child(7) { --a:270deg; } .cboom b:nth-child(8) { --a:315deg; }
-  .cboom span { position:absolute; left:-20px; top:-12px; width:40px; text-align:center; font:900 14px/1 'Pretendard Variable', sans-serif; color:#ff6b3d; -webkit-text-stroke:3px #fff; paint-order:stroke fill; animation:cboomt .8s cubic-bezier(.3,1.8,.5,1) forwards; }
-  @keyframes cboom { 0% { transform:rotate(var(--a)) translateX(0) scale(.4); opacity:1; } 60% { opacity:1; } 100% { transform:rotate(var(--a)) translateX(30px) scale(.1); opacity:0; } }
-  @keyframes cboomt { 0% { transform:scale(.2); opacity:0; } 30% { transform:scale(1.25); opacity:1; } 70% { transform:scale(1); opacity:1; } 100% { transform:scale(.9) translateY(-8px); opacity:0; } }
+  .cboom .bo { position:absolute; left:-46px; top:-46px; width:92px; height:92px; transform:rotate(var(--r)); filter:drop-shadow(2.5px 0 0 #1a1a1a) drop-shadow(-2.5px 0 0 #1a1a1a) drop-shadow(0 2.5px 0 #1a1a1a) drop-shadow(0 -2.5px 0 #1a1a1a); animation:cbo .95s cubic-bezier(.2,1.6,.4,1) forwards; }
+  .cboom .bo i { position:absolute; inset:0; }
+  .cboom .b1 { background:#ff5a2e; clip-path:polygon(50.0% 0.2%,57.2% 23.2%,78.0% 1.5%,73.4% 26.6%,96.0% 23.5%,81.4% 41.6%,94.1% 50.0%,80.9% 58.3%,89.1% 72.6%,70.6% 70.6%,74.9% 93.2%,57.3% 77.2%,50.0% 100.6%,42.3% 78.7%,27.9% 88.2%,29.9% 70.1%,6.5% 75.1%,18.9% 58.3%,-2.8% 50.0%,22.6% 42.7%,2.3% 22.5%,27.5% 27.5%,23.8% 4.6%,42.7% 22.7%); }
+  .cboom .b2 { background:#ffc928; clip-path:polygon(50.0% 13.9%,54.8% 32.2%,70.0% 15.3%,64.6% 35.4%,81.9% 31.6%,71.4% 44.3%,82.3% 50.0%,70.7% 55.6%,79.0% 66.8%,63.3% 63.3%,67.2% 79.8%,55.5% 70.5%,50.0% 90.0%,44.6% 70.3%,32.8% 79.7%,37.2% 62.8%,20.5% 67.0%,32.0% 54.8%,14.0% 50.0%,30.6% 44.8%,21.8% 33.7%,36.9% 36.9%,30.3% 15.9%,44.6% 29.7%); }
+  .cboom .b3 { inset:30% !important; background:#fff8d6; border-radius:50% !important; }
+  .cboom .sm { position:absolute; width:26px; height:26px; margin:-13px; border-radius:50% !important; background:#cfcbd6; box-shadow:inset -4px -4px 0 rgba(0,0,0,.12); opacity:0; animation:csm 1s ease-out .15s forwards; }
+  .cboom .s1 { --sx:-34px; --sy:-30px; } .cboom .s2 { --sx:30px; --sy:-38px; width:20px; height:20px; } .cboom .s3 { --sx:4px; --sy:-52px; width:22px; height:22px; }
+  .cboom span { position:absolute; left:-30px; top:-15px; width:60px; text-align:center; font:900 21px/1 'Pretendard Variable', sans-serif; font-style:italic; color:#ffe14d; -webkit-text-stroke:5px #1a1a1a; paint-order:stroke fill; transform:rotate(calc(var(--r) * -1 - 8deg)); animation:cbt .95s cubic-bezier(.3,1.8,.5,1) forwards; }
+  @keyframes cbo { 0% { transform:rotate(var(--r)) scale(0); } 18% { transform:rotate(var(--r)) scale(1.18); } 30% { transform:rotate(var(--r)) scale(1); } 70% { transform:rotate(var(--r)) scale(1); opacity:1; } 100% { transform:rotate(var(--r)) scale(.4); opacity:0; } }
+  @keyframes cbt { 0% { opacity:0; scale:.2; } 22% { opacity:1; scale:1.3; } 36% { scale:1; } 75% { opacity:1; } 100% { opacity:0; scale:.9; translate:0 -6px; } }
+  @keyframes csm { 0% { opacity:0; transform:translate(0,0) scale(.4); } 25% { opacity:.95; } 100% { opacity:0; transform:translate(var(--sx),var(--sy)) scale(1.4); } }
 </style>
 </head>
 <body>
@@ -2266,14 +2273,31 @@
     { id: 'police', u: CH_HF + '091813_f64e9687-6b46-4ada-aad4-f1782614451a.gif', k: 'walk', w: 1.5, flip: true, sp: 60, sz: [100, 124] },
     { id: 'cart', u: CH_HF + '083458_2c3f9fa6-7888-4f97-ba03-4e191452e7a7.gif', k: 'walk', w: 1.5, flip: true, sp: 200, wobR: 2.5, sz: [100, 124] },
     { id: 'bee', u: CH_HF + '083458_1e78a35a-01fb-4534-86f4-aafe758f76ed.gif', k: 'bee', w: 1.5, flip: false, sz: [76, 94], need: function () { return [].some.call(document.querySelectorAll('#app .ph, #app .th, #app .card img'), function (e) { var r = e.getBoundingClientRect(); return r.width > 60 && r.top > 70 && r.bottom < innerHeight - 90; }); } },
+    { id: 'robot', u: CH_HF + '105712_f7c98d27-ebfa-4b8d-9a72-67f5678042c7.gif', k: 'swim', w: 1.5, flip: true, sp: 70, amp: 14, sz: [104, 130] },
+    { id: 'guard', u: CH_HF + '105708_ddc57692-21ab-4487-84c9-409a8a8dca6b.gif', k: 'walk', w: 1.5, flip: true, sp: 50, sz: [100, 124] },
+    { id: 'leaf', u: CH_HF + '105707_c8eef7d3-1b6c-4460-90c7-47cd5fd519fc.gif', k: 'leaf', w: 1.5, flip: true, sz: [96, 120] },
+    { id: 'runner', u: CH_HF + '105706_06394740-00a2-4aea-a340-b691f2446a42.gif', k: 'walk', w: 1.5, flip: true, sp: 150, sz: [100, 124] },
+    { id: 'airport', u: CH_HF + '105709_1093863d-9cb9-4d16-abf0-47304a3c33e6.gif', k: 'walk', w: 1.5, flip: true, sp: 72, sz: [100, 124] },
+    { id: 'heli', u: CH_HF + '105706_5a46be67-ae99-43e0-9fd9-3478220a80c0.gif', k: 'swim', w: 1.5, flip: true, sp: 105, amp: 30, sz: [100, 124] },
+    { id: 'arrest', u: CH_HF + '105708_c61ceaae-9fd4-4ca9-8008-57dc95680a54.gif', k: 'side', w: 1.5, flip: false, ms: 2640, sz: [104, 130] },
+    { id: 'moon', u: CH_HF + '105708_d198f739-9fbc-41f1-8aeb-a7a51ca12282.gif', k: 'moon', w: 1.5, flip: false, cyc: 1000, hit: .55, sz: [104, 130] },
+    { id: 'matador', u: CH_HF + '105715_18240a17-62c0-49b8-9949-fe2a1734c787.gif', k: 'walk', w: 1.5, flip: true, sp: 120, bob: 3, sz: [110, 138] },
+    { id: 'caveman', u: CH_HF + '105713_ad4360a7-09fe-4bcb-b3e7-e5e1b25a4b9d.gif', k: 'walk', w: 1.5, flip: true, sp: 100, bob: 2, sz: [110, 138] },
+    { id: 'brachio', u: CH_HF + '105707_8d053f39-a840-48b8-8938-aa6324e11e33.gif', k: 'brachio', w: 1.5, flip: true, sp: 45, stomp: 1400, sz: [170, 230] },
+    { id: 'outfield', u: CH_HF + '105711_f3af9f5e-deba-4877-8a12-75260c90cf67.gif', k: 'walk', w: 1.5, flip: true, sp: 130, sz: [100, 124] },
+    { id: 'crash', u: CH_HF + '105722_54f23559-5681-457a-b7a6-f0827ed81fd0.gif', seq: CH_HF + '105727_34594c62-ccb3-434c-b03f-32abf1b39c7a.gif', leak: CH_HF + '105721_ef20ea0a-02ba-45ff-8d0e-72e6eeb05f33.gif', ms: 1320, k: 'crash', w: 1.5, flip: false, sz: [100, 124] },
+    { id: 'hiker', u: CH_HF + '105720_ee9efd4b-a3af-41a7-8256-4aebdb520d49.gif', walk: CH_HF + '105728_412fc2f9-8777-446e-9be8-810b708b7320.gif', k: 'stairs', w: 1.5, flip: true, cyc: 1200, sp: 60, sz: [100, 124] },
+    { id: 'chair', u: CH_HF + '105719_c038a365-b6c7-4c15-b1a5-7c0143b1c7a3.gif', k: 'walk', w: 1.5, flip: false, sp: 85, sz: [100, 124] },
+    { id: 'rappel', u: CH_HF + '105721_f675b625-b600-43ad-8bbc-24759a38471e.gif', k: 'rappel', w: 1.5, flip: false, sz: [96, 120] },
+    { id: 'cloak', u: CH_HF + '105724_f083223c-9a5a-424a-871f-93441c8e56a1.gif', k: 'spot', w: 1.5, flip: false, ms: 2080, sz: [110, 138] },
     { id: 'sled', u: CH_HF + '065632_02ef93c8-f251-4d9e-9b59-c3be40080961.gif', k: 'glide', w: 0, snow: 8, xmas: 1, flip: true, sp: 170, sz: [110, 140] },
     { id: 'santa', u: CH_HF + '065633_87e97d0c-da50-408f-98d9-a09a99fa0151.gif', k: 'walk', w: 0, xmas: 3, flip: true, sp: 105, sz: [116, 146] },
     { id: 'snowball', u: CH_HF + '065633_fda37397-9a25-40c1-b576-261593f1092f.gif', k: 'pop', w: 0, xmas: 2, snow: 6, flip: false, sz: [96, 118], ms: 1320, throwAt: .42 },
   ];
   // 기발함 순위(1이 가장 특이) → 등급 S·A·B·C. 특이할수록 처음엔 드물게, 천호를 많이 만날수록(등장·부르기 누적) 자주
-  var CH_RANK = ['mirror', 'elev', 'magic', 'ufo', 'hide', 'box', 'wuxia', 'glass', 'mime', 'bee', 'hang', 'ninja', 'hero', 'clown', 'gum', 'mole', 'bubble', 'pajama', 'chef', 'snowman', 'ljump', 'dj', 'tiny', 'space', 'mermaid', 'tarzan', 'army', 'skydive', 'tango', 'pirate', 'ballet', 'mail', 'cowboy', 'police', 'cart', 'rocket', 'snowball', 'santa', 'moto', 'skate', 'tramp', 'hopscotch', 'hanger', 'climb', 'headspin', 'umbrella', 'sled', 'plane', 'run', 'shopping', 'wave', 'balloon'];
+  var CH_RANK = ['mirror', 'elev', 'brachio', 'magic', 'ufo', 'hide', 'moon', 'crash', 'box', 'cloak', 'hiker', 'wuxia', 'glass', 'mime', 'bee', 'robot', 'arrest', 'hang', 'ninja', 'hero', 'clown', 'gum', 'mole', 'bubble', 'pajama', 'chef', 'snowman', 'ljump', 'dj', 'tiny', 'space', 'mermaid', 'tarzan', 'army', 'skydive', 'tango', 'pirate', 'ballet', 'mail', 'cowboy', 'police', 'cart', 'matador', 'caveman', 'rappel', 'heli', 'leaf', 'guard', 'outfield', 'chair', 'airport', 'runner', 'rocket', 'snowball', 'santa', 'moto', 'skate', 'tramp', 'hopscotch', 'hanger', 'climb', 'headspin', 'umbrella', 'sled', 'plane', 'run', 'shopping', 'wave', 'balloon'];
   var CH_TIER = { S: [[0, .03], [15, .3], [40, 1.5], [80, 3.5]], A: [[0, .12], [25, 1.2], [60, 2.2]], B: [[0, .5], [12, 1], [40, 1.3]], C: [[0, 1], [20, .6], [40, .25], [80, .08]] };   // [만난 횟수, 배율] 사이를 이어서 계산 — 처음엔 흔한 천호, 갈수록 특이한 천호만
-  function chTier(id) { var i = CH_RANK.indexOf(id); return i < 0 ? 'C' : i < 10 ? 'S' : i < 25 ? 'A' : i < 39 ? 'B' : 'C'; }
+  function chTier(id) { var i = CH_RANK.indexOf(id); return i < 0 ? 'C' : i < 14 ? 'S' : i < 34 ? 'A' : i < 54 ? 'B' : 'C'; }
   function chSeen(add) { var n = 0; try { n = +localStorage.getItem('dj_chn') || 0; if (add) { n += add; localStorage.setItem('dj_chn', n); } } catch (e) {} if (add) setTimeout(function () { chBond(true, add); }, 600); return n; }
   function chRare(id) { var n = chSeen(0), pts = CH_TIER[chTier(id)]; for (var i = 1; i < pts.length; i++) if (n <= pts[i][0]) { var a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * (n - a[0]) / (b[0] - a[0]); } return pts[pts.length - 1][1]; }
   // 천호 친밀도: 오른쪽 아래 얇은 세로 바. 천호를 만날수록(등장 +1·부르기 +2) 차오름 → 희귀 천호가 자주 나옴
@@ -2302,7 +2326,7 @@
     var wx = chWeather(), tot = 0, nd = new Date(), xm = (nd.getMonth() === 10 && nd.getDate() >= 20) || nd.getMonth() === 11, ws = CH_MOVES.map(function (m) { var w = m.w; if (xm && m.xmas) w = Math.max(w, m.xmas); if (wx && m[wx]) w = Math.max(w, 1) * m[wx]; w *= chRare(m.id); if (m.need && !m.need()) w = 0; if (m.id === window.__flyLast) w *= .3; tot += w; return w; });
     var r = Math.random() * tot; for (var i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) return CH_MOVES[i]; } return CH_MOVES[0];
   }
-  var CH_NAME = { balloon: '풍선그네', plane: '종이비행기', rocket: '로켓', umbrella: '우산', headspin: '헤드스핀', skate: '스케이트', shopping: '쇼핑백', run: '아장아장', hanger: '옷걸이', wave: '빼꼼', tarzan: '타잔', moto: '오토바이', hopscotch: '깽깽이', glass: '유리바닥', skydive: '스카이다이빙', mermaid: '인어', tiny: '소인', mirror: '거울', clown: '광대', ninja: '닌자', pirate: '해적', chef: '요리사', ballet: '발레리나', pajama: '잠옷', mail: '우체부', hide: '숨바꼭질', hang: '매달리기', mole: '두더지', fold: '종이접기', gum: '풍선껌', box: '택배상자', ufo: 'UFO', bubble: '비눗방울', snowman: '눈사람', dj: 'DJ', ljump: '멀리뛰기', cowboy: '카우보이', mime: '마임', police: '경찰관', cart: '쇼핑카트', bee: '꿀벌', climb: '암벽등반', magic: '마법사', elev: '엘리베이터', tramp: '트램펄린', army: '군인', tango: '탱고', hero: '슈퍼히어로', space: '우주유영', wuxia: '무협', sled: '눈썰매', santa: '산타', snowball: '눈싸움' };
+  var CH_NAME = { balloon: '풍선그네', plane: '종이비행기', rocket: '로켓', umbrella: '우산', headspin: '헤드스핀', skate: '스케이트', shopping: '쇼핑백', run: '아장아장', hanger: '옷걸이', wave: '빼꼼', tarzan: '타잔', moto: '오토바이', hopscotch: '깽깽이', glass: '유리바닥', skydive: '스카이다이빙', mermaid: '인어', tiny: '소인', mirror: '거울', clown: '광대', ninja: '닌자', pirate: '해적', chef: '요리사', ballet: '발레리나', pajama: '잠옷', mail: '우체부', hide: '숨바꼭질', hang: '매달리기', mole: '두더지', fold: '종이접기', gum: '풍선껌', box: '택배상자', ufo: 'UFO', bubble: '비눗방울', snowman: '눈사람', dj: 'DJ', ljump: '멀리뛰기', cowboy: '카우보이', mime: '마임', police: '경찰관', cart: '쇼핑카트', bee: '꿀벌', robot: '로봇박사', guard: '보디가드', leaf: '나뭇잎', runner: '러닝크루', airport: '공항패션', heli: '프로펠러', arrest: '체포댄스', moon: '달토끼', matador: '투우사', caveman: '원시인', brachio: '브라키오', outfield: '외야수', crash: '콰당', hiker: '등산객', chair: '빙글의자', rappel: '특수부대', cloak: '투명망토', climb: '암벽등반', magic: '마법사', elev: '엘리베이터', tramp: '트램펄린', army: '군인', tango: '탱고', hero: '슈퍼히어로', space: '우주유영', wuxia: '무협', sled: '눈썰매', santa: '산타', snowball: '눈싸움' };
   // 지나가는 천호를 누르면: 이 천호 저장할지 물어봄(원래 화질 파일로 저장)
   function chDlAsk(mv) {
     var old = document.getElementById('chdl'); if (old) old.remove();
@@ -2340,9 +2364,10 @@
         sp.innerHTML = '<b></b><b></b><b></b><b></b><b></b><b></b>'; document.body.appendChild(sp); setTimeout(function () { sp.remove(); }, 1900); } };
     requestAnimationFrame(st2);
   }
-  function chBoom(x, y) {   // 군인 천호 옆 귀여운 펑!
+  function chBoom(x, y) {   // 군인 천호 옆 만화 폭발: 뾰족 별 + 쾅! + 연기
     var e = document.createElement('i'); e.className = 'cboom'; e.style.left = x + 'px'; e.style.top = y + 'px';
-    e.innerHTML = '<b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><span>펑!</span>'; document.body.appendChild(e); setTimeout(function () { e.remove(); }, 900);
+    e.innerHTML = '<i class="bo"><i class="b1"></i><i class="b2"></i><i class="b3"></i></i><i class="sm s1"></i><i class="sm s2"></i><i class="sm s3"></i><span>쾅!</span>';
+    e.style.setProperty('--r', ((Math.random() - .5) * 30).toFixed(0) + 'deg'); document.body.appendChild(e); setTimeout(function () { e.remove(); }, 1100);
   }
   function flyby(forced) {
     var next = function () { clearTimeout(window.__flyT); var f = chWeather() === 'rain' || chWeather() === 'snow' ? .6 : 1; window.__flyT = setTimeout(flyby, (45000 + Math.random() * 105000) * f); };
@@ -2356,7 +2381,7 @@
     var tb = document.querySelector('.tabbar'), tr = tb && getComputedStyle(tb).display !== 'none' ? tb.getBoundingClientRect() : null;
     var ground = (tr ? tr.top : H) - sz + sz * (mv.foot != null ? mv.foot : .06);   // 발이 하단 메뉴 위에 닿게
     var booms = mv.booms ? [.2 + R2() * .25, .55 + R2() * .25].slice(0, R2() < .5 ? 1 : 2) : [];
-    var path, dur, bob = 0, ph = R2() * 6.28, t0 = 0, done = false, flip = mv.flip && !ltr, phases = null, topDir = null, spinR = 0, hopAir = false, popTop = 0, thrown = false, throwT = 2, fixRot = null, swingF = 0, gH = 0, quakeAt = 2, mirAt = 2, scl = 1, elev = null, mailAt = 2, hideT = null, hideFrom = null, hideSw = 0, hideClip = 0, hangT = null, hangDrop = 2, moleI = -1, fold = null, foldDo = null, gumAt = 2, seqI = 0, fadeAt = 2, fadeIn = 0, mimeBack = false, beeF = null, stompN = -1, jumpN = -1, landX = false;
+    var path, dur, bob = 0, ph = R2() * 6.28, t0 = 0, done = false, flip = mv.flip && !ltr, phases = null, topDir = null, spinR = 0, hopAir = false, popTop = 0, thrown = false, throwT = 2, fixRot = null, swingF = 0, gH = 0, quakeAt = 2, mirAt = 2, scl = 1, elev = null, mailAt = 2, hideT = null, hideFrom = null, hideSw = 0, hideClip = 0, hangT = null, hangDrop = 2, moleI = -1, fold = null, foldDo = null, gumAt = 2, seqI = 0, fadeAt = 2, fadeIn = 0, mimeBack = false, beeF = null, stompN = -1, jumpN = -1, landX = false, leafR = 0, c2v = 0, moonN = -1, clipTop = false, crashed = false, stairsScale = false;
     var L = -sz - 20, Rr = W + 20, xs = ltr ? L : Rr, xe = ltr ? Rr : L;
     var bz3 = function (a, b, c, d) { return function (t) { var u = 1 - t; return [u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t*t*t*d[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1]]; }; };
     var rnd = function (a, b) { return a + R2() * (b - a); };
@@ -2511,6 +2536,37 @@
       var pts = [[xs, H * rnd(.2, .6)]].concat(ph4).concat([[xe, H * rnd(.15, .5)]]), seg = 1100, hov = 650, nS = pts.length - 1; dur = nS * seg + (nS - 1) * hov;
       path = function (t) { var c = t * dur, i = 0; while (i < nS - 1 && c > seg + hov) { c -= seg + hov; i++; } var a = pts[i], b = pts[i + 1], k = Math.min(1, c / seg); k = k * k * (3 - 2 * k);
         beeF = b[0] < a[0]; return [a[0] + (b[0] - a[0]) * k + Math.sin(c / 70) * 2.5, a[1] + (b[1] - a[1]) * k - Math.sin(k * 3.1416) * 40 + Math.sin(c / 55) * 3]; };
+    } else if (mv.k === 'leaf') {   // 나뭇잎: 위에서 하늘하늘 지그재그로 내려오며 옆으로 흘러감
+      var yL = H * rnd(.45, .62); path = function (t) { return [xs + (xe - xs) * t + Math.sin(t * 6.283 * 2.2 + ph) * 34, -sz + (yL + sz) * Math.sin(Math.min(1, t * 1.25) * 1.5708) + Math.sin(t * 6.283 * 4.4 + ph) * 6]; }; dur = rnd(11000, 14000); leafR = 1;
+    } else if (mv.k === 'side') {   // 옆에서 쓱 나와 춤추고 다시 쏙 들어감
+      var lft = R2() < .5, xin = lft ? rnd(4, 30) : W - sz - rnd(4, 30), xout = lft ? -sz - 20 : W + 20, ts2 = 700; dur = ts2 * 2 + mv.ms; var q1 = ts2 / dur, q2 = (ts2 + mv.ms) / dur; flip = false;
+      path = function (t) { if (t < q1) { var k = t / q1; k = 1 - Math.pow(1 - k, 3); return [xout + (xin - xout) * k, ground]; } if (t < q2) return [xin, ground]; var k2 = (t - q2) / (1 - q2); k2 = k2 * k2; return [xin + (xout - xin) * k2, ground]; };
+    } else if (mv.k === 'moon') {   // 초승달 절구: 위에서 내려와 → 쿵쿵 찧을 때마다 달이 한 칸씩 내려앉아 하단 메뉴 뒤로 사라짐
+      popTop = tr ? tr.top : H; var xmn = rnd(.1, .7) * W - sz / 2, y0m = H * rnd(.12, .25), stM = sz * .26, nM = Math.ceil((popTop - y0m) / stM) + 1, tin = 800; dur = tin + nM * mv.cyc; var mi = tin / dur;
+      path = function (t) { if (t < mi) { var k = t / mi; k = 1 - Math.pow(1 - k, 3); return [xmn, -sz + (y0m + sz) * k]; } var c = (t - mi) * dur / mv.cyc, i = Math.floor(c), f = c - i, e2 = f < mv.hit ? 0 : Math.min(1, (f - mv.hit) / .12); if (f >= mv.hit && moonN !== i) { moonN = i; landX = true; }
+        return [xmn, y0m + (i + e2) * stM]; };
+      clipTop = true;
+    } else if (mv.k === 'brachio') {   // 브라키오: 하단 메뉴 뒤에서 머리·목만 쑥, 성큼성큼 지나감(걸음마다 쿵)
+      gH = sz * 1.5; popTop = tr ? tr.top : H; var ybr = popTop - gH * .86; dur = (W + sz + 40) / mv.sp * 1000;
+      path = function (t) { var c = t * dur / mv.stomp; return [xs + (xe - xs) * t, ybr + Math.abs(Math.sin(c * 3.1416)) * 12]; };
+      clipTop = true;
+    } else if (mv.k === 'crash') {   // 어디선가 날아와 콰당 → 일어나 손가락 불어 빵빵 → 바람 빠지며 휙 날아감
+      var xc2 = rnd(.25, .65) * W - sz / 2, fromL = R2() < .5, x0c = fromL ? -sz - 20 : W + 20, y0c = H * rnd(.05, .25), tf2 = 900; dur = tf2 + mv.ms + 1700; var c1 = tf2 / dur, c2 = (tf2 + mv.ms) / dur;
+      [mv.seq, mv.leak].forEach(function (u) { var im = new Image(); im.src = u; }); phases = [[c1, mv.seq + '?c=' + Date.now()], [c2, mv.leak]];
+      var ex = R2() < .5 ? -sz - 40 : W + 40, ey = -sz - 60;
+      path = function (t) { if (t < c1) { var k = t / c1; if (k > .97 && !crashed) { crashed = true; landX = true; } return [x0c + (xc2 - x0c) * k, y0c + (ground - y0c) * k * k]; } if (t < c2) return [xc2, ground];
+        var k2 = (t - c2) / (1 - c2); return [xc2 + (ex - xc2) * k2 + Math.sin(k2 * 30) * 40 * (1 - k2), ground + (ey - ground) * k2 + Math.cos(k2 * 23) * 30 * (1 - k2)]; };
+      flip = !fromL; c2v = c2;
+    } else if (mv.k === 'stairs') {   // 등산객: 하단 메뉴가 계단 꼭대기 — 저 아래 깊은 곳에서 한 칸씩 올라옴 → 다 올라와 걸어감
+      popTop = tr ? tr.top : H; var xh = rnd(.1, .7) * W - sz / 2, nS2 = 5, stS = sz * .24, upT = nS2 * mv.cyc, wT = (W * .7) / mv.sp * 1000, hd = R2() < .5 ? 1 : -1; dur = upT + wT; var us = upT / dur;
+      var preH = new Image(); preH.src = mv.walk; phases = [[us, mv.walk]]; flip = hd < 0;
+      stairsScale = true;
+      path = function (t) { if (t < us) { var c = t * dur / mv.cyc, i = Math.floor(c), f = c - i, e3 = f < .55 ? 0 : (f - .55) / .45; e3 = e3 * e3 * (3 - 2 * e3); var lv = Math.min(nS2, i + e3); scl = .62 + .38 * lv / nS2; return [xh, ground + (nS2 - lv) * stS]; }
+        scl = 1; var k = (t - us) / (1 - us); return [xh + hd * k * (W * .7 + sz), ground]; };
+      clipTop = true;
+    } else if (mv.k === 'rappel') {   // 특수부대: 로프 타고 슝슝 내려옴 → 두리번 → 확 끌려 올라감
+      var xr = rnd(.08, .75) * W - sz / 2, yr2 = H * rnd(.3, .5), td2 = 2000, th = 1100, tu = 520; dur = td2 + th + tu; var r1 = td2 / dur, r2b = (td2 + th) / dur;
+      path = function (t) { if (t < r1) { var k = t / r1, st = Math.floor(k * 4), f = k * 4 - st, e4 = st / 4 + (f < .6 ? f / .6 : 1) / 4; return [xr + Math.sin(k * 25) * 2, -sz + (yr2 + sz) * e4]; } if (t < r2b) return [xr, yr2 + Math.sin((t - r1) * dur / 140) * 1.5]; var k2 = (t - r2b) / (1 - r2b); k2 = k2 * k2; return [xr, yr2 + (-sz - 40 - yr2) * k2]; };
     } else if (mv.k === 'hop') {   // 트램펄린: 트램펄린 위 콩콩(제자리) → 트램펄린 사라지고 높이 개구리 점프 → 다음 자리에 트램펄린과 함께 착지
       var stp = mv.step[small ? 0 : 1], nh = Math.ceil((W + sz + 40) / stp), cyc = mv.gMs + mv.aMs, jh = Math.min(H * .22, 170);
       dur = nh * cyc + mv.gMs; var preA = new Image(); preA.src = mv.air;
@@ -2545,6 +2601,10 @@
       if (t > fadeAt) el.style.opacity = Math.max(0, 1 - (t - fadeAt) / (1 - fadeAt)).toFixed(2);
       if (beeF != null) flip = beeF;
       if (landX) { landX = false; chQuake(p[0] + sz / 2, true); }
+      if (leafR) r = Math.sin(t * 6.283 * 2.2 + ph + 1.5708) * 16;
+      if (clipTop) { var hid2 = Math.max(0, (p[1] + (gH || sz) - popTop) / (stairsScale ? scl : 1)); el.style.clipPath = 'inset(0 0 ' + hid2.toFixed(1) + 'px 0)'; }
+      if (stairsScale) el.style.transformOrigin = '50% 100%';
+      if (mv.k === 'crash' && t > (c2v || 2)) r = Math.sin(t * 40) * 25;
       if (mv.stomp) { var sn = Math.floor(t * dur / mv.stomp); if (sn !== stompN) { stompN = sn; if (sn > 0) chQuake(p[0] + sz / 2, true); } }
       if (mv.k === 'walkend') el.style.opacity = t > .9 ? ((1 - t) / .1).toFixed(2) : '';
       if (mv.k === 'hide') el.style.clipPath = 'inset(0 0 0 ' + hideClip.toFixed(1) + 'px)';
