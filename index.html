@@ -2178,7 +2178,7 @@
     { id: 'glass', u: CH_HF + '072121_ccbfbc27-1216-4613-9d05-671789efdf08.gif', look: CH_HF + '072120_5394cf20-172b-4a4c-825d-957843741d2e.gif', k: 'below', w: 1.5, flip: false, sp: 150, lookMs: 1320, sz: [84, 104] },
     { id: 'skydive', u: CH_HF + '072123_56a228f4-1432-49cd-82f8-341debad4ea6.gif', k: 'dive', w: 1.5, flip: false, sz: [90, 112] },
     { id: 'mermaid', u: CH_HF + '072117_e1abb02c-9050-4a1b-8ab6-9ae6d6fda1a6.gif', k: 'swim', w: 1.5, flip: true, sz: [108, 136] },
-    { id: 'giant', u: CH_HF + '072126_90f10ade-f077-4f94-821f-4568fd032d6d.png', k: 'giant', w: 1.5, flip: false, sz: [190, 270] },
+    { id: 'giant', u: CH_HF + '072617_4ab076c4-4d4f-47b6-9553-51c8c55a2b95.png', k: 'giant', w: 1.5, flip: true, ar: .753, sz: [200, 290] },
     { id: 'tiny', u: CH_HF + '072123_a8590b70-d619-4fae-9b17-621875ab3429.gif', k: 'walk', w: 1.5, flip: true, sp: 230, sz: [26, 32] },
     { id: 'mirror', u: CH_HF + '072127_1770aeb5-260a-48ea-abe9-5141bde4b9ec.gif', shock: CH_HF + '072127_98065def-931e-4464-8672-5eea67433050.gif', back: CH_HF + '072126_1771fb19-ef80-4a6b-b763-f46f17456c20.gif', shockMs: 900, k: 'mirror', w: 1.5, flip: false, sz: [110, 140] },
     { id: 'sled', u: CH_HF + '065632_02ef93c8-f251-4d9e-9b59-c3be40080961.gif', k: 'glide', w: 0, snow: 8, xmas: 1, flip: true, sp: 170, sz: [110, 140] },
@@ -2294,7 +2294,7 @@
     } else if (mv.k === 'swim') {   // 인어: 물결처럼 오르내리며 헤엄
       var ysw = H * rnd(.25, .6), amp = rnd(24, 44); path = function (t) { return [xs + (xe - xs) * t, ysw + Math.sin(t * 6.283 * 1.6 + ph) * amp]; }; dur = (W + sz + 40) / 55 * 1000;
     } else if (mv.k === 'giant') {   // 거인: 거대한 발이 쿵 → 다음 걸음에 슈욱
-      gH = sz * 1.5; var gx = rnd(.05, .55) * W, gy = (tr ? tr.top : H) - gH + 6, gout = R2() < .5 ? -1 : 1;
+      gH = sz * (mv.ar || 1.5); var gx = rnd(.05, .55) * W, gy = (tr ? tr.top : H) - gH + 6, gout = R2() < .5 ? -1 : 1;
       dur = 2300; path = function (t) { if (t < .12) { var e = t / .12; return [gx, -gH + (gy + gH) * e * e]; } if (t < .62) return [gx, gy]; var k2 = (t - .62) / .38; k2 = k2 * k2; return [gx + gout * W * .5 * k2, gy - (gy + gH + 40) * k2]; };
       quakeAt = .12;
     } else if (mv.k === 'mirror') {   // 거울: 안쪽에서 달려오다 화면(거울)에 비친 자기 보고 깜짝 → 뒤돌아 도망
