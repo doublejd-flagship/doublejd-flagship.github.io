@@ -2645,7 +2645,7 @@
       var nst = mv.back ? 1 : (mv.stops || 1), pts = [xs];
       if (mv.back) pts.push(W * rnd(.42, .62) - sz / 2, xs);
       else if (nst === 1) pts.push(W * rnd(.35, .6) - sz / 2, xe);
-      else { for (var k5 = 0; k5 < nst; k5++) pts.push(W * ((k5 + 1) / (nst + 1) + rnd(-.06, .06)) - sz / 2); pts.push(xe); }
+      else { var mids = []; for (var k5 = 0; k5 < nst; k5++) mids.push(W * ((k5 + 1) / (nst + 1) + rnd(-.06, .06)) - sz / 2); if (xe < xs) mids.reverse(); pts = pts.concat(mids, [xe]); }
       var segs = [], ms5 = 0;
       for (var k6 = 0; k6 < pts.length - 1; k6++) {
         var spd = k6 > 0 && mv.sp2 ? mv.sp2 : mv.sp, wd = Math.abs(pts[k6 + 1] - pts[k6]) / spd * 1000;
