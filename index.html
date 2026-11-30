@@ -1826,7 +1826,7 @@
   }
   // ---------- 261127 체감 지표(5단계 그래프) · 실측 사이즈 표 ----------
   //  '체감' 칸: 'fit:4 thick:3 len:4 str:2' (1~5) · '사이즈 정보' 칸: JSON { v:2, k:'b'|'t', cols:[…], rows:[[사이즈, 값…]], base:'블랙', memo }
-  var SCALES = [['fit', '핏', '슬림', '오버'], ['thick', '두께감', '얇음', '두꺼움'], ['len', '기장감', '짧음', '김'], ['str', '신축성', '없음', '좋음']];
+  var SCALES = [['fit', '핏', '슬림', '오버'], ['thick', '두께감', '얇음', '두꺼움'], ['len', '기장감', '짧음', '김']];
   function parseScale(t) { var o = {}; String(t || '').replace(/(fit|thick|len|str):([1-5])/g, function (_, k, v) { o[k] = +v; }); return o; }
   function scaleOf(p) { return p._sc || (p._sc = parseScale(p.scale)); }
   function scaleHtml(p) {
