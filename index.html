@@ -1434,6 +1434,19 @@
   .ov { align-items:flex-end; }
   .dsheet .shotwrap { padding-left:18px; padding-right:18px; }
   .dsheet .shotbox { max-width:none; }
+  /* 품번: 사진 위 품목 옆 */
+  .fnm .fbr { display:flex; align-items:center; gap:8px; }
+  .fnm .fcode { font-size:11px; font-weight:500; letter-spacing:.04em; color:rgba(255,255,255,.75); text-shadow:0 1px 3px rgba(0,0,0,.6); }
+  /* 체감: 가운데 기준 저울 */
+  .bal { position:relative; display:block; height:18px; margin:0 6px; }
+  .bal .tk { position:absolute; left:0; right:0; top:50%; height:4px; margin-top:-2px; background:rgba(255,255,255,.1); border-radius:2px !important; }
+  .bal .cm { position:absolute; left:50%; top:50%; width:2px; height:14px; margin:-7px 0 0 -1px; background:rgba(255,255,255,.35); border-radius:1px !important; }
+  .bal .fl { position:absolute; top:50%; height:4px; margin-top:-2px; background:linear-gradient(90deg, rgba(153,108,172,.85), rgba(201,166,220,.9)); border-radius:2px !important; }
+  .sr.lft .bal .fl { background:linear-gradient(270deg, rgba(153,108,172,.85), rgba(201,166,220,.9)); }
+  .bal .dt { position:absolute; top:50%; width:14px; height:14px; margin:-7px 0 0 -7px; background:#f3e9f7; border:3px solid var(--p5); box-sizing:border-box; box-shadow:0 0 10px rgba(153,108,172,.6); border-radius:50% !important; }
+  .bal .hit { position:absolute; top:-4px; width:30px; height:26px; margin-left:-15px; cursor:pointer; }
+  .bal .hit::after { content:''; position:absolute; left:50%; top:50%; width:6px; height:6px; margin:-3px 0 0 -3px; background:rgba(255,255,255,.3); border-radius:50% !important; }
+  .scl .sr.lft .lo, .scl .sr.rgt .hi { color:#f3e9f7; font-weight:700; }
 </style>
 </head>
 <body>
@@ -1691,7 +1704,7 @@
     if (pop.length) {
       h += '<div class="top3">' + pop.slice(0, 3).map(function (p, i) {
         return '<button class="t3" data-p="' + esc(p.c) + '"><span class="ph">' + imgTag(p.img, 400, name(p)) + '<i class="rn">' + (i + 1) + mv(p) + '</i>' + heart(p.c) + '</span>' +
-          '<span class="cn"><span class="cnr">' + badge(p.it) + swatches(p) + '</span><span class="cnr"><b>' + esc(name(p)) + '</b><span class="askp mini" role="button" tabindex="0" data-askp="' + esc(p.c) + '" aria-label="이 상품 문의">' + ICON_SMS + '</span></span></span></button>';
+          '<span class="cn"><span class="cnr">' + badge(p.it) + '<span class="askp mini" role="button" tabindex="0" data-askp="' + esc(p.c) + '" aria-label="이 상품 문의">' + ICON_SMS + '</span></span><span class="cnr"><b>' + esc(name(p)) + '</b>' + swatches(p) + '</span></span></button>';
       }).join('') + '</div>';
       var rest = pop.slice(3, st.more ? 200 : LIMIT);
       if (rest.length) h += '<ol class="rank">' + rest.map(function (p, i) {
@@ -1792,13 +1805,13 @@
     h += '<div class="shotwrap"><div class="shotbox"><div class="shots hs" id="shots">' + (shots.length ? shots.map(function (id) { return '<div class="ph">' + imgTag(id, 1000, name(p)) + '</div>'; }).join('') : '<div class="ph">' + imgTag('') + '</div>') + '</div>';
     if (shots.length > 1) h += '<span class="fcnt" id="cnt">1 / ' + shots.length + '</span><div class="dots" id="dots">' + shots.map(function (_, i) { return '<i class="' + (i ? '' : 'on') + '"></i>'; }).join('') + '</div>';
     h += '<div class="ftr"><button class="ib2" data-share="' + esc(p.c) + '" aria-label="공유하기">' + ICON_SHARE + '</button>' + heart(p.c, 'ib2') + '</div>';
-    h += '<div class="fov"><h1 class="fnm">' + badge(p.it) + '<b>' + esc(name(p)) + '</b>' + (p.tag ? '<small>' + won(p.tag) + '</small>' : '') + '</h1>' +
+    h += '<div class="fov"><h1 class="fnm"><span class="fbr">' + badge(p.it) + '<span class="fcode">' + esc(p.c) + '</span></span><b>' + esc(name(p)) + '</b>' + (p.tag ? '<small>' + won(p.tag) + '</small>' : '') + '</h1>' +
       (links.length ? '<div class="frec"><small>추천 조합</small><div>' + links.slice(0, 3).map(function (x) { return '<button data-p="' + esc(x.c) + '" aria-label="' + esc(name(x)) + '">' + imgTag(x.img, 160, name(x)) + '</button>'; }).join('') + '</div></div>' : '') + '</div>';
     h += '</div></div><div class="body">';
     var ADM = !!A.key, cl0 = colorLines(p);
     var facts = (p.low ? '<span class="fk low">품절 임박</span>' : '') + (p.ro && p.ro <= 10 ? '<span class="fk rk">천호점 ' + p.ro + '위</span>' : '') + (p.ra && p.ra <= 10 ? '<span class="fk rk">전국 ' + p.ra + '위</span>' : '') +
       (p.fit && !scaleOf(p).fit ? '<span class="fk"><em>핏</em>' + esc(p.fit) + '</span>' : '') + (p.thick && !scaleOf(p).thick ? '<span class="fk"><em>도톰함</em>' + esc(p.thick) + '</span>' : '');
-    h += '<div class="dtop"><div class="dleft"><div class="dhead"><div class="meta">품번 ' + esc(p.c) + '</div></div>' + (facts ? '<div class="facts">' + facts + '</div>' : '') + '</div></div>';
+    h += '<div class="dtop"><div class="dleft">' + (facts ? '<div class="facts">' + facts + '</div>' : '') + '</div></div>';
     if (DE.code === p.c && DE.mode === 'intro') h += '<div class="say"><span class="chav"><img src="' + CH_GLASS + '" alt="천호"></span><div class="bub de"><small>천호의 한마디 편집</small><textarea id="de_intro" rows="5" placeholder="손님께 보여줄 한마디 (줄바꿈 그대로 보여요)">' + esc(p.intro || '') + '</textarea><div class="debtn"><button class="pill" data-de="cancel">취소</button><button class="pill dark" data-de="save">완료</button></div></div></div>';
     else if (!p.intro && ADM) h += '<button class="deadd" data-de="intro">+ 천호의 한마디 넣기</button>';
     else if (p.intro) h += '<div class="say"><span class="chav"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261130_031459_8180afcb-2451-46c3-9859-51a302d76c90.png" alt="천호" onerror="this.src=\'assets/bear-cap.png\'"></span><div class="bub"><small>천호의 한마디</small>' + (ADM ? '<button class="deb" data-de="intro">편집</button>' : '') + '<p class="intro">' + esc(p.intro) + '</p></div></div>';
@@ -1894,9 +1907,9 @@
   var DE = { code: '', mode: '', sc: null, sf: null, keep: 0 };
   function scaleEdit() {
     var sc = DE.sc;
-    return '<div class="scl de"><div class="deh"><b>체감 편집</b><small>칸을 누르면 선택, 같은 칸을 한 번 더 누르면 비움</small></div>' + SCALES.map(function (x) {
+    return '<div class="scl de"><div class="deh"><b>체감 편집</b><small>가운데가 중간 · 눌러서 고르고, 같은 곳을 한 번 더 누르면 비움</small></div>' + SCALES.map(function (x) {
       var v = sc[x[0]] || 0;
-      return '<div class="sr"><b>' + x[1] + '</b><span class="lo">' + x[2] + '</span><span class="bar">' + [1, 2, 3, 4, 5].map(function (k) { return '<i role="button" tabindex="0" data-dsc="' + x[0] + ':' + k + '" class="' + (k === v ? 'on' : k < v ? 'pre' : '') + '"></i>'; }).join('') + '</span><span class="hi">' + x[3] + '</span></div>';
+      return '<div class="sr' + (v && v < 3 ? ' lft' : v > 3 ? ' rgt' : v ? ' mid' : '') + '"><b>' + x[1] + '</b><span class="lo">' + x[2] + '</span>' + bal(v, x[0]) + '<span class="hi">' + x[3] + '</span></div>';
     }).join('') + '<div class="debtn"><button class="pill" data-de="cancel">취소</button><button class="pill dark" data-de="save">완료</button></div></div>';
   }
   function sizeEdit(p) {
@@ -1932,12 +1945,18 @@
       }
     }; });
   }
+  // 가운데 기준 저울: 1~2 왼쪽 특성, 3 중간, 4~5 오른쪽 특성 (edit=키: 칸 눌러 고르기)
+  function bal(v, key) {
+    var pos = v ? (v - 1) * 25 : 50, l = Math.min(50, pos), w = Math.abs(pos - 50);
+    return '<span class="bal' + (v ? '' : ' none') + '"><i class="tk"></i><i class="cm"></i>' + (v && w ? '<i class="fl" style="left:' + l + '%;width:' + w + '%"></i>' : '') + (v ? '<i class="dt" style="left:' + pos + '%"></i>' : '') +
+      (key ? [1, 2, 3, 4, 5].map(function (k) { return '<i class="hit" role="button" tabindex="0" aria-label="' + k + '" data-dsc="' + key + ':' + k + '" style="left:' + ((k - 1) * 25) + '%"></i>'; }).join('') : '') + '</span>';
+  }
   function scaleHtml(p) {
     var sc = scaleOf(p), rows = SCALES.filter(function (x) { return sc[x[0]]; });
     if (!rows.length) return '';
     return '<div class="scl">' + rows.map(function (x) {
       var v = sc[x[0]], word = x[0] === 'fit' ? p.fit : x[0] === 'thick' ? p.thick : '';
-      return '<div class="sr"><b>' + x[1] + (word ? '<small>' + esc(word) + '</small>' : '') + '</b><span class="lo">' + x[2] + '</span><span class="bar">' + [1, 2, 3, 4, 5].map(function (k) { return '<i class="' + (k === v ? 'on' : k < v ? 'pre' : '') + '"></i>'; }).join('') + '</span><span class="hi">' + x[3] + '</span></div>';
+      return '<div class="sr' + (v < 3 ? ' lft' : v > 3 ? ' rgt' : ' mid') + '"><b>' + x[1] + (word ? '<small>' + esc(word) + '</small>' : '') + '</b><span class="lo">' + x[2] + '</span>' + bal(v) + '<span class="hi">' + x[3] + '</span></div>';
     }).join('') + '</div>';
   }
   function sizeJson(t) { if (!/^\s*\{/.test(t || '')) return null; try { var o = JSON.parse(t); return o && o.v === 2 && o.rows && o.rows.length ? o : null; } catch (e) { return null; } }
