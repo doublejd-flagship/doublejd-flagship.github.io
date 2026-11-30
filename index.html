@@ -1648,6 +1648,24 @@
     .wallmix .wl img { height:100%; width:100%; aspect-ratio:auto; }
   }
   .dx.sp { border-color:rgba(255,215,110,.55); background:linear-gradient(160deg, rgba(255,215,110,.12), rgba(231,78,109,.08)); box-shadow:0 0 12px rgba(255,200,90,.18); }
+
+  /* v66 머리줄 살짝 작게 · 스위치 작게 · 즐겨찾기 동그라미 */
+  .trow .lgrow img { height:11.5px; }
+  .trow .hstore { font-size:13px; }
+  .lsw, #lswg { width:32px !important; height:16px !important; border-radius:8px !important; }
+  .lsw .lever, #lswg .lever { top:2px !important; left:2px !important; width:12px !important; height:12px !important; }
+  .lsw.on .lever, #lswg.on .lever { left:18px !important; }
+  #app .hact .inst { border-radius:50% !important; }
+  /* v66 친밀도 = 하단 메뉴 6번째 칸(같은 너비), 누르면 천호 부르기 */
+  #chbond.intab { position:relative !important; right:auto !important; bottom:auto !important; left:auto !important; top:auto !important; flex:1; width:auto !important; height:var(--tab-h); justify-content:center; gap:3px; z-index:auto; }
+  #chbond.intab .cbt { height:22px; width:5px; }
+  @media (min-width:700px) { #chbond.intab .cbt { height:24px; } }
+  body[data-r="home"] .tabbar > div { padding-right:0 !important; }
+  #chbond .cbtip { right:4px; bottom:calc(100% + 8px); width:200px; }
+  #chbond.press .cbn { animation:hpop .45s cubic-bezier(.3,1.6,.5,1); }
+  #chbond.press::after { content:''; position:absolute; left:50%; top:10px; width:34px; height:34px; margin-left:-17px; border-radius:50% !important; border:2px solid var(--pink); animation:hring .55s ease-out forwards; pointer-events:none; }
+  #chbond.nope { animation:chnope .35s ease; }
+  .tabbar > div > * { flex:1 1 0 !important; min-width:0; padding-left:0; padding-right:0; }
 </style>
 </head>
 <body>
@@ -2305,7 +2323,7 @@
   // 사이트 들어올 때 한 번(세션당): 왼쪽 아래에서 천호가 일하는 모습 + 한마디
   // 풍선 탄 천호: 가끔(45~150초) 매번 다른 곡선으로 두둥실 지나감. 한 번에 한 마리, 누르면 천호 페이지
   var ICON_CALL = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h10.5a5.5 5.5 0 1 1-5.4 6.5H5a2 2 0 0 1-2-2z"/><path d="M13 10V7h7v3"/><circle cx="13.6" cy="15.6" r="1.3"/><path d="M16.8 3.4l-.5 1.7M20.6 4.6l-1.3 1.2"/></svg>';
-  function callBtn() { return '<button class="icb chcall" type="button" aria-label="천호 부르기" title="천호 부르기">' + ICON_CALL + '</button>'; }
+  function callBtn() { return ''; }   // 부르기는 하단 친밀도 칸으로 옮김
   // 천호 동작 목록: k = 움직임 종류, w = 기본 비율, rain/snow = 날씨 배수, flip = 왼쪽으로 갈 때 좌우 뒤집기
   var CH_HF = 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261130_';
   var CH_MOVES = [
@@ -2390,17 +2408,21 @@
   function chBond(anim, add) {
     var b = document.getElementById('chbond');
     if (!b) {
-      b = document.createElement('button'); b.id = 'chbond'; b.type = 'button'; b.setAttribute('aria-label', '천호 친밀도');
+      b = document.createElement('button'); b.id = 'chbond'; b.type = 'button'; b.setAttribute('aria-label', '천호 부르기 · 친밀도'); b.title = '눌러서 천호 부르기';
       b.innerHTML = '<i class="cbh" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg></i><b class="cbn"></b><span class="cbt"><i class="cbf"></i><i class="cbg"></i></span><b class="cbl"></b><span class="cbtip"></span>';
-      b.onclick = function () { b.classList.toggle('tip'); clearTimeout(b._t); if (b.classList.contains('tip')) b._t = setTimeout(function () { b.classList.remove('tip'); }, 4200); };
-      document.body.appendChild(b);
+      b.onclick = function () {   // 누르면 천호 부르기 + 찜처럼 누른 효과
+        var ok = flyby(true); b.classList.remove('press', 'nope'); void b.offsetWidth; b.classList.add(ok ? 'press' : 'nope');
+      };
+      var tbi = document.querySelector('.tabbar > div'); (tbi || document.body).appendChild(b); if (tbi) b.classList.add('intab');
     }
+    var tb2 = document.querySelector('.tabbar > div'); if (tb2 && b.parentNode !== tb2) { tb2.appendChild(b); b.classList.add('intab'); }
     var n = 0; try { n = +localStorage.getItem('dj_chn') || 0; } catch (e) {}
-    var lv = 1; BOND_LV.forEach(function (x, i) { if (n >= x) lv = i + 1; }); var max = n >= BOND_MAX;
+    var lv = 1; BOND_LV.forEach(function (x, i) { if (n >= x) lv = i + 1; }); var max = n >= BOND_MAX, lvUp = b._lv != null && lv > b._lv; b._lv = lv;
     b.style.setProperty('--p', Math.min(1, n / BOND_MAX).toFixed(3));
     b.querySelector('.cbl').textContent = max ? 'MAX' : 'Lv' + lv; b.querySelector('.cbn').textContent = n;
     b.classList.toggle('max', max);
-    b.querySelector('.cbtip').innerHTML = '<b>천호 친밀도 ' + (max ? 'MAX' : 'Lv' + lv) + '</b>천호를 자주 만날수록 친해져요.<br>친해질수록 특이한 천호가 더 자주 놀러 와요' + (max ? '' : '<br><em>다음 단계까지 ' + (BOND_LV[lv] - n) + '번</em>');
+    b.querySelector('.cbtip').innerHTML = '<b>' + (max ? '친밀도 MAX 달성!' : 'Lv' + lv + ' 달성!') + '</b>천호를 자주 만날수록 친해져요.<br>친해질수록 특이한 천호가 더 자주 놀러 와요' + (max ? '' : '<br><em>다음 단계까지 ' + (BOND_LV[lv] - n) + '번</em>');
+    if (lvUp) { b.classList.add('tip'); clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove('tip'); }, 4200); }
     if (anim) {
       b.classList.remove('up'); void b.offsetWidth; b.classList.add('up');
       var f = document.createElement('i'); f.className = 'cbplus'; f.textContent = '+' + (add || 1); b.appendChild(f); setTimeout(function () { f.remove(); }, 1300);
@@ -3282,6 +3304,7 @@
       return t[1] ? '<a href="' + t[1] + '" data-tab="' + t[0] + '">' + ic + '<span>' + t[2] + '</span></a>' : '<button data-ask="1" data-tab="ask">' + ic + '<span>' + t[2] + '</span></button>';
     }).join('') + '</div>';
     document.body.appendChild(n);
+    var cb = document.getElementById('chbond'); if (cb) { n.firstChild.appendChild(cb); cb.classList.add('intab'); }
     markTab();
   }
   function markTab() {
