@@ -1679,6 +1679,34 @@
   #chdl.wide .chdlc { max-width:min(560px, 92vw); }
   #chdl.wide img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:10px !important; }
   #chdl.tall .chdlc { max-width:min(320px, 92vw); }
+
+  /* v69 섹션 제목: 막대는 글자 옆에 붙임(혼자 한 줄 차지 안 함), 뱃지는 글자 밑 시작 */
+  .sht .dsp { position:relative; padding-left:13px; row-gap:9px; }
+  .sht .dsp::before { position:absolute; left:0; top:.04em; margin:0 !important; }
+  .dsp .stk { margin-top:3px; }
+  @media (max-width:600px) { .dsp:has(.stk) { flex-direction:column; align-items:flex-start; } }
+  @media (max-width:400px) { .sec { gap:5px !important; } .dsp { font-size:24px !important; } .sec .sht .ksub { font-size:12px !important; } }
+  /* v69 밤 스위치 넓게(OFF 글자와 손잡이 안 겹침), 밤 안내 띠 좁게(뒤 전광판 보이게) */
+  .lsw2 .trk { width:68px; }
+  .lsw2 .trk b { right:9px; }
+  .lsw2.on .trk b { left:10px; }
+  .lsw2.on .kn { left:42px; }
+  #nbar { max-width:calc(100vw - 64px) !important; padding-left:12px; gap:8px; font-size:12px; }
+  /* v69 친밀도 = 둥근 '부르기' 버튼(둘레 링이 친밀도), 가끔 숨쉬듯 빛남 */
+  #chbond.intab .cbt { display:none; }
+  #chbond.intab .cbn { position:relative; width:32px; height:32px; min-width:0; padding:0; border-radius:50% !important; display:flex; align-items:center; justify-content:center; font-size:10px; background:radial-gradient(circle, #3a1a2c 0 58%, transparent 61%), conic-gradient(from -90deg, #ffd36e, #e74e6d calc(var(--p, 0) * 360deg), rgba(255,255,255,.16) 0); box-shadow:0 0 0 1px rgba(255,255,255,.12), 0 3px 10px rgba(231,78,109,.35); animation:cbbreath 3.6s ease-in-out infinite; }
+  #chbond.intab .cbn::before { font-size:8px; }
+  #chbond.intab .cbn::after { content:''; position:absolute; inset:-3px; border-radius:50% !important; border:1.5px solid rgba(255,143,166,.7); opacity:0; animation:cbcall 3.6s ease-out infinite; }
+  #chbond.intab .cbl { font-size:9px; font-weight:700; color:#e9e9ee; }
+  #chbond.intab:active .cbn { transform:scale(.9); }
+  @keyframes cbbreath { 0%, 70%, 100% { transform:scale(1); } 80% { transform:scale(1.1); } 90% { transform:scale(.97); } }
+  @keyframes cbcall { 0%, 72% { opacity:0; transform:scale(1); } 76% { opacity:1; } 100% { opacity:0; transform:scale(1.45); } }
+  @media (prefers-reduced-motion:reduce) { #chbond.intab .cbn, #chbond.intab .cbn::after { animation:none; } }
+  /* v69 맨 아래 손님 배웅 = 천호(엄지 → 비상구 누르면 90도 인사) */
+  #peek { width:120px; margin-left:-60px; }
+  #peek .chp { display:block; width:120px; height:120px; margin-bottom:-14px; }
+  #peek em { bottom:84%; left:66%; }
+  #peek.bye em { opacity:0 !important; transition:opacity .15s; }
 </style>
 </head>
 <body>
@@ -2432,7 +2460,7 @@
     var n = 0; try { n = +localStorage.getItem('dj_chn') || 0; } catch (e) {}
     var lv = 1; BOND_LV.forEach(function (x, i) { if (n >= x) lv = i + 1; }); var max = n >= BOND_MAX, lvUp = b._lv != null && lv > b._lv; b._lv = lv;
     b.style.setProperty('--p', Math.min(1, n / BOND_MAX).toFixed(3));
-    b.querySelector('.cbl').textContent = max ? 'MAX' : 'Lv' + lv; b.querySelector('.cbn').textContent = n;
+    b.querySelector('.cbl').textContent = (max ? 'MAX' : 'Lv' + lv) + ' 부르기'; b.querySelector('.cbn').textContent = n;
     b.classList.toggle('max', max);
     b.querySelector('.cbtip').innerHTML = '<b>' + (max ? '친밀도 MAX 달성!' : 'Lv' + lv + ' 달성!') + '</b>천호를 자주 만날수록 친해져요.<br>친해질수록 특이한 천호가 더 자주 놀러 와요' + (max ? '' : '<br><em>다음 단계까지 ' + (BOND_LV[lv] - n) + '번</em>');
     if (lvUp) { b.classList.add('tip'); clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove('tip'); }, 4200); }
@@ -4175,11 +4203,12 @@
   function floorHtml() {
     return '<div class="floor" id="floor"><button class="exitb" data-exit="1" aria-label="비상구"><b>🏃</b>비상구 EXIT</button></div>';
   }
+  var PEEK_UP = CH_HF + '125657_5050ba1b-f875-4ad6-ac35-4820b548619a.gif', PEEK_BOW = CH_HF + '125700_c033be84-aa34-4001-9dad-bb7046efdfa1.gif';
   function peekEl() {
     var pk = document.getElementById('peek');
     if (!pk) {
       pk = document.createElement('div'); pk.id = 'peek'; pk.setAttribute('aria-hidden', 'true');
-      pk.innerHTML = '<img class="head" src="assets/bear-cap.png" alt=""><span class="paw l"><i></i></span><span class="paw r"><i></i></span><em></em>';
+      pk.innerHTML = '<img class="chp" src="' + PEEK_UP + '" alt=""><em>더블제이디 찐팬 인정 👍</em>'; (new Image()).src = PEEK_BOW;
       document.body.appendChild(pk);
       window.addEventListener('hashchange', function () { document.body.classList.remove('peekon'); });
     }
@@ -4190,17 +4219,19 @@
     f.dataset.w = '1';
     var pk = peekEl();
     var on = function (v) {
-      if (v && !document.body.classList.contains('peekon')) { pk.classList.remove('bye'); pk.querySelector('em').innerHTML = '여기까지 본 손님은<br>진짜 찐팬 인정 👍'; }
+      if (v && !document.body.classList.contains('peekon')) peekIdle(pk);
       document.body.classList.toggle('peekon', !!v && (document.body.dataset.r || 'home') === 'home');
     };
     if (!('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (es) { es.forEach(function (x) { on(x.isIntersecting); }); }, { threshold: .3 }).observe(f);
   }
-  function floorBye() {
-    var pk = peekEl();
-    pk.querySelector('em').innerHTML = '감사합니다.<br>또 오세요! 👋';
+  function peekIdle(pk) { clearTimeout(pk._t); pk.classList.remove('bye'); var im = pk.querySelector('.chp'); if (im.getAttribute('src') !== PEEK_UP) im.src = PEEK_UP; }
+  function floorBye() {   // 비상구 누르면 천호가 90도 인사(말풍선 없이), 끝나면 다시 엄지
+    var pk = peekEl(), im = pk.querySelector('.chp');
     document.body.classList.add('peekon');
-    pk.classList.remove('bye'); void pk.offsetWidth; pk.classList.add('bye');
+    clearTimeout(pk._t); pk.classList.add('bye');
+    im.src = PEEK_BOW + '?s=' + Date.now();
+    pk._t = setTimeout(function () { peekIdle(pk); }, 2500);
   }
   // 로고 다섯 번 → 별가루 + 곰돌이 모자 색 바뀜
   (function () {
