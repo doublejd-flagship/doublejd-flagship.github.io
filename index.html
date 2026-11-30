@@ -1940,37 +1940,78 @@
   // 풍선 탄 천호: 가끔(45~150초) 매번 다른 곡선으로 두둥실 지나감. 한 번에 한 마리, 누르면 천호 페이지
   var ICON_CALL = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h10.5a5.5 5.5 0 1 1-5.4 6.5H5a2 2 0 0 1-2-2z"/><path d="M13 10V7h7v3"/><circle cx="13.6" cy="15.6" r="1.3"/><path d="M16.8 3.4l-.5 1.7M20.6 4.6l-1.3 1.2"/></svg>';
   function callBtn() { return '<button class="icb chcall" type="button" aria-label="천호 부르기" title="천호 부르기">' + ICON_CALL + '</button>'; }
+  // 천호 동작 목록: k = 움직임 종류, w = 기본 비율, rain/snow = 날씨 배수, flip = 왼쪽으로 갈 때 좌우 뒤집기
+  var CH_HF = 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261130_';
+  var CH_MOVES = [
+    { id: 'balloon', u: 'assets/chunho/balloon.gif', k: 'fly', w: 3, flip: false },
+    { id: 'plane', u: CH_HF + '014504_af83ba10-fa7e-4f69-9cd2-96a608418c13.gif', k: 'fly', w: 2, flip: true },
+    { id: 'rocket', u: CH_HF + '015410_b529b165-6495-4d7a-a5e5-f58461f9bccb.gif', k: 'rocket', w: 1.5, flip: true },
+    { id: 'umbrella', u: CH_HF + '015411_a451f348-3005-4486-baa2-0543eb5a4ca3.gif', k: 'fall', w: 1.5, rain: 5, flip: false },
+    { id: 'headspin', u: CH_HF + '015410_e96d9765-938a-4abc-89ce-ada58de773f7.gif', k: 'walk', w: 2, flip: true, sp: 85 },
+    { id: 'skate', u: CH_HF + '015411_a1be5c7c-bb40-4ced-bb76-2ba02dcfa644.gif', k: 'walk', w: 1.5, flip: true, sp: 150 },
+    { id: 'skatefail', u: CH_HF + '015410_4328e236-251d-4361-985b-2de461179f8e.gif', k: 'walk', w: 1, flip: true, sp: 110 },
+    { id: 'shopping', u: CH_HF + '015411_751323f0-daeb-4790-949b-b93c0419e330.gif', k: 'walk', w: 2, flip: true, sp: 75 },
+    { id: 'run', u: CH_HF + '014504_09902ba7-2a03-492f-af99-3f2fee43c136.gif', k: 'dash', w: 1.5, flip: true },
+    { id: 'hanger', u: CH_HF + '015410_7bb18327-daf3-40b6-8072-9d26a0fcc6e5.gif', k: 'rail', w: 1.5, flip: true },
+    { id: 'peek', u: CH_HF + '015410_f023dc1e-7c61-42d0-9692-00989c4634c2.gif', k: 'peek', w: 1.5, flip: true },
+    { id: 'sled', u: CH_HF + '015409_c9a7b4ee-cc69-44fb-9b3e-911091b84db1.gif', k: 'walk', w: 0, snow: 8, flip: true, sp: 130 }
+  ];
+  function chWeather() { var c = WX && WX.code; if (c == null) return ''; if ((c >= 71 && c <= 77) || c === 85 || c === 86) return 'snow'; if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return 'rain'; return ''; }
+  function chPick() {
+    var wx = chWeather(), tot = 0, ws = CH_MOVES.map(function (m) { var w = m.w; if (wx && m[wx]) w = Math.max(w, 1) * m[wx]; if (m.id === window.__flyLast) w *= .3; tot += w; return w; });
+    var r = Math.random() * tot; for (var i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) return CH_MOVES[i]; } return CH_MOVES[0];
+  }
   function flyby(forced) {
-    var next = function () { clearTimeout(window.__flyT); window.__flyT = setTimeout(flyby, 45000 + Math.random() * 105000); };
+    var next = function () { clearTimeout(window.__flyT); var f = chWeather() === 'rain' || chWeather() === 'snow' ? .6 : 1; window.__flyT = setTimeout(flyby, (45000 + Math.random() * 105000) * f); };
     if (window.__flyOn) { if (!forced) next(); return false; }
     var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!forced && (rm || document.hidden || (typeof NT !== 'undefined' && NT.dark) || document.body.dataset.r === 'admin' || document.querySelector('.ov'))) { next(); return false; }
     clearTimeout(window.__flyT); window.__flyOn = true;
-    var W = innerWidth, H = innerHeight, sz = W < 600 ? 86 : 112, R2 = Math.random;
-    var off = function (side) {   // 화면 밖 시작·끝 점
-      if (side === 0) return [-sz - 20, H * (.08 + R2() * .55)];
-      if (side === 1) return [W + 20, H * (.08 + R2() * .55)];
-      return [W * (.1 + R2() * .8) - sz / 2, -sz - 20];
-    };
-    var a = Math.floor(R2() * 3), b = a === 2 ? (R2() < .5 ? 0 : 1) : (R2() < .75 ? 1 - a : 2);
-    var p0 = off(a), p3 = off(b);
-    if (b === 2) p3[1] = -sz - 20;
-    var p1 = [W * (.1 + R2() * .8) - sz / 2, H * (.12 + R2() * .5)], p2 = [W * (.1 + R2() * .8) - sz / 2, H * (.12 + R2() * .5)];
-    var dur = 10000 + R2() * 5000, ph = R2() * 6.28, bobF = 1.6 + R2() * 1.2, t0 = 0, done = false;
-    var el = document.createElement('img'); el.id = 'flyby'; el.alt = '천호 페이지 열기'; el.src = 'assets/chunho/balloon.gif'; el.title = '천호 보러 가기';
+    var mv = chPick(); window.__flyLast = mv.id;
+    var W = innerWidth, H = innerHeight, small = W < 600, R2 = Math.random, ltr = R2() < .5;
+    var sz = mv.k === 'peek' ? (small ? 120 : 150) : mv.k === 'walk' || mv.k === 'dash' ? (small ? 100 : 124) : (small ? 86 : 112);
+    var tb = document.querySelector('.tabbar'), tr = tb && getComputedStyle(tb).display !== 'none' ? tb.getBoundingClientRect() : null;
+    var ground = (tr ? tr.top : H) - sz + sz * .06;   // 발이 하단 메뉴 위에 닿게
+    var path, dur, bob = 0, ph = R2() * 6.28, t0 = 0, done = false, flip = mv.flip && !ltr;
+    var L = -sz - 20, Rr = W + 20, xs = ltr ? L : Rr, xe = ltr ? Rr : L;
+    var bz3 = function (a, b, c, d) { return function (t) { var u = 1 - t; return [u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t*t*t*d[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1]]; }; };
+    var rnd = function (a, b) { return a + R2() * (b - a); };
+    if (mv.k === 'fly') {
+      var side = Math.floor(R2() * 3), p0, p3;
+      p0 = side === 2 ? [rnd(.1, .9) * W - sz / 2, -sz - 20] : [xs, H * rnd(.08, .55)];
+      p3 = side === 2 ? [ltr ? Rr : L, H * rnd(.1, .5)] : [xe, H * rnd(.08, .55)];
+      if (side === 2) { flip = mv.flip && p3[0] < p0[0]; }
+      path = bz3(p0, [rnd(.1, .9) * W - sz / 2, H * rnd(.12, .6)], [rnd(.1, .9) * W - sz / 2, H * rnd(.12, .6)], p3);
+      dur = rnd(10000, 15000); bob = 13;
+    } else if (mv.k === 'rocket') {
+      var y0 = H * rnd(.45, .75); path = bz3([xs, y0], [W * (ltr ? .3 : .7), y0 - H * .1], [W * (ltr ? .6 : .4), H * rnd(.1, .3)], [xe, -sz - 30]);
+      dur = rnd(5000, 7000); bob = 4;
+    } else if (mv.k === 'fall') {
+      var x0 = rnd(.15, .85) * W - sz / 2, x3 = Math.max(0, Math.min(W - sz, x0 + rnd(-.25, .25) * W));
+      path = bz3([x0, -sz - 20], [x0 + rnd(-60, 60), H * .3], [x3 + rnd(-60, 60), H * .6], [x3, H + 20]);
+      dur = rnd(14000, 18000); bob = 0;
+    } else if (mv.k === 'walk') {
+      var d = (W + sz + 40); path = function (t) { return [xs + (xe - xs) * t, ground]; }; dur = d / mv.sp * 1000;
+    } else if (mv.k === 'dash') {
+      var yd = H * rnd(.25, .65); path = function (t) { return [xs + (xe - xs) * t, yd + Math.sin(t * 30) * 2]; }; dur = rnd(2800, 3600);
+    } else if (mv.k === 'rail') {
+      var yr = rnd(70, Math.min(160, H * .2)); path = function (t) { return [xs + (xe - xs) * t, yr]; }; dur = (W + sz + 40) / 95 * 1000;
+    } else {   // peek: 왼쪽(또는 오른쪽) 가장자리에서 빼꼼
+      var yp = H * rnd(.3, .65), edge = ltr ? 0 : W - sz;
+      path = function (t) { var k = t < .15 ? t / .15 : t > .85 ? (1 - t) / .15 : 1, o = (1 - k) * sz * .9; return [ltr ? edge - o : edge + o, yp]; };
+      dur = 3600; flip = !ltr;
+    }
+    var el = document.createElement('img'); el.id = 'flyby'; el.alt = '천호 페이지 열기'; el.title = '천호 보러 가기'; el.src = mv.u;
     el.style.width = el.style.height = sz + 'px';
-    var bz = function (k, t) { var u = 1 - t; return u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]; };
     var fin = function () { if (done) return; done = true; el.remove(); window.__flyOn = false; next(); };
-    var step = function (ts) {
-      if (done) return;
-      if (!t0) t0 = ts; var t = Math.min(1, (ts - t0) / dur);
-      var x = bz(0, t), y = bz(1, t) + Math.sin(t * 6.283 * bobF * (dur / 6000) + ph) * 13, dx = bz(0, Math.min(1, t + .01)) - x;
-      var r = Math.max(-7, Math.min(7, dx * .9)) + Math.sin(t * 9 + ph) * 2.5;
-      el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(1) + 'deg)';
-      if (t < 1) requestAnimationFrame(step); else fin();
+    var place = function (t) {
+      var p = path(t), y = p[1] + (bob ? Math.sin(t * 6.283 * 1.8 * (dur / 6000) + ph) * bob : 0), r = 0;
+      if (mv.k === 'fly' || mv.k === 'fall') { var q = path(Math.min(1, t + .01)); r = Math.max(-7, Math.min(7, (q[0] - p[0]) * .9)) + Math.sin(t * 9 + ph) * 2.5; }
+      el.style.transform = 'translate3d(' + p[0].toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(1) + 'deg)' + (flip ? ' scaleX(-1)' : '');
     };
+    var step = function (ts) { if (done) return; if (!t0) t0 = ts; var t = Math.min(1, (ts - t0) / dur); place(t); if (t < 1) requestAnimationFrame(step); else fin(); };
     el.onclick = function () { fin(); location.hash = '#/ep'; };
-    el.onload = function () { el.style.transform = 'translate3d(' + p0[0] + 'px,' + p0[1] + 'px,0)'; document.body.appendChild(el); requestAnimationFrame(step); };
+    el.onload = function () { place(0); document.body.appendChild(el); requestAnimationFrame(step); };
     el.onerror = function () { window.__flyOn = false; next(); };
     return true;
   }
