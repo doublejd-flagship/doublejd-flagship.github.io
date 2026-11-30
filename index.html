@@ -2254,16 +2254,16 @@
     { id: 'hide', u: CH_HF + '082807_5fc040be-8557-4bb0-8f10-dc9601fdcc19.gif', k: 'hide', w: 1.5, flip: false, sz: [84, 104], need: function () { return [].some.call(document.querySelectorAll('#app .ph, #app .th, #app .card img'), function (e) { var r = e.getBoundingClientRect(); return r.width > 60 && r.top > 70 && r.bottom < innerHeight - 90 && r.right < innerWidth - 10; }); } },
     { id: 'hang', u: CH_HF + '082808_0a9a7e60-9118-4707-9426-e87060300778.gif', k: 'hang', w: 1.5, flip: false, hangMs: 2600, sz: [84, 104], need: function () { return chHangTargets().length > 0; } },
     { id: 'mole', u: CH_HF + '082807_0e8b6dd9-9de6-4fad-8845-693a6df08486.gif', k: 'mole', w: 1.5, flip: false, ms: 1400, sz: [88, 108] },
-    { id: 'gum', u: CH_HF + '082808_6f66849e-a06b-423d-ac79-028ffcbab194.gif', fly: CH_HF + '082808_b5076be0-ad3e-4aa7-9601-5c7c3a72f651.gif', blowMs: 1540, k: 'gum', w: 1.5, flip: false, sz: [100, 124] },
+    { id: 'gum', u: CH_HF + '082808_6f66849e-a06b-423d-ac79-028ffcbab194.gif', fly: CH_HF + '082808_b5076be0-ad3e-4aa7-9601-5c7c3a72f651.gif', blowMs: 1540, walk: CH_HF + '021028_56998ff8-d67c-40a9-811a-d11b71289a8c.gif', k: 'gum', w: 1.5, flip: true, sz: [100, 124] },
     { id: 'box', u: CH_HF + '083450_c4729c75-f8b5-4448-80aa-3eb44844ed0c.gif', run: CH_HF + '083450_6dd76c2d-72f4-4c36-9a01-a7e81550bed6.gif', ms: 1920, k: 'box', w: 1.5, flip: false, sp: 170, sz: [92, 114] },
     { id: 'ufo', u: CH_HF + '083455_27ed1640-76a0-42c5-9f0a-00c5d14e7cef.gif', down: CH_HF + '083452_539d2526-8eed-4f14-b92c-68a1ebb53a26.gif', up: CH_HF + '083456_7e014c29-f74e-48a1-88b1-88cac7514ccf.gif', ms: 1920, k: 'ufo', w: 1.5, flip: false, sz: [120, 150] },
-    { id: 'bubble', u: CH_HF + '083449_aab631f7-3c91-409e-948c-b84dd785a542.gif', pop: CH_HF + '083452_1e7f769d-b403-400b-a3ec-ca3232c9d4ec.gif', popMs: 1540, k: 'bubble', w: 1.5, flip: false, sz: [100, 124] },
-    { id: 'snowman', u: CH_HF + '083453_7b2f186a-ea6c-43ff-aafe-4add17cfe549.gif', walk: CH_HF + '083454_3ea23a80-38ab-449a-a804-372a937400aa.gif', stand: 1800, k: 'snowman', w: 0, xmas: 2, snow: 6, flip: false, sp: 85, sz: [100, 124] },
-    { id: 'dj', u: CH_HF + '083454_27940981-17be-4c8d-abe5-45d27d31e76b.gif', k: 'pop', w: 1.5, flip: false, ms: 3200, sz: [100, 124] },
-    { id: 'sumo', u: CH_HF + '083452_39328041-709a-4671-abcd-292e7afe532d.gif', k: 'walk', w: 1.5, flip: false, sp: 32, stomp: 1200, sz: [100, 124] },
+    { id: 'bubble', u: CH_HF + '083449_aab631f7-3c91-409e-948c-b84dd785a542.gif', pop: CH_HF + '083452_1e7f769d-b403-400b-a3ec-ca3232c9d4ec.gif', popMs: 1540, walk: CH_HF + '021028_56998ff8-d67c-40a9-811a-d11b71289a8c.gif', k: 'bubble', w: 1.5, flip: false, sz: [100, 124] },
+    { id: 'snowman', u: CH_HF + '083454_3ea23a80-38ab-449a-a804-372a937400aa.gif', spin: CH_HF + '083453_7b2f186a-ea6c-43ff-aafe-4add17cfe549.gif', spinMs: 2200, k: 'walkspin', w: 0, xmas: 2, snow: 6, flip: true, sp: 70, sz: [100, 124] },
+    { id: 'dj', u: CH_HF + '083454_27940981-17be-4c8d-abe5-45d27d31e76b.gif', k: 'slide', w: 1.5, flip: false, ms: 3200, sz: [100, 124] },
+    { id: 'ljump', u: CH_HF + '091815_950a27df-7c3e-4b46-81c3-b9275c2c8422.gif', k: 'ljump', w: 1.5, flip: true, cyc: 1200, air: [.33, .68], step: [80, 110], sz: [100, 124] },
     { id: 'cowboy', u: CH_HF + '083454_e929702c-782b-4d96-b3d0-6c96b2317fde.gif', k: 'walk', w: 1.5, flip: true, sp: 95, bob: 4, sz: [100, 124] },
     { id: 'mime', u: CH_HF + '091310_08cfb68d-bbba-4bab-a0a3-e5ae90bc0b7a.gif', wall: CH_HF + '083500_34156e93-5795-4298-827b-842240fd53e6.gif', wallMs: 2600, k: 'mime', w: 1.5, flip: true, sp: 42, sz: [100, 124] },
-    { id: 'police', u: CH_HF + '083501_4678406b-4500-467c-b234-569b211c6d66.gif', k: 'walk', w: 1.5, flip: true, sp: 60, sz: [100, 124] },
+    { id: 'police', u: CH_HF + '091813_f64e9687-6b46-4ada-aad4-f1782614451a.gif', k: 'walk', w: 1.5, flip: true, sp: 60, sz: [100, 124] },
     { id: 'cart', u: CH_HF + '083458_2c3f9fa6-7888-4f97-ba03-4e191452e7a7.gif', k: 'walk', w: 1.5, flip: true, sp: 200, wobR: 2.5, sz: [100, 124] },
     { id: 'bee', u: CH_HF + '083458_1e78a35a-01fb-4534-86f4-aafe758f76ed.gif', k: 'bee', w: 1.5, flip: false, sz: [76, 94], need: function () { return [].some.call(document.querySelectorAll('#app .ph, #app .th, #app .card img'), function (e) { var r = e.getBoundingClientRect(); return r.width > 60 && r.top > 70 && r.bottom < innerHeight - 90; }); } },
     { id: 'sled', u: CH_HF + '065632_02ef93c8-f251-4d9e-9b59-c3be40080961.gif', k: 'glide', w: 0, snow: 8, xmas: 1, flip: true, sp: 170, sz: [110, 140] },
@@ -2271,7 +2271,7 @@
     { id: 'snowball', u: CH_HF + '065633_fda37397-9a25-40c1-b576-261593f1092f.gif', k: 'pop', w: 0, xmas: 2, snow: 6, flip: false, sz: [96, 118], ms: 1320, throwAt: .42 },
   ];
   // 기발함 순위(1이 가장 특이) → 등급 S·A·B·C. 특이할수록 처음엔 드물게, 천호를 많이 만날수록(등장·부르기 누적) 자주
-  var CH_RANK = ['mirror', 'elev', 'magic', 'ufo', 'hide', 'box', 'wuxia', 'glass', 'mime', 'bee', 'hang', 'ninja', 'hero', 'clown', 'gum', 'mole', 'bubble', 'pajama', 'chef', 'snowman', 'sumo', 'dj', 'tiny', 'space', 'mermaid', 'tarzan', 'army', 'skydive', 'tango', 'pirate', 'ballet', 'mail', 'cowboy', 'police', 'cart', 'rocket', 'snowball', 'santa', 'moto', 'skate', 'tramp', 'hopscotch', 'hanger', 'climb', 'headspin', 'umbrella', 'sled', 'plane', 'run', 'shopping', 'wave', 'balloon'];
+  var CH_RANK = ['mirror', 'elev', 'magic', 'ufo', 'hide', 'box', 'wuxia', 'glass', 'mime', 'bee', 'hang', 'ninja', 'hero', 'clown', 'gum', 'mole', 'bubble', 'pajama', 'chef', 'snowman', 'ljump', 'dj', 'tiny', 'space', 'mermaid', 'tarzan', 'army', 'skydive', 'tango', 'pirate', 'ballet', 'mail', 'cowboy', 'police', 'cart', 'rocket', 'snowball', 'santa', 'moto', 'skate', 'tramp', 'hopscotch', 'hanger', 'climb', 'headspin', 'umbrella', 'sled', 'plane', 'run', 'shopping', 'wave', 'balloon'];
   var CH_TIER = { S: [[0, .03], [15, .3], [40, 1.5], [80, 3.5]], A: [[0, .12], [25, 1.2], [60, 2.2]], B: [[0, .5], [12, 1], [40, 1.3]], C: [[0, 1], [20, .6], [40, .25], [80, .08]] };   // [만난 횟수, 배율] 사이를 이어서 계산 — 처음엔 흔한 천호, 갈수록 특이한 천호만
   function chTier(id) { var i = CH_RANK.indexOf(id); return i < 0 ? 'C' : i < 10 ? 'S' : i < 25 ? 'A' : i < 39 ? 'B' : 'C'; }
   function chSeen(add) { var n = 0; try { n = +localStorage.getItem('dj_chn') || 0; if (add) { n += add; localStorage.setItem('dj_chn', n); } } catch (e) {} if (add) setTimeout(function () { chBond(true, add); }, 600); return n; }
@@ -2302,7 +2302,7 @@
     var wx = chWeather(), tot = 0, nd = new Date(), xm = (nd.getMonth() === 10 && nd.getDate() >= 20) || nd.getMonth() === 11, ws = CH_MOVES.map(function (m) { var w = m.w; if (xm && m.xmas) w = Math.max(w, m.xmas); if (wx && m[wx]) w = Math.max(w, 1) * m[wx]; w *= chRare(m.id); if (m.need && !m.need()) w = 0; if (m.id === window.__flyLast) w *= .3; tot += w; return w; });
     var r = Math.random() * tot; for (var i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) return CH_MOVES[i]; } return CH_MOVES[0];
   }
-  var CH_NAME = { balloon: '풍선그네', plane: '종이비행기', rocket: '로켓', umbrella: '우산', headspin: '헤드스핀', skate: '스케이트', shopping: '쇼핑백', run: '아장아장', hanger: '옷걸이', wave: '빼꼼', tarzan: '타잔', moto: '오토바이', hopscotch: '깽깽이', glass: '유리바닥', skydive: '스카이다이빙', mermaid: '인어', tiny: '소인', mirror: '거울', clown: '광대', ninja: '닌자', pirate: '해적', chef: '요리사', ballet: '발레리나', pajama: '잠옷', mail: '우체부', hide: '숨바꼭질', hang: '매달리기', mole: '두더지', fold: '종이접기', gum: '풍선껌', box: '택배상자', ufo: 'UFO', bubble: '비눗방울', snowman: '눈사람', dj: 'DJ', sumo: '스모', cowboy: '카우보이', mime: '마임', police: '경찰관', cart: '쇼핑카트', bee: '꿀벌', climb: '암벽등반', magic: '마법사', elev: '엘리베이터', tramp: '트램펄린', army: '군인', tango: '탱고', hero: '슈퍼히어로', space: '우주유영', wuxia: '무협', sled: '눈썰매', santa: '산타', snowball: '눈싸움' };
+  var CH_NAME = { balloon: '풍선그네', plane: '종이비행기', rocket: '로켓', umbrella: '우산', headspin: '헤드스핀', skate: '스케이트', shopping: '쇼핑백', run: '아장아장', hanger: '옷걸이', wave: '빼꼼', tarzan: '타잔', moto: '오토바이', hopscotch: '깽깽이', glass: '유리바닥', skydive: '스카이다이빙', mermaid: '인어', tiny: '소인', mirror: '거울', clown: '광대', ninja: '닌자', pirate: '해적', chef: '요리사', ballet: '발레리나', pajama: '잠옷', mail: '우체부', hide: '숨바꼭질', hang: '매달리기', mole: '두더지', fold: '종이접기', gum: '풍선껌', box: '택배상자', ufo: 'UFO', bubble: '비눗방울', snowman: '눈사람', dj: 'DJ', ljump: '멀리뛰기', cowboy: '카우보이', mime: '마임', police: '경찰관', cart: '쇼핑카트', bee: '꿀벌', climb: '암벽등반', magic: '마법사', elev: '엘리베이터', tramp: '트램펄린', army: '군인', tango: '탱고', hero: '슈퍼히어로', space: '우주유영', wuxia: '무협', sled: '눈썰매', santa: '산타', snowball: '눈싸움' };
   // 지나가는 천호를 누르면: 이 천호 저장할지 물어봄(원래 화질 파일로 저장)
   function chDlAsk(mv) {
     var old = document.getElementById('chdl'); if (old) old.remove();
@@ -2356,7 +2356,7 @@
     var tb = document.querySelector('.tabbar'), tr = tb && getComputedStyle(tb).display !== 'none' ? tb.getBoundingClientRect() : null;
     var ground = (tr ? tr.top : H) - sz + sz * (mv.foot != null ? mv.foot : .06);   // 발이 하단 메뉴 위에 닿게
     var booms = mv.booms ? [.2 + R2() * .25, .55 + R2() * .25].slice(0, R2() < .5 ? 1 : 2) : [];
-    var path, dur, bob = 0, ph = R2() * 6.28, t0 = 0, done = false, flip = mv.flip && !ltr, phases = null, topDir = null, spinR = 0, hopAir = false, popTop = 0, thrown = false, throwT = 2, fixRot = null, swingF = 0, gH = 0, quakeAt = 2, mirAt = 2, scl = 1, elev = null, mailAt = 2, hideT = null, hideFrom = null, hideSw = 0, hideClip = 0, hangT = null, hangDrop = 2, moleI = -1, fold = null, foldDo = null, gumAt = 2, seqI = 0, fadeAt = 2, fadeIn = 0, mimeBack = false, beeF = null, stompN = -1;
+    var path, dur, bob = 0, ph = R2() * 6.28, t0 = 0, done = false, flip = mv.flip && !ltr, phases = null, topDir = null, spinR = 0, hopAir = false, popTop = 0, thrown = false, throwT = 2, fixRot = null, swingF = 0, gH = 0, quakeAt = 2, mirAt = 2, scl = 1, elev = null, mailAt = 2, hideT = null, hideFrom = null, hideSw = 0, hideClip = 0, hangT = null, hangDrop = 2, moleI = -1, fold = null, foldDo = null, gumAt = 2, seqI = 0, fadeAt = 2, fadeIn = 0, mimeBack = false, beeF = null, stompN = -1, jumpN = -1, landX = false;
     var L = -sz - 20, Rr = W + 20, xs = ltr ? L : Rr, xe = ltr ? Rr : L;
     var bz3 = function (a, b, c, d) { return function (t) { var u = 1 - t; return [u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t*t*t*d[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1]]; }; };
     var rnd = function (a, b) { return a + R2() * (b - a); };
@@ -2429,7 +2429,7 @@
       var m1 = ra / dur, m2 = (ra + rs) / dur, preS = new Image(), preB = new Image(); preS.src = mv.shock; preB.src = mv.back;
       phases = [[m1, mv.shock], [m2, mv.back]];
       path = function (t) { scl = t < m1 ? .22 + .78 * Math.pow(t / m1, 1.6) : t < m2 ? 1 : Math.max(.15, 1 - .85 * Math.pow((t - m2) / (1 - m2), .8)); return [mx, my + (1 - scl) * sz * -.3]; };
-      mirAt = m1 + (m2 - m1) * .15;
+      mirAt = m1 + (m2 - m1) * .15; fadeIn = .08; fadeAt = .9;
     } else if (mv.k === 'climb') {   // 암벽등반: 아래에서 위로 영차영차(멈칫·쭉)
       var xc = rnd(.06, .8) * W, kc = rnd(4, 6); path = function (t) { var f = t - Math.sin(t * 6.283 * kc) / (6.283 * kc) * .85; return [xc + Math.sin(t * 6.283 * kc) * 3, H + 20 - (H + sz + 40) * f]; }; dur = (H + sz + 40) / 55 * 1000;
     } else if (mv.k === 'spot') {   // 아무 데서나 그 자리에서 한 번(포털 마법사 등)
@@ -2451,8 +2451,8 @@
         var hid = t < .05 ? (1 - t / .05) : t > .94 ? (t - .94) / .06 : 0; hideClip = Math.max(0, q[2] - q[0]) + hid * sz * .58; return [q[0], q[1]]; };
     } else if (mv.k === 'hang') {   // 섹션 제목 글자에 매달려 버둥 → 툭 떨어짐
       var hs = chHangTargets(); hangT = hs[Math.floor(R2() * hs.length)]; var hr0 = hangT.getBoundingClientRect(), hx = Math.min(W - sz, Math.max(0, hr0.left + R2() * Math.max(10, hr0.width - sz)));
-      dur = mv.hangMs + 1400; var ah = mv.hangMs / dur, fy0 = 0;
-      path = function (t) { var r = hangT.getBoundingClientRect(), y = r.bottom - sz * .1; if (t < ah) { fy0 = y; return [hx, y]; } var k = (t - ah) / (1 - ah); return [hx + k * 30, fy0 + k * k * (H + sz)]; };
+      dur = 520 + mv.hangMs + 1400; var ah = (520 + mv.hangMs) / dur, ai = 520 / dur, fy0 = 0;
+      path = function (t) { var r = hangT.getBoundingClientRect(), y = r.bottom - sz * .1; if (t < ai) { var k0 = t / ai, eb = 1 + 2.2 * Math.pow(k0 - 1, 3) + 1.2 * Math.pow(k0 - 1, 2); return [hx, -sz + (y + sz) * eb]; } if (t < ah) { fy0 = y; return [hx, y]; } var k = (t - ah) / (1 - ah); return [hx + k * 30, fy0 + k * k * (H + sz)]; };
       hangDrop = ah;
     } else if (mv.k === 'mole') {   // 두더지: 아무 데나 구멍에서 쏙, 세 번
       var spots = [0, 1, 2].map(function () { return [rnd(.05, .8) * W, rnd(.15, (tr ? tr.top : H) / H - .2) * H]; }); dur = mv.ms * 3;
@@ -2468,9 +2468,9 @@
         el.style.clipPath = 'polygon(' + [[A[0] - bx, A[1] - by], [B[0] - bx, B[1] - by], [C[0] - bx, C[1] - by]].map(function (q) { return flip ? [sz - q[0], q[1]] : q; }).map(pp).join(',') + ')'; return [bx, by]; };
       path = function (t) { return foldDo(t); };
     } else if (mv.k === 'gum') {   // 풍선껌: 크게 불다가 펑 → 반동으로 데굴데굴 날아감
-      var xg = rnd(.15, .75) * W - sz / 2, yg2 = rnd(.25, (tr ? tr.top : H) / H - .25) * H, gd = R2() < .5 ? -1 : 1; dur = mv.blowMs + 1300; var ag = mv.blowMs / dur;
-      path = function (t) { if (t < ag) return [xg, yg2]; var k = (t - ag) / (1 - ag); return [xg + gd * k * W * .9, yg2 - Math.sin(k * 3.1416 * .8) * H * .25 + k * k * H * .2]; };
-      var preG = new Image(); preG.src = mv.fly; phases = [[ag, mv.fly]]; gumAt = ag;
+      var xg = rnd(.25, .65) * W - sz / 2, yg2 = ground, gd = ltr ? 1 : -1, tw2 = Math.abs(xg - xs) / 80 * 1000; dur = tw2 + mv.blowMs + 1300; var aw = tw2 / dur, ag = (tw2 + mv.blowMs) / dur;
+      path = function (t) { if (t < aw) return [xs + (xg - xs) * (t / aw), yg2]; if (t < ag) return [xg, yg2]; var k = (t - ag) / (1 - ag); return [xg + gd * k * W * .9, yg2 - Math.sin(k * 3.1416 * .8) * H * .3 + k * k * H * .15]; };
+      [mv.u, mv.fly].forEach(function (u) { var im = new Image(); im.src = u; }); phases = [[aw, mv.u + '?g=' + Date.now()], [ag, mv.fly]]; gumAt = ag;
     } else if (mv.k === 'box') {   // 택배상자: 툭 떨어짐 → 들썩·빼꼼·두리번·쏙 → 상자째 다리 뿅 나와 도망
       var xb = rnd(.12, .75) * W - sz / 2, bd2 = R2() < .5 ? -1 : 1, td = 480, xo = bd2 > 0 ? W + 20 : -sz - 20, tr2 = Math.abs(xo - xb) / mv.sp * 1000;
       dur = td + mv.ms + tr2; var b1 = td / dur, b2 = (td + mv.ms) / dur; flip = bd2 < 0;
@@ -2486,9 +2486,17 @@
         if (t < u1) { var k = t / u1; k = 1 - (1 - k) * (1 - k); return [xu0 + (xu - xu0) * k, gy3 - (1 - k) * 60]; } if (t < u3) return [xu, gy3]; var k2 = (t - u3) / (1 - u3); k2 = k2 * k2; return [xu + (xu1 - xu) * k2, gy3 - k2 * 140]; };
       bob = 0;
     } else if (mv.k === 'bubble') {   // 비눗방울: 둥실 떠다니다 톡 → 엉덩방아 → 털고 사라짐
-      var yb0 = ground - rnd(40, 140), tp = rnd(.42, .6), dPop = mv.popMs; dur = (W + sz) / 40 * 1000 * tp + dPop + 300; var pa = (dur - dPop - 300) / dur, xpE = xs + (xe - xs) * tp;
-      var preP = new Image(); preP.src = mv.pop; phases = [[pa, mv.pop]];
-      path = function (t) { if (t < pa) { var k = t / pa; return [xs + (xpE - xs) * k, yb0 + Math.sin(k * 9 + ph) * 12]; } var k3 = Math.min(1, (t - pa) * dur / 700); fadeAt = (dur - 300) / dur; return [xpE, yb0 + Math.sin(pa / pa * 9 + ph) * 12 + (ground - yb0) * k3 * k3]; };
+      var yb0 = ground - rnd(40, 140), tp = rnd(.42, .6), dPop = mv.popMs, tf = (W + sz) / 40 * 1000 * tp, xpE = xs + (xe - xs) * tp, tw3 = Math.abs(xe - xpE) / 85 * 1000; dur = tf + dPop + tw3; var pa = tf / dur, pb = (tf + dPop) / dur;
+      [mv.pop, mv.walk].forEach(function (u) { var im = new Image(); im.src = u; }); phases = [[pa, mv.pop], [pb, mv.walk]];
+      path = function (t) { if (t < pa) { var k = t / pa; return [xs + (xpE - xs) * k, yb0 + Math.sin(k * 9 + ph) * 12]; } var yl = yb0 + Math.sin(9 + ph) * 12; if (t < pb) { var k3 = Math.min(1, (t - pa) * dur / 700); return [xpE, yl + (ground - yl) * k3 * k3]; } return [xpE + (xe - xpE) * ((t - pb) / (1 - pb)), ground]; };
+      flip = !ltr;
+    } else if (mv.k === 'slide') {   // DJ: 옆에서 미끄러지듯 들어와 멈춰서 공연 → 다시 미끄러져 나감
+      var xd2 = rnd(.15, .7) * W - sz / 2, ti = 950, tot3 = ti * 2 + mv.ms; dur = tot3; var i1 = ti / tot3, i2 = (ti + mv.ms) / tot3;
+      path = function (t) { if (t < i1) { var k = t / i1; k = 1 - Math.pow(1 - k, 3); return [xs + (xd2 - xs) * k, ground]; } if (t < i2) return [xd2, ground - Math.abs(Math.sin((t - i1) * dur / 220)) * 3]; var k2 = (t - i2) / (1 - i2); k2 = k2 * k2 * k2; return [xd2 + (xe - xd2) * k2, ground]; };
+    } else if (mv.k === 'ljump') {   // 제자리멀리뛰기: 웅크렸다 쭉 → 쿵! 착지(화면 살짝 흔들림·먼지)
+      var stpJ = mv.step[small ? 0 : 1], nJ = Math.ceil((W + sz + 40) / stpJ); dur = nJ * mv.cyc;
+      path = function (t) { var c = t * nJ, i = Math.floor(c), f = c - i, a = f < mv.air[0] ? 0 : f > mv.air[1] ? 1 : (f - mv.air[0]) / (mv.air[1] - mv.air[0]); if (f > mv.air[1] && jumpN !== i) { jumpN = i; landX = true; }
+        return [xs + (xe - xs) * Math.min(1, (i + a) / nJ), ground - Math.sin(a * 3.1416) * sz * .35]; };
     } else if (mv.k === 'snowman') {   // 눈사람: 어느새 서 있다가(가만히) 갑자기 뒤뚱뒤뚱 걸어감
       var xsn = rnd(.1, .75) * W - sz / 2, sd = R2() < .5 ? 1 : -1, xso = sd > 0 ? W + 20 : -sz - 20, tw = Math.abs(xso - xsn) / mv.sp * 1000; dur = 400 + mv.stand + tw; var s1 = (400 + mv.stand) / dur; flip = sd < 0;
       var preW = new Image(); preW.src = mv.walk; phases = [[s1, mv.walk]]; fadeIn = 400 / dur;
@@ -2523,7 +2531,7 @@
       dur = 3600; flip = !ltr;
     }
     if (mv.bob) bob = mv.bob;
-    var el = document.createElement('img'); el.id = 'flyby'; el.alt = '천호 이모티콘 저장'; el.title = '눌러서 이 천호 저장'; el.src = mv.u;
+    var el = document.createElement('img'); el.id = 'flyby'; el.alt = '천호 이모티콘 저장'; el.title = '눌러서 이 천호 저장'; el.src = mv.k === 'gum' ? mv.walk : mv.u;
     el.style.width = el.style.height = sz + 'px'; el.style.objectFit = 'contain'; if (gH) el.style.height = gH + 'px'; if (mv.mask) { el.style.webkitMaskImage = el.style.maskImage = 'linear-gradient(to bottom, transparent 0%, transparent 18%, #000 46%)'; }
     var fin = function () { if (done) return; done = true; el.remove(); if (elev) elev.remove(); if (fold) fold.remove(); window.__flyOn = false; next(); };
     var place = function (t) {
@@ -2536,6 +2544,7 @@
       if (fadeIn && t < fadeIn) el.style.opacity = (t / fadeIn).toFixed(2); else if (fadeIn && t >= fadeIn && el.style.opacity) el.style.opacity = '';
       if (t > fadeAt) el.style.opacity = Math.max(0, 1 - (t - fadeAt) / (1 - fadeAt)).toFixed(2);
       if (beeF != null) flip = beeF;
+      if (landX) { landX = false; chQuake(p[0] + sz / 2, true); }
       if (mv.stomp) { var sn = Math.floor(t * dur / mv.stomp); if (sn !== stompN) { stompN = sn; if (sn > 0) chQuake(p[0] + sz / 2, true); } }
       if (mv.k === 'walkend') el.style.opacity = t > .9 ? ((1 - t) / .1).toFixed(2) : '';
       if (mv.k === 'hide') el.style.clipPath = 'inset(0 0 0 ' + hideClip.toFixed(1) + 'px)';
