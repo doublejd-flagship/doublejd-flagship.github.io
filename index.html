@@ -1425,6 +1425,14 @@
   .cta .pill, .cta .pill.dark, .cta .pill.sub { height:42px; min-height:0; box-sizing:border-box; line-height:1; margin:0; align-self:center; }
   .cta .icb2 { width:42px; height:42px; box-sizing:border-box; }
   .loading #ldimg, .loading img[src*="cloudfront"], .empty img[src*="cloudfront"] { filter:none; opacity:1; }
+  /* PC 가로 스크롤 화살표 */
+  .hsa { position:absolute; z-index:4; width:34px; height:34px; margin-top:-17px; padding:0; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.18); background:rgba(14,14,16,.55); color:rgba(255,255,255,.85); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); cursor:pointer; opacity:0; pointer-events:none; transition:opacity .2s, background .15s; border-radius:50% !important; }
+  .hsa.on { opacity:.55; pointer-events:auto; }
+  .hsa.on:hover { opacity:1; background:rgba(14,14,16,.8); }
+  /* 상품 상세: 팝업처럼 좌우로 메인이 살짝 보이게, 사진과 내용 너비 통일 */
+  .sheet.dsheet { width:calc(100% - 28px); max-width:560px; }
+  .dsheet .shotwrap { padding-left:18px; padding-right:18px; }
+  .dsheet .shotbox { max-width:none; }
 </style>
 </head>
 <body>
@@ -2449,6 +2457,38 @@
   // 상품 상세에서도 하단 메뉴를 보이고, 상세 창은 그 위까지만
   function tabH() { var t = document.querySelector('.tabbar'); if (t && getComputedStyle(t).display !== 'none') document.documentElement.style.setProperty('--tabbarH', Math.round(t.getBoundingClientRect().height) + 'px'); }
   addEventListener('resize', function () { tabH(); });
+  // PC(마우스)에서 가로 스크롤 줄에 옅은 화살표
+  var HS_PC = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function hsArrows() {
+    if (!HS_PC) return;
+    [].forEach.call(document.querySelectorAll('.hs'), function (el) {
+      if (el.__arr) { el.__upd && el.__upd(); return; }
+      var par = el.parentElement; if (!par) return;
+      el.__arr = 1;
+      if (getComputedStyle(par).position === 'static') par.style.position = 'relative';
+      var mk = function (d) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'hsa ' + d; b.setAttribute('aria-label', d === 'l' ? '이전' : '다음');
+        b.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (d === 'l' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
+        b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); el.scrollBy({ left: (d === 'l' ? -1 : 1) * Math.max(160, el.clientWidth * .8), behavior: 'smooth' }); };
+        par.appendChild(b); return b;
+      };
+      var L = mk('l'), Rb = mk('r');
+      var upd = el.__upd = function () {
+        var over = el.scrollWidth - el.clientWidth > 8, top = el.offsetTop + el.offsetHeight / 2;
+        [L, Rb].forEach(function (b) { b.style.top = top + 'px'; });
+        L.classList.toggle('on', over && el.scrollLeft > 4); Rb.classList.toggle('on', over && el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+        var r = el.getBoundingClientRect(), pr = par.getBoundingClientRect();
+        L.style.left = (r.left - pr.left + 6) + 'px'; Rb.style.left = (r.right - pr.left - 40) + 'px';
+      };
+      el.addEventListener('scroll', function () { requestAnimationFrame(upd); }, { passive: true });
+      upd(); setTimeout(upd, 400);
+    });
+  }
+  if (HS_PC) {
+    var hsT = 0, hsRun = function () { clearTimeout(hsT); hsT = setTimeout(hsArrows, 120); };
+    new MutationObserver(hsRun).observe(document.body, { childList: true, subtree: true });
+    addEventListener('resize', function () { [].forEach.call(document.querySelectorAll('.hs'), function (el) { el.__upd && el.__upd(); }); });
+  }
   function favFor(adm) {
     [].forEach.call(document.querySelectorAll('link[rel="icon"]'), function (l) {
       var m = (l.getAttribute('sizes') || '').match(/^(16|32)x/); if (!m) return;
