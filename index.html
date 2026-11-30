@@ -596,7 +596,7 @@
   .wh.on { color:var(--pink); }
   .wh.on svg { fill:var(--pink); }
   .wh:active { transform:scale(.88); }
-  .wh.ib2 { position:static; width:34px; height:34px; }
+  .wh.ib2 { position:relative; right:auto; top:auto; width:34px; height:34px; }
   .t3 .wh { width:28px; height:28px; right:5px; top:5px; } .t3 .wh svg { width:15px; height:15px; }
   .wbtn { position:relative; }
   .wbtn .dot { position:absolute; right:-4px; top:-4px; min-width:17px; height:17px; font-size:10px; padding:0 4px; }
@@ -776,7 +776,7 @@
   .rr .no .mv.new { padding:0 3px; font-size:8.5px; }
   .rr .rx { gap:5px; }
   .ract { display:flex; align-items:center; gap:6px; flex:none; }
-  .wh.rh { position:static; width:36px; height:36px; background:rgba(255,255,255,.05); border:1px solid var(--stroke); -webkit-backdrop-filter:none; backdrop-filter:none; }
+  .wh.rh { position:relative; right:auto; top:auto; width:36px; height:36px; background:rgba(255,255,255,.05); border:1px solid var(--stroke); -webkit-backdrop-filter:none; backdrop-filter:none; }
   .askp.ic { width:36px; height:36px; padding:0; justify-content:center; border-radius:50%; background:rgba(255,255,255,.05); }
   .askp.ic svg { width:16px; height:16px; }
   /* 룩북: 사진을 덜 채우고 잘리지 않게(흐린 배경 위에 전체 사진) */
@@ -2002,7 +2002,7 @@
     } else if (mv.k === 'down') {   // 위에서 본 우다다: 바라보는 방향(아래)으로 위→아래
       var xd = rnd(.12, .88) * W - sz / 2; path = function (t) { return [xd + Math.sin(t * 40) * 1.5, -sz - 20 + (H + sz + 40) * t]; }; dur = rnd(3200, 4200);
     } else if (mv.k === 'rail') {   // 옷걸이: 완만하게 쭈욱 내려가는 선
-      var yr = rnd(64, Math.min(140, H * .18)), dy = H * rnd(.1, .2);
+      var yr = rnd(64, Math.min(140, H * .18)), dy = Math.min(W * .22, H * rnd(.06, .12));
       path = function (t) { return [xs + (xe - xs) * t, yr + dy * (t * .7 + t * t * .3)]; }; dur = (W + sz + 40) / 85 * 1000;
     } else if (mv.k === 'wall') {   // 벽(화면 옆)에서 나타나 인사하고 사라짐: 그 자리에서 GIF 한 번
       var yw = H * rnd(.3, .6); path = function () { return [ltr ? 0 : W - sz, yw]; }; dur = mv.ms + 60; flip = !ltr;
@@ -2017,7 +2017,7 @@
     var place = function (t) {
       var p = path(t), y = p[1] + (bob ? Math.sin(t * 6.283 * 1.8 * (dur / 6000) + ph) * bob : 0), r = 0;
       if (mv.k === 'fly' || mv.k === 'fall') { var q = path(Math.min(1, t + .01)); r = Math.max(-7, Math.min(7, (q[0] - p[0]) * .9)) + Math.sin(t * 9 + ph) * 2.5; }
-      if (mv.k === 'rail') r = Math.sin(t * 18 + ph) * 1.5;
+      if (mv.k === 'rail') { var q2 = path(Math.min(1, t + .01)), ddx = q2[0] - p[0], ddy = q2[1] - p[1]; r = Math.atan2(ddy, Math.abs(ddx) || .01) * 57.3 * (ddx < 0 ? -1 : 1) + Math.sin(t * 18 + ph) * 1.2; }
       if (phases && phases.length && t >= phases[0][0]) { el.src = phases.shift()[1]; }
       el.style.transform = 'translate3d(' + p[0].toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(1) + 'deg)' + (flip ? ' scaleX(-1)' : '');
     };
