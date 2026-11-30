@@ -2429,7 +2429,9 @@
     }
   }
   // 천호 도감: 한 번이라도 본 천호
-  function chDex() { try { return JSON.parse(localStorage.getItem('dj_chdex') || '[]') || []; } catch (e) { return []; } }
+  function chDex() {   // 관리자로 로그인한 브라우저는 도감 전부 열림
+    try { if (localStorage.getItem('dj_admin_key')) return CH_MOVES.map(function (m) { return m.id; }); } catch (e) {}
+    try { return JSON.parse(localStorage.getItem('dj_chdex') || '[]') || []; } catch (e) { return []; } }
   function chDexAdd(id) { var a = chDex(); if (a.indexOf(id) < 0) { a.push(id); try { localStorage.setItem('dj_chdex', JSON.stringify(a)); } catch (e) {} } }
   function chSummon(id) {   // 도감에서 부르기: 도감 화면 그대로 그 위에 등장(상품 사진·제목이 필요한 천호만 홈으로)
     window.__chForce = id; var needHome = ['hide', 'hang', 'bee'].indexOf(id) >= 0;
