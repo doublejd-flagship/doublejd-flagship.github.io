@@ -1447,6 +1447,16 @@
   .bal .hit { position:absolute; top:-4px; width:30px; height:26px; margin-left:-15px; cursor:pointer; }
   .bal .hit::after { content:''; position:absolute; left:50%; top:50%; width:6px; height:6px; margin:-3px 0 0 -3px; background:rgba(255,255,255,.3); border-radius:50% !important; }
   .scl .sr.lft .lo, .scl .sr.rgt .hi { color:#f3e9f7; font-weight:700; }
+
+  /* v46 컬러점: 품명 바로 뒤에 살짝 띄워 이어서 */
+  .rnl { flex-wrap:wrap; row-gap:4px; width:100%; }
+  .rnl .nmr { flex:1 1 100%; display:flex; align-items:flex-start; gap:7px; min-width:0; }
+  .rnl .nmr b { flex:0 1 auto; min-width:0; white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all; overflow-wrap:anywhere; line-height:1.4; }
+  .rnl .nmr .sw { flex:none; flex-wrap:nowrap; gap:3px; margin:0; height:1.4em; align-items:center; }
+  .rnl .nmr .sw i { width:9px; height:9px; }
+  .t3 .cnr + .cnr { justify-content:flex-start; align-items:flex-start; gap:7px; }
+  .t3 .cnr + .cnr > b { flex:0 1 auto; line-height:1.4; }
+  .t3 .cnr + .cnr .sw { height:1.4em; align-items:center; font-size:12.5px; }
 </style>
 </head>
 <body>
@@ -1709,7 +1719,7 @@
       var rest = pop.slice(3, st.more ? 200 : LIMIT);
       if (rest.length) h += '<ol class="rank">' + rest.map(function (p, i) {
         return '<li><button class="rr" data-p="' + esc(p.c) + '"><span class="no">' + (i + 4) + mv(p) + '</span>' +
-          '<span class="th">' + imgTag(p.img, 200, name(p)) + '</span><span class="rx"><span class="rxl">' + nameLine(p) + swatches(p) + '</span></span>' +
+          '<span class="th">' + imgTag(p.img, 200, name(p)) + '</span><span class="rx"><span class="rxl"><span class="nl rnl">' + badge(p.it) + '<span class="nmr"><b>' + esc(name(p)) + '</b>' + swatches(p) + '</span>' + (p.low ? '<span class="lowt">품절 임박</span>' : '') + '</span></span></span>' +
           '<span class="ract">' + heart(p.c, 'rh') + '<span class="askp ic" role="button" tabindex="0" data-askp="' + esc(p.c) + '" aria-label="이 상품 문의">' + ICON_SMS + '</span></span></button></li>';
       }).join('') + '</ol>';
       if (pop.length > LIMIT) h += '<div class="morebox"><button class="pill" data-more="1">' + (st.more ? '접기' : '순위 더 보기') + '</button></div>';
