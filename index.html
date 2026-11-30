@@ -1605,7 +1605,7 @@
   .dx:hover:not(:disabled) { border-color:rgba(231,78,109,.5); background:rgba(231,78,109,.08); }
   .dxi { width:100%; aspect-ratio:1; display:grid; place-items:center; overflow:hidden; } .dxi img { width:100%; height:100%; object-fit:contain; }
   .dx em { font-style:normal; font-size:10.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
-  .dx s { position:absolute; top:4px; right:5px; text-decoration:none; font-size:8px; letter-spacing:-1px; } .dx s.tS { color:#ffd36e; } .dx s.tA { color:#ff8fa6; } .dx s.tB { color:#b9a4d6; }
+  .dx s { position:absolute; top:4px; right:5px; text-decoration:none; font-size:8px; letter-spacing:-1px; } .dx s.tX { color:#ffe27a; text-shadow:0 0 6px rgba(255,210,90,.9); } .dx s.tS { color:#ffd36e; } .dx s.tA { color:#ff8fa6; } .dx s.tB { color:#b9a4d6; } .dx s.tC { color:#8a8a92; }
   .dx.un { cursor:default; } .dx.un img { filter:brightness(0) contrast(1); opacity:.82; } .dx.un em { color:#5c5c64; letter-spacing:1px; }
   .dexsep { display:flex; align-items:center; gap:10px; margin:16px 0 6px; color:#8a8a92; font-size:11px; font-weight:700; letter-spacing:.06em; }
   .dexsep::before, .dexsep::after { content:''; flex:1; height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent); }
@@ -1647,6 +1647,7 @@
     .wallmix .wl.pc { width:auto; height:300px; aspect-ratio:16/9; }
     .wallmix .wl img { height:100%; width:100%; aspect-ratio:auto; }
   }
+  .dx.sp { border-color:rgba(255,215,110,.55); background:linear-gradient(160deg, rgba(255,215,110,.12), rgba(231,78,109,.08)); box-shadow:0 0 12px rgba(255,200,90,.18); }
 </style>
 </head>
 <body>
@@ -2362,7 +2363,7 @@
     { id: 'runner', u: CH_HF + '105706_06394740-00a2-4aea-a340-b691f2446a42.gif', k: 'walk', w: 1.5, flip: true, sp: 150, sz: [100, 124] },
     { id: 'airport', u: CH_HF + '114034_a0027b3c-327d-4a8a-be34-bd97e5023283.gif', k: 'walk', w: 1.5, flip: true, sp: 72, sz: [100, 124] },
     { id: 'heli', u: CH_HF + '105706_5a46be67-ae99-43e0-9fd9-3478220a80c0.gif', k: 'swim', w: 1.5, flip: true, sp: 105, amp: 30, sz: [100, 124], depth: .25 },
-    { id: 'arrest', u: CH_HF + '122208_2bc1de9d-9c62-4b06-8607-fac374fd33c0.gif', k: 'side', w: 1.5, flip: false, ms: 3520, sz: [104, 130] },
+    { id: 'arrest', u: CH_HF + '122624_73885f0d-fb58-4c8e-9f39-55c40d6b0793.gif', spin: CH_HF + '122818_242d3b38-d29a-4718-b327-aee31d8d3c78.gif', spinMs: 3840, k: 'walkspin', w: 1.5, flip: true, sp: 62, sz: [104, 130], dex: CH_HF + '122818_242d3b38-d29a-4718-b327-aee31d8d3c78.gif' },
     { id: 'moon', u: CH_HF + '105708_d198f739-9fbc-41f1-8aeb-a7a51ca12282.gif', k: 'moon', w: 1.5, flip: false, cyc: 1000, hit: .55, sz: [104, 130] },
     { id: 'matador', u: CH_HF + '105715_18240a17-62c0-49b8-9949-fe2a1734c787.gif', k: 'walk', w: 1.5, flip: true, sp: 120, bob: 3, sz: [110, 138] },
     { id: 'caveman', u: CH_HF + '105713_ad4360a7-09fe-4bcb-b3e7-e5e1b25a4b9d.gif', k: 'walk', w: 1.5, flip: true, sp: 100, bob: 2, sz: [110, 138] },
@@ -2379,8 +2380,9 @@
   ];
   // 기발함 순위(1이 가장 특이) → 등급 S·A·B·C. 특이할수록 처음엔 드물게, 천호를 많이 만날수록(등장·부르기 누적) 자주
   var CH_RANK = ['mirror', 'elev', 'icewiz', 'brachio', 'magic', 'ufo', 'hide', 'moon', 'crash', 'box', 'cloak', 'hiker', 'wuxia', 'glass', 'bee', 'robot', 'arrest', 'hang', 'ninja', 'hero', 'clown', 'gum', 'mole', 'bubble', 'pajama', 'chef', 'snowman', 'ljump', 'tiny', 'space', 'mermaid', 'tarzan', 'army', 'skydive', 'tango', 'pirate', 'ballet', 'mail', 'cowboy', 'police', 'cart', 'matador', 'caveman', 'rappel', 'heli', 'leaf', 'guard', 'outfield', 'chair', 'airport', 'runner', 'rocket', 'snowball', 'santa', 'moto', 'skate', 'tramp', 'hopscotch', 'hanger', 'climb', 'headspin', 'umbrella', 'sled', 'plane', 'run', 'shopping', 'wave', 'balloon'];
-  var CH_TIER = { S: [[0, .03], [15, .3], [40, 1.5], [80, 3.5]], A: [[0, .12], [25, 1.2], [60, 2.2]], B: [[0, .5], [12, 1], [40, 1.3]], C: [[0, 1], [20, .6], [40, .25], [80, .08]] };   // [만난 횟수, 배율] 사이를 이어서 계산 — 처음엔 흔한 천호, 갈수록 특이한 천호만
-  function chTier(id) { var i = CH_RANK.indexOf(id); return i < 0 ? 'C' : i < 14 ? 'S' : i < 34 ? 'A' : i < 54 ? 'B' : 'C'; }
+  var CH_TIER = { X: [[0, .03], [15, .3], [40, 1.5], [80, 3.5]], S: [[0, .03], [15, .3], [40, 1.5], [80, 3.5]], A: [[0, .12], [25, 1.2], [60, 2.2]], B: [[0, .5], [12, 1], [40, 1.3]], C: [[0, 1], [20, .6], [40, .25], [80, .08]] };   // [만난 횟수, 배율] 사이를 이어서 계산 — 처음엔 흔한 천호, 갈수록 특이한 천호만
+  var CH_SPECIAL = ['arrest'];   // 특별 기획 천호(★5)
+  function chTier(id) { if (CH_SPECIAL.indexOf(id) >= 0) return 'X'; var i = CH_RANK.indexOf(id); return i < 0 ? 'C' : i < 14 ? 'S' : i < 34 ? 'A' : i < 54 ? 'B' : 'C'; }
   function chSeen(add) { var n = 0; try { n = +localStorage.getItem('dj_chn') || 0; if (add) { n += add; localStorage.setItem('dj_chn', n); } } catch (e) {} if (add) setTimeout(function () { chBond(true, add); }, 600); return n; }
   function chRare(id) { var n = chSeen(0), pts = CH_TIER[chTier(id)]; for (var i = 1; i < pts.length; i++) if (n <= pts[i][0]) { var a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * (n - a[0]) / (b[0] - a[0]); } return pts[pts.length - 1][1]; }
   // 천호 친밀도: 오른쪽 아래 얇은 세로 바. 천호를 만날수록(등장 +1·부르기 +2) 차오름 → 희귀 천호가 자주 나옴
@@ -2512,8 +2514,8 @@
       var xm = W * rnd(.35, .6) - sz / 2, d1 = Math.abs(xm - xs) / mv.sp * 1000, d2 = Math.abs(xe - xm) / mv.sp * 1000;
       dur = d1 + mv.spinMs + d2; var a1 = d1 / dur, a2 = (d1 + mv.spinMs) / dur;
       path = function (t) { return [t < a1 ? xs + (xm - xs) * (t / a1) : t < a2 ? xm : xm + (xe - xm) * ((t - a2) / (1 - a2)), ground]; };
-      var pre = new Image(); pre.src = mv.spin;
-      phases = [[a1, mv.spin], [a2, mv.u]];
+      var spinQ = mv.spin + (mv.spin.indexOf('?') < 0 ? '?s=' : '&s=') + Date.now(), pre = new Image(); pre.src = spinQ;
+      phases = [[a1, spinQ], [a2, mv.u]];
     } else if (mv.k === 'down') {   // 위에서 본 우다다: 바라보는 방향(아래)으로 위→아래
       var xd = rnd(.12, .88) * W - sz / 2; path = function (t) { return [xd + Math.sin(t * 40) * 1.5, -sz - 20 + (H + sz + 40) * t]; }; dur = rnd(3200, 4200);
     } else if (mv.k === 'rail') {   // 옷걸이: 그림 속 사선 레일 기울기 그대로 미끄러져 내려감(스파크)
@@ -2987,7 +2989,7 @@
     var eps = epList(), layer = document.getElementById('layer'); tab = tab || 'ep';
     if (i < 0 || i >= eps.length) i = 0;
     var x = eps[i] || {};
-    var tabs = '<div class="eptabs" role="tablist">' + [['ep', '에피소드', '#/ep'], ['dex', '천호 도감', '#/ep/dex'], ['wall', '배경화면', '#/ep/wall']].map(function (t) { return '<a role="tab" aria-selected="' + (tab === t[0]) + '" class="' + (tab === t[0] ? 'on' : '') + '" href="' + t[2] + '">' + t[1] + '</a>'; }).join('') + '</div>';
+    var tabs = '<div class="eptabs" role="tablist">' + [['dex', '천호 도감', '#/ep/dex'], ['ep', '에피소드', '#/ep'], ['wall', '배경화면', '#/ep/wall']].map(function (t) { return '<a role="tab" aria-selected="' + (tab === t[0]) + '" class="' + (tab === t[0] ? 'on' : '') + '" href="' + t[2] + '">' + t[1] + '</a>'; }).join('') + '</div>';
     var body = '';
     if (tab === 'ep') {
       body = (x.v ? '<div class="epbox"><video id="epvid" src="' + esc(epSrc(x.v)) + '" poster="' + esc(epThumb(x)) + '" playsinline controls preload="metadata"></video><button class="epsound" id="epsound" hidden>🔈 소리 켜기</button></div>' +
@@ -2995,13 +2997,13 @@
         (eps.length > 1 ? '<div class="eplist">' + eps.map(function (y, k) { return '<button class="' + (k === i ? 'on' : '') + '" data-ep="' + k + '"><span><img src="' + esc(epThumb(y)) + '" alt="" loading="lazy"></span><em>' + esc(y.n || '') + '</em><small>' + esc(y.t || '') + '</small></button>'; }).join('') + '</div>' : '');
     } else if (tab === 'dex') {
       var seen = chDex(), mv2 = CH_MOVES.slice().sort(function (a, b) { var ra = CH_RANK.indexOf(a.id), rb = CH_RANK.indexOf(b.id); return (rb < 0 ? 999 : rb) - (ra < 0 ? 999 : ra); }),
-        got = mv2.filter(function (m) { return seen.indexOf(m.id) >= 0; }).length, star = { S: '★★★', A: '★★', B: '★', C: '' };
+        got = mv2.filter(function (m) { return seen.indexOf(m.id) >= 0; }).length, star = { X: '★★★★★', S: '★★★★', A: '★★★', B: '★★', C: '★' };
       body = '<div class="dexh"><b>매장 천호</b><small>매장에서 일하는 공식 천호 · 눌러서 저장</small></div><div class="dexg off">' +
         emoList().map(function (y, k) { return '<button class="dx" data-emo="' + k + '" title="' + esc(y.t || '') + ' 저장"><span class="dxi"><img src="' + esc(y.u) + '" alt="' + esc(y.t || '천호') + '" loading="lazy"></span><em>' + esc(y.t || '천호') + '</em></button>'; }).join('') + '</div>' +
         '<div class="dexsep"><span>일상 천호</span></div>' +
         '<div class="dexh"><b>' + got + ' <i>/ ' + mv2.length + '</i></b><small>홈 화면에 놀러 온 천호가 하나씩 채워져요 · 만난 천호는 눌러서 불러오기</small></div><div class="dexbar"><i style="width:' + Math.round(got / mv2.length * 100) + '%"></i></div><div class="dexg">' +
         mv2.map(function (m) { var on = seen.indexOf(m.id) >= 0, tr = chTier(m.id), sm = m.dex || m.u;
-          return '<button class="dx' + (on ? '' : ' un') + '" ' + (on ? 'data-dexcall="' + esc(m.id) + '"' : 'disabled') + ' aria-label="' + (on ? esc(CH_NAME[m.id] || '천호') + ' 천호 불러오기' : '아직 못 만난 천호') + '"><span class="dxi"><img src="' + esc(sm) + '" alt="" loading="lazy"></span><em>' + (on ? esc(CH_NAME[m.id] || '천호') : '???') + '</em>' + (star[tr] ? '<s class="t' + tr + '">' + star[tr] + '</s>' : '') + '</button>'; }).join('') + '</div>';
+          return '<button class="dx' + (on ? '' : ' un') + (tr === 'X' ? ' sp' : '') + '" ' + (on ? 'data-dexcall="' + esc(m.id) + '"' : 'disabled') + ' aria-label="' + (on ? esc(CH_NAME[m.id] || '천호') + ' 천호 불러오기' : '아직 못 만난 천호') + '"><span class="dxi"><img src="' + esc(sm) + '" alt="" loading="lazy"></span><em>' + (on ? esc(CH_NAME[m.id] || '천호') : '???') + '</em>' + (star[tr] ? '<s class="t' + tr + '">' + star[tr] + '</s>' : '') + '</button>'; }).join('') + '</div>';
     } else {
       var card = function (w) { return '<button class="wl ' + w.k + '" data-wall="' + WALLS.indexOf(w) + '"><img src="' + esc(w.s || w.u) + '" alt="' + esc(w.t) + '" loading="lazy"><span>' + esc(w.t) + '<i>저장</i></span></button>'; },
         grp = function (g) { var ph = WALLS.filter(function (w) { return w.g === g && w.k === 'phone'; }), pc = WALLS.filter(function (w) { return w.g === g && w.k === 'pc'; });
@@ -3123,7 +3125,7 @@
   function openStory(a, k) {
     markSeen(k); renderStories();
     if (a === 'look') { location.hash = '#/look/0'; return; }
-    if (a === 'ep') { location.hash = '#/ep'; return; }
+    if (a === 'ep') { location.hash = '#/ep/dex'; return; }
     if (a === 'visit') { location.hash = '#/visit'; return; }
     if (a === 'best') { st.cat = '전체'; st.sub = ''; st.best = 'own'; renderFilters(); renderContent(); }
     var id = { 'new': 'newbox', ig: 'igbox', ev: 'evbox', best: 'bestbox' }[a], el = id && document.getElementById(id);
