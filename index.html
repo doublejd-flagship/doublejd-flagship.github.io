@@ -1457,6 +1457,13 @@
   .t3 .cnr + .cnr { justify-content:flex-start; align-items:flex-start; gap:7px; }
   .t3 .cnr + .cnr > b { flex:0 1 auto; line-height:1.4; }
   .t3 .cnr + .cnr .sw { height:1.4em; align-items:center; font-size:12.5px; }
+
+  /* v47 관리자 편집 = 작은 연필 심볼 */
+  .deb { width:24px; height:24px; padding:0; margin-left:6px; border:0; border-radius:50%; background:transparent; color:rgba(255,255,255,.28); display:inline-grid; place-items:center; vertical-align:middle; transition:color .15s, background .15s; }
+  .deb:hover, .deb:focus-visible { color:#c9a6dc; background:rgba(201,166,220,.12); }
+  .bub .deb { top:6px; right:6px; }
+  .deb.abs { top:-4px; right:-4px; }
+  .stockrow dt { position:relative; } .stockrow dt .deb { position:absolute; right:-4px; top:50%; transform:translateY(-50%); margin:0; }
 </style>
 </head>
 <body>
@@ -1506,6 +1513,7 @@
     return BADGE_PALETTE[i];
   }
   function badge(nm) { return nm ? '<span class="bd" style="--c:' + badgeColor(nm) + '">' + esc(nm) + '</span>' : ''; }
+  var ICON_PEN = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
   function nameLine(p, withNew) { return '<span class="nl">' + badge(p.it) + '<b>' + esc(name(p)) + '</b>' + (withNew && isNew(p) ? '<span class="nw">NEW</span>' : '') + (p.low ? '<span class="lowt">품절 임박</span>' : '') + '</span>'; }
 
   function today0() { var d = new Date(); d.setHours(0,0,0,0); return d; }
@@ -1824,13 +1832,13 @@
     h += '<div class="dtop"><div class="dleft">' + (facts ? '<div class="facts">' + facts + '</div>' : '') + '</div></div>';
     if (DE.code === p.c && DE.mode === 'intro') h += '<div class="say"><span class="chav"><img src="' + CH_GLASS + '" alt="천호"></span><div class="bub de"><small>천호의 한마디 편집</small><textarea id="de_intro" rows="5" placeholder="손님께 보여줄 한마디 (줄바꿈 그대로 보여요)">' + esc(p.intro || '') + '</textarea><div class="debtn"><button class="pill" data-de="cancel">취소</button><button class="pill dark" data-de="save">완료</button></div></div></div>';
     else if (!p.intro && ADM) h += '<button class="deadd" data-de="intro">+ 천호의 한마디 넣기</button>';
-    else if (p.intro) h += '<div class="say"><span class="chav"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261130_031459_8180afcb-2451-46c3-9859-51a302d76c90.png" alt="천호" onerror="this.src=\'assets/bear-cap.png\'"></span><div class="bub"><small>천호의 한마디</small>' + (ADM ? '<button class="deb" data-de="intro">편집</button>' : '') + '<p class="intro">' + esc(p.intro) + '</p></div></div>';
+    else if (p.intro) h += '<div class="say"><span class="chav"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261130_031459_8180afcb-2451-46c3-9859-51a302d76c90.png" alt="천호" onerror="this.src=\'assets/bear-cap.png\'"></span><div class="bub"><small>천호의 한마디</small>' + (ADM ? '<button class="deb" data-de="intro" aria-label="편집" title="편집">' + ICON_PEN + '</button>' : '') + '<p class="intro">' + esc(p.intro) + '</p></div></div>';
     if (DE.code === p.c && DE.mode === 'scale') h += scaleEdit();
-    else { var sh = scaleHtml(p); h += sh ? (ADM ? '<div class="dewrap">' + sh + '<button class="deb abs" data-de="scale">편집</button></div>' : sh) : (ADM ? '<button class="deadd" data-de="scale">+ 핏·실루엣·도톰함·길이 넣기</button>' : ''); }
+    else { var sh = scaleHtml(p); h += sh ? (ADM ? '<div class="dewrap">' + sh + '<button class="deb abs" data-de="scale" aria-label="편집" title="편집">' + ICON_PEN + '</button></div>' : sh) : (ADM ? '<button class="deadd" data-de="scale">+ 핏·실루엣·도톰함·길이 넣기</button>' : ''); }
     var rows = '', s2 = sizeJson(p.size);
     if (DE.code === p.c && DE.mode === 'size') rows += '<div class="stockrow"><dt>실측 사이즈 편집</dt><dd>' + sizeEdit(p) + '</dd></div>';
-    else if (s2) rows += '<div class="stockrow"><dt>실측 사이즈' + (ADM ? '<button class="deb" data-de="size">편집</button>' : '') + '</dt><dd>' + sizeTable(s2) + '</dd></div>';
-    else if (p.size) rows += '<div><dt>' + (isTop(p) ? '추천 사이즈' : '사이즈 정보') + (ADM && SZ_COLS[sizeMode(p)] ? '<button class="deb" data-de="size">표로 편집</button>' : '') + '</dt><dd>' + esc(p.size) + '</dd></div>';
+    else if (s2) rows += '<div class="stockrow"><dt>실측 사이즈' + (ADM ? '<button class="deb" data-de="size" aria-label="편집" title="편집">' + ICON_PEN + '</button>' : '') + '</dt><dd>' + sizeTable(s2) + '</dd></div>';
+    else if (p.size) rows += '<div><dt>' + (isTop(p) ? '추천 사이즈' : '사이즈 정보') + (ADM && SZ_COLS[sizeMode(p)] ? '<button class="deb" data-de="size" aria-label="표로 편집" title="표로 편집">' + ICON_PEN + '</button>' : '') + '</dt><dd>' + esc(p.size) + '</dd></div>';
     else if (ADM && SZ_COLS[sizeMode(p)]) rows += '<div class="stockrow"><dt><button class="deadd" data-de="size">+ 실측 사이즈 넣기</button></dt></div>';
     if (cl0.length) rows += '<div class="stockrow"><dt>재고 보유 현황</dt><dd>' + stockTable(p, cl0) + '</dd></div>';
     if (rows) h += '<dl class="info">' + rows + '</dl>';
