@@ -1687,10 +1687,10 @@
   @media (max-width:600px) { .dsp:has(.stk) { flex-direction:column; align-items:flex-start; } }
   @media (max-width:400px) { .sec { gap:5px !important; } .dsp { font-size:24px !important; } .sec .sht .ksub { font-size:12px !important; } }
   /* v69 밤 스위치 넓게(OFF 글자와 손잡이 안 겹침), 밤 안내 띠 좁게(뒤 전광판 보이게) */
-  .lsw2 .trk { width:68px; }
-  .lsw2 .trk b { right:9px; }
-  .lsw2.on .trk b { left:10px; }
-  .lsw2.on .kn { left:42px; }
+  .lsw, #lswg { width:42px !important; }
+  .lsw::after, #lswg::after { line-height:16px !important; font-size:7.5px !important; right:5px !important; }
+  .lsw.on::after, #lswg.on::after { left:6px !important; right:auto !important; }
+  .lsw.on .lever, #lswg.on .lever { left:28px !important; }
   #nbar { max-width:calc(100vw - 64px) !important; padding-left:12px; gap:8px; font-size:12px; }
   /* v69 친밀도 = 둥근 '부르기' 버튼(둘레 링이 친밀도), 가끔 숨쉬듯 빛남 */
   #chbond.intab .cbt { display:none; }
