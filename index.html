@@ -1722,6 +1722,18 @@
   .epmeta .stk { margin:0; }
   .epmeta .epsp { flex:1; }
   .epinfo { padding-top:10px; }
+  /* v71 부르기 버튼: 링=친밀도, 안에 다음 천호 실루엣, 위에 천호 얼굴 라벨. 누르면 실루엣이 폴짝 뛰어 사라짐 → 화면에 등장 */
+  #chbond.intab .cbn { overflow:visible; background:radial-gradient(circle, #f1e3ec 0 60%, transparent 63%), conic-gradient(from -90deg, #ffd36e, #e74e6d calc(var(--p, 0) * 360deg), rgba(255,255,255,.16) 0); width:34px; height:34px; }
+  #chbond.intab .cbn::before { content:none; }
+  #chbond .cbsw { position:absolute; inset:4px; border-radius:50% !important; overflow:hidden; display:block; }
+  #chbond .cbsil { position:absolute; left:50%; top:50%; width:150%; height:150%; margin:-75% 0 0 -75%; object-fit:contain; filter:brightness(0); opacity:.8; }
+  #chbond .cbface { position:absolute; top:-7px; left:-9px; width:17px; height:17px; border-radius:50% !important; border:1.5px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.5); z-index:2; animation:cbface 5s ease-in-out infinite; }
+  @keyframes cbface { 0%, 86%, 100% { transform:rotate(0); } 90% { transform:rotate(-14deg); } 95% { transform:rotate(10deg); } }
+  #chbond.go .cbsil { animation:cbsgo .42s cubic-bezier(.4,0,.6,1) forwards; }
+  @keyframes cbsgo { 0% { transform:none; opacity:.8; } 35% { transform:translateY(12%) scale(1.05, .85); } 100% { transform:translateY(-120%) scale(.6); opacity:0; } }
+  #chbond.go .cbsw { overflow:visible; }
+  #chbond.back .cbsil { animation:cbsback .5s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes cbsback { from { transform:translateY(60%) scale(.5); opacity:0; } }
 </style>
 </head>
 <body>
@@ -2461,23 +2473,36 @@
   function chRare(id) { var n = chSeen(0), pts = CH_TIER[chTier(id)]; for (var i = 1; i < pts.length; i++) if (n <= pts[i][0]) { var a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * (n - a[0]) / (b[0] - a[0]); } return pts[pts.length - 1][1]; }
   // 천호 친밀도: 오른쪽 아래 얇은 세로 바. 천호를 만날수록(등장 +1·부르기 +2) 차오름 → 희귀 천호가 자주 나옴
   var BOND_MAX = 80, BOND_LV = [0, 5, 12, 25, 45, 80];
+  function chNextSil(b) {   // 다음에 부르면 올 천호를 미리 골라 버튼 속 실루엣으로
+    var m = chPick(); if (['hide', 'hang', 'bee'].indexOf(m.id) >= 0) m = chPick();
+    b._next = m.id; var im = b.querySelector('.cbsil'); if (im) im.src = m.dex || m.u;
+  }
   function chBond(anim, add) {
     var b = document.getElementById('chbond');
     if (!b) {
       b = document.createElement('button'); b.id = 'chbond'; b.type = 'button'; b.setAttribute('aria-label', '천호 부르기 · 친밀도'); b.title = '눌러서 천호 부르기';
-      b.innerHTML = '<i class="cbh" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg></i><b class="cbn"></b><span class="cbt"><i class="cbf"></i><i class="cbg"></i></span><b class="cbl"></b><span class="cbtip"></span>';
-      b.onclick = function () {   // 누르면 천호 부르기 + 찜처럼 누른 효과
-        var ok = flyby(true); b.classList.remove('press', 'nope'); void b.offsetWidth; b.classList.add(ok ? 'press' : 'nope');
+      b.innerHTML = '<i class="cbh" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg></i><b class="cbn"><span class="cbsw"><img class="cbsil" alt=""></span><img class="cbface" src="assets/chunho/face-72.png" alt=""></b><span class="cbt"><i class="cbf"></i><i class="cbg"></i></span><b class="cbl"></b><span class="cbtip"></span>';
+      b.onclick = function () {   // 누르면 버튼 속 실루엣(다음에 올 천호)이 폴짝 뛰어 사라졌다가 화면에 등장
+        if (b._busy) return;
+        b.classList.remove('press', 'nope', 'go', 'back'); void b.offsetWidth;
+        if (window.__flyOn) { b.classList.add('nope'); return; }
+        b._busy = true; b.classList.add('press', 'go');
+        setTimeout(function () {
+          window.__chForce = b._next; var ok = flyby(true); window.__chForce = null;
+          if (!ok) { b._busy = false; b.classList.remove('go'); void b.offsetWidth; b.classList.add('nope'); return; }
+          setTimeout(function () { chNextSil(b); b.classList.remove('go'); b.classList.add('back'); b._busy = false; }, 900);
+        }, 420);
       };
+      chNextSil(b);
       var tbi = document.querySelector('.tabbar > div'); (tbi || document.body).appendChild(b); if (tbi) b.classList.add('intab');
     }
     var tb2 = document.querySelector('.tabbar > div'); if (tb2 && b.parentNode !== tb2) { tb2.appendChild(b); b.classList.add('intab'); }
     var n = 0; try { n = +localStorage.getItem('dj_chn') || 0; } catch (e) {}
     var lv = 1; BOND_LV.forEach(function (x, i) { if (n >= x) lv = i + 1; }); var max = n >= BOND_MAX, lvUp = b._lv != null && lv > b._lv; b._lv = lv;
     b.style.setProperty('--p', Math.min(1, n / BOND_MAX).toFixed(3));
-    b.querySelector('.cbl').textContent = (max ? 'MAX' : 'Lv' + lv) + ' 부르기'; b.querySelector('.cbn').textContent = n;
+    b.querySelector('.cbl').textContent = (max ? 'MAX' : 'Lv' + lv) + ' 부르기'; 
     b.classList.toggle('max', max);
-    b.querySelector('.cbtip').innerHTML = '<b>' + (max ? '친밀도 MAX 달성!' : 'Lv' + lv + ' 달성!') + '</b>천호를 자주 만날수록 친해져요.<br>친해질수록 특이한 천호가 더 자주 놀러 와요' + (max ? '' : '<br><em>다음 단계까지 ' + (BOND_LV[lv] - n) + '번</em>');
+    b.querySelector('.cbtip').innerHTML = '<b>' + (max ? '친밀도 MAX 달성!' : 'Lv' + lv + ' 달성!') + ' · ♥' + n + '</b>천호를 자주 만날수록 친해져요.<br>친해질수록 특이한 천호가 더 자주 놀러 와요' + (max ? '' : '<br><em>다음 단계까지 ' + (BOND_LV[lv] - n) + '번</em>');
     if (lvUp) { b.classList.add('tip'); clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove('tip'); }, 4200); }
     if (anim) {
       b.classList.remove('up'); void b.offsetWidth; b.classList.add('up');
