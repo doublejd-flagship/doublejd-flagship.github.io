@@ -1343,6 +1343,25 @@
   .hb .av { width:58px; height:58px; border:1.5px solid rgba(255,255,255,.28); box-shadow:0 0 0 3px rgba(153,108,172,.18); }
   @media (max-width:600px) { .hb .av { width:50px; height:50px; } }
   @media (max-width:380px) { .hb .av { width:44px; height:44px; } }
+  /* 261130 섹션 머리: 영어 제목 왼쪽, 한국어 소제목은 오른쪽 정렬 */
+  .secr { display:flex; flex-direction:column; align-items:flex-end; gap:8px; flex:none; text-align:right; }
+  .secr .ksub { white-space:nowrap; }
+  /* 261130 둥글기 절충안(B): 큰 상자 10px, 안쪽 사진·칩·버튼 4px, 아이콘 버튼·로고·스토리·점은 원형 */
+  #app *, #app *::before, #app *::after, .ov *, .ov *::before, .ov *::after { border-radius:4px !important; }
+  #app .box, #app .hcard, #app .topwrap, .ov .sheet { border-radius:10px !important; }
+  #app .topwrap { border-top-left-radius:0 !important; border-top-right-radius:0 !important; }
+  #app .av, #app .av img, #app .ring, #app .ring img, #app .lsw .lever, #app .lsw .lever::after, #app .dot, #app .wdot, #app .open > i, #app .sw i, #app .icb, #app .wh, #app .chcall, #app .ib2, #app .askp.ic, #app .ldbear::after, #app .colr i, #app .cdot, #app .swc, #app .sz i, .ov .av, .ov .av img, .ov .ring, .ov .ring img, .ov .lsw .lever, .ov .lsw .lever::after, .ov .dot, .ov .wdot, .ov .open > i, .ov .sw i, .ov .icb, .ov .wh, .ov .chcall, .ov .ib2, .ov .askp.ic, .ov .ldbear::after, .ov .colr i, .ov .cdot, .ov .swc, .ov .sz i { border-radius:50% !important; }
+  #app .lsw, #lswg { border-radius:9px !important; }
+  #app .ldbar, #app .ldbar::after { border-radius:2px !important; }
+  /* 상단: 로고–매장명 여백, 영업 줄 토글 작게·가깝게 */
+  .trow .hb { gap:15px; }
+  @media (max-width:430px) { .trow .hb { gap:12px; } }
+  .hcard .lsw { width:38px; height:18px; margin-left:4px; vertical-align:-4px; }
+  .hcard .lsw .lever { width:14px; height:14px; }
+  .hcard .lsw.on .lever { left:22px; }
+  .hcard .lsw::after { font-size:7.5px; line-height:18px; right:5px; }
+  .hcard .lsw.on::after { left:6px; }
+  .hcard .lsw .lever::after { inset:4px; }
 </style>
 </head>
 <body>
@@ -1440,7 +1459,7 @@
   var SEC_AC = { 'FRESH DROP': ['#ff4d8d', '#fff'], 'HOT IN CHEONHO': ['#ffc21a', '#111'], 'FLAGSHIP* STYLING': ['#62c6ff', '#06131c'], 'SHOW-OFF ZONE': ['#b48cff', '#150b26'], 'DEPT. STORE NEWS': ['#3fe0b0', '#05201a'], 'EVERYTHING @ B1': ['#ff8a3d', '#1e0c02'] };
   function secHead(no, en, title, right, sticker) {
     var ac = SEC_AC[en];
-    return '<div class="sec"' + (ac ? ' data-ac style="--ac:' + ac[0] + ';--aci:' + ac[1] + '"' : '') + '><div class="sht"><div class="dsp">' + en + (sticker ? ' <span class="stk">' + sticker + '</span>' : '') + '</div><h2 class="ksub"><em>' + no + '</em>' + title + '</h2></div>' + (right || '') + '</div>';
+    return '<div class="sec"' + (ac ? ' data-ac style="--ac:' + ac[0] + ';--aci:' + ac[1] + '"' : '') + '><div class="sht"><div class="dsp">' + en + (sticker ? ' <span class="stk">' + sticker + '</span>' : '') + '</div></div><div class="secr"><h2 class="ksub"><em>' + no + '</em>' + title + '</h2>' + (right || '') + '</div></div>';
   }
   // 빈 화면: 곰돌이 + 제목 + 설명 + 버튼 + '이런 건 어때요?' 줄
   function emptyX(o) {
