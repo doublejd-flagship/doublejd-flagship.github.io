@@ -1417,6 +1417,13 @@
   .szed > input { text-align:left; }
   .scl .sr { grid-template-columns:58px 60px 1fr 50px; }
   .scl .sr .lo { text-align:right; white-space:nowrap; } .scl .sr .hi { white-space:nowrap; }
+  /* 261130 상세: 하단 메뉴 살리고 그 위에 버튼, 버튼 높이 맞춤·낮춤 */
+  body[data-r="detail"] .tabbar { display:block; z-index:25; }
+  body[data-r="detail"] .ov { bottom:var(--tabbarH, 62px); }
+  .cta { align-items:center; padding-top:8px; padding-bottom:8px; }
+  body[data-r="detail"] .cta { padding-bottom:8px; }
+  .cta .pill, .cta .pill.dark, .cta .pill.sub { height:42px; min-height:0; box-sizing:border-box; line-height:1; margin:0; align-self:center; }
+  .cta .icb2 { width:42px; height:42px; box-sizing:border-box; }
 </style>
 </head>
 <body>
@@ -1781,8 +1788,7 @@
     var ADM = !!A.key, cl0 = colorLines(p);
     var facts = (p.low ? '<span class="fk low">품절 임박</span>' : '') + (p.ro && p.ro <= 10 ? '<span class="fk rk">천호점 ' + p.ro + '위</span>' : '') + (p.ra && p.ra <= 10 ? '<span class="fk rk">전국 ' + p.ra + '위</span>' : '') +
       (p.fit && !scaleOf(p).fit ? '<span class="fk"><em>핏</em>' + esc(p.fit) + '</span>' : '') + (p.thick && !scaleOf(p).thick ? '<span class="fk"><em>도톰함</em>' + esc(p.thick) + '</span>' : '');
-    h += '<div class="dtop"><div class="dleft"><div class="dhead"><div class="meta">품번 ' + esc(p.c) + '</div></div>' + (facts ? '<div class="facts">' + facts + '</div>' : '') + '</div>' +
-      (cl0.length ? '<div class="dstock" aria-label="재고 보유 현황"><small>재고</small>' + stockTable(p, cl0) + '</div>' : '') + '</div>';
+    h += '<div class="dtop"><div class="dleft"><div class="dhead"><div class="meta">품번 ' + esc(p.c) + '</div></div>' + (facts ? '<div class="facts">' + facts + '</div>' : '') + '</div></div>';
     if (DE.code === p.c && DE.mode === 'intro') h += '<div class="say"><span class="chav"><img src="' + CH_GLASS + '" alt="천호"></span><div class="bub de"><small>천호의 한마디 편집</small><textarea id="de_intro" rows="5" placeholder="손님께 보여줄 한마디 (줄바꿈 그대로 보여요)">' + esc(p.intro || '') + '</textarea><div class="debtn"><button class="pill" data-de="cancel">취소</button><button class="pill dark" data-de="save">완료</button></div></div></div>';
     else if (!p.intro && ADM) h += '<button class="deadd" data-de="intro">+ 천호의 한마디 넣기</button>';
     else if (p.intro) h += '<div class="say"><span class="chav"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261130_031459_8180afcb-2451-46c3-9859-51a302d76c90.png" alt="천호" onerror="this.src=\'assets/bear-cap.png\'"></span><div class="bub"><small>천호의 한마디</small>' + (ADM ? '<button class="deb" data-de="intro">편집</button>' : '') + '<p class="intro">' + esc(p.intro) + '</p></div></div>';
@@ -1793,6 +1799,7 @@
     else if (s2) rows += '<div class="stockrow"><dt>실측 사이즈' + (ADM ? '<button class="deb" data-de="size">편집</button>' : '') + '</dt><dd>' + sizeTable(s2) + '</dd></div>';
     else if (p.size) rows += '<div><dt>' + (isTop(p) ? '추천 사이즈' : '사이즈 정보') + (ADM && SZ_COLS[sizeMode(p)] ? '<button class="deb" data-de="size">표로 편집</button>' : '') + '</dt><dd>' + esc(p.size) + '</dd></div>';
     else if (ADM && SZ_COLS[sizeMode(p)]) rows += '<div class="stockrow"><dt><button class="deadd" data-de="size">+ 실측 사이즈 넣기</button></dt></div>';
+    if (cl0.length) rows += '<div class="stockrow"><dt>재고 보유 현황</dt><dd>' + stockTable(p, cl0) + '</dd></div>';
     if (rows) h += '<dl class="info">' + rows + '</dl>';
     if (p.so && p.so.length) h += '<button class="holdrow rest" data-rest="' + esc(p.c) + '"><span class="hi">' + ICON_BELL + '</span><span class="sx"><b>입고 알림 신청</b><small>품절된 색상·사이즈가 들어오면 문자로 알려 드려요</small></span>' + chev('r') + '</button>';
     if (holdCols(p).length) h += '<button class="holdrow" data-hold="' + esc(p.c) + '"><span class="hi">' + ICON_BAG + '</span><span class="sx"><b>매장에 맡아두기</b><small>색상·사이즈·방문일을 고르면 문자로 요청돼요</small></span>' + chev('r') + '</button>';
@@ -2438,6 +2445,9 @@
     b.innerHTML = adm ? '<span>👀</span>고객 화면' : '<span>🔒</span>관리자';
     b.setAttribute('aria-label', adm ? '고객용 페이지로' : '관리자 모드로');
   }
+  // 상품 상세에서도 하단 메뉴를 보이고, 상세 창은 그 위까지만
+  function tabH() { var t = document.querySelector('.tabbar'); if (t && getComputedStyle(t).display !== 'none') document.documentElement.style.setProperty('--tabbarH', Math.round(t.getBoundingClientRect().height) + 'px'); }
+  addEventListener('resize', function () { tabH(); });
   function favFor(adm) {
     [].forEach.call(document.querySelectorAll('link[rel="icon"]'), function (l) {
       var m = (l.getAttribute('sizes') || '').match(/^(16|32)x/); if (!m) return;
@@ -3534,7 +3544,7 @@
     [].forEach.call(document.querySelectorAll('body > .guide'), function (g) { g.remove(); });   // 화면을 옮기면 떠 있던 아래 창은 닫음
     var r = h.indexOf('#/admin') === 0 ? 'admin' : h === '#/visit' ? 'visit' : h.indexOf('#/p/') === 0 ? 'detail' : h.indexOf('#/fit') === 0 ? 'fit' : h === '#/search' ? 'search' : h === '#/wish' ? 'wish' : h.indexOf('#/look') === 0 ? 'look' : h.indexOf('#/ep') === 0 ? 'ep' : 'home';
     document.body.dataset.r = r; markTab(); setTimeout(ntSync, 0);
-    favFor(r === 'admin'); admSw(r === 'admin');
+    favFor(r === 'admin'); admSw(r === 'admin'); setTimeout(tabH, 0);
     if (r !== 'admin') { try { sessionStorage.setItem('dj_last', h || '#/'); } catch (e) {} }
     if (r === 'admin') { if (h === '#/admin') A.edit = null; renderAdmin(); return; }
     if (!D) return;
