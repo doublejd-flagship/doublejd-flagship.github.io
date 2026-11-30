@@ -1464,6 +1464,9 @@
   .bub .deb { top:6px; right:6px; }
   .deb.abs { top:-4px; right:-4px; }
   .stockrow dt { position:relative; } .stockrow dt .deb { position:absolute; right:-4px; top:50%; transform:translateY(-50%); margin:0; }
+
+  /* v48 찜 링 이펙트 원형 복구 */
+  #app .wh::after, .ov .wh::after, #app .wh svg, .ov .wh svg { border-radius:50% !important; }
 </style>
 </head>
 <body>
