@@ -1635,6 +1635,18 @@
   body[data-r="home"].ntclosed #nbar { top:calc(var(--nbtop, 120px) + env(safe-area-inset-top) * 0) !important; bottom:auto !important; }
   body[data-r="home"].ntclosed #nbar.stuck { top:calc(8px + env(safe-area-inset-top)) !important; box-shadow:0 6px 18px rgba(0,0,0,.55); }
   body:not([data-r="home"]) #lswg { display:none !important; }
+
+  /* v64 배경화면: 폰은 2열 + 가로형 한 줄 전체, PC는 같은 높이로 한 줄에 나란히(여백 줄이기) */
+  .wallmix { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+  .wallmix .wl.phone { width:calc(50% - 5px); }
+  .wallmix .wl.pc { width:100%; }
+  @media (min-width:700px) {
+    .eptab.wall { max-width:932px; }
+    body[data-r="ep"] .eptabs { max-width:900px; }
+    .wallmix .wl.phone { width:auto; height:300px; aspect-ratio:9/16; }
+    .wallmix .wl.pc { width:auto; height:300px; aspect-ratio:16/9; }
+    .wallmix .wl img { height:100%; width:100%; aspect-ratio:auto; }
+  }
 </style>
 </head>
 <body>
@@ -2350,7 +2362,7 @@
     { id: 'runner', u: CH_HF + '105706_06394740-00a2-4aea-a340-b691f2446a42.gif', k: 'walk', w: 1.5, flip: true, sp: 150, sz: [100, 124] },
     { id: 'airport', u: CH_HF + '114034_a0027b3c-327d-4a8a-be34-bd97e5023283.gif', k: 'walk', w: 1.5, flip: true, sp: 72, sz: [100, 124] },
     { id: 'heli', u: CH_HF + '105706_5a46be67-ae99-43e0-9fd9-3478220a80c0.gif', k: 'swim', w: 1.5, flip: true, sp: 105, amp: 30, sz: [100, 124], depth: .25 },
-    { id: 'arrest', u: CH_HF + '105708_c61ceaae-9fd4-4ca9-8008-57dc95680a54.gif', k: 'side', w: 1.5, flip: false, ms: 2640, sz: [104, 130] },
+    { id: 'arrest', u: CH_HF + '120556_2913ed2b-83bd-473a-a129-e6110b493cef.gif', k: 'side', w: 1.5, flip: false, ms: 2640, sz: [104, 130] },
     { id: 'moon', u: CH_HF + '105708_d198f739-9fbc-41f1-8aeb-a7a51ca12282.gif', k: 'moon', w: 1.5, flip: false, cyc: 1000, hit: .55, sz: [104, 130] },
     { id: 'matador', u: CH_HF + '105715_18240a17-62c0-49b8-9949-fe2a1734c787.gif', k: 'walk', w: 1.5, flip: true, sp: 120, bob: 3, sz: [110, 138] },
     { id: 'caveman', u: CH_HF + '105713_ad4360a7-09fe-4bcb-b3e7-e5e1b25a4b9d.gif', k: 'walk', w: 1.5, flip: true, sp: 100, bob: 2, sz: [110, 138] },
@@ -2993,7 +3005,7 @@
     } else {
       var card = function (w) { return '<button class="wl ' + w.k + '" data-wall="' + WALLS.indexOf(w) + '"><img src="' + esc(w.s || w.u) + '" alt="' + esc(w.t) + '" loading="lazy"><span>' + esc(w.t) + '<i>저장</i></span></button>'; },
         grp = function (g) { var ph = WALLS.filter(function (w) { return w.g === g && w.k === 'phone'; }), pc = WALLS.filter(function (w) { return w.g === g && w.k === 'pc'; });
-          return (ph.length ? '<div class="wallg ph">' + ph.map(card).join('') + '</div>' : '') + (pc.length ? '<div class="wallg pc">' + pc.map(card).join('') + '</div>' : ''); };
+          return '<div class="wallmix">' + ph.concat(pc).map(card).join('') + '</div>'; };
       body = '<div class="dexh"><b>천호 배경화면</b><small>눌러서 원본 저장 · 세로는 폰, 가로는 PC</small></div>' + grp('bear') +
         '<div class="dexsep"><span>무드</span></div><div class="dexh"><b>무드 배경화면</b><small>천호가 없는 분위기 배경</small></div>' + grp('mood');
     }
