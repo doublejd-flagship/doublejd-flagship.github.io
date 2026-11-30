@@ -1477,6 +1477,17 @@
   .snowb { position:fixed; left:0; top:0; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50% !important; background:#fff; box-shadow:inset -2px -2px 0 rgba(160,190,230,.6); z-index:9600; pointer-events:none; }
   .snowb.splat { animation:splat .6s ease-out forwards; }
   @keyframes splat { 0% { opacity:1; box-shadow:0 0 0 0 rgba(255,255,255,.9); } 100% { opacity:0; box-shadow:0 0 0 22px rgba(255,255,255,0); } }
+
+  /* v52 지나가는 천호 저장 */
+  #chdl { position:fixed; inset:0; z-index:9700; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; transition:opacity .2s; }
+  #chdl.on { opacity:1; }
+  #chdl .chdlc { width:100%; max-width:300px; background:#16161a; border:1px solid rgba(255,255,255,.12); border-radius:10px !important; padding:18px 18px 14px; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; transform:scale(.94); transition:transform .2s; }
+  #chdl.on .chdlc { transform:none; }
+  #chdl img { width:150px; height:150px; object-fit:contain; margin-bottom:4px; }
+  #chdl b { font-size:15px; font-weight:600; color:#fff; }
+  #chdl small { font-size:12px; color:#9a9aa2; }
+  #chdl .chdlb { display:flex; gap:8px; width:100%; margin-top:10px; } #chdl .chdlb .pill { flex:1; min-height:42px; justify-content:center; }
+  #chdl a { margin-top:8px; font-size:12px; color:#c9a6dc; text-decoration:none; }
 </style>
 </head>
 <body>
@@ -2137,7 +2148,7 @@
   // 천호 동작 목록: k = 움직임 종류, w = 기본 비율, rain/snow = 날씨 배수, flip = 왼쪽으로 갈 때 좌우 뒤집기
   var CH_HF = 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261130_';
   var CH_MOVES = [
-    { id: 'balloon', u: 'assets/chunho/balloon.gif', k: 'fly', w: 3, flip: false, sz: [112, 144] },
+    { id: 'balloon', u: 'assets/chunho/balloon.gif', dl: 'assets/chunho/balloon_480.gif', k: 'fly', w: 3, flip: false, sz: [112, 144] },
     { id: 'plane', u: CH_HF + '014504_af83ba10-fa7e-4f69-9cd2-96a608418c13.gif', k: 'fly', w: 2, flip: true },
     { id: 'rocket', u: CH_HF + '021029_7bed2631-d393-4b0c-b790-877dd1618466.gif', k: 'rocket', w: 1.5, flip: true },
     { id: 'umbrella', u: CH_HF + '021030_3088d2e4-eeb4-4282-a30a-d59e5ee0308e.gif', k: 'fall', w: 1.5, rain: 5, flip: false },
@@ -2167,6 +2178,20 @@
   function chPick() {
     var wx = chWeather(), tot = 0, nd = new Date(), xm = (nd.getMonth() === 10 && nd.getDate() >= 20) || nd.getMonth() === 11, ws = CH_MOVES.map(function (m) { var w = m.w; if (xm && m.xmas) w = Math.max(w, m.xmas); if (wx && m[wx]) w = Math.max(w, 1) * m[wx]; w *= chRare(m.id); if (m.id === window.__flyLast) w *= .3; tot += w; return w; });
     var r = Math.random() * tot; for (var i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) return CH_MOVES[i]; } return CH_MOVES[0];
+  }
+  var CH_NAME = { balloon: '풍선그네', plane: '종이비행기', rocket: '로켓', umbrella: '우산', headspin: '헤드스핀', skate: '스케이트', shopping: '쇼핑백', run: '아장아장', hanger: '옷걸이', wave: '빼꼼', tramp: '트램펄린', army: '군인', tango: '탱고', hero: '슈퍼히어로', space: '우주유영', wuxia: '무협', sled: '눈썰매', santa: '산타', snowball: '눈싸움' };
+  // 지나가는 천호를 누르면: 이 천호 저장할지 물어봄(원래 화질 파일로 저장)
+  function chDlAsk(mv) {
+    var old = document.getElementById('chdl'); if (old) old.remove();
+    var nm = CH_NAME[mv.id] || '천호', src = mv.dl || mv.u, w = document.createElement('div');
+    w.id = 'chdl'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', nm + ' 천호 저장');
+    w.innerHTML = '<div class="chdlc"><img src="' + esc(src) + '" alt="' + esc(nm) + ' 천호"><b>' + esc(nm) + ' 천호를 저장할까요?</b><small>움직이는 이모티콘(GIF)으로 저장돼요</small>' +
+      '<div class="chdlb"><button class="pill" data-chdl="no">닫기</button><button class="pill dark" data-chdl="yes">저장</button></div><a href="#/ep" data-chdl="ep">천호 에피소드 보러 가기 ›</a></div>';
+    var close = function () { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 200); };
+    w.addEventListener('click', function (e) { var b = e.target.closest('[data-chdl]'); if (e.target === w) { close(); return; } if (!b) return;
+      if (b.dataset.chdl === 'yes') emoGet({ u: src, t: nm }); close(); });
+    document.body.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
+    var x = w.querySelector('[data-chdl="yes"]'); if (x) x.focus();
   }
   function snowball(x, y) {   // 눈싸움 천호가 던진 눈덩이: 포물선으로 날아가 퍽
     var b = document.createElement('i'); b.className = 'snowb'; document.body.appendChild(b);
@@ -2247,7 +2272,7 @@
       path = function (t) { var k = t < .15 ? t / .15 : t > .85 ? (1 - t) / .15 : 1, o = (1 - k) * sz * .9; return [ltr ? edge - o : edge + o, yp]; };
       dur = 3600; flip = !ltr;
     }
-    var el = document.createElement('img'); el.id = 'flyby'; el.alt = '천호 페이지 열기'; el.title = '천호 보러 가기'; el.src = mv.u;
+    var el = document.createElement('img'); el.id = 'flyby'; el.alt = '천호 이모티콘 저장'; el.title = '눌러서 이 천호 저장'; el.src = mv.u;
     el.style.width = el.style.height = sz + 'px'; el.style.objectFit = 'contain';
     var fin = function () { if (done) return; done = true; el.remove(); window.__flyOn = false; next(); };
     var place = function (t) {
@@ -2262,7 +2287,7 @@
       el.style.transform = 'translate3d(' + p[0].toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(1) + 'deg)' + (flip ? ' scaleX(-1)' : '');
     };
     var step = function (ts) { if (done) return; if (!t0) t0 = ts; var t = Math.min(1, (ts - t0) / dur); place(t); if (t < 1) requestAnimationFrame(step); else fin(); };
-    el.onclick = function () { fin(); location.hash = '#/ep'; };
+    el.onclick = function () { fin(); chDlAsk(mv); };
     el.onload = function () { place(0); document.body.appendChild(el); requestAnimationFrame(step); };
     el.onerror = function () { window.__flyOn = false; next(); };
     return true;
