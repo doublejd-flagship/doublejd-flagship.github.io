@@ -1362,6 +1362,24 @@
   .hcard .lsw::after { font-size:7.5px; line-height:18px; right:5px; }
   .hcard .lsw.on::after { left:6px; }
   .hcard .lsw .lever::after { inset:4px; }
+  /* 261130 섹션 머리: 영어 제목·한국어 소제목 같은 줄, 버튼은 그 아래 줄(오른쪽) */
+  .sec { flex-direction:column; align-items:stretch; gap:10px; }
+  .sec .sht { flex-direction:row; align-items:baseline; justify-content:space-between; gap:10px; }
+  .sec .sht .ksub { white-space:nowrap; flex:none; }
+  .secr { align-self:flex-end; flex-direction:row; align-items:center; gap:8px; }
+  .secr:empty { display:none; }
+  /* 261130 버튼 1안: 각진 텍스트 버튼(2px), 선택=핑크 밑줄 탭, 보조=선, 주요=흰 면 */
+  #app .pill, .ov .pill, #app .seg, #app .seg button, .ov .seg, .ov .seg button { border-radius:2px !important; }
+  #app .catbar { padding:0 6px; }
+  #app .catbar .pill { background:transparent; border:0; border-bottom:2px solid transparent; color:var(--sub); min-height:40px; }
+  #app .catbar .pill.on { color:#fff; border-color:transparent; border-bottom-color:var(--pink); background:transparent; }
+  #app .seg, .ov .seg { border:1px solid rgba(255,255,255,.25); }
+  #app .seg button.on, .ov .seg button.on { background:#f2f2f3; color:#111; }
+  .ov .cta .pill.sub { background:transparent; border:1px solid rgba(255,255,255,.25); color:#e8e8ec; }
+  #app .pill:active, .ov .pill:active, #app .seg button:active { filter:brightness(.85); transform:none; }
+  /* 천호의 한마디: 안경 천호 */
+  .say .chav { flex:none; width:64px; height:64px; margin:-14px -4px 0 -8px; }
+  .say .chav img { width:100%; height:100%; object-fit:contain; display:block; filter:drop-shadow(0 4px 8px rgba(0,0,0,.45)); }
 </style>
 </head>
 <body>
@@ -1459,7 +1477,7 @@
   var SEC_AC = { 'FRESH DROP': ['#ff4d8d', '#fff'], 'HOT IN CHEONHO': ['#ffc21a', '#111'], 'FLAGSHIP* STYLING': ['#62c6ff', '#06131c'], 'SHOW-OFF ZONE': ['#b48cff', '#150b26'], 'DEPT. STORE NEWS': ['#3fe0b0', '#05201a'], 'EVERYTHING @ B1': ['#ff8a3d', '#1e0c02'] };
   function secHead(no, en, title, right, sticker) {
     var ac = SEC_AC[en];
-    return '<div class="sec"' + (ac ? ' data-ac style="--ac:' + ac[0] + ';--aci:' + ac[1] + '"' : '') + '><div class="sht"><div class="dsp">' + en + (sticker ? ' <span class="stk">' + sticker + '</span>' : '') + '</div></div><div class="secr"><h2 class="ksub"><em>' + no + '</em>' + title + '</h2>' + (right || '') + '</div></div>';
+    return '<div class="sec"' + (ac ? ' data-ac style="--ac:' + ac[0] + ';--aci:' + ac[1] + '"' : '') + '><div class="sht"><div class="dsp">' + en + (sticker ? ' <span class="stk">' + sticker + '</span>' : '') + '</div><h2 class="ksub"><em>' + no + '</em>' + title + '</h2></div><div class="secr">' + (right || '') + '</div></div>';
   }
   // 빈 화면: 곰돌이 + 제목 + 설명 + 버튼 + '이런 건 어때요?' 줄
   function emptyX(o) {
@@ -1727,7 +1745,7 @@
     var facts = (p.low ? '<span class="fk low">품절 임박</span>' : '') + (p.ro && p.ro <= 10 ? '<span class="fk rk">천호점 ' + p.ro + '위</span>' : '') + (p.ra && p.ra <= 10 ? '<span class="fk rk">전국 ' + p.ra + '위</span>' : '') +
       (p.fit && !scaleOf(p).fit ? '<span class="fk"><em>핏</em>' + esc(p.fit) + '</span>' : '') + (p.thick && !scaleOf(p).thick ? '<span class="fk"><em>두께감</em>' + esc(p.thick) + '</span>' : '');
     if (facts) h += '<div class="facts">' + facts + '</div>';
-    if (p.intro) h += '<div class="say"><span class="av"><img src="assets/store-sign.jpg" alt=""></span><div class="bub"><small>천호점 직원 한마디</small><p class="intro">' + esc(p.intro) + '</p></div></div>';
+    if (p.intro) h += '<div class="say"><span class="chav"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261130_031223_fdb58262-1358-4aff-96c7-f9b1d5734006.png" alt="천호" onerror="this.src=\'assets/bear-cap.png\'"></span><div class="bub"><small>천호의 한마디</small><p class="intro">' + esc(p.intro) + '</p></div></div>';
     h += scaleHtml(p);
     var rows = '', s2 = sizeJson(p.size);
     if (s2) rows += '<div class="stockrow"><dt>실측 사이즈</dt><dd>' + sizeTable(s2) + '</dd></div>';
@@ -1743,7 +1761,7 @@
     if (same.length) h += '<div class="sub">다른 ' + esc(p.it) + '</div><div class="mini hs">' + same.map(function (x) { return card(x); }).join('') + '</div>';
     h += '</div>';
     h += '<div class="cta"><a class="icb2" href="tel:' + STORE.tel.replace(/-/g, '') + '" aria-label="전화 문의">' + ICON_TEL + '</a>' +
-      '<a class="pill' + (canFit ? '' : ' dark grow') + '" href="' + smsOne(p) + '">' + ICON_SMS + '문자 문의</a>' +
+      '<a class="pill' + (canFit ? ' sub' : ' dark grow') + '" href="' + smsOne(p) + '">' + ICON_SMS + '문자 문의</a>' +
       (canFit ? '<a class="pill dark grow" href="#/fit/' + esc(p.c) + '">이 옷으로 코디해보기</a>' : '') + '</div>';
     h += '</div></div>';
     layer.innerHTML = h;
