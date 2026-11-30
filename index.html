@@ -1496,6 +1496,29 @@
   @keyframes gdust { from { transform:translate(0,0) scale(.4); opacity:.9; } to { transform:translate(var(--dx),-26px) scale(1.8); opacity:0; } }
   #mirfx { position:fixed; inset:0; z-index:9590; pointer-events:none; border:2px solid rgba(255,255,255,.35); background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,.28) 42%, rgba(255,255,255,.06) 50%, rgba(255,255,255,.22) 56%, transparent 68%); background-size:250% 100%; animation:mirfx 1.25s ease-out forwards; }
   @keyframes mirfx { 0% { opacity:0; background-position:100% 0; } 25% { opacity:1; } 70% { opacity:.8; } 100% { opacity:0; background-position:0 0; } }
+
+  /* v54 천호 친밀도 바 */
+  #chbond { position:fixed; right:6px; bottom:calc(var(--tabbarH, 62px) + 104px + env(safe-area-inset-bottom)); z-index:60; width:20px; padding:0; border:0; background:none; display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; opacity:.78; transition:opacity .2s; }
+  #chbond:hover, #chbond.up, #chbond.tip { opacity:1; }
+  body:not([data-r="home"]) #chbond { display:none; }
+  #chbond .cbh { color:#e74e6d; line-height:0; }
+  #chbond .cbt { position:relative; width:4px; height:84px; border-radius:3px !important; background:rgba(255,255,255,.12); overflow:hidden; }
+  #chbond .cbf { position:absolute; left:0; right:0; bottom:0; height:calc(var(--p, 0) * 100%); min-height:3px; border-radius:3px !important; background:linear-gradient(to top, #996cac, #e74e6d); transition:height .9s cubic-bezier(.3,1.4,.5,1); }
+  #chbond .cbg { position:absolute; left:0; right:0; bottom:calc(var(--p, 0) * 100% - 12px); height:12px; background:linear-gradient(to top, transparent, rgba(255,255,255,.85), transparent); opacity:0; }
+  #chbond.up .cbg { animation:cbg 1.1s ease-out; }
+  #chbond.up .cbh { animation:cbh .7s cubic-bezier(.3,1.8,.5,1); }
+  #chbond.max .cbf { background:linear-gradient(to top, #996cac, #e74e6d, #ffd36e); }
+  #chbond .cbl { font:700 8.5px/1 'Pretendard Variable', sans-serif; color:#cfcfd6; letter-spacing:-.02em; white-space:nowrap; }
+  #chbond .cbplus { position:absolute; left:50%; top:-4px; font:800 11px/1 'Pretendard Variable', sans-serif; font-style:normal; color:#ff8fa6; pointer-events:none; animation:cbplus 1.25s ease-out forwards; }
+  #chbond .cbtip { position:absolute; right:26px; bottom:0; width:190px; padding:10px 12px; background:#16161a; border:1px solid rgba(255,255,255,.14); border-radius:8px !important; font:500 11.5px/1.55 'Pretendard Variable', sans-serif; color:#c9c9d0; text-align:left; opacity:0; transform:translateX(6px); pointer-events:none; transition:opacity .2s, transform .2s; }
+  #chbond .cbtip b { display:block; color:#fff; font-size:12.5px; margin-bottom:3px; }
+  #chbond .cbtip em { font-style:normal; color:#ff8fa6; }
+  #chbond.tip .cbtip { opacity:1; transform:none; }
+  @keyframes cbg { 0% { opacity:0; } 25% { opacity:1; } 100% { opacity:0; } }
+  @keyframes cbh { 0% { transform:scale(1); } 40% { transform:scale(1.6); } 100% { transform:scale(1); } }
+  @keyframes cbplus { 0% { opacity:0; transform:translate(-50%, 6px); } 20% { opacity:1; } 100% { opacity:0; transform:translate(-50%, -26px); } }
+  @media (max-width:699px) { #chbond { right:3px; bottom:calc(env(safe-area-inset-bottom) + 9px); gap:3px; z-index:45; opacity:.9; } #chbond .cbt { height:36px; width:3.5px; } #chbond .cbl { font-size:7.5px; } #chbond .cbh svg { width:9px; height:9px; } #chbond .cbtip { bottom:46px; right:4px; } #chbond .cbplus { top:-14px; } }
+  @media (min-width:700px) { #chbond { right:calc(50% - 280px - 40px); bottom:calc(var(--tabbarH, 62px) + 40px); } #chbond .cbt { height:110px; } }
 </style>
 </head>
 <body>
@@ -1641,7 +1664,8 @@
 
   // ---------- 메인 ----------
   function renderHome() {
-    if (!window.__flyT) window.__flyT = setTimeout(flyby, 18000 + Math.random() * 22000);
+    if (!window.__flyT) { var qch = (location.search.match(/[?&]ch=([a-z]+)/) || [])[1]; window.__flyT = setTimeout(function () { window.__chForce = qch; flyby(!!qch); }, qch ? 1500 : 18000 + Math.random() * 22000); }
+    chBond(false);
     var app = document.getElementById('app');
     if (!document.getElementById('content')) {
       app.innerHTML =
@@ -2178,7 +2202,7 @@
     { id: 'glass', u: CH_HF + '072121_ccbfbc27-1216-4613-9d05-671789efdf08.gif', look: CH_HF + '072120_5394cf20-172b-4a4c-825d-957843741d2e.gif', k: 'below', w: 1.5, flip: false, sp: 150, lookMs: 1320, sz: [84, 104] },
     { id: 'skydive', u: CH_HF + '072123_56a228f4-1432-49cd-82f8-341debad4ea6.gif', k: 'dive', w: 1.5, flip: false, sz: [90, 112] },
     { id: 'mermaid', u: CH_HF + '072117_e1abb02c-9050-4a1b-8ab6-9ae6d6fda1a6.gif', k: 'swim', w: 1.5, flip: true, sz: [108, 136] },
-    { id: 'giant', u: CH_HF + '072617_4ab076c4-4d4f-47b6-9553-51c8c55a2b95.png', k: 'giant', w: 1.5, flip: true, ar: .753, sz: [200, 290] },
+    { id: 'giant', u: CH_HF + '072617_4ab076c4-4d4f-47b6-9553-51c8c55a2b95.png', k: 'giant', w: 1.5, flip: true, ar: .753, sz: [330, 440], mask: true },
     { id: 'tiny', u: CH_HF + '072123_a8590b70-d619-4fae-9b17-621875ab3429.gif', k: 'walk', w: 1.5, flip: true, sp: 230, sz: [26, 32] },
     { id: 'mirror', u: CH_HF + '072127_1770aeb5-260a-48ea-abe9-5141bde4b9ec.gif', shock: CH_HF + '072127_98065def-931e-4464-8672-5eea67433050.gif', back: CH_HF + '072126_1771fb19-ef80-4a6b-b763-f46f17456c20.gif', shockMs: 900, k: 'mirror', w: 1.5, flip: false, sz: [110, 140] },
     { id: 'sled', u: CH_HF + '065632_02ef93c8-f251-4d9e-9b59-c3be40080961.gif', k: 'glide', w: 0, snow: 8, xmas: 1, flip: true, sp: 170, sz: [110, 140] },
@@ -2189,8 +2213,29 @@
   var CH_RANK = ['mirror', 'giant', 'wuxia', 'glass', 'hero', 'tiny', 'space', 'mermaid', 'tarzan', 'army', 'skydive', 'tango', 'rocket', 'snowball', 'santa', 'moto', 'skate', 'tramp', 'hopscotch', 'hanger', 'headspin', 'umbrella', 'sled', 'plane', 'run', 'shopping', 'wave', 'balloon'];
   var CH_TIER = { S: [0.08, 40], A: [0.3, 25], B: [0.7, 12] };   // [처음 배율, 이만큼 만나면 원래 확률]
   function chTier(id) { var i = CH_RANK.indexOf(id); return i < 0 ? 'C' : i < 5 ? 'S' : i < 12 ? 'A' : i < 19 ? 'B' : 'C'; }
-  function chSeen(add) { var n = 0; try { n = +localStorage.getItem('dj_chn') || 0; if (add) { n += add; localStorage.setItem('dj_chn', n); } } catch (e) {} return n; }
+  function chSeen(add) { var n = 0; try { n = +localStorage.getItem('dj_chn') || 0; if (add) { n += add; localStorage.setItem('dj_chn', n); } } catch (e) {} if (add) setTimeout(function () { chBond(true, add); }, 600); return n; }
   function chRare(id) { var n = chSeen(0), tr = CH_TIER[chTier(id)]; if (!tr) return 1 - .45 * Math.min(1, n / 40); return tr[0] + (1 - tr[0]) * Math.min(1, n / tr[1]); }
+  // 천호 친밀도: 오른쪽 아래 얇은 세로 바. 천호를 만날수록(등장 +1·부르기 +2) 차오름 → 희귀 천호가 자주 나옴
+  var BOND_MAX = 40, BOND_LV = [0, 5, 12, 25, 40];
+  function chBond(anim, add) {
+    var b = document.getElementById('chbond');
+    if (!b) {
+      b = document.createElement('button'); b.id = 'chbond'; b.type = 'button'; b.setAttribute('aria-label', '천호 친밀도');
+      b.innerHTML = '<i class="cbh" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg></i><span class="cbt"><i class="cbf"></i><i class="cbg"></i></span><b class="cbl"></b><span class="cbtip"></span>';
+      b.onclick = function () { b.classList.toggle('tip'); clearTimeout(b._t); if (b.classList.contains('tip')) b._t = setTimeout(function () { b.classList.remove('tip'); }, 4200); };
+      document.body.appendChild(b);
+    }
+    var n = 0; try { n = +localStorage.getItem('dj_chn') || 0; } catch (e) {}
+    var lv = 1; BOND_LV.forEach(function (x, i) { if (n >= x) lv = i + 1; }); var max = n >= BOND_MAX;
+    b.style.setProperty('--p', Math.min(1, n / BOND_MAX).toFixed(3));
+    b.querySelector('.cbl').textContent = max ? 'MAX' : 'Lv' + lv;
+    b.classList.toggle('max', max);
+    b.querySelector('.cbtip').innerHTML = '<b>천호 친밀도 ' + (max ? 'MAX' : 'Lv' + lv) + '</b>천호를 자주 만날수록 친해져요.<br>친해질수록 특이한 천호가 더 자주 놀러 와요' + (max ? '' : '<br><em>다음 단계까지 ' + (BOND_LV[lv] - n) + '번</em>');
+    if (anim) {
+      b.classList.remove('up'); void b.offsetWidth; b.classList.add('up');
+      var f = document.createElement('i'); f.className = 'cbplus'; f.textContent = '+' + (add || 1); b.appendChild(f); setTimeout(function () { f.remove(); }, 1300);
+    }
+  }
   function chWeather() { var c = WX && WX.code; if (c == null) return ''; if ((c >= 71 && c <= 77) || c === 85 || c === 86) return 'snow'; if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return 'rain'; return ''; }
   function chPick() {
     var wx = chWeather(), tot = 0, nd = new Date(), xm = (nd.getMonth() === 10 && nd.getDate() >= 20) || nd.getMonth() === 11, ws = CH_MOVES.map(function (m) { var w = m.w; if (xm && m.xmas) w = Math.max(w, m.xmas); if (wx && m[wx]) w = Math.max(w, 1) * m[wx]; w *= chRare(m.id); if (m.id === window.__flyLast) w *= .3; tot += w; return w; });
@@ -2230,7 +2275,7 @@
     var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!forced && (rm || document.hidden || (typeof NT !== 'undefined' && NT.dark) || document.body.dataset.r !== 'home' || document.querySelector('.ov'))) { next(); return false; }
     clearTimeout(window.__flyT); window.__flyOn = true;
-    var mv = chPick(); window.__flyLast = mv.id; chSeen(forced ? 2 : 1);
+    var mv = chPick(); if (window.__chForce) { mv = CH_MOVES.filter(function (m) { return m.id === window.__chForce; })[0] || mv; window.__chForce = null; } window.__flyLast = mv.id; chSeen(forced ? 2 : 1);
     var W = innerWidth, H = innerHeight, small = W < 600, R2 = Math.random, ltr = mv.ltr || R2() < .5;
     var sz = mv.sz ? mv.sz[small ? 0 : 1] : mv.k === 'walk' || mv.k === 'walkspin' ? (small ? 100 : 124) : (small ? 86 : 112);
     var tb = document.querySelector('.tabbar'), tr = tb && getComputedStyle(tb).display !== 'none' ? tb.getBoundingClientRect() : null;
@@ -2294,7 +2339,7 @@
     } else if (mv.k === 'swim') {   // 인어: 물결처럼 오르내리며 헤엄
       var ysw = H * rnd(.25, .6), amp = rnd(24, 44); path = function (t) { return [xs + (xe - xs) * t, ysw + Math.sin(t * 6.283 * 1.6 + ph) * amp]; }; dur = (W + sz + 40) / 55 * 1000;
     } else if (mv.k === 'giant') {   // 거인: 거대한 발이 쿵 → 다음 걸음에 슈욱
-      gH = sz * (mv.ar || 1.5); var gx = rnd(.05, .55) * W, gy = (tr ? tr.top : H) - gH + 6, gout = R2() < .5 ? -1 : 1;
+      gH = sz * (mv.ar || 1.5); var gx = rnd(-.08, 1.08) * W - sz / 2, gy = (tr ? tr.top : H) - gH + 6, gout = R2() < .5 ? -1 : 1;
       dur = 2300; path = function (t) { if (t < .12) { var e = t / .12; return [gx, -gH + (gy + gH) * e * e]; } if (t < .62) return [gx, gy]; var k2 = (t - .62) / .38; k2 = k2 * k2; return [gx + gout * W * .5 * k2, gy - (gy + gH + 40) * k2]; };
       quakeAt = .12;
     } else if (mv.k === 'mirror') {   // 거울: 안쪽에서 달려오다 화면(거울)에 비친 자기 보고 깜짝 → 뒤돌아 도망
@@ -2323,7 +2368,7 @@
       dur = 3600; flip = !ltr;
     }
     var el = document.createElement('img'); el.id = 'flyby'; el.alt = '천호 이모티콘 저장'; el.title = '눌러서 이 천호 저장'; el.src = mv.u;
-    el.style.width = el.style.height = sz + 'px'; el.style.objectFit = 'contain'; if (gH) el.style.height = gH + 'px';
+    el.style.width = el.style.height = sz + 'px'; el.style.objectFit = 'contain'; if (gH) el.style.height = gH + 'px'; if (mv.mask) { el.style.webkitMaskImage = el.style.maskImage = 'linear-gradient(to bottom, transparent 0%, transparent 18%, #000 46%)'; }
     var fin = function () { if (done) return; done = true; el.remove(); window.__flyOn = false; next(); };
     var place = function (t) {
       var p = path(t), y = p[1] + (bob ? Math.sin(t * 6.283 * 1.8 * (dur / 6000) + ph) * bob : 0), r = 0;
