@@ -1901,6 +1901,9 @@
   .wxbox .wxh span { white-space:nowrap; }
   @media (max-width:520px) { .wxbox .wxtip { display:none; } .wxbox .wxt { font-size:30px; } .wxgo1 { padding:6px 10px; font-size:11.5px; } }
   /* v92 맨 아래 선물 천호 */
+  .cspk.pk { z-index:9995 !important; }
+  #peek .chp.rum { transform:scale(.58); transform-origin:50% 100%; }
+  body.peekon #peek:has(.chp.rum) em { opacity:0; }
   #peek { width:150px !important; margin-left:-75px !important; }
   #peek .chp { width:150px !important; height:150px !important; margin-bottom:-10px !important; }
   #peek em { bottom:58% !important; left:84% !important; z-index:4; white-space:nowrap !important; text-align:left; }
@@ -4664,7 +4667,7 @@
   function floorHtml() {
     return '<div class="floor" id="floor"></div>';
   }
-  var PEEK_UP = 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_092511_0065a264-1b59-404a-87b9-2b6b9bfea281.gif', PEEK_HOLD = 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_092510_4647b0d6-878a-461b-9c40-ca962de94f8c.gif', PEEK_BOW = PEEK_HOLD;   // v92: 품에서 대빵 큰 선물 상자 꺼내 번쩍
+  var PEEK_UP = 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_093602_3a3602de-f30d-491f-902c-5338e9179c05.gif', PEEK_HOLD = 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_093437_7ed022c7-0630-4f9b-8e12-1c1ece13d90f.gif', PEEK_RUM = 1800, PEEK_BOW = PEEK_HOLD;   // v92: 품에서 대빵 큰 선물 상자 꺼내 번쩍
   function peekEl() {
     var pk = document.getElementById('peek');
     if (!pk) {
@@ -4686,7 +4689,7 @@
     if (!('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (es) { es.forEach(function (x) { on(x.isIntersecting); }); }, { threshold: .3 }).observe(f);
   }
-  function peekIdle(pk) { clearTimeout(pk._t); pk.classList.remove('bye'); var im = pk.querySelector('.chp'); im.src = PEEK_UP + '?s=' + Date.now(); pk._t = setTimeout(function () { im.src = PEEK_HOLD; }, 1440); }
+  function peekIdle(pk) { clearTimeout(pk._t); pk.classList.remove('bye'); var im = pk.querySelector('.chp'); im.classList.add('rum'); im.src = PEEK_UP + '?s=' + Date.now(); pk._t = setTimeout(function () { im.classList.remove('rum'); im.src = PEEK_HOLD; var r = im.getBoundingClientRect(); if (r.width && typeof chSpark === 'function') for (var q = 0; q < 18; q++) chSpark(r.left + r.width * (.15 + Math.random() * .7), r.top + r.height * (.1 + Math.random() * .45), ['#fff6a8', '#ffd1f4', '#ffffff', '#bfe9ff'], (q % 2 ? 'st' : 'dt') + ' pk'); }, PEEK_RUM); }   // v94: 품속 뒤적뒤적 → 반짝 → 짠! 대빵 큰 선물
   function floorBye() {   // 비상구 누르면 천호가 90도 인사(말풍선 없이), 끝나면 다시 엄지
     var pk = peekEl(), im = pk.querySelector('.chp');
     document.body.classList.add('peekon');
