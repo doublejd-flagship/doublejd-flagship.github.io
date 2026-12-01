@@ -1943,7 +1943,7 @@
 
   // ---------- 메인 ----------
   function renderHome() {
-    if (!window.__flyT) { var qch = (location.search.match(/[?&]ch=([a-z]+)/) || [])[1]; window.__flyT = setTimeout(function () { window.__chForce = qch; flyby(!!qch); }, qch ? 1500 : 18000 + Math.random() * 22000); }
+    if (!window.__flyT) { var qch = (location.search.match(/[?&]ch=([a-z0-9]+)/) || [])[1]; window.__flyT = setTimeout(function () { window.__chForce = qch; flyby(!!qch); }, qch ? 1500 : 18000 + Math.random() * 22000); }
     chBond(false);
     var app = document.getElementById('app');
     if (!document.getElementById('content')) {
