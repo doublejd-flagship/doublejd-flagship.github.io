@@ -1772,6 +1772,19 @@
   #chreq .crl { list-style:none; margin:8px 0 0; padding:0; max-height:120px; overflow-y:auto; } #chreq .crl:empty { display:none; }
   #chreq .crl li { padding:5px 0; border-top:1px solid rgba(255,255,255,.08); color:rgba(255,255,255,.8); font-size:12px; line-height:1.45; } #chreq .crl li i { font-style:normal; color:rgba(255,255,255,.4); margin-right:6px; }
   #chreq .crl li.crt { border:0; color:#c9a6dc; font-weight:600; }
+
+  /* v81 관리자 도감 상태·필터 */
+  .dx .dst { position:absolute; top:3px; left:4px; width:13px; height:13px; border-radius:50% !important; font:700 9px/13px 'Pretendard Variable', sans-serif; text-align:center; color:#fff; z-index:1; }
+  .dx .dst.need { background:#ff8a3d; box-shadow:0 0 0 1.5px rgba(0,0,0,.5); } .dx .dst.ok { background:#38b37a; box-shadow:0 0 0 1.5px rgba(0,0,0,.5); }
+  .dx .dxt { position:absolute; left:0; right:0; bottom:2px; font-style:normal; font-size:8.5px; color:rgba(255,255,255,.55); text-align:center; letter-spacing:-.2px; }
+  .dexf { margin:2px 0 10px; padding:9px 10px 8px; border:1px dashed rgba(201,166,220,.35); border-radius:10px !important; background:rgba(201,166,220,.05); }
+  .dexf .dfr { display:flex; align-items:center; gap:5px; flex-wrap:wrap; } .dexf .dfr + .dfr { margin-top:6px; }
+  .dexf .dfr > span { width:30px; font-size:11px; color:rgba(255,255,255,.5); }
+  .dexf button { height:26px; padding:0 9px; border:1px solid rgba(255,255,255,.14); border-radius:13px !important; background:transparent; color:rgba(255,255,255,.75); font:inherit; font-size:12px; cursor:pointer; }
+  .dexf button i { font-style:normal; color:rgba(255,255,255,.4); font-size:11px; } .dexf button.on { background:#c9a6dc; border-color:#c9a6dc; color:#1a1420; font-weight:600; } .dexf button.on i { color:rgba(26,20,32,.6); }
+  .dexf small { display:block; margin-top:6px; font-size:10.5px; color:rgba(255,255,255,.38); }
+  #chreq .crst { display:flex; gap:6px; margin-bottom:8px; } #chreq .crst button { flex:1; height:32px; border:1px solid rgba(255,255,255,.18); border-radius:8px !important; background:transparent; color:rgba(255,255,255,.8); font:inherit; font-size:12.5px; cursor:pointer; }
+  #chreq .crst button[data-st=need].on { background:#ff8a3d; border-color:#ff8a3d; color:#fff; font-weight:600; } #chreq .crst button[data-st=ok].on { background:#38b37a; border-color:#38b37a; color:#fff; font-weight:600; }
 </style>
 </head>
 <body>
@@ -2599,10 +2612,14 @@
     var old = document.getElementById('chreq'); if (old) old.remove();
     var nm = CH_NAME[id] || id, b = document.createElement('div'); b.id = 'chreq'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', nm + ' 천호 수정 요청');
     b.innerHTML = '<div class="crh"><b>' + esc(nm) + ' 천호</b><span>클로드에게 수정 요청</span><button type="button" class="crx" aria-label="닫기">×</button></div>' +
+      '<div class="crst"><button type="button" data-st="need">! 수정 필요</button><button type="button" data-st="ok">✓ 수정 필요 없음</button></div>' +
       '<textarea rows="3" maxlength="1500" placeholder="예: 날개를 더 크게, 조금 더 천천히 날게"></textarea>' +
       '<div class="crb"><button type="button" class="crr">다시 보기</button><button type="button" class="crs">보내기</button></div><ul class="crl"></ul>';
     document.body.appendChild(b); window.__chReqOpen = true;
     var ta = b.querySelector('textarea'), list = b.querySelector('.crl');
+    var stPaint = function () { var cur = (CHST[id] || {}).s || ''; [].forEach.call(b.querySelectorAll('[data-st]'), function (x) { x.classList.toggle('on', x.dataset.st === cur); }); };
+    stPaint(); if (!CHST_LOADED) chStLoad(stPaint);
+    [].forEach.call(b.querySelectorAll('[data-st]'), function (x) { x.onclick = function () { var cur = (CHST[id] || {}).s || '', nx = cur === x.dataset.st ? '' : x.dataset.st; chStSet(id, nx).then(function () { toast(nx === 'need' ? '수정 필요로 표시했어요' : nx === 'ok' ? '수정 필요 없음으로 표시했어요' : '표시를 지웠어요'); }).catch(function () {}).then(stPaint); stPaint(); setTimeout(stPaint, 0); }; });
     var close = function () { window.__chReqOpen = false; b.remove(); if (window.__flyFin) window.__flyFin(); chDimOff(); };
     b.querySelector('.crx').onclick = close;
     var d = document.getElementById('chdim'); if (d) d.onclick = close;
@@ -2617,8 +2634,8 @@
     b.querySelector('.crs').onclick = function () {
       var t = ta.value.trim(), btn = this; if (!t) { ta.focus(); return; } if (btn.disabled) return;
       btn.disabled = true; btn.textContent = '보내는 중…';
-      post({ op: 'hpchreq', id: id, name: nm, text: t }).then(function () { ta.value = ''; toast('수정 요청을 보냈어요. 클로드에게 "반영해줘"라고 하면 돼요'); setTimeout(load, 1500); })
-        .catch(function (er) { toast(/알 수 없는/.test(er.message) ? '앱스 스크립트를 새 버전(261201.1)으로 바꿔 주세요' : er.message); })
+      post({ op: 'hpchreq', id: id, name: nm, text: t }).then(function () { ta.value = ''; CHST[id] = { s: 'need', at: '' }; stPaint(); var db = document.querySelector('[data-dexcall="' + id + '"]'); if (db) { var o = db.querySelector('.dst'); if (o) o.remove(); db.insertAdjacentHTML('beforeend', chStIcon(id)); } toast('수정 요청을 보냈어요. 클로드에게 "반영해줘"라고 하면 돼요'); setTimeout(load, 1500); })
+        .catch(function (er) { toast(/알 수 없는/.test(er.message) ? '앱스 스크립트를 새 버전(261201.2)으로 바꿔 주세요' : er.message); })
         .then(function () { btn.disabled = false; btn.textContent = '보내기'; });
     };
   }
@@ -2627,6 +2644,7 @@
     var wx = chWeather(), tot = 0, nd = new Date(), xm = (nd.getMonth() === 10 && nd.getDate() >= 20) || nd.getMonth() === 11, ws = CH_MOVES.map(function (m) { var w = m.w; if (xm && m.xmas) w = Math.max(w, m.xmas); if (wx && m[wx]) w = Math.max(w, 1) * m[wx]; w *= chRare(m.id); if (m.need && !m.need()) w = 0; if (m.id === window.__flyLast) w *= .3; tot += w; return w; });
     var r = Math.random() * tot; for (var i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) return CH_MOVES[i]; } return CH_MOVES[0];
   }
+  var CH_TIME = {"balloon":[29933397,29934124],"plane":[29933397,29934244],"rocket":[29933397,29934283],"umbrella":[29933397,29934283],"headspin":[29933397,29934283],"skate":[29933397,29934283],"shopping":[29933397,29934244],"run":[29933397,29934244],"hanger":[29933397,29934283],"wave":[29933413,29934244],"tramp":[29933687,29934338],"army":[29933687,29934283],"tango":[29933687,29934244],"hero":[29933687,29934244],"space":[29933687,29934283],"wuxia":[29933687,29934283],"tarzan":[29933724,29934283],"moto":[29933724,29934244],"hopscotch":[29933724,29934338],"glass":[29933724,29934338],"skydive":[29933724,29934244],"mermaid":[29933724,29934244],"tiny":[29933724,29934283],"mirror":[29933724,29934283],"clown":[29933777,29934338],"climb":[29933777,29934338],"magic":[29933777,29934244],"elev":[29933777,29934338],"ninja":[29933791,29934338],"pirate":[29933791,29934338],"chef":[29933791,29934244],"ballet":[29933791,29934244],"pajama":[29933791,29934244],"mail":[29933791,29934244],"hide":[29933791,29934244],"mole":[29933791,29934244],"icewiz":[29933964,29934283],"gum":[29933791,29934244],"box":[29933798,29934244],"ufo":[29933798,29934283],"bubble":[29933798,29934244],"snowman":[29933798,29934155],"ljump":[29933840,29934338],"cowboy":[29933798,29934244],"police":[29933798,29934338],"cart":[29933798,29934244],"bee":[29933798,29934244],"robot":[29933942,29934283],"guard":[29933942,29933983],"leaf":[29933942,29934338],"runner":[29933942,29934244],"airport":[29933942,29933983],"heli":[29933942,29934338],"elf":[29934128,29934338],"jeans":[29934128,29934155],"vacuum":[29934128,29934283],"mj":[29934128,29934155],"photo":[29934128,29934155],"tree":[29934128,29934283],"rat":[29934128,29934338],"curling":[29934128,29934155],"boomer":[29934155,29934155],"cloud":[29934128,29934155],"bug":[29934338,29934338],"rock":[29934338,29934338],"redhood":[29934338,29934338],"kendo":[29934338,29934338],"fairy":[29934999,29935011],"witch":[29934338,29934338],"lazy":[29934338,29934338],"coaster":[29934338,29934338],"fisher":[29934338,29934338],"eagle":[29934338,29934338],"ghost":[29934338,29934338],"minecart":[29934338,29934338],"stilts":[29934338,29934338],"jockey":[29934338,29934338],"prince":[29934338,29934338],"hotair":[29934338,29934338],"dandel":[29934338,29934338],"hiphop":[29934338,29934338],"tank":[29934338,29934338],"vac2":[29934338,29934338],"arrest":[29933942,29934030],"moon":[29933942,29934283],"matador":[29933942,29934338],"caveman":[29933942,29934244],"brachio":[29933942,29934338],"outfield":[29933942,29934244],"crash":[29933942,29934283],"hiker":[29933942,29934244],"chair":[29933942,29934155],"rappel":[29933942,29934244],"cloak":[29933942,29934244],"sled":[29933397,29934244],"santa":[29933699,29934338],"snowball":[29933699,29934244]};   // [제작, 수정] 분 단위 epoch (tools/chtime.py)
   var CH_NAME = { balloon: '풍선그네', plane: '종이비행기', rocket: '로켓', umbrella: '우산', headspin: '헤드스핀', skate: '스케이트', shopping: '쇼핑백', run: '아장아장', hanger: '옷걸이', wave: '빼꼼', tarzan: '타잔', moto: '오토바이', hopscotch: '깽깽이', glass: '유리바닥', skydive: '스카이다이빙', mermaid: '인어', tiny: '소인', mirror: '거울', clown: '광대', ninja: '닌자', pirate: '해적', chef: '요리사', ballet: '발레리나', pajama: '잠옷', mail: '우체부', hide: '숨바꼭질', hang: '매달리기', mole: '두더지', fold: '종이접기', gum: '풍선껌', box: '택배상자', ufo: 'UFO', bubble: '비눗방울', snowman: '눈사람', dj: 'DJ', ljump: '멀리뛰기', cowboy: '카우보이', mime: '마임', police: '경찰관', cart: '쇼핑카트', bee: '꿀벌', robot: '로봇박사', icewiz: '얼음마법사', guard: '보디가드', leaf: '나뭇잎', runner: '러닝크루', airport: '공항패션', heli: '프로펠러', arrest: '체포하겠어', moon: '달토끼', matador: '투우사', caveman: '원시인', brachio: '브라키오', outfield: '외야수', crash: '콰당', hiker: '등산객', chair: '빙글의자', rappel: '특수부대', cloak: '투명망토', climb: '암벽등반', magic: '마법사', elev: '엘리베이터', tramp: '트램펄린', army: '군인', tango: '탱고', hero: '슈퍼히어로', space: '우주유영', wuxia: '무협', sled: '눈썰매', santa: '산타', snowball: '눈싸움', elf: '엘프', rat: '쥐잡이', jeans: '청바지', curling: '컬링', vacuum: '로봇청소기', mj: '문워크', boomer: '부메랑', cloud: '구름', photo: '포토그래퍼', tree: '트리', bug: '곤충채집', rock: '락스타', redhood: '빨간모자', kendo: '검도', witch: '마녀', lazy: '백수', coaster: '롤러코스터', fisher: '낚시꾼', eagle: '독수리조련사', ghost: '유령', minecart: '광부', stilts: '키다리삐에로', jockey: '경마', prince: '황금왕자', hotair: '열기구', dandel: '민들레', hiphop: '힙합', tank: '박스탱크', vac2: '청소왕', fairy: '요정' };
   // 지나가는 천호를 누르면: 이 천호 저장할지 물어봄(원래 화질 파일로 저장)
   function chDlAsk(mv) { var nm = CH_NAME[mv.id] || '천호'; chSaveAsk({ u: mv.dl || mv.u, t: nm, q: nm + ' 천호를 저장할까요?', sub: '움직이는 이모티콘(GIF)으로 저장돼요', ep: true }); }
@@ -3247,6 +3265,35 @@
     { u: 'assets/wall/mood_tunnel.png', s: 'assets/wall/mood_tunnel_s.jpg', t: '네온 통로', k: 'phone', g: 'mood' },
     { u: 'assets/wall/mood_train.png', s: 'assets/wall/mood_train_s.jpg', t: '막차', k: 'phone', g: 'mood' },
     { u: 'assets/wall/mood_graffiti.png', s: 'assets/wall/mood_graffiti_s.jpg', t: '그래피티 승강장', k: 'phone', g: 'mood' }];
+  // v81 관리자 도감: 수정 상태(chstat.json)·필터·정렬
+  var CHST = {}, CHST_LOADED = false;
+  try { CHST = JSON.parse(localStorage.getItem('dj_chst') || '{}') || {}; } catch (e) {}
+  function chIsAdm() { try { return !!localStorage.getItem('dj_admin_key'); } catch (e) { return false; } }
+  function chStLoad(cb) {
+    fetch('https://api.github.com/repos/doublejd-flagship/doublejd-flagship.github.io/contents/chstat.json?t=' + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      CHST_LOADED = true; if (!j || !j.content) { if (cb) cb(); return; }
+      var bin = atob(String(j.content).replace(/\s/g, '')), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      CHST = JSON.parse(new TextDecoder().decode(u8)) || {}; try { localStorage.setItem('dj_chst', JSON.stringify(CHST)); } catch (e) {} if (cb) cb();
+    }).catch(function () { CHST_LOADED = true; });
+  }
+  function chStIcon(id) { var st = (CHST[id] || {}).s; return st === 'need' ? '<b class="dst need" title="수정 필요">!</b>' : st === 'ok' ? '<b class="dst ok" title="수정 필요 없음">✓</b>' : ''; }
+  function chTm(m) { var d = new Date(m * 60000 + 9 * 3600000); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return p(d.getUTCMonth() + 1) + '.' + p(d.getUTCDate()) + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()); }
+  function dexF() { var F = null; try { F = JSON.parse(localStorage.getItem('dj_dexf') || 'null'); } catch (e) {} F = F || {}; return { st: F.st || 'all', sort: F.sort || 'rare', dir: F.dir || 'asc' }; }
+  function dexFBar(F, mv2) {
+    var n = { all: mv2.length, need: 0, ok: 0, none: 0 }; mv2.forEach(function (m) { n[(CHST[m.id] || {}).s || 'none']++; });
+    var chip = function (k, t) { return '<button class="' + (F.st === k ? 'on' : '') + '" data-dexf="st:' + k + '">' + t + ' <i>' + n[k] + '</i></button>'; };
+    var so = function (k, t) { return '<button class="' + (F.sort === k ? 'on' : '') + '" data-dexf="sort:' + k + '">' + t + (F.sort === k ? (F.dir === 'asc' ? ' ↑' : ' ↓') : '') + '</button>'; };
+    return '<div class="dexf"><div class="dfr"><span>상태</span>' + chip('all', '전체') + chip('need', '수정 필요') + chip('ok', '필요 없음') + chip('none', '체크 안 됨') + '</div>' +
+      '<div class="dfr"><span>정렬</span>' + so('rare', '희귀도') + so('made', '제작') + so('mod', '수정') + '</div><small>관리자에게만 보여요 · 같은 정렬을 한 번 더 누르면 순서가 뒤집혀요</small></div>';
+  }
+  function dexRefresh() { var sc = document.querySelector('.epv'), tb = document.querySelector('.eptab'), a = sc ? sc.scrollTop : 0, b = tb ? tb.scrollTop : 0; renderEp(0, 'dex'); sc = document.querySelector('.epv'); tb = document.querySelector('.eptab'); if (sc) sc.scrollTop = a; if (tb) tb.scrollTop = b; }
+  function chStSet(id, st) {
+    var prev = CHST[id]; if (st) CHST[id] = { s: st, at: '' }; else delete CHST[id];
+    try { localStorage.setItem('dj_chst', JSON.stringify(CHST)); } catch (e) {}
+    var b = document.querySelector('[data-dexcall="' + id + '"]'); if (b) { var o = b.querySelector('.dst'); if (o) o.remove(); b.insertAdjacentHTML('beforeend', chStIcon(id)); }
+    return post({ op: 'hpchstat', id: id, s: st }).then(function (j) { if (j.stat) { CHST = j.stat; try { localStorage.setItem('dj_chst', JSON.stringify(CHST)); } catch (e) {} } })
+      .catch(function (er) { if (prev) CHST[id] = prev; else delete CHST[id]; toast(/알 수 없는/.test(er.message) ? '앱스 스크립트를 새 버전(261201.2)으로 바꿔 주세요' : er.message); throw er; });
+  }
   function renderEp(i, tab) {
     var eps = epList(), layer = document.getElementById('layer'); tab = tab || 'ep';
     if (i < 0 || i >= eps.length) i = 0;
@@ -3259,14 +3306,24 @@
         '<div class="epinfo"><b>' + esc(x.t || '') + '</b>' + (x.d ? '<p>' + esc(x.d) + '</p>' : '') + '</div>' : '<p class="epwait">에피소드 준비 중이에요</p>') +
         (eps.length > 1 ? '<div class="eplist">' + eps.map(function (y, k) { return '<button class="' + (k === i ? 'on' : '') + '" data-ep="' + k + '"><span><img src="' + esc(epThumb(y)) + '" alt="" loading="lazy"></span><em>' + esc(y.n || '') + '</em><small>' + esc(y.t || '') + '</small></button>'; }).join('') + '</div>' : '');
     } else if (tab === 'dex') {
-      var seen = chDex(), mv2 = CH_MOVES.slice().sort(function (a, b) { var ra = CH_RANK.indexOf(a.id), rb = CH_RANK.indexOf(b.id); return (rb < 0 ? 999 : rb) - (ra < 0 ? 999 : ra); }),
+      var adm = chIsAdm(), F = adm ? dexF() : { st: 'all', sort: 'rare', dir: 'asc' }, rk = function (id) { var r = CH_RANK.indexOf(id); return r < 0 ? 999 : r; };
+      var seen = chDex(), mv2 = CH_MOVES.slice().sort(function (a, b) { return rk(b.id) - rk(a.id); }),
         got = mv2.filter(function (m) { return seen.indexOf(m.id) >= 0; }).length, star = { X: '★★★★★★', SS: '★★★★★', S: '★★★★', A: '★★★', B: '★★', C: '★' };
-      body = '<div class="dexh dexh1"><b>일상 천호</b></div>' +
+      body = (adm ? dexFBar(F, mv2) : '') + '<div class="dexh dexh1"><b>일상 천호</b></div>' +
         '<div class="dexh"><b>' + got + ' <i>/ ' + mv2.length + '</i></b><small>홈 화면에 놀러 온 천호가 하나씩 채워져요 · 만난 천호는 눌러서 불러오기</small></div><div class="dexbar"><i style="width:' + Math.round(got / mv2.length * 100) + '%"></i></div>' +
-        [['C', '일상'], ['B', '특이'], ['A', '희귀'], ['S', '전설'], ['SS', '신화'], ['X', '특별 기획']].map(function (g) { var ms = mv2.filter(function (m) { return chTier(m.id) === g[0]; }); if (!ms.length) return '';
-          var gg = ms.filter(function (m) { return seen.indexOf(m.id) >= 0; }).length;
-          return '<div class="dexsep r' + g[0] + '"><span><i>' + star[g[0]] + '</i> ' + g[1] + ' · ' + gg + '/' + ms.length + '</span></div><div class="dexg">' + ms.map(function (m) { var on = seen.indexOf(m.id) >= 0, tr = chTier(m.id), sm = m.dex || m.u;
-          return '<button class="dx' + (on ? '' : ' un') + (tr === 'X' ? ' sp' : '') + '" ' + (on ? 'data-dexcall="' + esc(m.id) + '"' : 'disabled') + ' aria-label="' + (on ? esc(CH_NAME[m.id] || '천호') + ' 천호 불러오기' : '아직 못 만난 천호') + '"><span class="dxi"><img src="' + esc(sm) + '" alt="" loading="lazy"></span>' + (star[tr] ? '<s class="t' + tr + '">' + star[tr] + '</s>' : '') + '</button>'; }).join('') + '</div>'; }).join('') +
+        (function () {
+          var cell = function (m) { var on = seen.indexOf(m.id) >= 0, tr = chTier(m.id), sm = m.dex || m.u, tm = F.sort !== 'rare' && CH_TIME[m.id] ? CH_TIME[m.id][F.sort === 'made' ? 0 : 1] : 0;
+            return '<button class="dx' + (on ? '' : ' un') + (tr === 'X' ? ' sp' : '') + '" ' + (on ? 'data-dexcall="' + esc(m.id) + '"' : 'disabled') + ' aria-label="' + (on ? esc(CH_NAME[m.id] || '천호') + ' 천호 불러오기' : '아직 못 만난 천호') + '"><span class="dxi"><img src="' + esc(sm) + '" alt="" loading="lazy"></span>' + (star[tr] ? '<s class="t' + tr + '">' + star[tr] + '</s>' : '') + (adm ? chStIcon(m.id) : '') + (tm ? '<em class="dxt">' + chTm(tm) + '</em>' : '') + '</button>'; };
+          var ok = function (m) { if (!adm || F.st === 'all') return true; var st = (CHST[m.id] || {}).s || 'none'; return st === F.st; };
+          if (F.sort !== 'rare') {
+            var k = F.sort === 'made' ? 0 : 1, ms = mv2.filter(ok).sort(function (a, b) { var ta = (CH_TIME[a.id] || [0, 0])[k], tb = (CH_TIME[b.id] || [0, 0])[k]; return (F.dir === 'asc' ? ta - tb : tb - ta) || rk(a.id) - rk(b.id); });
+            return '<div class="dexsep"><span>' + (k ? '수정 시간' : '제작 시간') + (F.dir === 'asc' ? ' · 오래된 순' : ' · 최신 순') + ' · ' + ms.length + '</span></div><div class="dexg">' + ms.map(cell).join('') + '</div>';
+          }
+          var gs = [['C', '일상'], ['B', '특이'], ['A', '희귀'], ['S', '전설'], ['SS', '신화'], ['X', '특별 기획']]; if (F.dir === 'desc') gs.reverse();
+          return gs.map(function (g) { var ms = mv2.filter(function (m) { return chTier(m.id) === g[0]; }); if (!ms.length) return '';
+            var gg = ms.filter(function (m) { return seen.indexOf(m.id) >= 0; }).length, show = ms.filter(ok); if (F.dir === 'desc') show.reverse(); if (!show.length) return '';
+            return '<div class="dexsep r' + g[0] + '"><span><i>' + star[g[0]] + '</i> ' + g[1] + ' · ' + (adm && F.st !== 'all' ? show.length + '개' : gg + '/' + ms.length) + '</span></div><div class="dexg">' + show.map(cell).join('') + '</div>'; }).join('');
+        })() +
         '<div class="dexsep"><span>매장 천호</span></div><div class="dexh"><small>매장에서 일하는 공식 천호 · 눌러서 크게 보고 저장</small></div><div class="dexg off">' +
         emoList().map(function (y, k) { return '<button class="dx" data-emo="' + k + '" aria-label="매장 천호 저장"><span class="dxi"><img src="' + esc(y.u) + '" alt="" loading="lazy"></span></button>'; }).join('') + '</div>';
     } else {
@@ -3281,6 +3338,10 @@
       tabs + '<div class="eptab ' + tab + '">' + body + '</div></div>';
     document.body.style.overflow = 'hidden';
     [].forEach.call(layer.querySelectorAll('[data-emo]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var y = emoList()[+b.dataset.emo]; if (y) chSaveAsk({ u: y.u, t: y.t || '천호', q: '매장 천호를 저장할까요?', sub: '움직이는 이모티콘(GIF)으로 저장돼요' }); }; });
+    [].forEach.call(layer.querySelectorAll('[data-dexf]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var F = dexF(), kv = b.dataset.dexf.split(':');
+      if (kv[0] === 'sort' && F.sort === kv[1]) F.dir = F.dir === 'asc' ? 'desc' : 'asc'; else if (kv[0] === 'sort') { F.sort = kv[1]; F.dir = kv[1] === 'rare' ? 'asc' : 'desc'; } else F[kv[0]] = kv[1];
+      try { localStorage.setItem('dj_dexf', JSON.stringify(F)); } catch (er) {} dexRefresh(); }; });
+    if (tab === 'dex' && chIsAdm() && !CHST_LOADED) chStLoad(function () { if (/#\/ep\/dex/.test(location.hash)) dexRefresh(); });
     [].forEach.call(layer.querySelectorAll('[data-dexcall]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); chSummon(b.dataset.dexcall); }; });
     [].forEach.call(layer.querySelectorAll('[data-wall]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var w = WALLS[+b.dataset.wall]; if (w) chSaveAsk({ u: w.u, pv: w.s || w.u, t: '배경화면_' + w.t, q: w.t + ' 배경화면을 저장할까요?', sub: '원본 화질로 저장돼요', wide: w.k === 'pc', tall: w.k !== 'pc' }); }; });
     var dl = layer.querySelector('[data-epdl]'); if (dl) dl.onclick = function (e) { e.preventDefault(); e.stopPropagation(); emoGet({ u: epSrc(x.v), t: (x.n || 'EP') + '_' + (x.t || '천호') }); };
