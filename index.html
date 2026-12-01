@@ -2561,7 +2561,7 @@
     { id: 'tank', u: CH_HF + '173507_11a3cbf4-3f5a-4999-8c48-ae4dd24b82a3.gif', k: 'walk', glide: true, w: 1.5, flip: true, sp: 42, sz: [104, 130] },
     { id: 'vac2', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_065804_dd1bc6a8-8c6a-4328-8e98-0f8f7c061eef.gif', k: 'zig', w: 1.5, flip: false, sp: 95, sz: [96, 120], fx: { k: 'dust', at: [.5, .78], back: .25, ms: 85 } },
     { id: 'arrest', u: CH_HF + '122624_73885f0d-fb58-4c8e-9f39-55c40d6b0793.gif', spin: CH_HF + '122818_242d3b38-d29a-4718-b327-aee31d8d3c78.gif', spinMs: 3840, k: 'walkspin', stage: true, w: 1.5, flip: true, sp: 62, sz: [104, 130], dex: CH_HF + '122818_242d3b38-d29a-4718-b327-aee31d8d3c78.gif' },
-    { id: 'moon', u: CH_HF + '163938_79fc3cd8-f463-4251-ac7e-03ca023d913f.gif', k: 'moon', w: 1.5, flip: false, cyc: 960, hit: .6, sz: [104, 130] },
+    { id: 'moon', u: CH_HF + '163938_79fc3cd8-f463-4251-ac7e-03ca023d913f.gif', k: 'moon', w: 1.5, flip: false, cyc: 960, hit: .66, sz: [104, 130] },
     { id: 'matador', u: CH_HF + '172457_7124036a-4954-4317-95b7-3e7c35681482.gif', k: 'walk', w: 1.5, flip: true, sp: 120, bob: 3, sz: [110, 138] },
     { id: 'caveman', u: CH_HF + '155634_94a1461b-ed05-475e-a099-1c51c0a603d4.gif', k: 'walk', w: 1.5, flip: true, sp: 100, bob: 2, sz: [110, 138] },
     { id: 'brachio', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_065923_60432551-c138-4463-927b-f635774607b9.gif', k: 'brachio', w: 1.5, flip: true, sp: 20, stomp: 1760, sz: [230, 320] },
@@ -2972,8 +2972,8 @@
       var lft = R2() < .5, xin = lft ? rnd(4, 30) : W - sz - rnd(4, 30), xout = lft ? -sz - 20 : W + 20, ts2 = 700; dur = ts2 * 2 + mv.ms; var q1 = ts2 / dur, q2 = (ts2 + mv.ms) / dur; flip = false;
       path = function (t) { if (t < q1) { var k = t / q1; k = 1 - Math.pow(1 - k, 3); return [xout + (xin - xout) * k, ground]; } if (t < q2) return [xin, ground]; var k2 = (t - q2) / (1 - q2); k2 = k2 * k2; return [xin + (xout - xin) * k2, ground]; };
     } else if (mv.k === 'moon') {   // 초승달 절구: 위에서 내려와 → 쿵쿵 찧을 때마다 달이 한 칸씩 내려앉아 하단 메뉴 뒤로 사라짐
-      popTop = tr ? tr.top : H; var xmn = rnd(.1, .7) * W - sz / 2, y0m = H * rnd(.12, .25), stM = sz * .78, nM = Math.ceil((popTop - y0m) / stM) + 1, tin = 800; dur = tin + nM * mv.cyc + 400; var mi = tin / dur, hitP = (((mv.hit * mv.cyc - tin) % mv.cyc) + mv.cyc) % mv.cyc / mv.cyc;
-      path = function (t) { if (t < mi) { var k = t / mi; k = 1 - Math.pow(1 - k, 3); return [xmn, -sz + (y0m + sz) * k]; } var c = (t - mi) * dur / mv.cyc - hitP, i = Math.floor(c), dt = (c - i) * mv.cyc, e2 = i < 0 ? 0 : 1 - Math.exp(-dt / 45) * Math.cos(dt / 34); if (i >= 0 && moonN !== i) { moonN = i; landX = true; }
+      popTop = tr ? tr.top : H; var xmn = rnd(.1, .7) * W - sz / 2, y0m = H * rnd(.12, .25), stM = sz * .78, nM = Math.ceil((popTop - y0m) / stM) + 1, tin = 800; dur = tin + nM * mv.cyc + 400; var mi = tin / dur, hitP = -mv.hit, moonSync = false;   // v83: 도착하는 순간 GIF를 처음부터 다시 틀어 절구가 땅에 닿는 순간(hit)에 맞춰 쿵
+      path = function (t) { if (t < mi) { var k = t / mi; k = 1 - Math.pow(1 - k, 3); return [xmn, -sz + (y0m + sz) * k]; } if (!moonSync) { moonSync = true; el.src = mv.u + '?m=' + Date.now(); } var c = (t - mi) * dur / mv.cyc - mv.hit, i = Math.floor(c), dt = (c - i) * mv.cyc, e2 = i < 0 ? 0 : 1 - Math.exp(-dt / 45) * Math.cos(dt / 34); if (i >= 0 && moonN !== i) { moonN = i; landX = true; }
         return [xmn, i < 0 ? y0m : y0m + (i + e2) * stM]; };
       clipTop = true;
     } else if (mv.k === 'brachio') {   // 브라키오: 하단 메뉴 뒤에서 머리·목만 쑥, 성큼성큼 지나감(걸음마다 쿵)
