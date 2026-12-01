@@ -2950,11 +2950,11 @@
       path = function (t) { if (t < b1) { var k = t / b1; return [xb, -sz + (ground + sz) * k * k]; } if (t < b2) { if (seqI !== 1) { seqI = 1; el.src = mv.u + '?b=' + Date.now(); } var sq = (t - b1) * dur < 160 ? Math.sin((t - b1) * dur / 160 * 3.1416) * 6 : 0; return [xb, ground - sq]; }
         if (seqI !== 2) { seqI = 2; el.src = mv.run; } return [xb + (xo - xb) * ((t - b2) / (1 - b2)), ground]; };
     } else if (mv.k === 'ufo') {   // UFO: 날아와서 빔으로 천호 내려줌 → 손 흔들기 → 다시 빔으로 데려감 → 날아감
-      gH = sz * 1.5; var gy3 = (tr ? tr.top : H) - gH, xu = rnd(.15, .7) * W - sz / 2, ud = R2() < .5 ? 1 : -1, xu0 = ud > 0 ? -sz - 30 : W + 30, xu1 = ud > 0 ? W + 30 : -sz - 30, fi = 1500, fo = 1300;
+      gH = 0; var gy3 = (tr ? tr.top : H) - sz, xu = rnd(.15, .7) * W - sz / 2, ud = R2() < .5 ? 1 : -1, xu0 = ud > 0 ? -sz - 30 : W + 30, xu1 = ud > 0 ? W + 30 : -sz - 30, fi = 1500, fo = 1300;
       dur = fi + mv.ms * 2 + fo; var u1 = fi / dur, u2 = (fi + mv.ms) / dur, u3 = (fi + mv.ms * 2) / dur; [mv.down, mv.up].forEach(function (u) { var im = new Image(); im.src = u; });
-      seqI = -1; scl = .28; gy3 = (tr ? tr.top : H) - sz; el.style.transformOrigin = '50% -6%';   // v84: 비행 GIF(큰 UFO)를 줄여 내려주기·데려가기 GIF 위쪽 작은 UFO와 같은 크기·자리에
+      seqI = -1; scl = .28; gy3 = (tr ? tr.top : H) - sz;   // v84: 비행 GIF(큰 UFO)를 줄여 내려주기·데려가기 GIF 위쪽 작은 UFO와 같은 크기·자리에
       path = function (t) { var ph3 = t < u1 ? 0 : t < u2 ? 1 : t < u3 ? 2 : 3;
-        if (ph3 !== seqI) { seqI = ph3; if (ph3 === 0) {} else el.src = ph3 === 1 ? mv.down + '?u=' + Date.now() : ph3 === 2 ? mv.up + '?u=' + Date.now() : mv.u; scl = ph3 === 1 || ph3 === 2 ? 1 : .28;
+        if (seqI < 0) el.style.transformOrigin = '50% -6%'; if (ph3 !== seqI) { seqI = ph3; if (ph3 === 0) {} else el.src = ph3 === 1 ? mv.down + '?u=' + Date.now() : ph3 === 2 ? mv.up + '?u=' + Date.now() : mv.u; scl = ph3 === 1 || ph3 === 2 ? 1 : .28;
           if (ph3 === 1) { var bm = document.createElement('i'); bm.className = 'ufobeam'; bm.style.left = (xu + sz / 2).toFixed(0) + 'px'; bm.style.top = (gy3 + sz * .27).toFixed(0) + 'px'; bm.style.height = (sz * .73).toFixed(0) + 'px'; bm.style.width = (sz * .62).toFixed(0) + 'px'; document.body.appendChild(bm); requestAnimationFrame(function () { bm.classList.add('on'); }); setTimeout(function () { bm.classList.remove('on'); setTimeout(function () { bm.remove(); }, 450); }, mv.ms * .66); } }
         if (t < u1) { var k = t / u1; k = 1 - (1 - k) * (1 - k); return [xu0 + (xu - xu0) * k, gy3 - (1 - k) * 60]; } if (t < u3) return [xu, gy3]; var k2 = (t - u3) / (1 - u3); k2 = k2 * k2; return [xu + (xu1 - xu) * k2, gy3 - k2 * 140]; };
       bob = 0;
