@@ -1826,6 +1826,8 @@
   .dexf.cust { border:0; background:transparent; padding:0; margin:0 0 8px; } .dexf.cust .dfr { justify-content:flex-end; }
 
   .ufobeam { position:fixed; z-index:59; transform:translateX(-50%); pointer-events:none; opacity:0; transition:opacity .4s; clip-path:polygon(40% 0, 60% 0, 100% 100%, 0 100%); background:linear-gradient(180deg, rgba(190,255,190,.75), rgba(150,255,170,.25) 75%, rgba(150,255,170,0)); filter:blur(1px); } .ufobeam.on { opacity:1; }
+
+  .dexf.cust .dfr { justify-content:flex-start; } .dexf.cust .dsp { flex:1; min-width:4px; }
 </style>
 </head>
 <body>
@@ -2657,11 +2659,13 @@
       '<textarea rows="3" maxlength="1500" placeholder="예: 날개를 더 크게, 조금 더 천천히 날게"></textarea>' +
       '<div class="crb"><button type="button" class="crr">다시 보기</button><button type="button" class="crs">보내기</button></div><ul class="crl"></ul>';
     document.body.appendChild(b); window.__chReqOpen = true;
-    var ta = b.querySelector('textarea'), list = b.querySelector('.crl');
+    var ta = b.querySelector('textarea'), list = b.querySelector('.crl'), dk = 'dj_chreq_draft_' + id;
+    try { ta.value = localStorage.getItem(dk) || ''; } catch (e) {}
+    ta.addEventListener('input', function () { try { if (ta.value.trim()) localStorage.setItem(dk, ta.value); else localStorage.removeItem(dk); } catch (e) {} });
     var stPaint = function () { var cur = (CHST[id] || {}).s || ''; [].forEach.call(b.querySelectorAll('[data-st]'), function (x) { x.classList.toggle('on', x.dataset.st === cur); }); };
     stPaint(); if (!CHST_LOADED) chStLoad(stPaint);
-    [].forEach.call(b.querySelectorAll('[data-st]'), function (x) { x.onclick = function () { var cur = (CHST[id] || {}).s || '', nx = cur === x.dataset.st ? '' : x.dataset.st; chStSet(id, nx).then(function () { toast(nx === 'need' ? '수정 필요로 표시했어요' : nx === 'ok' ? '수정 필요 없음으로 표시했어요' : '표시를 지웠어요'); }).catch(function () {}).then(stPaint); stPaint(); setTimeout(stPaint, 0); }; });
-    var close = function () { window.__chReqOpen = false; b.remove(); if (window.__flyFin) window.__flyFin(); chDimOff(); };
+    [].forEach.call(b.querySelectorAll('[data-st]'), function (x) { x.onclick = function () { var cur = (CHST[id] || {}).s || '', nx = cur === x.dataset.st ? '' : x.dataset.st; if (nx === 'need' && ta.value.trim()) { b.querySelector('.crs').click(); return; } chStSet(id, nx).then(function () { toast(nx === 'need' ? '수정 필요로 표시했어요' : nx === 'ok' ? '수정 필요 없음으로 표시했어요' : '표시를 지웠어요'); }).catch(function () {}).then(stPaint); stPaint(); setTimeout(stPaint, 0); }; });
+    var close = function () { if (ta.value.trim()) toast('보내지 않은 요청 글은 이 천호에 임시 저장해 뒀어요'); window.__chReqOpen = false; b.remove(); if (window.__flyFin) window.__flyFin(); chDimOff(); };
     b.querySelector('.crx').onclick = close;
     var d = document.getElementById('chdim'); if (d) d.onclick = close;
     b.querySelector('.crr').onclick = function () { window.__chForce = id; if (window.__flyOn && window.__flyFin) window.__flyFin(); chDimOn(); setTimeout(function () { flyby(true); }, 60); };
@@ -2675,7 +2679,7 @@
     b.querySelector('.crs').onclick = function () {
       var t = ta.value.trim(), btn = this; if (!t) { ta.focus(); return; } if (btn.disabled) return;
       btn.disabled = true; btn.textContent = '보내는 중…';
-      post({ op: 'hpchreq', id: id, name: nm, text: t }).then(function () { ta.value = ''; CHST[id] = { s: 'need', at: '' }; stPaint(); var db = document.querySelector('[data-dexcall="' + id + '"]'); if (db) { var o = db.querySelector('.dst'); if (o) o.remove(); db.insertAdjacentHTML('beforeend', chStIcon(id)); } toast('수정 요청을 보냈어요. 클로드에게 "반영해줘"라고 하면 돼요'); setTimeout(load, 1500); })
+      post({ op: 'hpchreq', id: id, name: nm, text: t }).then(function () { ta.value = ''; try { localStorage.removeItem(dk); } catch (e) {} CHST[id] = { s: 'need', at: '' }; stPaint(); var db = document.querySelector('[data-dexcall="' + id + '"]'); if (db) { var o = db.querySelector('.dst'); if (o) o.remove(); db.insertAdjacentHTML('beforeend', chStIcon(id)); } toast('수정 요청을 보냈어요. 클로드에게 "반영해줘"라고 하면 돼요'); setTimeout(load, 1500); })
         .catch(function (er) { toast(/알 수 없는/.test(er.message) ? '앱스 스크립트를 새 버전(261201.2)으로 바꿔 주세요' : er.message); })
         .then(function () { btn.disabled = false; btn.textContent = '보내기'; });
     };
@@ -3361,12 +3365,13 @@
   }
   function chStIcon(id) { var st = (CHST[id] || {}).s; return st === 'need' ? '<b class="dst need" title="수정 필요">!</b>' : st === 'ok' ? '<b class="dst ok" title="수정 필요 없음">✓</b>' : ''; }
   function chTm(m) { var d = new Date(m * 60000 + 9 * 3600000); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return p(d.getUTCMonth() + 1) + '.' + p(d.getUTCDate()) + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()); }
-  function dexF() { var F = null; try { F = JSON.parse(localStorage.getItem('dj_dexf') || 'null'); } catch (e) {} F = F || {}; return { st: F.st || 'all', sort: F.sort || 'rare', dir: F.dir || 'asc' }; }
+  function dexF() { var F = null; try { F = JSON.parse(localStorage.getItem('dj_dexf') || 'null'); } catch (e) {} F = F || {}; return { st: F.st || 'all', own: F.own || 'all', sort: F.sort || 'rare', dir: F.dir || 'asc' }; }
   function dexFBar(F, mv2, adm) {
     var n = { all: mv2.length, need: 0, ok: 0, none: 0 }; mv2.forEach(function (m) { n[(CHST[m.id] || {}).s || 'none']++; });
     var chip = function (k, t) { return '<button class="' + (F.st === k ? 'on' : '') + '" data-dexf="st:' + k + '">' + t + ' <i>' + n[k] + '</i></button>'; };
     var so = function (k, t) { return '<button class="' + (F.sort === k ? 'on' : '') + '" data-dexf="sort:' + k + '">' + t + (F.sort === k ? (F.dir === 'asc' ? ' ↑' : ' ↓') : '') + '</button>'; };
-    if (!adm) return '<div class="dexf cust"><div class="dfr">' + so('rare', '희귀도순') + so('made', '최신순') + so('found', '발견순') + '</div></div>';
+    if (!adm) { var sn = chDex(), hv = mv2.filter(function (m) { return sn.indexOf(m.id) >= 0; }).length, oc = function (k, t, c) { return '<button class="' + (F.own === k ? 'on' : '') + '" data-dexf="own:' + k + '">' + t + ' <i>' + c + '</i></button>'; };
+      return '<div class="dexf cust"><div class="dfr">' + oc('all', '전체', mv2.length) + oc('have', '보유', hv) + oc('not', '미보유', mv2.length - hv) + '<span class="dsp"></span>' + so('rare', '희귀도순') + so('made', '최신순') + so('found', '발견순') + '</div></div>'; }
     return '<div class="dexf"><div class="dfr"><span>상태</span>' + chip('all', '전체') + chip('need', '수정 필요') + chip('ok', '필요 없음') + chip('none', '체크 안 됨') + '</div>' +
       '<div class="dfr"><span>정렬</span>' + so('rare', '희귀도') + so('made', '제작') + so('mod', '수정') + so('found', '발견') + '</div><small>관리자에게만 보여요 · 같은 정렬을 한 번 더 누르면 순서가 뒤집혀요</small></div>';
   }
@@ -3382,7 +3387,7 @@
     var eps = epList(), layer = document.getElementById('layer'); tab = tab || 'ep';
     if (i < 0 || i >= eps.length) i = 0;
     var x = eps[i] || {};
-    var tabs = '<div class="eptabs" role="tablist">' + [['dex', '천호 도감', '#/ep/dex'], ['ep', '에피소드', '#/ep'], ['wall', '배경화면', '#/ep/wall']].map(function (t) { return '<a role="tab" aria-selected="' + (tab === t[0]) + '" class="' + (tab === t[0] ? 'on' : '') + '" href="' + t[2] + '">' + t[1] + '</a>'; }).join('') + '</div>';
+    var tabs = '<div class="eptabs" role="tablist">' + [['dex', '컬렉션', '#/ep/dex'], ['ep', '에피소드', '#/ep'], ['wall', '배경화면', '#/ep/wall']].map(function (t) { return '<a role="tab" aria-selected="' + (tab === t[0]) + '" class="' + (tab === t[0] ? 'on' : '') + '" href="' + t[2] + '">' + t[1] + '</a>'; }).join('') + '</div>';
     var body = '';
     if (tab === 'ep') {
       body = (x.v ? '<div class="epbox"><video id="epvid" src="' + esc(epSrc(x.v)) + '" poster="' + esc(epThumb(x)) + '" playsinline controls preload="metadata"></video><button class="epsound" id="epsound" hidden>🔈 소리 켜기</button></div>' +
@@ -3394,12 +3399,12 @@
       if (!adm) { F.st = 'all'; if (F.sort === 'mod') F.sort = 'rare'; }
       var seen = chDex(), mv2 = CH_MOVES.slice().sort(function (a, b) { return rk(b.id) - rk(a.id); }),
         got = mv2.filter(function (m) { return seen.indexOf(m.id) >= 0; }).length, star = { X: '★★★★★★', SS: '★★★★★', S: '★★★★', A: '★★★', B: '★★', C: '★' };
-      body = dexFBar(F, mv2, adm) + '<div class="dexh dexh1"><b>일상 천호</b></div>' +
+      body = dexFBar(F, mv2, adm) + '<div class="dexh dexh1"><b>천호 도감</b></div>' +
         '<div class="dexh"><b>' + got + ' <i>/ ' + mv2.length + '</i></b><small>홈 화면에 놀러 온 천호가 하나씩 채워져요 · 만난 천호는 눌러서 불러오기</small></div><div class="dexbar"><i style="width:' + Math.round(got / mv2.length * 100) + '%"></i></div>' +
         (function () {
           var cell = function (m) { var on = seen.indexOf(m.id) >= 0, tr = chTier(m.id), sm = m.dex || m.u, tm = adm && (F.sort === 'made' || F.sort === 'mod') && CH_TIME[m.id] ? CH_TIME[m.id][F.sort === 'made' ? 0 : 1] : 0;
             return '<button class="dx' + (on ? '' : ' un') + (tr === 'X' ? ' sp' : '') + '" ' + (on ? 'data-dexcall="' + esc(m.id) + '"' : 'disabled') + ' aria-label="' + (on ? esc(CH_NAME[m.id] || '천호') + ' 천호 불러오기' : '아직 못 만난 천호') + '"><span class="dxi"><img src="' + esc(sm) + '" alt="" loading="lazy"></span>' + (star[tr] ? '<s class="t' + tr + '">' + star[tr] + '</s>' : '') + (adm ? chStIcon(m.id) : '') + (tm ? '<em class="dxt">' + chTm(tm) + '</em>' : '') + '</button>'; };
-          var ok = function (m) { if (!adm || F.st === 'all') return true; var st = (CHST[m.id] || {}).s || 'none'; return st === F.st; };
+          var ok = function (m) { if (!adm) { var hv = seen.indexOf(m.id) >= 0; return F.own === 'have' ? hv : F.own === 'not' ? !hv : true; } if (F.st === 'all') return true; var st = (CHST[m.id] || {}).s || 'none'; return st === F.st; };
           if (F.sort === 'found') {
             var fo = function (m) { var ix = seen.indexOf(m.id); return ix < 0 ? 1e6 + rk(m.id) : ix; }, fs = mv2.filter(ok).sort(function (a, b) { var A = fo(a), B = fo(b); if (A >= 1e6 || B >= 1e6) return A - B; return F.dir === 'asc' ? A - B : B - A; });
             return '<div class="dexsep"><span>발견한 순서' + (F.dir === 'asc' ? ' · 처음 만난 순' : ' · 최근 만난 순') + '</span></div><div class="dexg">' + fs.map(cell).join('') + '</div>';
@@ -3411,7 +3416,7 @@
           var gs = [['C', '일반'], ['B', '특별'], ['A', '희귀'], ['S', '전설'], ['SS', '신화'], ['X', '기획']]; if (F.dir === 'desc') gs.reverse();
           return gs.map(function (g) { var ms = mv2.filter(function (m) { return chTier(m.id) === g[0]; }); if (!ms.length) return '';
             var gg = ms.filter(function (m) { return seen.indexOf(m.id) >= 0; }).length, show = ms.filter(ok); if (F.dir === 'desc') show.reverse(); if (!show.length) return '';
-            return '<div class="dexsep r' + g[0] + '"><span><i>' + star[g[0]] + '</i> ' + g[1] + ' · ' + (adm && F.st !== 'all' ? show.length + '개' : gg + '/' + ms.length) + '</span></div><div class="dexg">' + show.map(cell).join('') + '</div>'; }).join('');
+            return '<div class="dexsep r' + g[0] + '"><span><i>' + star[g[0]] + '</i> ' + g[1] + ' · ' + ((adm && F.st !== 'all') || (!adm && F.own !== 'all') ? show.length + '개' : gg + '/' + ms.length) + '</span></div><div class="dexg">' + show.map(cell).join('') + '</div>'; }).join('');
         })() +
         '<div class="dexsep"><span>매장 천호</span></div><div class="dexh"><small>매장에서 일하는 공식 천호 · 눌러서 크게 보고 저장</small></div><div class="dexg off">' +
         emoList().map(function (y, k) { return '<button class="dx" data-emo="' + k + '" aria-label="매장 천호 저장"><span class="dxi"><img src="' + esc(y.u) + '" alt="" loading="lazy"></span></button>'; }).join('') + '</div>';
