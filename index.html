@@ -1712,7 +1712,7 @@
   .cnm > b { flex:1; min-width:0; }
   .cnm .sw { margin-top:4px !important; }
   /* v70 도감에서 부를 때 반투명 검정 깔기 */
-  #chdim { position:fixed; inset:0; z-index:58; background:rgba(0,0,0,.62); opacity:0; transition:opacity .22s; cursor:pointer; }
+  #chdim { position:fixed; inset:0; z-index:58; background:rgba(0,0,0,.8); opacity:0; transition:opacity .22s; cursor:pointer; }
   #chdim.on { opacity:1; }
   body.chdim .rope, body.chdim .elev, body.chdim .fold, body.chdim .icetrail, body.chdim .mound { z-index:59 !important; }
   /* v70 저장·다운로드 버튼 모서리 덜 둥글게, EP 번호는 업로드 날짜 줄로 */
@@ -1816,6 +1816,16 @@
   .elev2f .ebt i { width:9px; height:9px; border-radius:50% !important; background:#4f4a40; box-shadow:inset 0 1px 0 rgba(255,255,255,.25); }
   .elev2f.press .ebt i:last-child { background:#ffb347; box-shadow:0 0 8px #ffb347; }
   body.chdim .elev2 { z-index:59 !important; } body.chdim .elev2f { z-index:61 !important; }
+
+  /* v84 산타 선물상자 */
+  .chgift { position:fixed; z-index:61; width:26px; height:24px; margin:0; padding:0; border:0; cursor:pointer; background:linear-gradient(90deg, transparent 42%, #ffd34d 42%, #ffd34d 58%, transparent 58%), linear-gradient(#e2334d, #b81d35); border-radius:3px !important; box-shadow:0 3px 8px rgba(0,0,0,.45); transition:transform 1s cubic-bezier(.35,.1,.5,1.2), opacity .35s; }
+  .chgift::before { content:''; position:absolute; left:-2px; right:-2px; top:-5px; height:7px; background:linear-gradient(90deg, #c52740 42%, #ffd34d 42%, #ffd34d 58%, #c52740 58%); border-radius:2px !important; }
+  .chgift::after { content:''; position:absolute; left:50%; top:-11px; width:14px; height:8px; margin-left:-7px; border:2px solid #ffd34d; border-bottom:0; border-radius:8px 8px 0 0 !important; }
+  .chgift.bye { opacity:0; }
+
+  .dexf.cust { border:0; background:transparent; padding:0; margin:0 0 8px; } .dexf.cust .dfr { justify-content:flex-end; }
+
+  .ufobeam { position:fixed; z-index:59; transform:translateX(-50%); pointer-events:none; opacity:0; transition:opacity .4s; clip-path:polygon(40% 0, 60% 0, 100% 100%, 0 100%); background:linear-gradient(180deg, rgba(190,255,190,.75), rgba(150,255,170,.25) 75%, rgba(150,255,170,0)); filter:blur(1px); } .ufobeam.on { opacity:1; }
 </style>
 </head>
 <body>
@@ -2480,8 +2490,8 @@
     { id: 'balloon', persp: true, u: 'assets/chunho/balloon.gif', dl: 'assets/chunho/balloon_480.gif', k: 'fly', w: 3, flip: false, sz: [112, 144] },
     { id: 'plane', persp: true, u: CH_HF + '144522_378c4a61-3c65-426b-b179-726780ac7153.gif', k: 'fly', w: 2, flip: true },
     { id: 'rocket', u: CH_HF + '163314_6832f0ba-f1d5-4a55-853b-5ee515af7440.gif', k: 'rocket', w: 1.5, flip: true },
-    { id: 'umbrella', persp: true, u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_070219_3caa603b-d22f-471a-8bb7-912298ab415c.gif', k: 'leaf', slow: 1.5, w: 1.5, rain: 5, flip: false },
-    { id: 'headspin', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_065805_b90ed7f3-2f38-4975-9a64-6b6e4ac6c3c3.gif', spin: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_065801_1fa6b4dd-4ff7-475a-8f7a-f716b4f3e470.gif', spinMs: 1440, k: 'walkspin', w: 2, flip: true, sp: 80 },
+    { id: 'umbrella', persp: true, perspAmt: .4, perspAmt: .4, u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075618_8105db01-b622-4994-a136-a1cfead7e331.gif', k: 'leaf', slow: 1.5, w: 1.5, rain: 5, flip: false },
+    { id: 'headspin', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075618_3fa811a7-b173-4c17-9402-3733691878f6.gif', spin: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075620_144fbd81-a274-4118-8c2f-4cb83d6a9718.gif', spinMs: 1280, k: 'walkspin', w: 2, flip: true, sp: 80 },
     { id: 'skate', u: CH_HF + '163801_95c1b13e-8bbc-48cc-9e29-b21827a68011.gif', k: 'top', w: 1.5, flip: false, sp: 140, wob: .14, fq: 1.2, sz: [84, 104] },
     { id: 'shopping', u: CH_HF + '144526_66d1d0c9-e8ac-4a59-a8d5-cc3af3b06e28.gif', k: 'walk', w: 2, flip: false, ltr: true, sz: [84, 104], sp: 75 },
     { id: 'run', u: CH_HF + '144342_282ea7c7-4dee-4e86-ae60-21c392ccd3f2.gif', k: 'top', w: 1.5, flip: false, sz: [70, 86] },
@@ -2505,7 +2515,7 @@
     { id: 'climb', u: CH_HF + '172919_125923a3-b5e0-402e-ab29-dd9f40de8748.gif', k: 'climb', w: 1.5, flip: false, sz: [84, 104] },
     { id: 'magic', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_065923_1fce1694-32c0-4a6c-8ce0-401f0f5fda94.gif', k: 'spot', w: 1.5, flip: false, ms: 2400, sz: [120, 150], burst: ['#ffd76a', '#ffb347', '#fff3c4', '#ffffff'] },
     { id: 'elev', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_070430_8bcb9cd0-42f8-45d2-8034-d70c3f4b1bd3.gif', k: 'elev', w: 1.5, flip: false, oMs: 520, stay: 1700, pressMs: 1420, sz: [110, 136] },
-    { id: 'ninja', u: CH_HF + '172458_d0e3a7e8-79d1-40c1-ac1d-5fb18c94113c.gif', end: CH_HF + '172500_b4fd1d83-7c78-4fc3-94cb-02cc71b9f57f.gif', endMs: 1440, log: CH_HF + '172920_f8f0d229-b66b-4d6f-b620-14e547a4b240.png', logAt: 1400, k: 'walkend', w: 1.5, flip: true, sp: 75, sz: [96, 120] },
+    { id: 'ninja', u: CH_HF + '172458_d0e3a7e8-79d1-40c1-ac1d-5fb18c94113c.gif', end: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075809_d9aab8c2-2d3c-4ecf-8ed2-63588ebfeac7.gif', endMs: 1600, k: 'walkend', w: 1.5, flip: true, sp: 75, sz: [96, 120] },
     { id: 'pirate', u: CH_HF + '172756_7a74736a-7e9d-4ed3-bf96-45f9844f5973.gif', k: 'swim', w: 1.5, flip: true, sp: 50, amp: 12, sz: [112, 140] },
     { id: 'chef', u: CH_HF + '145058_de4f6718-4c15-4991-8967-7b1de81dc25f.gif', spin: CH_HF + '155043_f5ba0106-8dea-4633-8f84-e60b44944b92.gif', spinMs: 1540, evP: .55, k: 'walkspin', w: 1.5, flip: true, sp: 70, sz: [100, 124] },
     { id: 'ballet', u: CH_HF + '155047_b72c5cf1-f6ac-49a1-bc34-1827b7559238.gif', k: 'walk', w: 1.5, flip: false, sp: 65, sz: [100, 124], rope: true },
@@ -2514,9 +2524,9 @@
     { id: 'hide', alt: { k: 'pop', upMs: 420 }, u: CH_HF + '155045_44175953-2afe-444f-9ec0-843a4f16a4d9.gif', k: 'hide', w: 1.5, flip: false, ms: 1540, sz: [84, 104], need: function () { return [].some.call(document.querySelectorAll('#app .ph, #app .th, #app .card img'), function (e) { var r = e.getBoundingClientRect(); return r.width > 70 && r.top > 110 && r.bottom < innerHeight - 90; }); } },
     { id: 'mole', u: CH_HF + '155220_336f63b4-6cf0-41c0-9211-7a3916537589.gif', k: 'mole', w: 1.5, flip: false, ms: 1400, sz: [92, 112] },
     { id: 'icewiz', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_065922_4a18e6ee-0ccf-45a2-bca3-44104485ddc9.gif', k: 'icewiz', w: 1.5, flip: true, sp: 120, noTurn: true, sz: [110, 136], fx: { c: ['#e8fbff', '#9fe3ff', '#ffffff', '#6fc8ff'], at: [.78, .86], ms: 45 } },
-    { id: 'gum', u: CH_HF + '155224_bb03a5d0-3e5e-49af-b324-01a9b1a5a554.gif', fly: CH_HF + '155221_058df46c-2a2f-46c6-ab0e-00b91b33ec06.gif', blowMs: 1540, walk: CH_HF + '144347_8502c4c1-1b74-4ccb-bb4f-4b0609e4093c.gif', k: 'gum', w: 1.5, flip: true, sz: [100, 124] },
+    { id: 'gum', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075811_3334233a-7a2d-48bb-afe3-76dadbad5bc4.gif', fly: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075930_3c3708d5-4551-4db2-9406-ddccd178022d.gif', blowMs: 1600, walk: CH_HF + '144347_8502c4c1-1b74-4ccb-bb4f-4b0609e4093c.gif', k: 'gum', w: 1.5, flip: true, sz: [100, 124] },
     { id: 'box', u: CH_HF + '155218_e0c44db6-ed6b-4bde-8f01-0a80a010bd44.gif', run: CH_HF + '155223_9b933fe3-531d-40b8-8ef9-37e2d7a1def0.gif', ms: 1920, k: 'box', w: 1.5, flip: false, sp: 170, sz: [92, 114] },
-    { id: 'ufo', u: CH_HF + '163800_cf3d8238-2e10-413b-b44a-68c08ceee441.gif', down: CH_HF + '155343_16bc71a9-cccf-43a1-be0e-321696269d83.gif', up: CH_HF + '155344_89998af3-9622-48ba-966e-a4cc733acec2.gif', ms: 1920, k: 'ufo', w: 1.5, flip: false, sz: [120, 150] },
+    { id: 'ufo', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_080052_ac19f276-dcc9-476e-9d48-53035165068a.gif', down: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_080139_dabc3b1b-38d1-4b46-aa86-f4af8277dd01.gif', up: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075809_8c44d18f-9c89-43f2-8dd2-a3d358c951e8.gif', ms: 1920, k: 'ufo', w: 1.5, flip: false, sz: [120, 150] },
     { id: 'bubble', u: CH_HF + '155347_b9b22e49-f6ab-4726-b56b-9e7fee4db182.gif', pop: CH_HF + '155346_5e41d317-eadc-4ceb-bab7-a611a6e7eeb4.gif', popMs: 1540, walk: CH_HF + '144347_8502c4c1-1b74-4ccb-bb4f-4b0609e4093c.gif', k: 'bubble', w: 1.5, flip: false, sz: [100, 124] },
     { id: 'snowman', u: CH_HF + '143149_b5354341-81f6-475c-b154-594e4c332306.gif', spin: CH_HF + '143252_6a0a303e-95c9-4bc5-9144-a28a5a6f7c4b.gif', spinMs: 2080, k: 'walkspin', w: 0, xmas: 2, snow: 6, flip: true, sp: 70, sz: [100, 124] },
     { id: 'ljump', jh: 1.1, big: true, u: CH_HF + '172757_ecabfe88-005e-403a-9b7d-d427262e433b.gif', k: 'ljump', w: 1.5, flip: true, cyc: 1200, air: [.3, .75], step: [150, 200], sz: [100, 124] },
@@ -2533,7 +2543,7 @@
     { id: 'elf', u: CH_HF + '172500_ad3cf2c8-2a05-44d2-98aa-5aaa9c1d495c.gif', spin: CH_HF + '172459_c423c5b5-16be-402d-9fc2-9d64fb1305e2.gif', spinMs: 1760, u2: CH_HF + '172457_85389df6-0fc1-4186-a8c2-abecaa891408.gif', sp2: 150, k: 'walkspin', w: 1.5, flip: true, sp: 60, sz: [100, 124] },
     { id: 'jeans', jumps: true, jumpAmp: .55, jumpMs: 760, u: CH_HF + '142844_64f03e06-099a-404f-8a81-d91bc0b6288b.gif', k: 'walk', glide: true, w: 1.5, flip: true, sp: 55 },
     { id: 'vacuum', u: CH_HF + '163613_910861ba-0a97-4bb0-b331-363eb5f913d6.gif', k: 'walk', glide: true, w: 1.5, flip: true, sp: 40 },
-    { id: 'mj', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_065805_d1e4c85a-f29e-4b19-8fdf-85007842f6f8.gif', k: 'walk', glide: true, w: 1.5, flip: true, sp: 88 },
+    { id: 'mj', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075618_f3aab315-8740-4631-bba5-5ac40b45dcdf.gif', k: 'walk', glide: true, w: 1.5, flip: true, sp: 88 },
     { id: 'photo', u: CH_HF + '143039_2041812a-85ed-47cc-80e1-9f8f444f28be.gif', spin: CH_HF + '142946_cd3a531d-0ce0-4197-84eb-0f942c3b1615.gif', spinMs: 1440, stops: 2, k: 'walkspin', w: 1.5, flip: true, sp: 65 },
     { id: 'tree', u: CH_HF + '163307_ce9e44e4-dcb6-4237-a4be-102ee3f25149.gif', spin: CH_HF + '163306_4f81c4c5-2ecf-4fb9-b331-09254426eae6.gif', spinMs: 1600, u2: CH_HF + '163310_6f0cb72a-f677-4723-af09-72ccc9a25362.gif', sp2: 60, k: 'walkspin', glide: true, w: .3, xmas: 2, snow: 3, flip: true, sp: 40, sz: [100, 124] },
     { id: 'rat', s2: 1.15, u: CH_HF + '172629_b4491666-9924-4b70-bea0-404df73ea660.gif', spin: CH_HF + '172632_c0b16ad1-5f63-48a2-9d59-51aa9d2b678a.gif', spinMs: 1600, u2: CH_HF + '172630_92d13ebb-f3d9-42a2-b8c9-ea404cb2a996.gif', sp2: 170, back: true, k: 'walkspin', w: 1.2, flip: true, sp: 140, sz: [118, 146] },
@@ -2543,10 +2553,10 @@
     { id: 'bug', u: CH_HF + '173051_c6078f35-7a69-4600-b63c-98f153ee45e0.gif', spin: CH_HF + '173049_816c9e16-5ad0-4066-bbfe-d87d6ef2e126.gif', spinMs: 1760, k: 'walkspin', w: 1.5, flip: true, sp: 60 },
     { id: 'rock', u: CH_HF + '173053_716b9f08-4523-4a8a-8f64-7333fb4bc66d.gif', spin: CH_HF + '173051_024f5c11-5dd1-460d-b6de-157c2c483f03.gif', spinMs: 1760, k: 'walkspin', w: 1.5, flip: true, sp: 80 },
     { id: 'redhood', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_070347_e1ebc39b-8a30-41d6-bf5a-d419c9df2696.gif', spin: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_070347_81689b5b-0609-4279-a533-57ed4b60d609.gif', spinMs: 1920, k: 'walkspin', glide: true, w: 1.5, snow: 3, flip: true, sp: 32 },
-    { id: 'kendo', u: CH_HF + '173220_ca20c64d-7e72-45c1-af36-f083cb1d1ab1.gif', k: 'ljump', w: 1.5, flip: true, cyc: 960, air: [.33, .67], step: [55, 70], jh: .05, noQuake: true, sz: [100, 124] },
+    { id: 'kendo', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075811_08a4a24f-e638-440e-bb95-c9213f2c0cc5.gif', k: 'walk', glide: true, w: 1.5, flip: true, sp: 62, sz: [100, 124] },
     { id: 'fairy', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_045006_401ab132-0c5d-4400-86cf-7e31866a12b7.gif', k: 'fly', sparkle: true, bob: .01, hover: [5, .8], w: 1.5, flip: true, sz: [60, 74] },
     { id: 'witch', u: CH_HF + '173219_05c0df02-d1d7-4ffa-80bf-285b062a17b7.gif', k: 'fly', persp: true, w: 1.5, flip: true, sz: [104, 130] },
-    { id: 'lazy', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_065804_4f672d5f-8878-4597-8a7e-bc7b925641cc.gif', k: 'glide', w: 1.5, flip: true, sp: 70, sz: [96, 120] },
+    { id: 'lazy', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075618_3eced2d2-dfee-498f-89b0-b2267fbf2b48.gif', k: 'walk', glide: true, w: 1.5, flip: true, sp: 55, sz: [104, 130] },
     { id: 'coaster', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_062352_8995867e-2a0a-4c85-be37-aadce02a1d21.gif', k: 'coaster', w: 1.2, flip: true, sp: 280, sz: [104, 130], fx: { c: ['#ffe066', '#ffb02e', '#fff6c2'], cls: 'sk', at: [.4, .9], ms: 30 } },
     { id: 'fisher', u: CH_HF + '173220_73c89000-472e-485e-b8f5-b02121557ab7.gif', k: 'walk', w: 1.5, flip: true, sp: 70 },
     { id: 'eagle', u: CH_HF + '173225_2e2e3447-76f4-42c8-bf1e-5ca8d19cfdff.gif', k: 'fly', persp: true, w: 1.2, flip: true, sz: [130, 166] },
@@ -2566,20 +2576,20 @@
     { id: 'caveman', u: CH_HF + '155634_94a1461b-ed05-475e-a099-1c51c0a603d4.gif', k: 'walk', w: 1.5, flip: true, sp: 100, bob: 2, sz: [110, 138] },
     { id: 'brachio', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_065923_60432551-c138-4463-927b-f635774607b9.gif', k: 'brachio', w: 1.5, flip: true, sp: 20, stomp: 1760, sz: [230, 320] },
     { id: 'outfield', u: CH_HF + '155803_e48013f3-6a94-4ba1-a8c5-35a07c1915d8.gif', k: 'walk', w: 1.5, flip: true, sp: 130, sz: [100, 124] },
-    { id: 'crash', u: CH_HF + '155804_b9dadc2a-7ecc-4257-8b1b-886355ef18bc.gif', seq: CH_HF + '155759_30b7c4e1-f1d5-47fa-9361-591948fd00e0.gif', leak: CH_HF + '163934_77b20f67-11a6-41b0-af35-b9fc36e2c472.gif', ms: 2400, k: 'crash', w: 1.5, flip: false, sz: [100, 124] },
+    { id: 'crash', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075810_2daafa61-1fc7-43c9-908f-a8879117ea14.gif', seq: CH_HF + '155759_30b7c4e1-f1d5-47fa-9361-591948fd00e0.gif', leak: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075810_2daafa61-1fc7-43c9-908f-a8879117ea14.gif', ms: 2400, k: 'crash', w: 1.5, flip: false, sz: [100, 124] },
     { id: 'hiker', u: CH_HF + '155800_e417c349-ff94-4b27-ab99-2c9d35782ced.gif', walk: CH_HF + '155934_b9c3f550-87b3-4308-955b-cf3d63dbbeec.gif', k: 'stairs', w: 1.5, flip: true, cyc: 1200, sp: 60, sz: [100, 124] },
     { id: 'chair', glide: true, u: CH_HF + '143148_125b56e9-1f05-4aa0-adbe-38e0dc35af12.gif', k: 'walk', w: 1.5, flip: false, sp: 85, sz: [100, 124] },
     { id: 'rappel', u: CH_HF + '155936_3294ed97-3f62-43a1-9e0d-014d6b88d7bc.gif', k: 'rappel', w: 1.5, flip: false, sz: [96, 120] },
     { id: 'cloak', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_062352_ca499719-c990-4a02-a841-990e97ab6030.gif', k: 'spot', w: 1.5, flip: false, ms: 2880, sz: [110, 138], burst: ['#d9ccff', '#a9c8ff', '#ffffff', '#f0e6ff'] },
     { id: 'sled', u: CH_HF + '155937_5c7f6b87-0b15-4d94-8966-3f5becedfcb8.gif', k: 'glide', w: 0, snow: 8, xmas: 1, flip: true, sp: 170, sz: [110, 140] },
-    { id: 'santa', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_070347_0d51c0d6-84e9-487f-95be-020069ec4d48.gif', k: 'walk', w: 0, xmas: 3, flip: true, sp: 105, sz: [116, 146] },
+    { id: 'santa', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075617_04bbde08-184f-43e6-935d-938be6d82e57.gif', k: 'walk', gifts: 1100, w: 0, xmas: 3, flip: true, sp: 105, sz: [116, 146] },
     { id: 'snowball', u: CH_HF + '160100_23942bca-c0d3-4f0d-a192-575beb446a60.gif', k: 'pop', w: 0, xmas: 2, snow: 6, flip: false, sz: [96, 118], ms: 1320, throwAt: .42 },
   ];
   // 기발함 순위(1이 가장 특이) → 등급 S·A·B·C. 특이할수록 처음엔 드물게, 천호를 많이 만날수록(등장·부르기 누적) 자주
-  var CH_RANK = ['rat', 'tree', 'mirror', 'elev', 'icewiz', 'elf', 'boomer', 'coaster', 'prince', 'brachio', 'magic', 'ufo', 'hide', 'moon', 'crash', 'box', 'cloak', 'hiker', 'wuxia', 'glass', 'bee', 'robot', 'fairy', 'eagle', 'witch', 'arrest', 'ninja', 'hero', 'rock', 'kendo', 'clown', 'gum', 'mole', 'bubble', 'pajama', 'chef', 'snowman', 'ljump', 'tiny', 'space', 'mermaid', 'stilts', 'minecart', 'redhood', 'tarzan', 'army', 'skydive', 'tango', 'pirate', 'ballet', 'mail', 'cowboy', 'bug', 'fisher', 'hotair', 'dandel', 'police', 'cart', 'matador', 'caveman', 'rappel', 'heli', 'leaf', 'guard', 'outfield', 'chair', 'airport', 'runner', 'rocket', 'snowball', 'santa', 'moto', 'skate', 'tramp', 'hopscotch', 'hanger', 'climb', 'headspin', 'umbrella', 'sled', 'plane', 'run', 'shopping', 'wave', 'balloon', 'ghost', 'jockey', 'hiphop', 'tank', 'vac2', 'lazy', 'photo', 'cloud', 'jeans', 'vacuum', 'mj', 'curling'];
+  var CH_RANK = ['magic', 'brachio', 'moon', 'elev', 'ufo', 'mirror', 'coaster', 'icewiz', 'heli', 'cloak', 'box', 'crash', 'rat', 'tree', 'elf', 'prince', 'wuxia', 'eagle', 'hotair', 'robot', 'ninja', 'bubble', 'hide', 'bee', 'matador', 'hiker', 'gum', 'mole', 'snowman', 'chef', 'pajama', 'caveman', 'santa', 'tarzan', 'skydive', 'space', 'mermaid', 'rocket', 'vac2', 'boomer', 'minecart', 'fisher', 'cowboy', 'jockey', 'leaf', 'tank', 'hanger', 'dandel', 'umbrella', 'curling', 'cart', 'chair', 'vacuum', 'photo', 'rock', 'redhood', 'bug', 'kendo', 'police', 'pirate', 'clown', 'stilts', 'hero', 'sled', 'fairy', 'mail', 'army', 'glass', 'witch', 'tramp', 'balloon', 'plane', 'headspin', 'skate', 'shopping', 'run', 'wave', 'tango', 'moto', 'hopscotch', 'tiny', 'climb', 'ballet', 'ljump', 'guard', 'runner', 'airport', 'jeans', 'mj', 'cloud', 'lazy', 'ghost', 'hiphop', 'outfield', 'rappel', 'snowball'];
   var CH_TIER = { X: [[0, .03], [15, .3], [40, 1.5], [80, 3.5]], SS: [[0, .02], [20, .2], [50, 1.2], [80, 3]], S: [[0, .03], [15, .3], [40, 1.5], [80, 3.5]], A: [[0, .12], [25, 1.2], [60, 2.2]], B: [[0, .5], [12, 1], [40, 1.3]], C: [[0, 1], [20, .6], [40, .25], [80, .08]] };   // [만난 횟수, 배율] 사이를 이어서 계산 — 처음엔 흔한 천호, 갈수록 특이한 천호만
   var CH_SPECIAL = ['arrest'];   // 특별 기획 천호(★6)
-  function chTier(id) { if (CH_SPECIAL.indexOf(id) >= 0) return 'X'; var i = CH_RANK.indexOf(id); return i < 0 ? 'C' : i < 9 ? 'SS' : i < 25 ? 'S' : i < 45 ? 'A' : i < 67 ? 'B' : 'C'; }
+  function chTier(id) { if (CH_SPECIAL.indexOf(id) >= 0) return 'X'; var i = CH_RANK.indexOf(id); return i < 0 ? 'C' : i < 9 ? 'SS' : i < 25 ? 'S' : i < 45 ? 'A' : i < 70 ? 'B' : 'C'; }   // v84 등급: 오브젝트·효과 많을수록 위
   function chSeen(add) { var n = 0; try { n = +localStorage.getItem('dj_chn') || 0; if (add) { n += add; localStorage.setItem('dj_chn', n); } } catch (e) {} if (add) setTimeout(function () { chBond(true, add); }, 600); return n; }
   function chRare(id) { var n = chSeen(0), pts = CH_TIER[chTier(id)]; for (var i = 1; i < pts.length; i++) if (n <= pts[i][0]) { var a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * (n - a[0]) / (b[0] - a[0]); } return pts[pts.length - 1][1]; }
   // 천호 친밀도: 오른쪽 아래 얇은 세로 바. 천호를 만날수록(등장 +1·부르기 +2) 차오름 → 희귀 천호가 자주 나옴
@@ -2675,7 +2685,7 @@
     var wx = chWeather(), tot = 0, nd = new Date(), xm = (nd.getMonth() === 10 && nd.getDate() >= 20) || nd.getMonth() === 11, ws = CH_MOVES.map(function (m) { var w = m.w; if (xm && m.xmas) w = Math.max(w, m.xmas); if (wx && m[wx]) w = Math.max(w, 1) * m[wx]; w *= chRare(m.id); if (m.need && !m.need()) w = 0; if (m.id === window.__flyLast) w *= .3; tot += w; return w; });
     var r = Math.random() * tot; for (var i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) return CH_MOVES[i]; } return CH_MOVES[0];
   }
-  var CH_TIME = {"balloon":[29933397,29934124],"plane":[29933397,29934244],"rocket":[29933397,29934283],"umbrella":[29933397,29935146],"headspin":[29933397,29935146],"skate":[29933397,29934283],"shopping":[29933397,29934244],"run":[29933397,29934244],"hanger":[29933397,29935146],"wave":[29933413,29934244],"tramp":[29933687,29935146],"army":[29933687,29934283],"tango":[29933687,29934244],"hero":[29933687,29934244],"space":[29933687,29934283],"wuxia":[29933687,29934283],"tarzan":[29933724,29935146],"moto":[29933724,29934244],"hopscotch":[29933724,29935146],"glass":[29933724,29935146],"skydive":[29933724,29934244],"mermaid":[29933724,29934244],"tiny":[29933724,29934283],"mirror":[29933724,29934283],"clown":[29933777,29935146],"climb":[29933777,29934338],"magic":[29933777,29935146],"elev":[29933777,29935146],"ninja":[29933791,29934338],"pirate":[29933791,29934338],"chef":[29933791,29934244],"ballet":[29933791,29934244],"pajama":[29933791,29934244],"mail":[29933791,29934244],"hide":[29933791,29934244],"mole":[29933791,29934244],"icewiz":[29933964,29935146],"gum":[29933791,29934244],"box":[29933798,29934244],"ufo":[29933798,29934283],"bubble":[29933798,29934244],"snowman":[29933798,29934155],"ljump":[29933840,29934338],"cowboy":[29933798,29934244],"police":[29933798,29935146],"cart":[29933798,29934244],"bee":[29933798,29934244],"robot":[29933942,29934283],"guard":[29933942,29933983],"leaf":[29933942,29935146],"runner":[29933942,29935146],"airport":[29933942,29933983],"heli":[29933942,29935146],"elf":[29934128,29934338],"jeans":[29934128,29935146],"vacuum":[29934128,29934283],"mj":[29934128,29935146],"photo":[29934128,29934155],"tree":[29934128,29934283],"rat":[29934128,29934338],"curling":[29934128,29935146],"boomer":[29934155,29934155],"cloud":[29934128,29934155],"bug":[29934338,29934338],"rock":[29934338,29934338],"redhood":[29934338,29935146],"kendo":[29934338,29934338],"fairy":[29934999,29935011],"witch":[29934338,29934338],"lazy":[29934338,29935146],"coaster":[29934338,29935109],"fisher":[29934338,29934338],"eagle":[29934338,29934338],"ghost":[29934338,29934338],"minecart":[29934338,29934338],"stilts":[29934338,29935146],"jockey":[29934338,29934338],"prince":[29934338,29934338],"hotair":[29934338,29935146],"dandel":[29934338,29935146],"hiphop":[29934338,29935146],"tank":[29934338,29934338],"vac2":[29934338,29935146],"arrest":[29933942,29935109],"moon":[29933942,29934283],"matador":[29933942,29934338],"caveman":[29933942,29934244],"brachio":[29933942,29935146],"outfield":[29933942,29934244],"crash":[29933942,29934283],"hiker":[29933942,29934244],"chair":[29933942,29934155],"rappel":[29933942,29934244],"cloak":[29933942,29935109],"sled":[29933397,29934244],"santa":[29933699,29935146],"snowball":[29933699,29934244]};   // [제작, 수정] 분 단위 epoch (tools/chtime.py)
+  var CH_TIME = {"balloon":[29933397,29934124],"plane":[29933397,29934244],"rocket":[29933397,29934283],"umbrella":[29933397,29935203],"headspin":[29933397,29935203],"skate":[29933397,29934283],"shopping":[29933397,29934244],"run":[29933397,29934244],"hanger":[29933397,29935146],"wave":[29933413,29934244],"tramp":[29933687,29935146],"army":[29933687,29934283],"tango":[29933687,29934244],"hero":[29933687,29934244],"space":[29933687,29934283],"wuxia":[29933687,29934283],"tarzan":[29933724,29935146],"moto":[29933724,29934244],"hopscotch":[29933724,29935146],"glass":[29933724,29935146],"skydive":[29933724,29934244],"mermaid":[29933724,29934244],"tiny":[29933724,29934283],"mirror":[29933724,29934283],"clown":[29933777,29935146],"climb":[29933777,29934338],"magic":[29933777,29935146],"elev":[29933777,29935146],"ninja":[29933791,29935203],"pirate":[29933791,29934338],"chef":[29933791,29934244],"ballet":[29933791,29934244],"pajama":[29933791,29934244],"mail":[29933791,29934244],"hide":[29933791,29934244],"mole":[29933791,29934244],"icewiz":[29933964,29935146],"gum":[29933791,29935203],"box":[29933798,29934244],"ufo":[29933798,29935203],"bubble":[29933798,29934244],"snowman":[29933798,29934155],"ljump":[29933840,29934338],"cowboy":[29933798,29934244],"police":[29933798,29935146],"cart":[29933798,29934244],"bee":[29933798,29934244],"robot":[29933942,29934283],"guard":[29933942,29933983],"leaf":[29933942,29935146],"runner":[29933942,29935146],"airport":[29933942,29933983],"heli":[29933942,29935146],"elf":[29934128,29934338],"jeans":[29934128,29935146],"vacuum":[29934128,29934283],"mj":[29934128,29935203],"photo":[29934128,29934155],"tree":[29934128,29934283],"rat":[29934128,29934338],"curling":[29934128,29935146],"boomer":[29934155,29934155],"cloud":[29934128,29934155],"bug":[29934338,29934338],"rock":[29934338,29934338],"redhood":[29934338,29935146],"kendo":[29934338,29935203],"fairy":[29934999,29935011],"witch":[29934338,29934338],"lazy":[29934338,29935203],"coaster":[29934338,29935109],"fisher":[29934338,29934338],"eagle":[29934338,29934338],"ghost":[29934338,29934338],"minecart":[29934338,29934338],"stilts":[29934338,29935146],"jockey":[29934338,29934338],"prince":[29934338,29934338],"hotair":[29934338,29935146],"dandel":[29934338,29935146],"hiphop":[29934338,29935146],"tank":[29934338,29934338],"vac2":[29934338,29935146],"arrest":[29933942,29935109],"moon":[29933942,29935147],"matador":[29933942,29934338],"caveman":[29933942,29934244],"brachio":[29933942,29935146],"outfield":[29933942,29934244],"crash":[29933942,29935203],"hiker":[29933942,29934244],"chair":[29933942,29934155],"rappel":[29933942,29934244],"cloak":[29933942,29935109],"sled":[29933397,29934244],"santa":[29933699,29935203],"snowball":[29933699,29934244]};   // [제작, 수정] 분 단위 epoch (tools/chtime.py)
   var CH_NAME = { balloon: '풍선그네', plane: '종이비행기', rocket: '로켓', umbrella: '우산', headspin: '헤드스핀', skate: '스케이트', shopping: '쇼핑백', run: '아장아장', hanger: '옷걸이', wave: '빼꼼', tarzan: '타잔', moto: '오토바이', hopscotch: '깽깽이', glass: '유리바닥', skydive: '스카이다이빙', mermaid: '인어', tiny: '소인', mirror: '거울', clown: '광대', ninja: '닌자', pirate: '해적', chef: '요리사', ballet: '발레리나', pajama: '잠옷', mail: '우체부', hide: '숨바꼭질', hang: '매달리기', mole: '두더지', fold: '종이접기', gum: '풍선껌', box: '택배상자', ufo: 'UFO', bubble: '비눗방울', snowman: '눈사람', dj: 'DJ', ljump: '멀리뛰기', cowboy: '카우보이', mime: '마임', police: '경찰관', cart: '쇼핑카트', bee: '꿀벌', robot: '로봇박사', icewiz: '얼음마법사', guard: '보디가드', leaf: '나뭇잎', runner: '러닝크루', airport: '공항패션', heli: '프로펠러', arrest: '체포하겠어', moon: '달토끼', matador: '투우사', caveman: '원시인', brachio: '브라키오', outfield: '외야수', crash: '콰당', hiker: '등산객', chair: '빙글의자', rappel: '특수부대', cloak: '투명망토', climb: '암벽등반', magic: '마법사', elev: '엘리베이터', tramp: '트램펄린', army: '군인', tango: '탱고', hero: '슈퍼히어로', space: '우주유영', wuxia: '무협', sled: '눈썰매', santa: '산타', snowball: '눈싸움', elf: '엘프', rat: '쥐잡이', jeans: '청바지', curling: '컬링', vacuum: '로봇청소기', mj: '문워크', boomer: '부메랑', cloud: '구름', photo: '포토그래퍼', tree: '트리', bug: '곤충채집', rock: '락스타', redhood: '빨간모자', kendo: '검도', witch: '마녀', lazy: '백수', coaster: '롤러코스터', fisher: '낚시꾼', eagle: '독수리조련사', ghost: '유령', minecart: '광부', stilts: '키다리삐에로', jockey: '경마', prince: '황금왕자', hotair: '열기구', dandel: '민들레', hiphop: '힙합', tank: '박스탱크', vac2: '청소왕', fairy: '요정' };
   // 지나가는 천호를 누르면: 이 천호 저장할지 물어봄(원래 화질 파일로 저장)
   function chDlAsk(mv) { var nm = CH_NAME[mv.id] || '천호'; chSaveAsk({ u: mv.dl || mv.u, t: nm, q: nm + ' 천호를 저장할까요?', sub: '움직이는 이모티콘(GIF)으로 저장돼요', ep: true }); }
@@ -2730,6 +2740,15 @@
     document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1100);
   }
   function chBurst(x, y, cols) { for (var i = 0; i < 14; i++) chSpark(x + (Math.random() - .5) * 70, y + (Math.random() - .5) * 70, cols); }
+  function chGift(x, y) {   // v84 산타 천호가 떨어뜨린 선물상자: 누르면 백화점카드 사은품
+    var tb = document.querySelector('.tabbar'), gy = (tb ? tb.getBoundingClientRect().top : innerHeight) - 30;
+    var g = document.createElement('button'); g.className = 'chgift'; g.type = 'button'; g.setAttribute('aria-label', '산타 천호 선물: 사은품 보기'); g.innerHTML = '<i></i>';
+    g.style.left = x + 'px'; g.style.top = y + 'px'; document.body.appendChild(g);
+    requestAnimationFrame(function () { g.style.transform = 'translate(' + ((Math.random() - .5) * 30).toFixed(0) + 'px,' + Math.max(0, gy - y).toFixed(0) + 'px) rotate(' + ((Math.random() - .5) * 40).toFixed(0) + 'deg)'; });
+    var bye = setTimeout(function () { g.classList.add('bye'); setTimeout(function () { g.remove(); }, 400); }, 7000);
+    g.onclick = function (e) { e.stopPropagation(); clearTimeout(bye); g.remove(); if (window.__flyFin) window.__flyFin(); if (location.hash && location.hash !== '#/') location.hash = '#/';
+      setTimeout(function () { try { st.ev = 'buy'; renderTop(); } catch (er) {} var eb = document.getElementById('evbox'); if (eb) eb.scrollIntoView({ behavior: 'smooth', block: 'start' }); toast('산타 천호가 사은품을 알려 줘요'); }, 160); };
+  }
   function chDrop(x, y) {   // 걸을 때마다 금화가 또르르 떨어짐
     var c = document.createElement('i'); c.className = 'cdrop'; c.style.left = x + 'px'; c.style.top = y + 'px'; c.style.setProperty('--dx', ((Math.random() - .5) * 40).toFixed(0) + 'px'); document.body.appendChild(c); setTimeout(function () { c.remove(); }, 1200);
   }
@@ -2759,7 +2778,7 @@
     var L = -sz - 20, Rr = W + 20, xs = ltr ? L : Rr, xe = ltr ? Rr : L;
     // 걷기·달리기: 가끔 통통 살짝 뜀(미끄러져야 어울리는 천호는 mv.glide로 뺌). 0.38초 동안 몸 크기의 5~8%, 가끔 두 번 연속
     var topT = function (t) { if (!mv.hopMs || !dur) return t; var n = dur / mv.hopMs, c = t * n, i = Math.floor(c), f = c - i, k = f < .35 ? 0 : (f - .35) / .65; k = k * k * (3 - 2 * k); return Math.min(1, (i + k) / n); };   // 깡충: 뛸 때만 앞으로
-    var pz = R2() < .5, pS0 = pz ? .5 : 1.35, pS1 = pz ? 1.35 : .5;
+    var pA = mv.perspAmt || 1, pK = [1 + (R2() - .5) * .7 * pA, 1 + (R2() - .5) * .7 * pA, 1 + (R2() - .5) * .7 * pA], pT = [rnd(.25, .45), rnd(.55, .8)], pHold = R2() < .5;   // v84 원근: 다가오다(멀어지다) 일자로 가기도, 범위 좁게
     var hopBlock = null, hopA = null, hopAmp = sz * (mv.jumps ? (mv.jumpAmp || 1.4) : .05 + R2() * .03), hopD = mv.jumps ? (mv.jumpMs || 520) : 380, hopOK = (!mv.glide || mv.jumps) && mv.k !== 'icewiz';
     var hopY = function (t) {
       if (!hopOK || !dur) return 0;
@@ -2933,9 +2952,10 @@
     } else if (mv.k === 'ufo') {   // UFO: 날아와서 빔으로 천호 내려줌 → 손 흔들기 → 다시 빔으로 데려감 → 날아감
       gH = sz * 1.5; var gy3 = (tr ? tr.top : H) - gH, xu = rnd(.15, .7) * W - sz / 2, ud = R2() < .5 ? 1 : -1, xu0 = ud > 0 ? -sz - 30 : W + 30, xu1 = ud > 0 ? W + 30 : -sz - 30, fi = 1500, fo = 1300;
       dur = fi + mv.ms * 2 + fo; var u1 = fi / dur, u2 = (fi + mv.ms) / dur, u3 = (fi + mv.ms * 2) / dur; [mv.down, mv.up].forEach(function (u) { var im = new Image(); im.src = u; });
-      seqI = -1; scl = .55;
+      seqI = -1; scl = .28; gy3 = (tr ? tr.top : H) - sz; el.style.transformOrigin = '50% -6%';   // v84: 비행 GIF(큰 UFO)를 줄여 내려주기·데려가기 GIF 위쪽 작은 UFO와 같은 크기·자리에
       path = function (t) { var ph3 = t < u1 ? 0 : t < u2 ? 1 : t < u3 ? 2 : 3;
-        if (ph3 !== seqI) { if (seqI < 0) { el.style.objectPosition = '50% 0'; el.style.transformOrigin = '50% 0'; } seqI = ph3; if (ph3 === 0) {} else el.src = ph3 === 1 ? mv.down + '?u=' + Date.now() : ph3 === 2 ? mv.up + '?u=' + Date.now() : mv.u; scl = ph3 === 1 || ph3 === 2 ? 1 : .55; }
+        if (ph3 !== seqI) { seqI = ph3; if (ph3 === 0) {} else el.src = ph3 === 1 ? mv.down + '?u=' + Date.now() : ph3 === 2 ? mv.up + '?u=' + Date.now() : mv.u; scl = ph3 === 1 || ph3 === 2 ? 1 : .28;
+          if (ph3 === 1) { var bm = document.createElement('i'); bm.className = 'ufobeam'; bm.style.left = (xu + sz / 2).toFixed(0) + 'px'; bm.style.top = (gy3 + sz * .27).toFixed(0) + 'px'; bm.style.height = (sz * .73).toFixed(0) + 'px'; bm.style.width = (sz * .62).toFixed(0) + 'px'; document.body.appendChild(bm); requestAnimationFrame(function () { bm.classList.add('on'); }); setTimeout(function () { bm.classList.remove('on'); setTimeout(function () { bm.remove(); }, 450); }, mv.ms * .66); } }
         if (t < u1) { var k = t / u1; k = 1 - (1 - k) * (1 - k); return [xu0 + (xu - xu0) * k, gy3 - (1 - k) * 60]; } if (t < u3) return [xu, gy3]; var k2 = (t - u3) / (1 - u3); k2 = k2 * k2; return [xu + (xu1 - xu) * k2, gy3 - k2 * 140]; };
       bob = 0;
     } else if (mv.k === 'bubble') {   // 비눗방울: 둥실 떠다니다 톡 → 엉덩방아 → 털고 사라짐
@@ -2948,7 +2968,7 @@
       path = function (t) { if (t < i1) { var k = t / i1; k = 1 - Math.pow(1 - k, 3); return [xs + (xd2 - xs) * k, ground]; } if (t < i2) return [xd2, ground - Math.abs(Math.sin((t - i1) * dur / 220)) * 3]; var k2 = (t - i2) / (1 - i2); k2 = k2 * k2 * k2; return [xd2 + (xe - xd2) * k2, ground]; };
     } else if (mv.k === 'ljump') {   // 제자리멀리뛰기: 웅크렸다 쭉 → 쿵! 착지(화면 살짝 흔들림·먼지)
       var stpJ = mv.big ? (W + sz + 40) / 2 : mv.step[small ? 0 : 1], nJ = Math.ceil((W + sz + 40) / stpJ); dur = nJ * mv.cyc;
-      path = function (t) { var c = t * nJ, i = Math.floor(c), f = c - i, a = f < mv.air[0] ? 0 : f > mv.air[1] ? 1 : (f - mv.air[0]) / (mv.air[1] - mv.air[0]); if (f > mv.air[1] && jumpN !== i) { jumpN = i; landX = !mv.noQuake; }
+      var ljI = -1; path = function (t) { var c = t * nJ, i = Math.floor(c), f = c - i, a = f < mv.air[0] ? 0 : f > mv.air[1] ? 1 : (f - mv.air[0]) / (mv.air[1] - mv.air[0]); if (i !== ljI && i < nJ) { ljI = i; el.src = mv.u + '?j=' + i + '_' + Date.now(); } if (f > mv.air[1] && jumpN !== i) { jumpN = i; landX = !mv.noQuake; }
         return [xs + (xe - xs) * Math.min(1, (i + a) / nJ), ground - Math.sin(a * 3.1416) * sz * (mv.jh || .6)]; };
     } else if (mv.k === 'snowman') {   // 눈사람: 어느새 서 있다가(가만히) 갑자기 뒤뚱뒤뚱 걸어감
       var xsn = rnd(.1, .75) * W - sz / 2, sd = R2() < .5 ? 1 : -1, xso = sd > 0 ? W + 20 : -sz - 20, tw = Math.abs(xso - xsn) / mv.sp * 1000; dur = 400 + mv.stand + tw; var s1 = (400 + mv.stand) / dur; flip = sd < 0;
@@ -3035,6 +3055,7 @@
         var fxX = p[0] + sz * (flip ? 1 - fa[0] : fa[0]) - fdx / fl * sz * (mv.fx.back || 0), fxY = y + sz * fa[1] - fdy / fl * sz * (mv.fx.back || 0);
         if (scl !== 1) { fxX = p[0] + sz / 2 + (fxX - p[0] - sz / 2) * scl; fxY = y + sz / 2 + (fxY - y - sz / 2) * scl; }
         if (mv.fx.k === 'dust') chDust(fxX, fxY); else chSpark(fxX, fxY, mv.fx.c, mv.fx.cls); }
+      if (mv.gifts && t > .08 && t < .9 && (!el._gf || Date.now() - el._gf > mv.gifts)) { el._gf = Date.now(); chGift(p[0] + sz * (flip ? .75 : .25), p[1] + sz * .6); }
       if (mv.drops && t > .02 && t < .98 && (!el._dt || Date.now() - el._dt > 230)) { el._dt = Date.now(); chDrop(p[0] + sz * (flip ? .7 : .3), p[1] + sz * .78); }
       if (mv.k === 'fly' || mv.k === 'fall') { var q = path(Math.min(1, t + .01)); r = Math.max(-7, Math.min(7, (q[0] - p[0]) * .9)) + Math.sin(t * 9 + ph) * 2.5; }
       if (mv.k === 'rail_old') { var q2 = path(Math.min(1, t + .01)), ddx = q2[0] - p[0], ddy = q2[1] - p[1]; r = Math.atan2(ddy, Math.abs(ddx) || .01) * 57.3 * (ddx < 0 ? -1 : 1) + Math.sin(t * 18 + ph) * 1.2; }
@@ -3056,7 +3077,7 @@
         if (!moleUp && R2() < .25) chDirt(p[0] + sz / 2, p[1] + sz * .82); }
       if (mv.k === 'hide') el.style.visibility = hideVis ? '' : 'hidden';
       if (mv.depth) scl = 1 + mv.depth * Math.sin(t * 6.283 * .7 + ph);
-      if (mv.persp) scl = pS0 + (pS1 - pS0) * (t * t * (3 - 2 * t));   // 원근: 점점 가까이(커짐) 또는 멀어짐(작아짐)
+      if (mv.persp) { var sm = function (a, b, u) { u = Math.max(0, Math.min(1, u)); u = u * u * (3 - 2 * u); return a + (b - a) * u; }; scl = t < pT[0] ? sm(pK[0], pK[1], t / pT[0]) : t < pT[1] ? pK[1] : sm(pK[1], pHold ? pK[1] : pK[2], (t - pT[1]) / (1 - pT[1])); }
       if (leafR) r = Math.sin(t * 6.283 * 2.2 + ph + 1.5708) * 12 + Math.sin(t * dur / 160) * leafG * .35 + Math.sin(t * dur / 70) * 1.5;
       if (clipTop) { var hid2 = Math.max(0, (p[1] + (gH || sz) - popTop) / (stairsScale ? scl : 1)); el.style.clipPath = 'inset(0 0 ' + hid2.toFixed(1) + 'px 0)'; }
       if (stairsScale) el.style.transformOrigin = '50% 100%';
@@ -3341,12 +3362,13 @@
   function chStIcon(id) { var st = (CHST[id] || {}).s; return st === 'need' ? '<b class="dst need" title="수정 필요">!</b>' : st === 'ok' ? '<b class="dst ok" title="수정 필요 없음">✓</b>' : ''; }
   function chTm(m) { var d = new Date(m * 60000 + 9 * 3600000); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return p(d.getUTCMonth() + 1) + '.' + p(d.getUTCDate()) + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()); }
   function dexF() { var F = null; try { F = JSON.parse(localStorage.getItem('dj_dexf') || 'null'); } catch (e) {} F = F || {}; return { st: F.st || 'all', sort: F.sort || 'rare', dir: F.dir || 'asc' }; }
-  function dexFBar(F, mv2) {
+  function dexFBar(F, mv2, adm) {
     var n = { all: mv2.length, need: 0, ok: 0, none: 0 }; mv2.forEach(function (m) { n[(CHST[m.id] || {}).s || 'none']++; });
     var chip = function (k, t) { return '<button class="' + (F.st === k ? 'on' : '') + '" data-dexf="st:' + k + '">' + t + ' <i>' + n[k] + '</i></button>'; };
     var so = function (k, t) { return '<button class="' + (F.sort === k ? 'on' : '') + '" data-dexf="sort:' + k + '">' + t + (F.sort === k ? (F.dir === 'asc' ? ' ↑' : ' ↓') : '') + '</button>'; };
+    if (!adm) return '<div class="dexf cust"><div class="dfr">' + so('rare', '희귀도순') + so('made', '최신순') + so('found', '발견순') + '</div></div>';
     return '<div class="dexf"><div class="dfr"><span>상태</span>' + chip('all', '전체') + chip('need', '수정 필요') + chip('ok', '필요 없음') + chip('none', '체크 안 됨') + '</div>' +
-      '<div class="dfr"><span>정렬</span>' + so('rare', '희귀도') + so('made', '제작') + so('mod', '수정') + '</div><small>관리자에게만 보여요 · 같은 정렬을 한 번 더 누르면 순서가 뒤집혀요</small></div>';
+      '<div class="dfr"><span>정렬</span>' + so('rare', '희귀도') + so('made', '제작') + so('mod', '수정') + so('found', '발견') + '</div><small>관리자에게만 보여요 · 같은 정렬을 한 번 더 누르면 순서가 뒤집혀요</small></div>';
   }
   function dexRefresh() { var sc = document.querySelector('.epv'), tb = document.querySelector('.eptab'), a = sc ? sc.scrollTop : 0, b = tb ? tb.scrollTop : 0; renderEp(0, 'dex'); sc = document.querySelector('.epv'); tb = document.querySelector('.eptab'); if (sc) sc.scrollTop = a; if (tb) tb.scrollTop = b; }
   function chStSet(id, st) {
@@ -3368,20 +3390,25 @@
         '<div class="epinfo"><b>' + esc(x.t || '') + '</b>' + (x.d ? '<p>' + esc(x.d) + '</p>' : '') + '</div>' : '<p class="epwait">에피소드 준비 중이에요</p>') +
         (eps.length > 1 ? '<div class="eplist">' + eps.map(function (y, k) { return '<button class="' + (k === i ? 'on' : '') + '" data-ep="' + k + '"><span><img src="' + esc(epThumb(y)) + '" alt="" loading="lazy"></span><em>' + esc(y.n || '') + '</em><small>' + esc(y.t || '') + '</small></button>'; }).join('') + '</div>' : '');
     } else if (tab === 'dex') {
-      var adm = chIsAdm(), F = adm ? dexF() : { st: 'all', sort: 'rare', dir: 'asc' }, rk = function (id) { var r = CH_RANK.indexOf(id); return r < 0 ? 999 : r; };
+      var adm = chIsAdm(), F = dexF(), rk = function (id) { var r = CH_RANK.indexOf(id); return r < 0 ? 999 : r; };
+      if (!adm) { F.st = 'all'; if (F.sort === 'mod') F.sort = 'rare'; }
       var seen = chDex(), mv2 = CH_MOVES.slice().sort(function (a, b) { return rk(b.id) - rk(a.id); }),
         got = mv2.filter(function (m) { return seen.indexOf(m.id) >= 0; }).length, star = { X: '★★★★★★', SS: '★★★★★', S: '★★★★', A: '★★★', B: '★★', C: '★' };
-      body = (adm ? dexFBar(F, mv2) : '') + '<div class="dexh dexh1"><b>일상 천호</b></div>' +
+      body = dexFBar(F, mv2, adm) + '<div class="dexh dexh1"><b>일상 천호</b></div>' +
         '<div class="dexh"><b>' + got + ' <i>/ ' + mv2.length + '</i></b><small>홈 화면에 놀러 온 천호가 하나씩 채워져요 · 만난 천호는 눌러서 불러오기</small></div><div class="dexbar"><i style="width:' + Math.round(got / mv2.length * 100) + '%"></i></div>' +
         (function () {
-          var cell = function (m) { var on = seen.indexOf(m.id) >= 0, tr = chTier(m.id), sm = m.dex || m.u, tm = F.sort !== 'rare' && CH_TIME[m.id] ? CH_TIME[m.id][F.sort === 'made' ? 0 : 1] : 0;
+          var cell = function (m) { var on = seen.indexOf(m.id) >= 0, tr = chTier(m.id), sm = m.dex || m.u, tm = adm && (F.sort === 'made' || F.sort === 'mod') && CH_TIME[m.id] ? CH_TIME[m.id][F.sort === 'made' ? 0 : 1] : 0;
             return '<button class="dx' + (on ? '' : ' un') + (tr === 'X' ? ' sp' : '') + '" ' + (on ? 'data-dexcall="' + esc(m.id) + '"' : 'disabled') + ' aria-label="' + (on ? esc(CH_NAME[m.id] || '천호') + ' 천호 불러오기' : '아직 못 만난 천호') + '"><span class="dxi"><img src="' + esc(sm) + '" alt="" loading="lazy"></span>' + (star[tr] ? '<s class="t' + tr + '">' + star[tr] + '</s>' : '') + (adm ? chStIcon(m.id) : '') + (tm ? '<em class="dxt">' + chTm(tm) + '</em>' : '') + '</button>'; };
           var ok = function (m) { if (!adm || F.st === 'all') return true; var st = (CHST[m.id] || {}).s || 'none'; return st === F.st; };
+          if (F.sort === 'found') {
+            var fo = function (m) { var ix = seen.indexOf(m.id); return ix < 0 ? 1e6 + rk(m.id) : ix; }, fs = mv2.filter(ok).sort(function (a, b) { var A = fo(a), B = fo(b); if (A >= 1e6 || B >= 1e6) return A - B; return F.dir === 'asc' ? A - B : B - A; });
+            return '<div class="dexsep"><span>발견한 순서' + (F.dir === 'asc' ? ' · 처음 만난 순' : ' · 최근 만난 순') + '</span></div><div class="dexg">' + fs.map(cell).join('') + '</div>';
+          }
           if (F.sort !== 'rare') {
             var k = F.sort === 'made' ? 0 : 1, ms = mv2.filter(ok).sort(function (a, b) { var ta = (CH_TIME[a.id] || [0, 0])[k], tb = (CH_TIME[b.id] || [0, 0])[k]; return (F.dir === 'asc' ? ta - tb : tb - ta) || rk(a.id) - rk(b.id); });
-            return '<div class="dexsep"><span>' + (k ? '수정 시간' : '제작 시간') + (F.dir === 'asc' ? ' · 오래된 순' : ' · 최신 순') + ' · ' + ms.length + '</span></div><div class="dexg">' + ms.map(cell).join('') + '</div>';
+            return '<div class="dexsep"><span>' + (k ? '수정 시간' : adm ? '제작 시간' : '새로 나온 순') + (F.dir === 'asc' ? ' · 오래된 순' : ' · 최신 순') + (adm ? ' · ' + ms.length : '') + '</span></div><div class="dexg">' + ms.map(cell).join('') + '</div>';
           }
-          var gs = [['C', '일상'], ['B', '특이'], ['A', '희귀'], ['S', '전설'], ['SS', '신화'], ['X', '특별 기획']]; if (F.dir === 'desc') gs.reverse();
+          var gs = [['C', '일반'], ['B', '특별'], ['A', '희귀'], ['S', '전설'], ['SS', '신화'], ['X', '기획']]; if (F.dir === 'desc') gs.reverse();
           return gs.map(function (g) { var ms = mv2.filter(function (m) { return chTier(m.id) === g[0]; }); if (!ms.length) return '';
             var gg = ms.filter(function (m) { return seen.indexOf(m.id) >= 0; }).length, show = ms.filter(ok); if (F.dir === 'desc') show.reverse(); if (!show.length) return '';
             return '<div class="dexsep r' + g[0] + '"><span><i>' + star[g[0]] + '</i> ' + g[1] + ' · ' + (adm && F.st !== 'all' ? show.length + '개' : gg + '/' + ms.length) + '</span></div><div class="dexg">' + show.map(cell).join('') + '</div>'; }).join('');
