@@ -2488,7 +2488,7 @@
     { id: 'rock', u: CH_HF + '173053_716b9f08-4523-4a8a-8f64-7333fb4bc66d.gif', spin: CH_HF + '173051_024f5c11-5dd1-460d-b6de-157c2c483f03.gif', spinMs: 1760, k: 'walkspin', w: 1.5, flip: true, sp: 80 },
     { id: 'redhood', u: CH_HF + '173051_23580d9a-648b-448f-8ca1-c9e6ae52fe03.gif', spin: CH_HF + '173050_cfd7294c-ecce-453b-8c12-de7361208392.gif', spinMs: 1920, k: 'walkspin', glide: true, w: 1.5, snow: 3, flip: true, sp: 32 },
     { id: 'kendo', u: CH_HF + '173220_ca20c64d-7e72-45c1-af36-f083cb1d1ab1.gif', k: 'ljump', w: 1.5, flip: true, cyc: 960, air: [.33, .67], step: [55, 70], jh: .05, noQuake: true, sz: [100, 124] },
-    { id: 'fairy', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_043757_0b54a274-e366-4b52-b4b9-1cb7dd01bd97.gif', k: 'fly', persp: true, sparkle: true, w: 1.5, flip: true, sz: [96, 120] },
+    { id: 'fairy', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_044249_8140de98-304d-4a79-9057-ee2efeb0e215.gif', k: 'fly', sparkle: true, bob: .01, hover: [5, .8], w: 1.5, flip: true, sz: [60, 74] },
     { id: 'witch', u: CH_HF + '173219_05c0df02-d1d7-4ffa-80bf-285b062a17b7.gif', k: 'fly', persp: true, w: 1.5, flip: true, sz: [104, 130] },
     { id: 'lazy', u: CH_HF + '173224_8c5478be-d7c1-407c-8830-997764fca37c.gif', k: 'top', w: 1.5, flip: false, sp: 45, wob: .03, fq: 1, sz: [96, 120] },
     { id: 'coaster', u: CH_HF + '173223_51c08799-4d68-44a7-ae35-695414cd238d.gif', k: 'coaster', w: 1.2, flip: true, sp: 280, sz: [104, 130] },
@@ -2915,8 +2915,9 @@
     window.__flyFin = fin;
     var place = function (t) {
       var p = path(t), y = p[1] + (bob ? Math.sin(t * 6.283 * 1.8 * (dur / 6000) + ph) * bob : 0), r = 0;
+      if (mv.hover) { var hs = t * dur / 1000; y += Math.sin(hs * 6.283 * mv.hover[1] + ph) * mv.hover[0] + Math.sin(hs * 6.283 * mv.hover[1] * .37 + ph * 2) * mv.hover[0] * .6; }
       if (mv.k === 'coaster') { var qc = path(Math.min(1, t + .005)); r = Math.atan2(qc[1] - p[1], Math.abs(qc[0] - p[0]) + .001) * 57.3 * (ltr ? 1 : -1); }
-      if (mv.sparkle && t > .01 && t < .99 && (!el._sk || Date.now() - el._sk > 55)) { el._sk = Date.now(); var qb = path(Math.max(0, t - .006)); chSpark(p[0] + sz * .5 - (p[0] - qb[0]) * 4 + (flip ? .12 : -.12) * sz, p[1] + sz * .55 - (p[1] - qb[1]) * 4); }
+      if (mv.sparkle && t > .01 && t < .99 && (!el._sk || Date.now() - el._sk > 55)) { el._sk = Date.now(); var qb = path(Math.max(0, t - .006)); chSpark(p[0] + sz * .5 - (p[0] - qb[0]) * 4 + (flip ? .12 : -.12) * sz, y + sz * .55 - (p[1] - qb[1]) * 4); }
       if (mv.drops && t > .02 && t < .98 && (!el._dt || Date.now() - el._dt > 230)) { el._dt = Date.now(); chDrop(p[0] + sz * (flip ? .7 : .3), p[1] + sz * .78); }
       if (mv.k === 'fly' || mv.k === 'fall') { var q = path(Math.min(1, t + .01)); r = Math.max(-7, Math.min(7, (q[0] - p[0]) * .9)) + Math.sin(t * 9 + ph) * 2.5; }
       if (mv.k === 'rail_old') { var q2 = path(Math.min(1, t + .01)), ddx = q2[0] - p[0], ddy = q2[1] - p[1]; r = Math.atan2(ddy, Math.abs(ddx) || .01) * 57.3 * (ddx < 0 ? -1 : 1) + Math.sin(t * 18 + ph) * 1.2; }
