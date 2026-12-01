@@ -2778,7 +2778,7 @@
     var L = -sz - 20, Rr = W + 20, xs = ltr ? L : Rr, xe = ltr ? Rr : L;
     // 걷기·달리기: 가끔 통통 살짝 뜀(미끄러져야 어울리는 천호는 mv.glide로 뺌). 0.38초 동안 몸 크기의 5~8%, 가끔 두 번 연속
     var topT = function (t) { if (!mv.hopMs || !dur) return t; var n = dur / mv.hopMs, c = t * n, i = Math.floor(c), f = c - i, k = f < .35 ? 0 : (f - .35) / .65; k = k * k * (3 - 2 * k); return Math.min(1, (i + k) / n); };   // 깡충: 뛸 때만 앞으로
-    var pA = mv.perspAmt || 1, pK = [1 + (R2() - .5) * .7 * pA, 1 + (R2() - .5) * .7 * pA, 1 + (R2() - .5) * .7 * pA], pT = [rnd(.25, .45), rnd(.55, .8)], pHold = R2() < .5;   // v84 원근: 다가오다(멀어지다) 일자로 가기도, 범위 좁게
+    var pA = mv.perspAmt || 1, pK = [1 + (R2() - .5) * .7 * pA, 1 + (R2() - .5) * .7 * pA, 1 + (R2() - .5) * .7 * pA], pT = [.25 + R2() * .2, .55 + R2() * .25], pHold = R2() < .5;   // v84 원근: 다가오다(멀어지다) 일자로 가기도, 범위 좁게
     var hopBlock = null, hopA = null, hopAmp = sz * (mv.jumps ? (mv.jumpAmp || 1.4) : .05 + R2() * .03), hopD = mv.jumps ? (mv.jumpMs || 520) : 380, hopOK = (!mv.glide || mv.jumps) && mv.k !== 'icewiz';
     var hopY = function (t) {
       if (!hopOK || !dur) return 0;
