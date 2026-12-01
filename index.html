@@ -1873,6 +1873,15 @@
   .wxgo { display:flex; flex-wrap:wrap; gap:6px; padding:12px 20px 0; }
   .wxgo button { font:inherit; font-size:12px; font-weight:600; color:#cfe9ff; background:rgba(154,215,255,.1); border:1px solid rgba(154,215,255,.28); border-radius:999px; padding:6px 11px; cursor:pointer; }
   .wxgo button:active { background:rgba(154,215,255,.22); }
+  .wxbox .wxh > div { min-width:0; flex:1; }
+  .wxgo1 { flex:none; align-self:center; margin-left:auto; font:inherit; font-size:12px; font-weight:600; color:#cfe9ff; background:rgba(154,215,255,.1); border:1px solid rgba(154,215,255,.3); border-radius:999px; padding:7px 12px; cursor:pointer; white-space:nowrap; }
+  .wxgo1:active { background:rgba(154,215,255,.22); }
+  /* v90 섹션 머리: 왼쪽 영어 대제목, 오른쪽 위 한국어 소제목(대제목 윗선에 맞춤), 그 아래 버튼 — 본문과 가깝게 */
+  .sec { display:grid !important; grid-template-columns:minmax(0, 1fr) auto; column-gap:10px; row-gap:6px !important; align-items:start; }
+  .sec .sht { display:contents !important; }
+  .sec .sht .dsp { grid-column:1; grid-row:1 / span 2; align-self:start; }
+  .sec .sht .ksub { grid-column:2; grid-row:1; justify-self:end; align-self:start; margin-top:2px !important; }
+  .sec .secr { grid-column:2; grid-row:2; justify-self:end; align-self:start; }
   /* v88 섹션 머리: 대제목 아래 버튼·본문 간격 줄이기 */
   .sec { gap:4px !important; padding-bottom:6px; }
   .secr .evall { padding-top:2px; padding-bottom:2px; }
@@ -3640,12 +3649,12 @@
     var t = WX.temp, msg, want;
     var has = function (p, list) { return list.indexOf(p.it) >= 0; }, th = function (p, list) { return list.indexOf(p.thick) >= 0; };
     var its;
-    if (t <= 4) { msg = '많이 추워요 · 기모·패딩으로 따뜻하게'; its = ['패딩', '기모', '니트', '집업후드']; }
-    else if (t <= 11) { msg = '쌀쌀해요 · 후드·니트로 레이어드'; its = ['후드', '니트', '맨투맨', '자켓']; }
-    else if (t <= 19) { msg = '선선해요 · 맨투맨·셔츠 하나면 딱'; its = ['맨투맨', '셔츠', '가디건']; }
-    else if (t <= 25) { msg = '따뜻해요 · 가벼운 긴팔·셔츠로 산뜻하게'; its = ['긴팔', '셔츠', '반팔']; }
+    if (t <= 4) { msg = '많이 추워요 · 기모·패딩으로 따뜻하게'; its = ['기모', '패딩']; }
+    else if (t <= 11) { msg = '쌀쌀해요 · 후드·니트로 레이어드'; its = ['후드', '니트']; }
+    else if (t <= 19) { msg = '선선해요 · 맨투맨·셔츠 하나면 딱'; its = ['맨투맨', '셔츠']; }
+    else if (t <= 25) { msg = '따뜻해요 · 가벼운 긴팔·셔츠로 산뜻하게'; its = ['긴팔', '셔츠']; }
     else { msg = '더워요 · 반팔·반바지로 시원하게'; its = ['반팔', '반바지']; }
-    its = its.filter(function (q) { return D.items.some(function (p) { return sMatch(p, q); }); }).slice(0, 3);
+    its = its.filter(function (q) { return D.items.some(function (p) { return sMatch(p, q); }); });
     return { msg: msg, its: its };   // v87: 상품 추천은 빼고 날씨·품목 문구만
   }
   function wxBear() {
@@ -3659,7 +3668,7 @@
   function wxSection() {   // v87: 얇은 카드 — 다른 섹션처럼 영어 대제목 + 한국어 소제목, 상품 줄 없음
     var w = wxPick(); if (!w) return '';
     var m = w.msg.split(' · ');
-    return '<div class="box wxbox" id="wxbox">' + secHead('', 'TODAY\'S FIT', '오늘의 날씨') + '<div class="wxh">' + wxBear() + '<b class="wxt">' + WX.temp + '°</b><div><strong>' + m[0] + (m[1] ? ' · <em>' + m[1] + '</em>' : '') + '</strong><span>지금 천호동 ' + WX_TXT(WX.code) + ' · 최저 ' + WX.lo + '° / 최고 ' + WX.hi + '°</span></div></div>' + (w.its.length ? '<div class="wxgo">' + w.its.map(function (q) { return '<button data-wxq="' + esc(q) + '">' + esc(q) + ' 보러가기 ›</button>'; }).join('') + '</div>' : '') + '</div>';
+    return '<div class="box wxbox" id="wxbox">' + secHead('', 'TODAY\'S FIT', '오늘의 날씨') + '<div class="wxh">' + wxBear() + '<b class="wxt">' + WX.temp + '°</b><div><strong>' + m[0] + (m[1] ? ' · <em>' + m[1] + '</em>' : '') + '</strong><span>지금 천호동 ' + WX_TXT(WX.code) + ' · 최저 ' + WX.lo + '° / 최고 ' + WX.hi + '°</span></div>' + (w.its.length ? '<button class="wxgo1" data-wxq="' + esc(w.its.join('·')) + '">' + esc(w.its.join('·')) + ' 보러가기 ›</button>' : '') + '</div></div>';
   }
 
 
@@ -3707,7 +3716,7 @@
     var r = loadRecent().filter(function (x) { return x !== q; }); r.unshift(q);
     try { localStorage.setItem('dj_recent', JSON.stringify(r.slice(0, 10))); } catch (e) {}
   }
-  function sMatch(p, q) { q = q.toLowerCase(); return (name(p) + ' ' + p.c + ' ' + p.it + ' ' + (p.fit || '')).toLowerCase().indexOf(q) >= 0; }
+  function sMatch(p, q) { if (q.indexOf('·') > 0) return q.split('·').some(function (x) { return x && sMatch(p, x); }); q = q.toLowerCase(); return (name(p) + ' ' + p.c + ' ' + p.it + ' ' + (p.fit || '')).toLowerCase().indexOf(q) >= 0; }
   function renderSearch() {
     var layer = document.getElementById('layer');
     if (!document.getElementById('sq')) {
