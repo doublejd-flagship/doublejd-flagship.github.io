@@ -1977,6 +1977,32 @@
     #wxbox .wxt { font-size:50px !important; align-self:start; margin-top:2px; }
     #wxbox .wxtree { grid-column:auto; grid-row:auto; margin:0 !important; }
   }
+
+  /* v110 기온 위치 시안 (?wx=2 왼쪽 큰 숫자 · 3 배경 외곽선 · 4 트리 가격표 · 5 숫자+최저최고 막대) */
+  #wxbox .wxbar { display:none; }
+  html.wxv2 #wxbox .wxh { grid-template-columns:auto minmax(0,1fr) auto !important; column-gap:14px !important; }
+  html.wxv2 #wxbox .wxt { grid-column:1 !important; grid-row:1 / span 2 !important; align-self:center !important; font-size:72px !important; margin:0 !important; }
+  html.wxv2 #wxbox .wxtx { grid-column:2 !important; }
+  html.wxv2 #wxbox .wxgo1 { grid-column:2 !important; }
+  html.wxv2 #wxbox .wxtree { grid-column:3 !important; }
+  @media (max-width:520px) { html.wxv2 #wxbox .wxh { grid-template-columns:auto minmax(0,1fr) !important; column-gap:12px !important; } html.wxv2 #wxbox .wxt { font-size:62px !important; } html.wxv2 #wxbox .wxtree { grid-column:auto !important; } }
+  html.wxv3 #wxbox .wxh { grid-template-columns:minmax(0,1fr) auto !important; }
+  html.wxv3 #wxbox .wxt { position:absolute !important; right:150px; top:50%; transform:translateY(-54%); font-size:140px !important; line-height:1; color:transparent !important; -webkit-text-stroke:1.5px rgba(126,184,255,.55); z-index:0; pointer-events:none; }
+  html.wxv3 #wxbox .wxtx, html.wxv3 #wxbox .wxgo1 { position:relative; z-index:1; }
+  html.wxv3 #wxbox .wxtree { grid-column:2 !important; }
+  @media (max-width:520px) { html.wxv3 #wxbox .wxh { grid-template-columns:minmax(0,1fr) !important; } html.wxv3 #wxbox .wxt { right:96px; font-size:112px !important; } }
+  html.wxv4 #wxbox .wxh { grid-template-columns:minmax(0,1fr) auto !important; }
+  html.wxv4 #wxbox .wxt { position:absolute !important; z-index:4; right:112px; top:-8px; font-size:30px !important; line-height:1; padding:7px 10px 6px 14px; color:#2a2320 !important; background:#f1e6d2; border-radius:4px 10px 10px 4px !important; transform:rotate(-9deg); box-shadow:0 3px 8px rgba(0,0,0,.45); -webkit-text-fill-color:#2a2320; background-clip:border-box !important; }
+  html.wxv4 #wxbox .wxt::before { content:''; position:absolute; left:5px; top:50%; width:5px; height:5px; margin-top:-2.5px; border-radius:50%; background:#16161a; }
+  html.wxv4 #wxbox .wxt::after { content:''; position:absolute; left:6px; top:50%; width:34px; height:1.5px; background:#c9a86a; transform-origin:0 0; transform:rotate(-150deg); }
+  html.wxv4 #wxbox .wxtree { grid-column:2 !important; }
+  @media (max-width:520px) { html.wxv4 #wxbox .wxh { grid-template-columns:minmax(0,1fr) !important; } html.wxv4 #wxbox .wxt { right:88px; top:auto; bottom:-30px; font-size:26px !important; } }
+  html.wxv5 #wxbox .wxbar { display:grid; grid-column:2; grid-row:2; align-self:start; width:96px; grid-template-columns:auto auto; justify-content:space-between; row-gap:4px; margin-top:-2px; font:600 10.5px/1 'Pretendard Variable', sans-serif; color:#8f8f97; }
+  html.wxv5 #wxbox .wxbar i { grid-column:1 / span 2; position:relative; height:4px; border-radius:2px !important; background:linear-gradient(90deg,#6aa8ff,#ff9b6a); }
+  html.wxv5 #wxbox .wxbar i::after { content:''; position:absolute; top:50%; left:calc(var(--p) * 100%); width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50% !important; background:#fff; box-shadow:0 0 0 2px #16161a; }
+  html.wxv5 #wxbox .wxbar em { font-style:normal; }
+  html.wxv5 #wxbox .wxt { grid-row:1 !important; align-self:end !important; }
+  @media (max-width:520px) { html.wxv5 #wxbox .wxbar { width:84px; } }
 </style>
 </head>
 <body>
@@ -2695,7 +2721,6 @@
     { id: 'vacuum', u: CH_HF + '163613_910861ba-0a97-4bb0-b331-363eb5f913d6.gif', k: 'walk', glide: true, w: 1.5, flip: true, sp: 40 },
     { id: 'mj', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075618_f3aab315-8740-4631-bba5-5ac40b45dcdf.gif', k: 'walk', glide: true, w: 1.5, flip: true, sp: 88 },
     { id: 'photo', u: CH_HF + '143039_2041812a-85ed-47cc-80e1-9f8f444f28be.gif', spin: CH_HF + '142946_cd3a531d-0ce0-4197-84eb-0f942c3b1615.gif', spinMs: 1440, stops: 2, k: 'walkspin', w: 1.5, flip: true, sp: 65 },
-    { id: 'tree', u: CH_HF + '163307_ce9e44e4-dcb6-4237-a4be-102ee3f25149.gif', spin: CH_HF + '163306_4f81c4c5-2ecf-4fb9-b331-09254426eae6.gif', spinMs: 1600, u2: CH_HF + '163310_6f0cb72a-f677-4723-af09-72ccc9a25362.gif', sp2: 60, k: 'walkspin', glide: true, w: .3, xmas: 2, snow: 3, flip: true, sp: 40, sz: [100, 124] },
     { id: 'rat', s2: 1.15, u: CH_HF + '172629_b4491666-9924-4b70-bea0-404df73ea660.gif', spin: CH_HF + '172632_c0b16ad1-5f63-48a2-9d59-51aa9d2b678a.gif', spinMs: 1600, u2: CH_HF + '172630_92d13ebb-f3d9-42a2-b8c9-ea404cb2a996.gif', sp2: 170, back: true, k: 'walkspin', w: 1.2, flip: true, sp: 140, sz: [118, 146] },
     { id: 'curling', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_070218_378b34a3-81e7-49e1-9e89-5ef746831480.gif', k: 'walk', glide: true, noTurn: true, w: 1.5, flip: true, sp: 80, sz: [110, 136] },
     { id: 'boomer', u: CH_HF + '143212_9e5dfabb-cb1a-4b2b-8fe6-1612e4462a57.gif', k: 'boomer', w: 1.2, flip: false, sz: [96, 120] },
@@ -2736,7 +2761,7 @@
     { id: 'snowball', u: CH_HF + '160100_23942bca-c0d3-4f0d-a192-575beb446a60.gif', k: 'pop', w: 0, xmas: 2, snow: 6, flip: false, sz: [96, 118], ms: 1320, throwAt: .42 },
   ];
   // 기발함 순위(1이 가장 특이) → 등급 S·A·B·C. 특이할수록 처음엔 드물게, 천호를 많이 만날수록(등장·부르기 누적) 자주
-  var CH_RANK = ['magic', 'brachio', 'moon', 'elev', 'ufo', 'mirror', 'coaster', 'icewiz', 'heli', 'cloak', 'box', 'crash', 'rat', 'tree', 'elf', 'prince', 'wuxia', 'eagle', 'hotair', 'robot', 'ninja', 'bubble', 'hide', 'bee', 'matador', 'hiker', 'gum', 'mole', 'snowman', 'chef', 'pajama', 'caveman', 'santa', 'tarzan', 'skydive', 'space', 'mermaid', 'rocket', 'vac2', 'boomer', 'minecart', 'fisher', 'cowboy', 'jockey', 'leaf', 'tank', 'hanger', 'dandel', 'umbrella', 'curling', 'cart', 'chair', 'vacuum', 'photo', 'rock', 'redhood', 'bug', 'kendo', 'police', 'pirate', 'clown', 'stilts', 'hero', 'sled', 'fairy', 'mail', 'army', 'glass', 'witch', 'tramp', 'balloon', 'plane', 'skate', 'shopping', 'run', 'wave', 'tango', 'moto', 'hopscotch', 'tiny', 'climb', 'ballet', 'ljump', 'guard', 'runner', 'airport', 'jeans', 'mj', 'cloud', 'lazy', 'ghost', 'hiphop', 'outfield', 'rappel', 'snowball'];
+  var CH_RANK = ['magic', 'brachio', 'moon', 'elev', 'ufo', 'mirror', 'coaster', 'icewiz', 'heli', 'cloak', 'box', 'crash', 'rat', 'elf', 'prince', 'wuxia', 'eagle', 'hotair', 'robot', 'ninja', 'bubble', 'hide', 'bee', 'matador', 'hiker', 'gum', 'mole', 'snowman', 'chef', 'pajama', 'caveman', 'santa', 'tarzan', 'skydive', 'space', 'mermaid', 'rocket', 'vac2', 'boomer', 'minecart', 'fisher', 'cowboy', 'jockey', 'leaf', 'tank', 'hanger', 'dandel', 'umbrella', 'curling', 'cart', 'chair', 'vacuum', 'photo', 'rock', 'redhood', 'bug', 'kendo', 'police', 'pirate', 'clown', 'stilts', 'hero', 'sled', 'fairy', 'mail', 'army', 'glass', 'witch', 'tramp', 'balloon', 'plane', 'skate', 'shopping', 'run', 'wave', 'tango', 'moto', 'hopscotch', 'tiny', 'climb', 'ballet', 'ljump', 'guard', 'runner', 'airport', 'jeans', 'mj', 'cloud', 'lazy', 'ghost', 'hiphop', 'outfield', 'rappel', 'snowball'];
   var CH_TIER = { X: [[0, .03], [15, .3], [40, 1.5], [80, 3.5]], SS: [[0, .02], [20, .2], [50, 1.2], [80, 3]], S: [[0, .03], [15, .3], [40, 1.5], [80, 3.5]], A: [[0, .12], [25, 1.2], [60, 2.2]], B: [[0, .5], [12, 1], [40, 1.3]], C: [[0, 1], [20, .6], [40, .25], [80, .08]] };   // [만난 횟수, 배율] 사이를 이어서 계산 — 처음엔 흔한 천호, 갈수록 특이한 천호만
   var CH_SPECIAL = ['arrest'];   // 특별 기획 천호(★6)
   function chTier(id) { if (CH_SPECIAL.indexOf(id) >= 0) return 'X'; var i = CH_RANK.indexOf(id); return i < 0 ? 'C' : i < 9 ? 'SS' : i < 25 ? 'S' : i < 45 ? 'A' : i < 70 ? 'B' : 'C'; }   // v84 등급: 오브젝트·효과 많을수록 위
@@ -2946,7 +2971,7 @@
     var next = function () { clearTimeout(window.__flyT); var f = chWeather() === 'rain' || chWeather() === 'snow' ? .6 : 1; window.__flyT = setTimeout(flyby, (45000 + Math.random() * 105000) * f); };
     if (window.__flyOn) { if (!forced) next(); return false; }
     var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!forced && (rm || document.hidden || (typeof NT !== 'undefined' && NT.dark) || document.body.dataset.r !== 'home' || document.querySelector('.ov'))) { next(); return false; }
+    if (!forced && (rm || window.__wxSeq || document.hidden || (typeof NT !== 'undefined' && NT.dark) || document.body.dataset.r !== 'home' || document.querySelector('.ov'))) { next(); return false; }
     clearTimeout(window.__flyT); window.__flyOn = true;
     var mv = chPick(); if (window.__chForce) { mv = CH_MOVES.filter(function (m) { return m.id === window.__chForce; })[0] || mv; window.__chForce = null; } var inDex = document.body.dataset.r !== 'home'; if (mv.alt && inDex) mv = Object.assign({}, mv, mv.alt, { need: null }); if (mv.need && !mv.need()) { if (mv.alt) mv = Object.assign({}, mv, mv.alt, { need: null }); else mv = chPick(); } window.__flyLast = mv.id; chSeen(forced ? 2 : 1);
     var W = innerWidth, H = innerHeight, small = W < 600, R2 = Math.random, ltr = mv.ltr || R2() < .5;
@@ -3784,7 +3809,7 @@
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-wxq]'); if (!b) return; e.preventDefault(); st.sq = b.dataset.wxq; saveRecent(st.sq); var q = document.getElementById('sq'); if (q) q.value = st.sq; location.hash = '#/search'; });   // v88 날씨 → 품목 검색
   var WXT = { idle: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_064727_b7b4c5c3-acab-4931-b96a-5f90b6d9c66b.gif', wig: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_070635_de74f692-df9e-4c67-acec-b9d31666929e.gif', pop: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_072712_626853f8-1d60-4d2e-bb9c-a691f70b4b5f.gif', turn: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_072947_cd0dd0c8-93cf-4b62-a396-46435f572ff9.gif', run: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_072709_9283c3ae-60b9-469e-9f5c-371498b5f832.gif', sneakA: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_080828_903825e7-29b6-40c2-a458-18e894fba93c.gif', sneakB: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_080829_eb179bab-d708-46ff-a8da-f385d0da9640.gif', sit: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_072947_8242d7c5-1f04-4875-9413-dad00de4d9e4.gif' };   // v105: 팔 하나씩 뾱뾱·나올 때부터 뾰로통(눈썹 없음), 흥 하고 돌아서 쿵쿵, 도둑 발끝
   var WXT_STILL = WXT.idle;
-  var WXB = {}, WX_OUT = false, WX_SNEAK = /[?&]tw=b/.test(location.search) ? 'b' : 'a';   // 돌아오기 걸음: 기본 A안, 주소 끝에 ?tw=b 붙이면 B안   // WX_OUT: 트리 천호가 자리를 비운 동안(화면이 다시 그려져도 빈자리 유지)   // v103: 트리 천호 GIF는 처음 한 번만 받아 두고(blob), 재생할 때마다 새 주소로 붙여 처음부터 끊김 없이
+  var WXB = {}, WX_OUT = false, WX_SNEAK = 'a';   // v110 돌아오기 걸음 A안(옆걸음 끌기)으로 확정   // WX_OUT: 트리 천호가 자리를 비운 동안(화면이 다시 그려져도 빈자리 유지)   // v103: 트리 천호 GIF는 처음 한 번만 받아 두고(blob), 재생할 때마다 새 주소로 붙여 처음부터 끊김 없이
   var WX_ONCE = { wig: 1, pop: 1, turn: 1, sit: 1 };   // v105: 한 번만 재생할 장면은 GIF 반복 표시를 빼서 마지막 프레임에 멈추게(처음 트리로 되감겨 번쩍 보이던 것 방지)
   function wxOnce(buf) { var a = new Uint8Array(buf); for (var i = 0; i < a.length - 19; i++) { if (a[i] === 0x21 && a[i + 1] === 0xFF && a[i + 2] === 0x0B && a[i + 3] === 0x4E && a[i + 4] === 0x45 && a[i + 5] === 0x54) { var o = new Uint8Array(a.length - 19); o.set(a.subarray(0, i)); o.set(a.subarray(i + 19), i); return o; } } return a; }
   function wxLoad(k) { if (!WXB[k]) WXB[k] = fetch(WXT[k]).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (buf) { return buf ? new Blob([WX_ONCE[k] ? wxOnce(buf) : buf], { type: 'image/gif' }) : null; }).catch(function () { return null; }); return WXB[k]; }
@@ -3797,7 +3822,7 @@
     var b = e.target.closest && e.target.closest('.wxtree'); if (!b) return; e.preventDefault(); if (b.dataset.busy) { if (!b.dataset.seq) b.dataset.q = Math.min(2, +(b.dataset.q || 0) + 1); return; } var im = b.querySelector('img'); wxPreload();
     var n = +(b.dataset.n || 0) + 1; b.dataset.n = n; b.dataset.busy = 1;   // 꿈틀하는 중에 누른 것도 세어 둠
     if (n < 3) { wxPlay(im, 'wig').then(function () { setTimeout(function () { wxPlay(im, 'idle').then(function () { delete b.dataset.busy; if (+b.dataset.q > 0) { b.dataset.q = +b.dataset.q - 1; setTimeout(function () { b.click(); }, 60); } }); }, 950); }); return; }
-    b.dataset.n = 0; b.dataset.seq = 1; delete b.dataset.q; WX_OUT = true; chDexAdd('tree');
+    b.dataset.n = 0; b.dataset.seq = 1; delete b.dataset.q; WX_OUT = true; window.__wxSeq = true; wxBonus();
     var r = im.getBoundingClientRect(), dir = -1, x = 0, fl = false, run = document.createElement('img'); run.alt = ''; run.className = 'wxrun';
     run.style.cssText += ';width:' + r.width + 'px;height:' + r.height + 'px;left:' + r.left + 'px;top:' + r.top + 'px;opacity:0';
     var put = function () { run.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)' + (fl ? ' scaleX(-1)' : ''); };
@@ -3821,13 +3846,18 @@
         run.style.left = r2.left + 'px'; run.style.top = r2.top + 'px'; fl = false; x = from; put();
         return wxPlay(run, WX_SNEAK === 'a' ? 'sneakA' : 'sneakB').then(function () { run.style.opacity = 1; return sneak(from); }); })   // 살금살금 돌아오기
       .then(function () { return wxPlay(run, 'sit'); }).then(function () { return wait(1080); })
-      .then(function () { var cur = document.querySelector('.wxtree'); if (cur) { b = cur; im = cur.querySelector('img'); } return wxPlay(im, 'idle'); }).then(function () { WX_OUT = false; b.style.visibility = ''; run.remove(); delete b.dataset.busy; delete b.dataset.seq; })
-      .catch(function () { WX_OUT = false; var c = document.querySelector('.wxtree'); if (c) { c.style.visibility = ''; delete c.dataset.busy; delete c.dataset.seq; } run.remove(); });
+      .then(function () { var cur = document.querySelector('.wxtree'); if (cur) { b = cur; im = cur.querySelector('img'); } return wxPlay(im, 'idle'); }).then(function () { WX_OUT = false; window.__wxSeq = false; b.style.visibility = ''; run.remove(); delete b.dataset.busy; delete b.dataset.seq; })
+      .catch(function () { WX_OUT = false; window.__wxSeq = false; var c = document.querySelector('.wxtree'); if (c) { c.style.visibility = ''; delete c.dataset.busy; delete c.dataset.seq; } run.remove(); });
   });
+  (function () { var m = location.search.match(/[?&]wx=(\d)/); if (m) document.documentElement.classList.add('wxv' + m[1]); })();   // v110 기온 위치 시안 비교용 (?wx=2~5)
+  function wxBonus() {   // v110 트리 천호를 처음 움직이게 하면 1회 한정: 부르기 버튼에 '숨어있는 천호 발견!' + 친밀도 보너스
+    try { if (localStorage.getItem('dj_wxbonus')) return; localStorage.setItem('dj_wxbonus', '1'); } catch (e) { return; }
+    var add = 5; setTimeout(function () { chSeen(add); setTimeout(function () { var bb = document.getElementById('chbond'); if (!bb) return; var tp = bb.querySelector('.cbtip'); if (tp) tp.innerHTML = '<b>숨어있는 천호 발견! 🎄 · +' + add + '</b>날씨 카드 트리 속에 천호가 숨어 있었어요.<br>친밀도 보너스를 받았어요'; bb.classList.add('tip', 'found'); clearTimeout(bb._t); bb._t = setTimeout(function () { bb.classList.remove('tip', 'found'); }, 5200); }, 700); }, 900);
+  }
   function wxSection() {   // v87: 얇은 카드 — 다른 섹션처럼 영어 대제목 + 한국어 소제목, 상품 줄 없음
     var w = wxPick(); if (!w) return '';
     var m = w.msg.split(' · ');
-    return '<div class="box wxbox" id="wxbox">' + secHead('', 'TODAY\'S FIT', '오늘의 날씨') + '<div class="wxh"><b class="wxt">' + WX.temp + '°</b><div class="wxtx"><strong>' + m[0] + '</strong>' + (m[1] ? '<span class="wxtip">' + m[1] + '</span>' : '') + '<span class="wxlo">천호동 ' + WX_TXT(WX.code) + ' · 최저 ' + WX.lo + '° / 최고 ' + WX.hi + '°</span></div><button class="wxtree" type="button" aria-label="트리 천호"' + (WX_OUT ? ' style="visibility:hidden" data-busy="1" data-seq="1"' : '') + '><img src="' + WXT_STILL + '" alt=""></button>' + (w.its.length ? '<button class="wxgo1" data-wxq="' + esc(w.its.join('·')) + '">' + esc(w.its.join('·')) + ' 보러가기 ›</button>' : '') + '</div></div>';
+    return '<div class="box wxbox" id="wxbox">' + secHead('', 'TODAY\'S FIT', '오늘의 날씨') + '<div class="wxh"><b class="wxt">' + WX.temp + '°</b><span class="wxbar" style="--p:' + Math.max(0, Math.min(1, (WX.temp - WX.lo) / Math.max(1, WX.hi - WX.lo))).toFixed(2) + '"><i></i><em>' + WX.lo + '°</em><em>' + WX.hi + '°</em></span><div class="wxtx"><strong>' + m[0] + '</strong>' + (m[1] ? '<span class="wxtip">' + m[1] + '</span>' : '') + '<span class="wxlo">천호동 ' + WX_TXT(WX.code) + ' · 최저 ' + WX.lo + '° / 최고 ' + WX.hi + '°</span></div><button class="wxtree" type="button" aria-label="트리 천호"' + (WX_OUT ? ' style="visibility:hidden" data-busy="1" data-seq="1"' : '') + '><img src="' + WXT_STILL + '" alt=""></button>' + (w.its.length ? '<button class="wxgo1" data-wxq="' + esc(w.its.join('·')) + '">' + esc(w.its.join('·')) + ' 보러가기 ›</button>' : '') + '</div></div>';
   }
 
 
