@@ -2097,6 +2097,9 @@
   body.ntclosed #nbar .nbmv { color:#ffd27a; }
   body.ntdark #nbar .lsw2 .trk { animation:nbpulse 2.2s ease-in-out infinite; }
   @keyframes nbpulse { 0%,100% { box-shadow:0 0 0 0 rgba(255,200,90,.0); } 50% { box-shadow:0 0 0 5px rgba(255,200,90,.35), 0 0 14px rgba(255,190,80,.55); } }
+  /* v133 상세: 몰래 구경 줄이 '코디해보기' 버튼줄과 하단 메뉴 사이에 들어가도록 시트 아래 여백·고정 버튼줄을 줄 높이만큼 올림 */
+  body[data-r="detail"].ntclosed .dsheet { margin-bottom:76px !important; }
+  body[data-r="detail"].ntclosed .dsheet .cta { bottom:56px !important; }
 </style>
 </head>
 <body>
