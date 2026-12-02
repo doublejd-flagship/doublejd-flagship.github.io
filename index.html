@@ -2079,7 +2079,8 @@
   /* v128 몰래 구경 줄: 메뉴(코디·검색·상세 등)에서도 맨 아래에 띄우고, 손가락으로 끌어 옮길 수 있게 */
   body:not([data-r="home"]).ntclosed:not(.ntadmin) #nbar { display:flex !important; transform:translate(calc(-50% + var(--ndx, 0px)), var(--ndy, 0px)) !important; touch-action:none; cursor:grab; }
   body:not([data-r="home"]).ntclosed #nbar.drag { cursor:grabbing; transition:none; box-shadow:0 8px 22px rgba(0,0,0,.6); }
-  body[data-r="look"].ntclosed #nbar, body[data-r="fit"].ntclosed #nbar, body[data-r="ep"].ntclosed #nbar { --nb:calc(14px + env(safe-area-inset-bottom)); }
+  body[data-r="look"].ntclosed #nbar, body[data-r="ep"].ntclosed #nbar { --nb:calc(14px + env(safe-area-inset-bottom)); }
+  body[data-r="fit"].ntclosed #nbar { --nb:calc(78px + env(safe-area-inset-bottom)); }   /* 코디: 아래 버튼줄(문자 문의·코디 저장) 바로 위 */
 </style>
 </head>
 <body>
