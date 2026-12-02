@@ -3599,7 +3599,7 @@
   //  D.ep = [{ n:'EP.0', t:제목, d:설명, v:영상(assets/…·드라이브 ID·https), th:썸네일, at }] — 앱스 스크립트가 아직 안 주면 EP.0 기본값
   var EP_DEFAULT = [{ n: 'EP.0', t: '천호가 나타났다', d: '천호점에 수상한 곰이 이사 왔대요. 정체는 다음 화에서!', v: 'assets/chunho/ep0.mp4', th: 'assets/chunho/ep0.jpg', at: '2026.11.29' }];
   function epList() { return D && D.ep && D.ep.length ? D.ep : EP_DEFAULT; }
-  var EP_SOON = [{ n: 'EP.1', t: '그의 정체는?', d: '얼음 속에 잠들어 있던 분홍 곰 한 마리. 얼음이 녹기 시작했다…', th: 'assets/chunho/ep1-teaser_s.jpg' }];   // v120 다음 화 예고(준비 중) — 영상이 올라오면 같은 EP 번호는 자동으로 빠짐
+  var EP_SOON = [{ n: 'EP.1', t: '첫 번째 단서', d: '얼음 속에 잠들어 있던 분홍 곰 한 마리. 얼음이 녹기 시작했다…', th: 'assets/chunho/ep1-teaser_s.jpg' }];   // v120 다음 화 예고(준비 중) — 영상이 올라오면 같은 EP 번호는 자동으로 빠짐
   // 천호 이모티콘: D.emo = [{u, t}] (앱스 스크립트가 아직 저장 안 했으면 기본 9종)
   function emoDefault() { return CH_ACT.map(function (x, i) { return { u: chSrc(i), t: ['행거 정리', '옷 개기', '코디 고민', '사이즈 찾기', '스팀', '바코드', '오픈', '실측', '빼꼼'][i] || '천호' }; }); }
   function emoList() { return D && Array.isArray(D.emo) ? D.emo : emoDefault(); }
