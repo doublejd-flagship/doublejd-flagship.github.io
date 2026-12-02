@@ -2277,6 +2277,19 @@
   .nvbtn { display:inline-flex; align-items:center; gap:7px; height:36px; padding:0 12px 0 8px; border:0; border-radius:6px !important; background:#03C75A; color:#fff; font:700 13px/1 'Pretendard Variable', sans-serif; cursor:pointer; white-space:nowrap; }
   .nvbtn .nvn { background:#fff; color:#03C75A; width:18px; height:18px; font-size:12px; }
   .nvx { height:30px; padding:0 10px; border:1px solid rgba(255,255,255,.18); border-radius:6px !important; background:none; color:#aaa; font:600 12px/1 'Pretendard Variable', sans-serif; cursor:pointer; white-space:nowrap; }
+  /* v139 코디해보기: 사진은 왼쪽, 오른쪽 세로 줄에 찜한 옷(누르면 그 칸으로) */
+  .fstage.hasw { display:grid; grid-template-columns:minmax(0,1fr) 72px; grid-template-rows:minmax(0,1fr) minmax(0,1fr); column-gap:6px; padding-right:8px; }
+  .fstage.hasw > .fh { grid-column:1; justify-content:flex-start; padding-right:0; }
+  .fstage.hasw > .fh .fbox { max-width:calc(100% - 46px); }
+  @media (hover: none) { .fstage.hasw > .fh .fbox { max-width:100%; } }
+  .fwl { grid-column:2; grid-row:1 / span 2; display:flex; flex-direction:column; min-height:0; }
+  .fwl > b { flex:none; font-size:11px; font-weight:700; color:#ff8fa6; text-align:center; padding:2px 0 6px; }
+  .fwls { flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:6px; scrollbar-width:none; }
+  .fwls::-webkit-scrollbar { display:none; }
+  .fwls button { position:relative; flex:none; width:100%; aspect-ratio:1; padding:0; border:1.5px solid rgba(255,255,255,.1); border-radius:8px !important; overflow:hidden; background:#1a1a1f; cursor:pointer; }
+  .fwls button img { width:100%; height:100%; object-fit:cover; display:block; }
+  .fwls button i { position:absolute; left:3px; bottom:3px; font-style:normal; font-size:9.5px; font-weight:700; color:#fff; background:rgba(0,0,0,.6); padding:1px 4px; border-radius:3px !important; }
+  .fwls button.on { border-color:var(--pink, #ff8fa6); }
 </style>
 </head>
 <body>
@@ -3847,12 +3860,18 @@
         (rolling && st.rolling !== 'all' ? rollBear() : '') + '</div>' +
         '<button class="fnav" data-mv="' + which + ':1" aria-label="다음">' + chev('r') + '</button></div>';
     }
+    var wl = (function () {   // v139 찜한 옷 세로 줄(오른쪽): 누르면 상의/하의 칸으로 바로
+      var ws = loadWish().map(function (c) { return byCode[c]; }).filter(function (p) { return p && p.img && (isTop(p) || isBot(p)); });
+      if (!ws.length) return '';
+      return '<div class="fwl"><b>찜한 옷</b><div class="fwls">' + ws.map(function (p) { var w2 = isTop(p) ? 't' : 'b', cur = (w2 === 't' ? t.c : b.c) === p.c;
+        return '<button class="' + (cur ? 'on' : '') + '" data-rec="' + w2 + ':' + esc(p.c) + '" aria-label="' + esc(name(p)) + ' 코디칸으로">' + imgTag(p.img, 160, name(p)) + '<i>' + (w2 === 't' ? '상의' : '하의') + '</i></button>'; }).join('') + '</div></div>';
+    })();
     var fitHtml = '<div class="fit fit2"><div class="fitin">' +
       '<div class="topwrap hcard"><header class="top"><div class="trow"><a class="brand hb" href="#/" aria-label="더블제이디 현대백화점 천호점 메인으로"><span class="av"><img src="assets/store-sign.jpg" alt=""></span><span class="bt"><span class="lgrow"><img src="assets/logo-white.png" alt="DOUBLEJD"><span class="fskw"><i class="fsk">플래그십(자칭)</i></span></span><b class="hstore">현대백화점 천호점</b>' + openLine() + '</span></a>' +
       '<div class="hact">' + callBtn() + wishBtn() + '<a class="icb" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a></div></div></header></div>' +
       '<div class="fith2"><a class="ib" href="#/" aria-label="메인으로">' + chev('l') + '</a><b>코디해보기</b><button class="pill sm" data-rnd="all">' + ICON_DICE + '전체 랜덤</button></div>' +
       ('ontouchstart' in window ? '<p class="fhint"><span class="sw"><i>👆</i>사진을 옆으로 밀면 다음 옷</span><span class="sk"><i>📱</i>폰을 흔들면 전체 랜덤</span></p>' : '<p class="fhint"><span class="sw"><i>‹ ›</i>화살표로 다음 옷</span><span><i>🎲</i>주사위로 랜덤</span></p>') +
-      '<div class="fstage">' +
+      '<div class="fstage' + (wl ? ' hasw' : '') + '">' + wl +
       half(t, 't', st.fitT, L.tops.length, recs(t, isBot, 3), '추천 하의', b.c) +
       half(b, 'b', st.fitB, L.bots.length, recs(b, isTop, 3), '추천 상의', t.c) + '</div>' +
       '<div class="fbar"><a class="pill" href="' + smsSet(t, b) + '">' + ICON_MSG + '문자 문의</a>' +
@@ -3861,6 +3880,7 @@
       '</div></div>';
     var oldFit = layer.querySelector('.fit2'), fresh = !oldFit;
     if (oldFit) patchFit(oldFit, fitHtml); else layer.innerHTML = fitHtml;
+    if (oldFit) { var stg = layer.querySelector('.fstage'), ow = stg && stg.querySelector('.fwl'), sc0 = ow ? ow.querySelector('.fwls').scrollTop : 0; if (ow) ow.remove(); if (stg) { stg.classList.toggle('hasw', !!wl); if (wl) { stg.insertAdjacentHTML('afterbegin', wl); stg.querySelector('.fwls').scrollTop = sc0; } } }
     document.body.style.overflow = 'hidden';
     document.getElementById('save').onclick = function () {
       var s = loadSaved(), i = s.indexOf(key), added = i < 0;
