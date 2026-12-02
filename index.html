@@ -2076,6 +2076,10 @@
   #chdl .chdlr em { display:inline-flex; align-items:center; gap:5px; font-style:normal; font-size:12px; color:#ff8fa6; font-weight:600; }
   #chdl .chdlr em svg { width:15px; height:15px; }
   #chdl .chdlr:active { background:rgba(255,143,166,.12); }
+  /* v128 몰래 구경 줄: 메뉴(코디·검색·상세 등)에서도 맨 아래에 띄우고, 손가락으로 끌어 옮길 수 있게 */
+  body:not([data-r="home"]).ntclosed:not(.ntadmin) #nbar { display:flex !important; transform:translate(calc(-50% + var(--ndx, 0px)), var(--ndy, 0px)) !important; touch-action:none; cursor:grab; }
+  body:not([data-r="home"]).ntclosed #nbar.drag { cursor:grabbing; transition:none; box-shadow:0 8px 22px rgba(0,0,0,.6); }
+  body[data-r="look"].ntclosed #nbar, body[data-r="fit"].ntclosed #nbar, body[data-r="ep"].ntclosed #nbar { --nb:calc(14px + env(safe-area-inset-bottom)); }
 </style>
 </head>
 <body>
@@ -4882,6 +4886,20 @@
     bar.style.setProperty('--nbtop', Math.max(min, top).toFixed(1) + 'px'); bar.classList.toggle('stuck', top < min);
   }
   addEventListener('scroll', nbarPos, { passive: true });
+  (function () {   // v128 몰래 구경 줄 끌어서 옮기기(홈 말고 다른 화면) — 위치는 이번 방문 동안 기억
+    var dx = 0, dy = 0, sx, sy, bx, by, on = false, moved = false;
+    try { var v = JSON.parse(sessionStorage.getItem('dj_nbxy') || 'null'); if (v) { dx = v[0]; dy = v[1]; } } catch (e) {}
+    var put = function (b) { b.style.setProperty('--ndx', dx.toFixed(0) + 'px'); b.style.setProperty('--ndy', dy.toFixed(0) + 'px'); };
+    var clamp = function (b) { b.style.setProperty('--ndx', '0px'); b.style.setProperty('--ndy', '0px'); var r = b.getBoundingClientRect(), m = 6;
+      dx = Math.max(m - r.left, Math.min(innerWidth - m - r.right, dx)); dy = Math.max(m - r.top, Math.min(innerHeight - m - r.bottom, dy)); put(b); };
+    document.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('#nbar'); if (!b || document.body.dataset.r === 'home' || e.target.closest('.lsw2')) return;
+      on = true; moved = false; sx = e.clientX; sy = e.clientY; bx = dx; by = dy; b.classList.add('drag'); try { b.setPointerCapture(e.pointerId); } catch (er) {} });
+    document.addEventListener('pointermove', function (e) { if (!on) return; var b = document.getElementById('nbar'); if (!b) return; var ddx = e.clientX - sx, ddy = e.clientY - sy; if (Math.abs(ddx) + Math.abs(ddy) > 4) moved = true; dx = bx + ddx; dy = by + ddy; put(b); });
+    var end = function () { if (!on) return; on = false; var b = document.getElementById('nbar'); if (!b) return; b.classList.remove('drag'); clamp(b); try { sessionStorage.setItem('dj_nbxy', JSON.stringify([dx, dy])); } catch (e) {} };
+    document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+    var keep = function () { var b = document.getElementById('nbar'); if (b && document.body.dataset.r !== 'home') { put(b); requestAnimationFrame(function () { clamp(b); }); } };
+    addEventListener('hashchange', function () { setTimeout(keep, 60); }); addEventListener('resize', keep); setTimeout(keep, 800);
+  })();
   function ntPlaceBar(bar) {
     var W = innerWidth, H = innerHeight, cfg = NT_R.home, rad = Math.round(Math.min(cfg[0], Math.max(W, 320) * .66));
     bar.style.top = '';   // 261128b: 화면 아래에서 같은 높이(코디 화면의 사진과 LOOK 제목 사이)
