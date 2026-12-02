@@ -2269,6 +2269,14 @@
   .look, .epv { top:calc(env(safe-area-inset-top) + 64px) !important; bottom:0 !important; height:auto !important; border-radius:12px 12px 0 0 !important; overflow:hidden; box-shadow:0 0 0 100vmax rgba(0,0,0,.6); }
   .epv { overflow-y:auto; }
   #chhop.on { pointer-events:auto; cursor:pointer; }
+  /* v138 네이버 로그인 줄(컬렉션 맨 위) */
+  .nvbar { display:flex; align-items:center; gap:10px; margin:0 0 12px; padding:10px 12px; border:1px solid rgba(3,199,90,.35); border-radius:10px !important; background:rgba(3,199,90,.06); }
+  .nvbar .nvt { flex:1; min-width:0; } .nvbar .nvt b { display:block; font-size:13.5px; font-weight:700; color:#fff; } .nvbar .nvt small { display:block; font-size:11px; color:#9a9aa3; margin-top:1px; }
+  .nvbar .nvn { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; border-radius:4px !important; background:#03C75A; color:#fff; font:900 13px/1 Arial, sans-serif; flex:none; }
+  .nvbar.on > .nvn { width:30px; height:30px; font-size:17px; border-radius:6px !important; }
+  .nvbtn { display:inline-flex; align-items:center; gap:7px; height:36px; padding:0 12px 0 8px; border:0; border-radius:6px !important; background:#03C75A; color:#fff; font:700 13px/1 'Pretendard Variable', sans-serif; cursor:pointer; white-space:nowrap; }
+  .nvbtn .nvn { background:#fff; color:#03C75A; width:18px; height:18px; font-size:12px; }
+  .nvx { height:30px; padding:0 10px; border:1px solid rgba(255,255,255,.18); border-radius:6px !important; background:none; color:#aaa; font:600 12px/1 'Pretendard Variable', sans-serif; cursor:pointer; white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -2280,6 +2288,44 @@
 (function () {
   'use strict';
   var API = window.HP_API;
+  // ---------- v138 네이버 로그인: 천호 도감·하트·조각을 계정에 저장 (검수 전엔 관리자·테스터만 버튼 보임) ----------
+  var NAVER_ID = 'KWCs8_8r6UuEC2ZXHZ0A', NV_KEYS = ['dj_chdex', 'dj_chn', 'dj_heart', 'dj_shards', 'dj_gp1', 'dj_gp2', 'dj_chcnt', 'dj_atlasgift', 'dj_wxbonus', 'dj_hday'];
+  function nvLS(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
+  function nvShow() { if (/[?&]nl=1/.test(location.search)) nvLS('dj_nltest', '1'); return !!(nvLS('dj_admin_key') || nvLS('dj_nltest') || nvLS('dj_ntok')); }
+  function nvSnap() { var o = {}; NV_KEYS.forEach(function (k) { var v = nvLS(k); if (v != null) o[k] = v; }); return o; }
+  function nvMerge(sv) {   // 폰 기록과 계정 기록 합치기: 도감은 합집합, 숫자는 큰 쪽, 천호별 횟수·조각은 항목마다 큰 쪽
+    sv = sv || {}; var J = function (v, d) { try { return JSON.parse(v); } catch (e) { return d; } };
+    var a = J(nvLS('dj_chdex') || '[]', []), b = J(sv.dj_chdex || '[]', []); b.forEach(function (x) { if (a.indexOf(x) < 0) a.push(x); }); nvLS('dj_chdex', JSON.stringify(a));
+    ['dj_chn', 'dj_heart', 'dj_gp1', 'dj_gp2'].forEach(function (k) { if (sv[k] != null) nvLS(k, String(Math.max(+nvLS(k) || 0, +sv[k] || 0))); });
+    ['dj_chcnt', 'dj_shards'].forEach(function (k) { var x = J(nvLS(k) || '{}', {}), y = J(sv[k] || '{}', {}); Object.keys(y).forEach(function (q) { x[q] = Math.max(x[q] || 0, y[q] || 0); }); nvLS(k, JSON.stringify(x)); });
+    ['dj_atlasgift', 'dj_wxbonus', 'dj_hday'].forEach(function (k) { if (!nvLS(k) && sv[k]) nvLS(k, sv[k]); });
+  }
+  var NV_LAST = '';
+  function nvSave(force) { var t = nvLS('dj_ntok'); if (!t || !API) return; var d = JSON.stringify(nvSnap()); if (!force && d === NV_LAST) return; NV_LAST = d;
+    fetch(API + '?hp=nsave&t=' + encodeURIComponent(t) + '&d=' + encodeURIComponent(d), { keepalive: true, credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.error === 'login') { nvLS('dj_ntok', null); nvLS('dj_nnick', null); } }).catch(function () {}); }
+  setInterval(function () { nvSave(false); }, 20000);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') nvSave(false); });
+  function nvGo() { var st = Math.random().toString(36).slice(2, 12); try { sessionStorage.setItem('dj_nstate', st); sessionStorage.setItem('dj_nback', location.hash || '#/ep/dex'); } catch (e) {}
+    location.href = 'https://nid.naver.com/oauth2.0/authorize?response_type=code&client_id=' + NAVER_ID + '&redirect_uri=' + encodeURIComponent('https://dbjd.ch/') + '&state=' + st; }
+  function nvOut() { nvSave(true); nvLS('dj_ntok', null); nvLS('dj_nnick', null); toast('로그아웃했어요 · 이 폰의 도감은 그대로 남아요'); if (typeof dexRefresh === 'function' && /#\/ep\/dex/.test(location.hash)) dexRefresh(); }
+  (function () {   // 네이버에서 돌아왔을 때(?code=…&state=…)
+    var m = location.search.match(/[?&]code=([^&]+)/), s2 = location.search.match(/[?&]state=([^&]+)/); if (!m) return;
+    var want = ''; try { want = sessionStorage.getItem('dj_nstate') || ''; } catch (e) {}
+    var back = '#/ep/dex'; try { back = sessionStorage.getItem('dj_nback') || back; sessionStorage.removeItem('dj_nstate'); } catch (e) {}
+    history.replaceState(null, '', location.pathname + back);
+    if (!s2 || decodeURIComponent(s2[1]) !== want) { setTimeout(function () { toast('로그인을 다시 시도해 주세요'); }, 800); return; }
+    fetch(API + '?hp=nlogin&code=' + m[1] + '&state=' + s2[1], { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok) { toast((j && j.error) || '로그인에 실패했어요'); return; }
+      nvLS('dj_ntok', j.token); nvLS('dj_nnick', j.nick || ''); nvLS('dj_nltest', '1'); nvMerge(j.data); nvSave(true);
+      toast((j.nick ? j.nick + '님, ' : '') + '도감을 계정에 저장했어요'); if (typeof dexRefresh === 'function' && /#\/ep\/dex/.test(location.hash)) setTimeout(dexRefresh, 300);
+    }).catch(function () { toast('로그인 중 문제가 생겼어요'); });
+  })();
+  setTimeout(function () { var t = nvLS('dj_ntok'); if (!t || !API) return;   // 다른 폰에서 모은 것 불러와 합치기
+    fetch(API + '?hp=nload&t=' + encodeURIComponent(t), { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok) { nvMerge(j.data); nvSave(false); } else if (j && j.error === 'login') { nvLS('dj_ntok', null); } }).catch(function () {}); }, 2500);
+  function nvBar() { if (!nvShow()) return ''; var t = nvLS('dj_ntok'), nk = nvLS('dj_nnick') || '';
+    return t ? '<div class="nvbar on"><span class="nvn">N</span><span class="nvt"><b>' + esc(nk || '네이버 계정') + '님</b><small>도감·하트가 계정에 저장되고 있어요</small></span><button class="nvx" data-nv="out">로그아웃</button></div>'
+      : '<div class="nvbar"><span class="nvt"><b>도감을 계정에 저장하기</b><small>폰을 바꿔도 모은 천호가 그대로 남아요</small></span><button class="nvbtn" data-nv="in"><span class="nvn">N</span>네이버 로그인</button></div>'; }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-nv]'); if (!b) return; e.preventDefault(); if (b.dataset.nv === 'in') nvGo(); else nvOut(); });
   var STORE = { tel: '02-2225-8934', sms: '010-4896-8934' };
   var ITEM_GROUP = { '40':'아우터','41':'아우터','52':'아우터','54':'아우터','60':'아우터','61':'아우터','62':'아우터','63':'아우터',
     '80':'하의','81':'하의','55':'하의', '75':'ACC','76':'ACC','77':'ACC','78':'ACC','79':'ACC','90':'ACC','95':'ACC' };
@@ -4036,7 +4082,7 @@
       if (!adm) { F.st = 'all'; if (F.sort === 'mod') F.sort = 'rare'; }
       var seen = chDex(), mv2 = CH_MOVES.slice().sort(function (a, b) { return rk(b.id) - rk(a.id); }),
         got = mv2.filter(function (m) { return seen.indexOf(m.id) >= 0; }).length, star = { X: '★★★★★★', SS: '★★★★★', S: '★★★★', A: '★★★', B: '★★', C: '★' };
-      body = chBff() + dexFBar(F, mv2, adm) + '<div class="dexh dexh1"><b>천호 도감</b></div>' +
+      body = nvBar() + chBff() + dexFBar(F, mv2, adm) + '<div class="dexh dexh1"><b>천호 도감</b></div>' +
         '<div class="dexh"><b>' + got + ' <i>/ ' + mv2.length + '</i></b><small>홈 화면에 놀러 온 천호가 하나씩 채워져요 · 만난 천호는 눌러서 불러오기</small></div><div class="dexbar"><i style="width:' + Math.round(got / mv2.length * 100) + '%"></i></div>' +
         (function () {
           var cell = function (m) { var on = seen.indexOf(m.id) >= 0, tr = chTier(m.id), sm = m.dex || m.u, tm = adm && (F.sort === 'made' || F.sort === 'mod') && CH_TIME[m.id] ? CH_TIME[m.id][F.sort === 'made' ? 0 : 1] : 0;
