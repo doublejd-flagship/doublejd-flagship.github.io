@@ -3783,7 +3783,7 @@
     var b = e.target.closest && e.target.closest('.wxtree'); if (!b) return; e.preventDefault(); if (b.dataset.busy) { if (!b.dataset.seq) b.dataset.q = Math.min(2, +(b.dataset.q || 0) + 1); return; } var im = b.querySelector('img'); wxPreload();
     var n = +(b.dataset.n || 0) + 1; b.dataset.n = n; b.dataset.busy = 1;   // 꿈틀하는 중에 누른 것도 세어 둠
     if (n < 3) { wxPlay(im, 'wig').then(function () { setTimeout(function () { wxPlay(im, 'idle').then(function () { delete b.dataset.busy; if (+b.dataset.q > 0) { b.dataset.q = +b.dataset.q - 1; setTimeout(function () { b.click(); }, 60); } }); }, 950); }); return; }
-    b.dataset.n = 0; b.dataset.seq = 1; chDexAdd('tree');
+    b.dataset.n = 0; b.dataset.seq = 1; delete b.dataset.q; chDexAdd('tree');
     var r = im.getBoundingClientRect(), dir = -1, x = 0, fl = false, run = document.createElement('img'); run.alt = ''; run.className = 'wxrun';
     run.style.cssText += ';width:' + r.width + 'px;height:' + r.height + 'px;left:' + r.left + 'px;top:' + r.top + 'px;opacity:0';
     var put = function () { run.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)' + (fl ? ' scaleX(-1)' : ''); };
