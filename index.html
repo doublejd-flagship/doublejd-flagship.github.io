@@ -2065,6 +2065,9 @@
   .bffr { position:absolute; left:7px; top:7px; width:20px; height:20px; border-radius:50% !important; font:800 11px/20px 'Pretendard Variable', sans-serif; font-style:normal; text-align:center; color:#16161a; background:#9a9aa3; }
   .bffc.r1 .bffr { background:#ffc65a; } .bffc.r2 .bffr { background:#d6d8de; } .bffc.r3 .bffr { background:#d9a07a; }
   .bffe { margin:0; font-size:12.5px; color:#8f8f97; }
+  /* v125 관리자 통계: 천호 손님 반응 */
+  .str.chst .th img { width:100%; height:100%; object-fit:contain; }
+  .str.chst .chn { width:auto !important; flex:none; font-style:normal; font-size:12px; color:#ff8fa6; white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -2680,10 +2683,10 @@
   // 손님 관심 기록: 본 상품·찜·검색어·맡아두기·공유·코디 저장 (같은 화면 안 중복은 한 번, 관리자 기기는 기록 안 함)
   var LOGQ = [], LOGT = 0, LOGGED = {}, UID = '';
   try { UID = localStorage.getItem('dj_uid') || ''; if (!UID) { UID = Math.random().toString(36).slice(2, 10); localStorage.setItem('dj_uid', UID); } } catch (e) { UID = 'x'; }
-  function logE(k, v) {
+  function logE(k, v, every) {   // every: 천호 반응처럼 누른 횟수를 그대로 셀 때
     try { if (localStorage.getItem('dj_admin_key')) return; } catch (e) {}
     if (!API || /^(localhost|127\.)/.test(location.hostname)) return;
-    var kk = k + '|' + v; if (LOGGED[kk]) return; LOGGED[kk] = 1;
+    var kk = k + '|' + v; if (!every) { if (LOGGED[kk]) return; LOGGED[kk] = 1; }
     LOGQ.push([k, String(v).slice(0, 40), UID]);
     clearTimeout(LOGT); LOGT = setTimeout(flushLog, 5000);
   }
@@ -2882,7 +2885,8 @@
   }
   function chDimOff() { if (window.__chReqOpen && document.getElementById('chreq')) return; var d = document.getElementById('chdim'); document.body.classList.remove('chdim'); if (d) { d.classList.remove('on'); setTimeout(function () { if (!d.classList.contains('on')) d.remove(); }, 250); } }
   window.__chDimOff = chDimOff;
-  function chSummon(id) {   // 도감에서 부르기: 도감 화면 그대로 그 위에 등장(상품 사진·제목이 필요한 천호만 홈으로)
+  function chSummon(id) {
+    logE('cc', id, true);   // v125 손님이 도감에서 부른 횟수   // 도감에서 부르기: 도감 화면 그대로 그 위에 등장(상품 사진·제목이 필요한 천호만 홈으로)
     window.__chForce = id; var needHome = false;   // v73: 숨바꼭질·꿀벌도 도감에서 그냥 보여 줌(flyby에서 다른 움직임으로 바꿈)
     if (window.__flyOn && window.__flyFin) window.__flyFin();
     if (!needHome) chDimOn();
@@ -2934,7 +2938,7 @@
   var CH_TIME = {"balloon":[29933397,29934124],"plane":[29933397,29934244],"rocket":[29933397,29934283],"umbrella":[29933397,29935203],"skate":[29933397,29934283],"shopping":[29933397,29934244],"run":[29933397,29934244],"hanger":[29933397,29935146],"wave":[29933413,29934244],"tramp":[29933687,29935277],"army":[29933687,29934283],"tango":[29933687,29934244],"hero":[29933687,29934244],"space":[29933687,29934283],"wuxia":[29933687,29934283],"tarzan":[29933724,29935146],"moto":[29933724,29934244],"hopscotch":[29933724,29935146],"glass":[29933724,29935146],"skydive":[29933724,29934244],"mermaid":[29933724,29934244],"tiny":[29933724,29934283],"mirror":[29933724,29934283],"clown":[29933777,29935146],"climb":[29933777,29934338],"magic":[29933777,29935146],"elev":[29933777,29935146],"ninja":[29933791,29935203],"pirate":[29933791,29934338],"chef":[29933791,29934244],"ballet":[29933791,29934244],"pajama":[29933791,29934244],"mail":[29933791,29934244],"hide":[29933791,29934244],"mole":[29933791,29934244],"icewiz":[29933964,29935146],"gum":[29933791,29935249],"box":[29933798,29934244],"ufo":[29933798,29935277],"bubble":[29933798,29934244],"snowman":[29933798,29934155],"ljump":[29933840,29934338],"cowboy":[29933798,29934244],"police":[29933798,29935146],"cart":[29933798,29934244],"bee":[29933798,29934244],"robot":[29933942,29934283],"guard":[29933942,29933983],"leaf":[29933942,29935236],"runner":[29933942,29935146],"airport":[29933942,29933983],"heli":[29933942,29935249],"elf":[29934128,29934338],"jeans":[29934128,29935146],"vacuum":[29934128,29934283],"mj":[29934128,29935203],"photo":[29934128,29934155],"tree":[29934128,29934283],"rat":[29934128,29934338],"curling":[29934128,29935146],"boomer":[29934155,29934155],"cloud":[29934128,29934155],"bug":[29934338,29934338],"rock":[29934338,29934338],"redhood":[29934338,29935146],"kendo":[29934338,29935203],"fairy":[29934999,29935011],"witch":[29934338,29934338],"lazy":[29934338,29935236],"coaster":[29934338,29935109],"fisher":[29934338,29934338],"eagle":[29934338,29934338],"ghost":[29934338,29934338],"minecart":[29934338,29934338],"stilts":[29934338,29935146],"jockey":[29934338,29934338],"prince":[29934338,29934338],"hotair":[29934338,29935146],"dandel":[29934338,29935146],"hiphop":[29934338,29935146],"tank":[29934338,29934338],"vac2":[29934338,29935146],"arrest":[29933942,29935109],"moon":[29933942,29935147],"matador":[29933942,29934338],"caveman":[29933942,29934244],"brachio":[29933942,29935146],"outfield":[29933942,29934244],"crash":[29933942,29935203],"hiker":[29933942,29934244],"chair":[29933942,29934155],"rappel":[29933942,29934244],"cloak":[29933942,29935109],"sled":[29933397,29934244],"santa":[29933699,29935203],"snowball":[29933699,29934244]};   // [제작, 수정] 분 단위 epoch (tools/chtime.py)
   var CH_NAME = { balloon: '풍선그네', plane: '종이비행기', rocket: '로켓', umbrella: '우산', headspin: '헤드스핀', skate: '스케이트', shopping: '쇼핑백', run: '아장아장', hanger: '옷걸이', wave: '빼꼼', tarzan: '타잔', moto: '오토바이', hopscotch: '깽깽이', glass: '유리바닥', skydive: '스카이다이빙', mermaid: '인어', tiny: '소인', mirror: '거울', clown: '광대', ninja: '닌자', pirate: '해적', chef: '요리사', ballet: '발레리나', pajama: '잠옷', mail: '우체부', hide: '숨바꼭질', hang: '매달리기', mole: '두더지', fold: '종이접기', gum: '풍선껌', box: '택배상자', ufo: 'UFO', bubble: '비눗방울', snowman: '눈사람', dj: 'DJ', ljump: '멀리뛰기', cowboy: '카우보이', mime: '마임', police: '경찰관', cart: '쇼핑카트', bee: '꿀벌', robot: '로봇박사', icewiz: '얼음마법사', guard: '보디가드', leaf: '나뭇잎', runner: '러닝크루', airport: '공항패션', heli: '프로펠러', arrest: '체포하겠어', moon: '달토끼', matador: '투우사', caveman: '원시인', brachio: '브라키오', outfield: '외야수', crash: '콰당', hiker: '등산객', chair: '빙글의자', rappel: '특수부대', cloak: '투명망토', climb: '암벽등반', magic: '마법사', elev: '엘리베이터', tramp: '트램펄린', army: '군인', tango: '탱고', hero: '슈퍼히어로', space: '우주유영', wuxia: '무협', sled: '눈썰매', santa: '산타', snowball: '눈싸움', elf: '엘프', rat: '쥐잡이', jeans: '청바지', curling: '컬링', vacuum: '로봇청소기', mj: '문워크', boomer: '부메랑', cloud: '구름', photo: '포토그래퍼', tree: '트리', bug: '곤충채집', rock: '락스타', redhood: '빨간모자', kendo: '검도', witch: '마녀', lazy: '백수', coaster: '롤러코스터', fisher: '낚시꾼', eagle: '독수리조련사', ghost: '유령', minecart: '광부', stilts: '키다리삐에로', jockey: '경마', prince: '황금왕자', hotair: '열기구', dandel: '민들레', hiphop: '힙합', tank: '박스탱크', vac2: '청소왕', fairy: '요정' };
   // 지나가는 천호를 누르면: 이 천호 저장할지 물어봄(원래 화질 파일로 저장)
-  function chDlAsk(mv) { var nm = CH_NAME[mv.id] || '천호'; chSaveAsk({ u: mv.dl || mv.u, t: nm, q: nm + ' 천호를 저장할까요?', sub: '움직이는 이모티콘(GIF)으로 저장돼요', ep: true }); }
+  function chDlAsk(mv) { var nm = CH_NAME[mv.id] || '천호'; chSaveAsk({ id: mv.id, u: mv.dl || mv.u, t: nm, q: nm + ' 천호를 저장할까요?', sub: '움직이는 이모티콘(GIF)으로 저장돼요', ep: true }); }
   // 크게 보여주고 '저장할까요?' 묻기 (지나가는 천호·매장 천호·배경화면 공통)
   function chSaveAsk(o) {
     var old = document.getElementById('chdl'); if (old) old.remove();
@@ -2944,8 +2948,8 @@
       '<div class="chdlb"><button class="pill" data-chdl="no">닫기</button><button class="pill" data-chdl="share">공유</button><button class="pill dark" data-chdl="yes">저장</button></div>' + (o.ep ? '<a href="#/ep" data-chdl="ep">천호 에피소드 보러 가기 ›</a>' : '') + '</div>';
     var close = function () { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 200); };
     w.addEventListener('click', function (e) { var b = e.target.closest('[data-chdl]'); if (e.target === w) { close(); return; } if (!b) return;
-      if (b.dataset.chdl === 'share') { emoShare({ u: o.u, t: o.t }); return; }
-      if (b.dataset.chdl === 'yes') emoGet({ u: o.u, t: o.t }); close(); });
+      if (b.dataset.chdl === 'share') { if (o.id) logE('ch', o.id, true); emoShare({ u: o.u, t: o.t }); return; }
+      if (b.dataset.chdl === 'yes') { if (o.id) logE('cs', o.id, true); emoGet({ u: o.u, t: o.t }); } close(); });
     document.body.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
     var x = w.querySelector('[data-chdl="yes"]'); if (x) x.focus();
   }
@@ -3917,7 +3921,7 @@
     var n = +(b.dataset.n || 0) + 1; b.dataset.n = n; b.dataset.busy = 1;   // 꿈틀하는 중에 누른 것도 세어 둠
     if (n < 3) { wxPlay(im, 'wig').then(function () { setTimeout(function () { wxPlay(im, 'idle').then(function () { delete b.dataset.busy; if (+b.dataset.q > 0) { b.dataset.q = +b.dataset.q - 1; setTimeout(function () { b.click(); }, 60); } }); }, 950); }); return; }
     b.dataset.n = 0; b.dataset.seq = 1; delete b.dataset.q; WX_OUT = true; window.__wxSeq = true;
-    var r = im.getBoundingClientRect(), dir = -1, x = 0, fl = false, run = document.createElement('img'); run.alt = ''; run.className = 'wxrun'; run.addEventListener('click', function (ev) { ev.stopPropagation(); var k2 = run._k || 'run'; chSaveAsk({ u: WXT[k2] || WXT.idle, t: '트리 천호', q: '트리 천호를 저장할까요?' }); });   // v115 움직이는 중에 누르면 저장 물어보기
+    var r = im.getBoundingClientRect(), dir = -1, x = 0, fl = false, run = document.createElement('img'); run.alt = ''; run.className = 'wxrun'; run.addEventListener('click', function (ev) { ev.stopPropagation(); var k2 = run._k || 'run'; chSaveAsk({ id: 'tree', u: WXT[k2] || WXT.idle, t: '트리 천호', q: '트리 천호를 저장할까요?' }); });   // v115 움직이는 중에 누르면 저장 물어보기
     run.style.cssText += ';width:' + r.width + 'px;height:' + r.height + 'px;left:' + r.left + 'px;top:' + r.top + 'px;opacity:0';
     var put = function () { run.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)' + (fl ? ' scaleX(-1)' : ''); };
     var move = function (from, to, ms, ease) { return new Promise(function (res) { var t0 = performance.now(); (function st(now) { var k = Math.min(1, (now - t0) / ms), q = ease ? k * k * .3 + k * .7 : k; x = from + (to - from) * q; put(); if (k < 1) requestAnimationFrame(st); else res(); })(t0); }); };
@@ -4228,6 +4232,7 @@
         '<div class="stl">입고 알림 신청 (품번 색상 사이즈)</div>' + pr((R.restock || []).map(function (x) { var a = String(x[0]).split(' '); return [a[0] + '+', x[1], a[1] + ' ' + a[2]]; }), true) +
         '<div class="stl">공유한 상품</div>' + pr(R.share, true) +
         '<div class="stl">저장된 코디</div>' + pr(R.fit, true) +
+        '<div class="stl">천호 손님 반응 (도감에서 부르기 · 저장 · 공유, 누른 횟수)</div>' + (R.ch && R.ch.length ? R.ch.map(function (x) { var m = CH_MOVES.filter(function (q) { return q.id === x[0]; })[0], nm = x[0] === 'tree' ? '트리 천호' : (CH_NAME[x[0]] || x[0]), im = x[0] === 'tree' ? WXT_STILL : m ? (m.dex || m.u) : ''; return '<div class="str chst"><span class="th">' + (im ? '<img src="' + esc(im) + '" alt="" loading="lazy">' : '') + '</span><span class="nm">' + esc(nm) + '</span><em class="chn">부르기 ' + x[1] + ' · 저장 ' + x[2] + ' · 공유 ' + x[3] + '</em></div>'; }).join('') : '<p class="meta" style="margin:6px 0">아직 기록이 없어요.</p>') +
         '<p class="meta" style="margin-top:14px">같은 기기가 같은 상품을 여러 번 봐도 1로 세요. 관리자 비밀번호를 넣은 기기는 기록하지 않아요.</p>';
     }
     layer.innerHTML = admWrap(admHead('손님 관심 통계') + '<div class="body" style="padding-top:6px">' +
