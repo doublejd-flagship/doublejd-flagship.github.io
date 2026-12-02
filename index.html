@@ -3868,7 +3868,7 @@
     var n = +(b.dataset.n || 0) + 1; b.dataset.n = n; b.dataset.busy = 1;   // 꿈틀하는 중에 누른 것도 세어 둠
     if (n < 3) { wxPlay(im, 'wig').then(function () { setTimeout(function () { wxPlay(im, 'idle').then(function () { delete b.dataset.busy; if (+b.dataset.q > 0) { b.dataset.q = +b.dataset.q - 1; setTimeout(function () { b.click(); }, 60); } }); }, 950); }); return; }
     b.dataset.n = 0; b.dataset.seq = 1; delete b.dataset.q; WX_OUT = true; window.__wxSeq = true;
-    var r = im.getBoundingClientRect(), dir = -1, x = 0, fl = false, run = document.createElement('img'); run.alt = ''; run.className = 'wxrun'; run.classList.add('tap'); run.addEventListener('click', function (ev) { ev.stopPropagation(); var k2 = run._k || 'run'; chSaveAsk({ u: WXT[k2] || WXT.idle, t: '트리 천호', q: '트리 천호를 저장할까요?' }); });   // v115 움직이는 중에 누르면 저장 물어보기
+    var r = im.getBoundingClientRect(), dir = -1, x = 0, fl = false, run = document.createElement('img'); run.alt = ''; run.className = 'wxrun'; run.addEventListener('click', function (ev) { ev.stopPropagation(); var k2 = run._k || 'run'; chSaveAsk({ u: WXT[k2] || WXT.idle, t: '트리 천호', q: '트리 천호를 저장할까요?' }); });   // v115 움직이는 중에 누르면 저장 물어보기
     run.style.cssText += ';width:' + r.width + 'px;height:' + r.height + 'px;left:' + r.left + 'px;top:' + r.top + 'px;opacity:0';
     var put = function () { run.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)' + (fl ? ' scaleX(-1)' : ''); };
     var move = function (from, to, ms, ease) { return new Promise(function (res) { var t0 = performance.now(); (function st(now) { var k = Math.min(1, (now - t0) / ms), q = ease ? k * k * .3 + k * .7 : k; x = from + (to - from) * q; put(); if (k < 1) requestAnimationFrame(st); else res(); })(t0); }); };
@@ -3888,11 +3888,11 @@
     fl = false; put();   // v104: 깡총 없이 제자리에서 벌떡 일어나 팔다리·얼굴 뾱
     wxPlay(run, 'pop').then(function () { run.style.opacity = 1; requestAnimationFrame(function () { var c = document.querySelector('.wxtree'); if (c) c.style.visibility = 'hidden'; }); return wait(1740); })
       .then(function () { var d2 = Math.random() < .5 ? -1 : 1; run._d = d2; fl = d2 < 0; put(); return wxPlay(run, 'turn').then(function () { return wait(900); }); })   // 흥! 삐쳐서 돌아섬
-      .then(function () { var d2 = run._d, x0 = x, dist = (d2 > 0 ? innerWidth - (r.left + x0) : r.left + x0 + r.width) + r.width; return wxPlay(run, 'run').then(function () { return move(x0, x0 + d2 * dist, Math.max(2200, dist / .11), false); }); })   // 발망치 쿵쿵, 씩씩거리며 천천히
-      .then(function () { run.style.opacity = 0; wxBonus(); return wait(9000); })   // v111 보너스 말풍선은 씩씩 천호가 화면 밖으로 나간 뒤
+      .then(function () { var d2 = run._d, x0 = x, dist = (d2 > 0 ? innerWidth - (r.left + x0) : r.left + x0 + r.width) + r.width; return wxPlay(run, 'run').then(function () { run.classList.add('tap'); return move(x0, x0 + d2 * dist, Math.max(2200, dist / .11), false); }); })   // 발망치 쿵쿵, 씩씩거리며 천천히
+      .then(function () { run.style.opacity = 0; run.classList.remove('tap'); wxBonus(); return wait(9000); })   // v111 보너스 말풍선은 씩씩 천호가 화면 밖으로 나간 뒤
       .then(function () { var cur = document.querySelector('.wxtree'); if (cur) { b = cur; im = cur.querySelector('img'); b.style.visibility = 'hidden'; } var r2 = im.getBoundingClientRect(), side = run._d, from = side > 0 ? innerWidth + 10 - r2.left : -(r2.left + r2.width + 10);
         run.style.left = r2.left + 'px'; run.style.top = r2.top + 'px'; fl = false; x = from; put();
-        return wxPlay(run, WX_SNEAK === 'a' ? 'sneakA' : 'sneakB').then(function () { run.style.opacity = 1; return sneak(from); }); })   // 살금살금 돌아오기
+        return wxPlay(run, WX_SNEAK === 'a' ? 'sneakA' : 'sneakB').then(function () { run.style.opacity = 1; run.classList.add('tap'); return sneak(from); }); })   // 살금살금 돌아오기
       .then(function () { return wxPlay(run, 'sit'); }).then(function () { return wait(1080); })
       .then(function () { var cur = document.querySelector('.wxtree'); if (cur) { b = cur; im = cur.querySelector('img'); } return wxPlay(im, 'idle'); }).then(function () { WX_OUT = false; window.__wxSeq = false; b.style.visibility = ''; run.remove(); delete b.dataset.busy; delete b.dataset.seq; })
       .catch(function () { WX_OUT = false; window.__wxSeq = false; var c = document.querySelector('.wxtree'); if (c) { c.style.visibility = ''; delete c.dataset.busy; delete c.dataset.seq; } run.remove(); });
