@@ -2100,6 +2100,71 @@
   /* v133 상세: 몰래 구경 줄이 '코디해보기' 버튼줄과 하단 메뉴 사이에 들어가도록 시트 아래 여백·고정 버튼줄을 줄 높이만큼 올림 */
   body[data-r="detail"].ntclosed .dsheet { margin-bottom:76px !important; }
   body[data-r="detail"].ntclosed .dsheet .cta { bottom:56px !important; }
+  /* v134 천호 뽑기 */
+  .bffh .gaopen { margin-left:auto; display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border:1px solid rgba(255,143,166,.5); border-radius:999px !important; background:rgba(255,143,166,.1); color:#ffd0da; font:700 12px/1 'Pretendard Variable', sans-serif; cursor:pointer; }
+  .bffh .gaopen i { font-style:normal; color:#ff8fa6; }
+  #gacha { position:fixed; inset:0; z-index:9750; background:rgba(0,0,0,.7); display:flex; align-items:center; justify-content:center; padding:16px; opacity:0; transition:opacity .2s; }
+  #gacha.on { opacity:1; }
+  #gacha.flash::after { content:''; position:fixed; inset:0; background:radial-gradient(circle, rgba(255,214,120,.85), rgba(255,214,120,0) 70%); animation:gaflash .7s ease-out both; pointer-events:none; }
+  @keyframes gaflash { 0% { opacity:0; } 25% { opacity:1; } 100% { opacity:0; } }
+  #gacha .gabox { width:100%; max-width:360px; max-height:calc(100vh - 32px); overflow:auto; background:#141417; border:1px solid rgba(255,255,255,.12); border-radius:14px !important; padding:14px; color:#eee; }
+  #gacha .gatop { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  #gacha .gatop > b { font-size:16px; font-weight:800; }
+  #gacha .gahp { margin-left:auto; padding:5px 10px; border-radius:999px !important; background:#2a1820; color:#ff8fa6; font-size:13px; font-weight:700; }
+  #gacha .gax { width:32px; height:32px; border:0; background:none; color:#aaa; font-size:16px; cursor:pointer; }
+  #gacha .gamc { position:relative; width:200px; margin:6px auto 12px; padding:14px 14px 10px; border-radius:100px 100px 18px 18px !important; background:#2a1f2b; border:2px solid #5a3a5e; }
+  #gacha .gadome { position:relative; height:150px; border-radius:90px 90px 10px 10px !important; background:#1b1b22; border:1px solid #3a3a46; overflow:hidden; }
+  #gacha .gadome i { position:absolute; left:var(--x); top:var(--y); width:32px; height:32px; margin:-16px 0 0 -16px; border-radius:50% !important; background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.55), transparent 40%), var(--c); border:2px solid rgba(255,255,255,.2); }
+  #gacha.roll .gadome i { animation:gashake .5s ease-in-out var(--d) 2 both; }
+  @keyframes gashake { 0%,100% { transform:none; } 25% { transform:translate(4px,-10px) rotate(20deg); } 50% { transform:translate(-5px,-4px) rotate(-15deg); } 75% { transform:translate(3px,-8px) rotate(10deg); } }
+  #gacha .gaslot { position:relative; margin-top:10px; height:38px; border-radius:8px !important; background:#151519; overflow:hidden; }
+  #gacha .gacap { position:absolute; left:50%; top:4px; width:30px; height:30px; margin-left:-15px; border-radius:50% !important; background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.6), transparent 40%), var(--c, #888); opacity:0; }
+  #gacha.roll .gacap { animation:gacap 1.5s ease-out both; }
+  @keyframes gacap { 0%,55% { opacity:0; transform:translateY(-30px); } 70% { opacity:1; transform:translateY(0); } 80% { transform:translateY(-4px); } 90% { transform:none; } 100% { opacity:1; transform:scale(1.25); box-shadow:0 0 18px var(--c); } }
+  #gacha .gaknob { position:absolute; right:-16px; top:170px; width:30px; height:30px; border-radius:50% !important; background:#ff8fa6; border:3px solid #2a1f2b; }
+  #gacha.roll .gaknob { animation:gaknob .7s ease-in-out both; }
+  @keyframes gaknob { to { transform:rotate(360deg); } }
+  #gacha .gatiers { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; font-size:11.5px; font-weight:700; margin-bottom:10px; }
+  #gacha .gatiers span { padding:3px 7px; border:1px solid rgba(255,255,255,.12); border-radius:5px !important; }
+  #gacha .gapity { font-size:12px; color:#9a9aa3; text-align:center; }
+  #gacha .gapity b { color:#c9a6ff; }
+  #gacha .gapity > i { display:block; height:5px; margin:5px 0 0; border-radius:3px !important; background:#2a2a30; overflow:hidden; }
+  #gacha .gapity > i i { display:block; height:100%; background:#b07cff; transition:width .3s; }
+  #gacha .gash { display:block; margin:10px auto 0; padding:6px 12px; border:1px dashed rgba(255,255,255,.2); border-radius:999px !important; background:none; color:#9a9aa3; font:600 12px/1 'Pretendard Variable', sans-serif; cursor:pointer; }
+  #gacha .gash.ok { border-style:solid; border-color:#ffc65a; color:#ffc65a; }
+  #gacha .gabtns { display:flex; gap:8px; margin-top:12px; }
+  #gacha .gabtns .pill { flex:1; flex-direction:column; min-height:52px; justify-content:center; gap:2px; border-radius:10px !important; }
+  #gacha .gabtns .pill small { font-size:11px; color:#ff8fa6; font-weight:600; }
+  #gacha .gabtns .gab6 { background:#2a1820 !important; border-color:#ff8fa6 !important; }
+  #gacha .gabtns .no { opacity:.45; }
+  #gacha .gainfo { margin:10px 0 0; font-size:11px; line-height:1.55; color:#7d7d86; text-align:center; }
+  #gacha .gagrid { display:grid; gap:8px; }
+  #gacha .gagrid.n6 { grid-template-columns:repeat(3, minmax(0,1fr)); }
+  #gacha .gacard { display:flex; flex-direction:column; align-items:center; gap:3px; padding:10px 6px; border:1.5px solid var(--gc); border-radius:10px !important; background:#1a1a1f; color:#eee; font:inherit; cursor:pointer; animation:gapop .45s cubic-bezier(.3,1.5,.5,1) both; }
+  #gacha .gagrid .gacard:nth-child(2) { animation-delay:.08s; } #gacha .gagrid .gacard:nth-child(3) { animation-delay:.16s; } #gacha .gagrid .gacard:nth-child(4) { animation-delay:.24s; } #gacha .gagrid .gacard:nth-child(5) { animation-delay:.32s; } #gacha .gagrid .gacard:nth-child(6) { animation-delay:.4s; }
+  @keyframes gapop { 0% { opacity:0; transform:scale(.5); } 100% { opacity:1; transform:none; } }
+  #gacha .gacard s { text-decoration:none; font-size:11px; font-weight:800; color:var(--gc); }
+  #gacha .gacard span { width:100%; aspect-ratio:1; display:block; }
+  #gacha .gagrid.n1 .gacard span { max-width:200px; }
+  #gacha .gacard img { width:100%; height:100%; object-fit:contain; }
+  #gacha .gacard b { font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+  #gacha .gacard em { font-style:normal; font-size:10.5px; color:#9a9aa3; }
+  #gacha .gacard em.new { color:#3a0f1c; background:#ff8fa6; padding:2px 6px; border-radius:4px !important; font-weight:700; }
+  #gacha .gacard.tS, #gacha .gacard.tSS { box-shadow:0 0 16px color-mix(in srgb, var(--gc) 45%, transparent); }
+  #gacha .gaq { margin:0 0 10px; font-size:13px; color:#ddd; text-align:center; }
+  #gacha .gapick { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; max-height:46vh; overflow:auto; }
+  #gacha .gapick button { display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 4px; border:1px solid rgba(255,255,255,.1); border-radius:8px !important; background:#1a1a1f; cursor:pointer; }
+  #gacha .gapick span { width:100%; aspect-ratio:1; display:block; }
+  #gacha .gapick img { width:100%; height:100%; object-fit:contain; filter:brightness(0) opacity(.55); }
+  #gacha .gapick s { text-decoration:none; font-size:10px; font-weight:700; color:var(--gc); }
+  #chdl.atlas .atgift { display:flex; align-items:center; gap:10px; width:100%; margin:6px 0 2px; padding:8px; border:1.5px solid #ffc65a; border-radius:10px !important; background:#1f1b14; text-align:left; opacity:0; transform:scale(.8); transition:opacity .35s, transform .45s cubic-bezier(.3,1.6,.5,1); }
+  #chdl.atlas:not(.first) .atgift, #chdl.atlas.first.gifted .atgift { opacity:1; transform:none; }
+  #chdl { z-index:9800 !important; }
+  #chdl.atlas .atgift span { width:64px; height:64px; flex:none; }
+  #chdl.atlas .atgift span img { width:100%; height:100%; margin:0; object-fit:contain; }
+  #chdl.atlas .atgift s { text-decoration:none; font-size:11px; font-weight:800; color:#ffc65a; }
+  #chdl.atlas .atgift b { display:block; font-size:14px; }
+  #chdl.atlas .atgift small { display:block; font-size:11.5px; color:#9a9aa2; }
 </style>
 </head>
 <body>
@@ -2862,7 +2927,7 @@
   var CH_TIER = { X: [[0, .03], [15, .3], [40, 1.5], [80, 3.5]], SS: [[0, .02], [20, .2], [50, 1.2], [80, 3]], S: [[0, .03], [15, .3], [40, 1.5], [80, 3.5]], A: [[0, .12], [25, 1.2], [60, 2.2]], B: [[0, .5], [12, 1], [40, 1.3]], C: [[0, 1], [20, .6], [40, .25], [80, .08]] };   // [만난 횟수, 배율] 사이를 이어서 계산 — 처음엔 흔한 천호, 갈수록 특이한 천호만
   var CH_SPECIAL = ['arrest'];   // 특별 기획 천호(★6)
   function chTier(id) { if (CH_SPECIAL.indexOf(id) >= 0) return 'X'; var i = CH_RANK.indexOf(id); return i < 0 ? 'C' : i < 9 ? 'SS' : i < 25 ? 'S' : i < 45 ? 'A' : i < 70 ? 'B' : 'C'; }   // v84 등급: 오브젝트·효과 많을수록 위
-  function chSeen(add) { var n = 0; try { n = +localStorage.getItem('dj_chn') || 0; if (add) { n += add; localStorage.setItem('dj_chn', n); } } catch (e) {} if (add) setTimeout(function () { chBond(true, add); }, 600); return n; }
+  function chSeen(add) { var n = 0; try { n = +localStorage.getItem('dj_chn') || 0; if (add) { n += add; localStorage.setItem('dj_chn', n); heartEarn(add); } } catch (e) {} if (add) setTimeout(function () { chBond(true, add); }, 600); return n; }
   function chRare(id) { var n = chSeen(0), pts = CH_TIER[chTier(id)]; for (var i = 1; i < pts.length; i++) if (n <= pts[i][0]) { var a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * (n - a[0]) / (b[0] - a[0]); } return pts[pts.length - 1][1]; }
   // 천호 친밀도: 오른쪽 아래 얇은 세로 바. 천호를 만날수록(등장 +1·부르기 +2) 차오름 → 희귀 천호가 자주 나옴
   var BOND_MAX = 80, BOND_LV = [0, 5, 12, 25, 45, 80];
@@ -2882,6 +2947,8 @@
           var w = setInterval(function () { if (window.__flyOn) return; clearInterval(w); b.classList.remove('go'); b.classList.add('back'); b._busy = false; }, 400);
         }, 450);
       };
+      var lpT = 0; b.addEventListener('pointerdown', function () { clearTimeout(lpT); lpT = setTimeout(function () { b._lp = true; gaOpen(); }, 600); }); ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, function () { clearTimeout(lpT); }); });   // v134 길게 누르면 천호 뽑기
+      b.addEventListener('click', function (e) { if (b._lp) { b._lp = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
       var tbi = document.querySelector('.tabbar > div'); (tbi || document.body).appendChild(b); if (tbi) b.classList.add('intab');
     }
     var tb2 = document.querySelector('.tabbar > div'); if (tb2 && b.parentNode !== tb2) { tb2.appendChild(b); b.classList.add('intab'); }
@@ -2901,12 +2968,82 @@
   function chDex() {   // 관리자로 로그인한 브라우저는 도감 전부 열림
     try { if (localStorage.getItem('dj_admin_key')) return CH_MOVES.map(function (m) { return m.id; }); } catch (e) {}
     try { return JSON.parse(localStorage.getItem('dj_chdex') || '[]') || []; } catch (e) { return []; } }
+  // ---------- v134 천호 뽑기: 친밀도(레벨용 누적)와 별도로 쓸 수 있는 하트 ----------
+  var GACHA_P = [['C', 45], ['B', 30], ['A', 16], ['S', 7], ['SS', 2]], GACHA_NM = { C: '일반', B: '특별', A: '희귀', S: '전설', SS: '신화' }, GACHA_ST = { C: '★', B: '★★', A: '★★★', S: '★★★★', SS: '★★★★★' }, GACHA_COL = { C: '#9a9aa3', B: '#5b9bff', A: '#b07cff', S: '#ffc65a', SS: '#ff7fb0' };
+  var HEART_DAY = 30, G1 = 5, G6 = 25, SHARD_N = 5;
+  function lsN(k, v) { try { if (v == null) return +localStorage.getItem(k) || 0; localStorage.setItem(k, v); } catch (e) {} return v; }
+  function hearts() { try { if (localStorage.getItem('dj_heart') == null) localStorage.setItem('dj_heart', +localStorage.getItem('dj_chn') || 0); } catch (e) {} return lsN('dj_heart'); }   // 처음엔 지금까지 쌓은 친밀도만큼 하트를 줌
+  function heartEarn(add) { hearts(); var d = new Date().toDateString(), h = {}; try { h = JSON.parse(localStorage.getItem('dj_hday') || '{}') || {}; } catch (e) {} if (h.d !== d) h = { d: d, n: 0 };
+    var g = Math.max(0, Math.min(add, HEART_DAY - h.n)); if (!g) return; h.n += g; try { localStorage.setItem('dj_hday', JSON.stringify(h)); } catch (e) {} lsN('dj_heart', hearts() + g); var e = document.getElementById('gacha'); if (e) gaPaint(); }
+  function gaPool(t) { return CH_MOVES.filter(function (m) { return chTier(m.id) === t; }); }
+  function gaRoll() {   // 확정: 10번 안에 희귀 이상, 30번 안에 전설 이상
+    var p1 = lsN('dj_gp1'), p2 = lsN('dj_gp2'), list = GACHA_P;
+    if (p2 >= 29) list = list.filter(function (x) { return x[0] === 'S' || x[0] === 'SS'; });
+    else if (p1 >= 9) list = list.filter(function (x) { return x[0] !== 'C' && x[0] !== 'B'; });
+    var tot = 0; list.forEach(function (x) { tot += x[1]; }); var r = Math.random() * tot, t = list[0][0];
+    for (var i = 0; i < list.length; i++) { r -= list[i][1]; if (r <= 0) { t = list[i][0]; break; } }
+    var pool = gaPool(t); if (!pool.length) pool = gaPool('C'); var m = pool[Math.floor(Math.random() * pool.length)];
+    lsN('dj_gp1', (t === 'C' || t === 'B') ? p1 + 1 : 0); lsN('dj_gp2', (t === 'S' || t === 'SS') ? 0 : p2 + 1);
+    var isNew = chDex().indexOf(m.id) < 0; if (isNew) chDexAdd(m.id); else lsN('dj_shard', lsN('dj_shard') + 1);
+    return { m: m, t: t, isNew: isNew };
+  }
+  function gaCard(x) { var nm = CH_NAME[x.m.id] || '천호'; return '<button class="gacard t' + x.t + '" data-gsave="' + esc(x.m.id) + '" style="--gc:' + GACHA_COL[x.t] + '"><s>' + GACHA_NM[x.t] + ' ' + GACHA_ST[x.t] + '</s><span><img src="' + esc(x.m.dex || x.m.u) + '" alt=""></span><b>' + esc(nm) + '</b>' + (x.isNew ? '<em class="new">NEW · 도감에 추가</em>' : '<em>조각 +1</em>') + '</button>'; }
+  function gaPaint() {
+    var w = document.getElementById('gacha'); if (!w) return; var h = hearts(), p1 = lsN('dj_gp1'), sh = lsN('dj_shard');
+    w.querySelector('.gahp b').textContent = h; w.querySelector('.gapity b').textContent = Math.max(1, 10 - p1);
+    w.querySelector('.gapity i i').style.width = Math.min(100, p1 / 9 * 100) + '%';
+    w.querySelector('[data-g="1"]').classList.toggle('no', h < G1); w.querySelector('[data-g="6"]').classList.toggle('no', h < G6);
+    var sb = w.querySelector('[data-g="sh"]'); sb.innerHTML = '조각 <b>' + sh + '</b> / ' + SHARD_N + (sh >= SHARD_N ? ' · 교환하기 ›' : ''); sb.classList.toggle('ok', sh >= SHARD_N);
+  }
+  function gaOpen() {
+    var old = document.getElementById('gacha'); if (old) old.remove();
+    var caps = ''; for (var i = 0; i < 9; i++) { var c = ['#8a8a95', '#5b9bff', '#b07cff', '#8a8a95', '#5b9bff', '#ffc65a', '#8a8a95', '#b07cff', '#ff7fb0'][i]; caps += '<i style="--c:' + c + ';--x:' + [8, 30, 54, 76, 18, 42, 66, 30, 56][i] + '%;--y:' + [70, 76, 70, 76, 46, 50, 46, 22, 24][i] + '%;--d:' + (i * .13).toFixed(2) + 's"></i>'; }
+    var w = document.createElement('div'); w.id = 'gacha'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', '천호 뽑기');
+    w.innerHTML = '<div class="gabox"><div class="gatop"><b>천호 뽑기</b><span class="gahp">♥ <b>0</b></span><button class="gax" data-g="x" aria-label="닫기">✕</button></div>' +
+      '<div class="gamain"><div class="gamc"><div class="gadome">' + caps + '</div><div class="gaslot"><i class="gacap"></i></div><span class="gaknob"></span></div>' +
+      '<div class="gatiers">' + GACHA_P.map(function (x) { return '<span style="color:' + GACHA_COL[x[0]] + '">' + GACHA_NM[x[0]] + ' ' + x[1] + '%</span>'; }).join('') + '</div>' +
+      '<div class="gapity">희귀 이상 확정까지 <b>10</b>번<i><i></i></i></div>' +
+      '<button class="gash" data-g="sh"></button>' +
+      '<div class="gabtns"><button class="pill" data-g="1">1번 뽑기<small>♥ ' + G1 + '</small></button><button class="pill gab6" data-g="6">5+1번 뽑기<small>♥ ' + G6 + '</small></button></div>' +
+      '<p class="gainfo">하트는 천호를 만날 때마다 쌓여요 (하루 최대 ' + HEART_DAY + '개) · 친밀도 레벨은 줄지 않아요<br>이미 있는 천호가 나오면 조각 1개 · 조각 ' + SHARD_N + '개로 아직 없는 천호를 골라 받아요</p></div>' +
+      '<div class="gares" hidden></div></div>';
+    document.body.appendChild(w); gaPaint(); requestAnimationFrame(function () { w.classList.add('on'); });
+    var close = function () { w.classList.remove('on'); setTimeout(function () { w.remove(); if (document.body.dataset.r === 'ep' && /dex/.test(location.hash) && typeof dexRefresh === 'function') dexRefresh(); }, 200); };
+    var res = w.querySelector('.gares'), main = w.querySelector('.gamain'), busy = false;
+    var run = function (n) {
+      var cost = n === 6 ? G6 : G1; if (busy) return; if (hearts() < cost) { toast('하트가 부족해요 · 홈에서 천호를 만나면 쌓여요'); return; }
+      busy = true; lsN('dj_heart', hearts() - cost); gaPaint();
+      var out = []; for (var i = 0; i < n; i++) out.push(gaRoll());
+      var best = out.reduce(function (a, b) { return ['C', 'B', 'A', 'S', 'SS'].indexOf(b.t) > ['C', 'B', 'A', 'S', 'SS'].indexOf(a.t) ? b : a; });
+      var cap = w.querySelector('.gacap'); cap.style.setProperty('--c', GACHA_COL[best.t]); w.classList.remove('roll'); void w.offsetWidth; w.classList.add('roll');
+      if (best.t === 'S' || best.t === 'SS') setTimeout(function () { w.classList.add('flash'); setTimeout(function () { w.classList.remove('flash'); }, 700); }, 1000);
+      setTimeout(function () { w.classList.remove('roll'); busy = false; main.hidden = true; res.hidden = false;
+        res.innerHTML = '<div class="gagrid n' + n + '">' + out.map(gaCard).join('') + '</div><div class="gabtns"><button class="pill" data-g="back">돌아가기</button><button class="pill gab6" data-g="' + n + '">한 번 더<small>♥ ' + cost + '</small></button></div>';
+        gaPaint(); }, 1500);
+    };
+    var shard = function () {
+      if (lsN('dj_shard') < SHARD_N) { toast('조각 ' + SHARD_N + '개가 모이면 원하는 천호를 받을 수 있어요'); return; }
+      var have = chDex(), miss = CH_MOVES.filter(function (m) { return have.indexOf(m.id) < 0 && chTier(m.id) !== 'X'; });
+      if (!miss.length) { toast('이미 모든 천호를 모았어요!'); return; }
+      main.hidden = true; res.hidden = false;
+      res.innerHTML = '<p class="gaq">받고 싶은 천호를 골라 주세요 · 조각 ' + SHARD_N + '개</p><div class="gapick">' + miss.map(function (m) { var t = chTier(m.id); return '<button data-gpick="' + esc(m.id) + '" style="--gc:' + GACHA_COL[t] + '"><span><img src="' + esc(m.dex || m.u) + '" alt="" loading="lazy" class="sil"></span><s>' + GACHA_NM[t] + '</s></button>'; }).join('') + '</div><div class="gabtns"><button class="pill" data-g="back">돌아가기</button></div>';
+    };
+    w.addEventListener('click', function (e) {
+      if (e.target === w) { close(); return; }
+      var pk = e.target.closest('[data-gpick]'); if (pk) { var m = CH_MOVES.filter(function (q) { return q.id === pk.dataset.gpick; })[0]; if (!m) return; lsN('dj_shard', lsN('dj_shard') - SHARD_N); chDexAdd(m.id); res.innerHTML = '<div class="gagrid n1">' + gaCard({ m: m, t: chTier(m.id), isNew: true }) + '</div><div class="gabtns"><button class="pill" data-g="back">돌아가기</button></div>'; gaPaint(); return; }
+      var sv = e.target.closest('[data-gsave]'); if (sv) { var m2 = CH_MOVES.filter(function (q) { return q.id === sv.dataset.gsave; })[0]; if (m2) chDlAsk(m2); return; }
+      var b = e.target.closest('[data-g]'); if (!b) return; var g = b.dataset.g;
+      if (g === 'x') close(); else if (g === '1') run(1); else if (g === '6') run(6); else if (g === 'sh') shard(); else if (g === 'back') { res.hidden = true; main.hidden = false; gaPaint(); }
+    });
+  }
+  window.__gaOpen = gaOpen;
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-gaopen]'); if (!b) return; e.preventDefault(); gaOpen(); });
   function chCnt(id) { try { var c = JSON.parse(localStorage.getItem('dj_chcnt') || '{}') || {}; c[id] = (c[id] || 0) + 1; localStorage.setItem('dj_chcnt', JSON.stringify(c)); } catch (e) {} }   // v124 천호별 등장 횟수(랜덤 등장 + 부르기)
   function chBff() {   // v124 컬렉션 맨 위 '나의 베프는?' — 가장 많이 만난 천호 1~3위
     var c = {}; try { c = JSON.parse(localStorage.getItem('dj_chcnt') || '{}') || {}; } catch (e) {}
     var top = CH_MOVES.filter(function (m) { return c[m.id] > 0; }).sort(function (a, b) { return c[b.id] - c[a.id]; }).slice(0, 3);
     var md = ['1', '2', '3'];
-    return '<div class="bff"><div class="bffh"><b>나의 베프는?</b><small>가장 많이 만난 천호</small></div>' + (top.length ? '<div class="bffg">' + top.map(function (m, k) { return '<button class="bffc r' + (k + 1) + '" data-dexcall="' + esc(m.id) + '" aria-label="' + esc(CH_NAME[m.id] || '천호') + ' 천호 불러오기"><i class="bffr">' + md[k] + '</i><span><img src="' + esc(m.dex || m.u) + '" alt="" loading="lazy"></span><b>' + esc(CH_NAME[m.id] || '천호') + '</b><em>' + c[m.id] + '번 만남</em></button>'; }).join('') + '</div>' : '<p class="bffe">홈에서 천호를 만날수록 여기에 베프가 생겨요</p>') + '</div>';
+    return '<div class="bff"><div class="bffh"><b>나의 베프는?</b><small>가장 많이 만난 천호</small><button class="gaopen" data-gaopen="1">천호 뽑기 <i>♥ ' + hearts() + '</i></button></div>' + (top.length ? '<div class="bffg">' + top.map(function (m, k) { return '<button class="bffc r' + (k + 1) + '" data-dexcall="' + esc(m.id) + '" aria-label="' + esc(CH_NAME[m.id] || '천호') + ' 천호 불러오기"><i class="bffr">' + md[k] + '</i><span><img src="' + esc(m.dex || m.u) + '" alt="" loading="lazy"></span><b>' + esc(CH_NAME[m.id] || '천호') + '</b><em>' + c[m.id] + '번 만남</em></button>'; }).join('') + '</div>' : '<p class="bffe">홈에서 천호를 만날수록 여기에 베프가 생겨요</p>') + '</div>';
   }
   function chDexAdd(id) { var a = chDex(); if (a.indexOf(id) < 0) { a.push(id); try { localStorage.setItem('dj_chdex', JSON.stringify(a)); } catch (e) {} } }
   function chDimOn() {   // 도감에서 부를 때 뒤를 반투명 검정으로(배경 천호들에 묻히지 않게), 배경 누르면 멈추고 목록으로
@@ -2986,18 +3123,25 @@
     document.body.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
     var x = w.querySelector('[data-chdl="yes"]'); if (x) x.focus();
   }
-  function chAtlasAsk() {   // v96 아틀라스 천호(지구 대신 선물 상자를 떠받든 천호): 누르면 도감 한 번에 채우기
+  function chAtlasAsk() {   // v134 아틀라스 천호(선물 상자를 떠받든 천호): 누르면 전설 천호 하나를 선물(1회 한정)
     var old = document.getElementById('chdl'); if (old) old.remove();
-    var w = document.createElement('div'); w.id = 'chdl'; w.className = 'atlas'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', '천호 도감 선물');
-    w.innerHTML = '<div class="chdlc"><img src="' + esc(PEEK_HOLD) + '" alt="아틀라스 천호"><em class="atq">“내 앨범 선물할게!”</em><b>천호 도감을 선물 받았습니다.</b><small>도감을 모두 채우시겠습니까?</small>' +
-      '<div class="chdlb"><button class="pill" data-at="no">아니오</button><button class="pill dark" data-at="yes">예</button></div><button class="atdl" data-at="dl">아틀라스 천호 다운로드 ›</button></div>';
+    var got = ''; try { got = localStorage.getItem('dj_atlasgift') || ''; } catch (e) {}
+    var w = document.createElement('div'); w.id = 'chdl'; w.className = 'atlas' + (localStorage.getItem('dj_atlasgift') ? '' : ' first'); w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', '천호 선물');
+    var gm = got ? CH_MOVES.filter(function (m) { return m.id === got; })[0] : null;
+    if (!gm) { var pool = gaPool('S'), have = chDex(), fresh = pool.filter(function (m) { return have.indexOf(m.id) < 0; }); pool = fresh.length ? fresh : pool; gm = pool[Math.floor(Math.random() * pool.length)]; }
+    var first = !got && gm;
+    if (first) { try { localStorage.setItem('dj_atlasgift', gm.id); } catch (e) {} chDexAdd(gm.id); }
+    var nm = gm ? (CH_NAME[gm.id] || '천호') : '천호';
+    w.innerHTML = '<div class="chdlc"><img src="' + esc(first || !gm ? PEEK_HOLD : (gm.dex || gm.u)) + '" alt=""><em class="atq">' + (first ? '“선물 줄게! 열어 봐!”' : '“선물은 한 번뿐이야!”') + '</em>' +
+      (gm ? '<div class="atgift"><span><img src="' + esc(gm.dex || gm.u) + '" alt=""></span><div><s>전설 ★★★★</s><b>' + esc(nm) + ' 천호</b><small>' + (first ? '도감에 추가했어요' : '이미 받은 선물이에요') + '</small></div></div>' : '') +
+      '<div class="chdlb"><button class="pill" data-at="no">닫기</button><button class="pill dark" data-at="dex">도감 보기</button></div><button class="atdl" data-at="dl">아틀라스 천호 다운로드 ›</button></div>';
     var close = function () { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 200); };
     w.addEventListener('click', function (e) { var b = e.target.closest('[data-at]'); if (e.target === w) { close(); return; } if (!b) return; var a = b.dataset.at;
       if (a === 'dl') { emoGet({ u: PEEK_HOLD, t: '아틀라스 천호' }); return; }
-      if (a === 'yes') { CH_MOVES.forEach(function (m) { chDexAdd(m.id); }); close(); toast('천호 도감을 모두 채웠어요! 🎁'); setTimeout(function () { location.hash = '#/ep/dex'; }, 600); return; }
+      if (a === 'dex') { close(); setTimeout(function () { location.hash = '#/ep/dex'; }, 220); return; }
       close(); });
     document.body.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
-    var y = w.querySelector('[data-at="yes"]'); if (y) y.focus();
+    if (first) setTimeout(function () { w.classList.add('gifted'); }, 500);
   }
   function chHangTargets() { var tb = document.querySelector('.tabbar'), bt = tb ? tb.getBoundingClientRect().top : innerHeight; return [].filter.call(document.querySelectorAll('#app .sht .dsp'), function (e) { var r = e.getBoundingClientRect(); return r.top > 60 && r.bottom < bt - 160 && r.width > 80; }); }
   function chLetter(x, y) {   // 우체부 천호가 떨어뜨린 편지: 누르면 이번 주 신상으로
