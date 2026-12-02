@@ -2166,6 +2166,42 @@
   #chdl.atlas .atgift s { text-decoration:none; font-size:11px; font-weight:800; color:#ffc65a; }
   #chdl.atlas .atgift b { display:block; font-size:14px; }
   #chdl.atlas .atgift small { display:block; font-size:11.5px; color:#9a9aa2; }
+  /* v135 뽑기 기계 그림 + 연출 */
+  #gacha .gamc { position:relative; width:230px; height:230px; margin:0 auto 6px; padding:0; border:0; background:none; border-radius:0 !important; }
+  #gacha .gamimg { width:100%; height:100%; object-fit:contain; display:block; filter:drop-shadow(0 8px 18px rgba(0,0,0,.5)); }
+  #gacha .gafx { position:fixed; inset:0; z-index:2; pointer-events:none; display:flex; align-items:center; justify-content:center; opacity:0; }
+  #gacha.s1 .gafx, #gacha.s2 .gafx { opacity:1; }
+  #gacha .garays { position:absolute; width:180vmax; height:180vmax; background:repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--gc) 30%, transparent) 0 8deg, transparent 8deg 22deg); -webkit-mask:radial-gradient(circle, #000 0, transparent 55%); mask:radial-gradient(circle, #000 0, transparent 55%); opacity:0; }
+  #gacha.s1 .garays { opacity:.35; animation:garot 6s linear infinite; background:repeating-conic-gradient(from 0deg, rgba(255,255,255,.14) 0 8deg, transparent 8deg 22deg); }
+  #gacha.s2 .garays { opacity:.9; animation:garot 3s linear infinite; }
+  #gacha.hi .garays { opacity:1; }
+  @keyframes garot { to { transform:rotate(360deg); } }
+  #gacha.s1 .gamc { animation:gajig .18s ease-in-out infinite alternate; }
+  @keyframes gajig { from { transform:translateX(-3px) rotate(-1.5deg); } to { transform:translateX(3px) rotate(1.5deg); } }
+  #gacha .gacap2 { position:relative; width:min(70vw, 280px); height:min(70vw, 280px); object-fit:contain; opacity:0; }
+  #gacha.s2 .gacap2 { animation:gacapin .5s cubic-bezier(.3,1.5,.5,1) both; }
+  @keyframes gacapin { 0% { opacity:0; transform:translateY(120px) scale(.2); } 100% { opacity:1; transform:none; } }
+  #gacha.s3 .gacap2 { transition:opacity .4s; opacity:0; }
+  #gacha .gatxt { position:absolute; top:20%; left:0; right:0; text-align:center; font:900 34px/1 'Pretendard Variable', sans-serif; color:var(--gc); text-shadow:0 0 18px var(--gc), 0 2px 0 #000; letter-spacing:.04em; opacity:0; }
+  #gacha.s2.hi .gatxt { animation:gatxt .9s .55s cubic-bezier(.3,1.6,.5,1) both; }
+  @keyframes gatxt { 0% { opacity:0; transform:scale(.3); } 100% { opacity:1; transform:none; } }
+  #gacha.s3::after { content:''; position:fixed; inset:0; z-index:3; background:radial-gradient(circle, #fff 0, color-mix(in srgb, var(--gc) 70%, #fff) 30%, transparent 75%); animation:gaflash .75s ease-out both; pointer-events:none; }
+  #gacha.s1 .gabox, #gacha.s2 .gabox { pointer-events:none; }
+  #gacha.s2 .gabox { opacity:.25; transition:opacity .3s; }
+  #gacha .gash { display:flex; align-items:center; gap:4px; }
+  #gacha .gash i { font-style:normal; font-weight:800; } #gacha .gash u { text-decoration:none; opacity:.4; }
+  #gacha .gashl { display:flex; flex-direction:column; gap:8px; }
+  #gacha .gashr { display:grid; grid-template-columns:72px 1fr auto auto; align-items:center; gap:8px; padding:9px 10px; border:1px solid color-mix(in srgb, var(--gc) 45%, transparent); border-radius:10px !important; background:#1a1a1f; }
+  #gacha .gashr > b { font-size:13px; font-weight:800; color:var(--gc); line-height:1.2; }
+  #gacha .gashr > b s { display:block; text-decoration:none; font-size:9.5px; letter-spacing:-.05em; }
+  #gacha .gashc { font-size:11px; color:#9a9aa3; }
+  #gacha .gashc em { font-style:normal; font-size:15px; font-weight:800; color:#fff; }
+  #gacha .gashc > i { display:block; height:4px; margin-top:4px; border-radius:2px !important; background:#2a2a30; overflow:hidden; }
+  #gacha .gashc > i i { display:block; height:100%; background:var(--gc); }
+  #gacha .gashr .pill { min-height:34px; padding:0 10px; font-size:12px; opacity:.5; }
+  #gacha .gashr .pill.ok { opacity:1; border-color:var(--gc) !important; color:#fff !important; }
+  #gacha .gashr .pill[disabled] { opacity:.3; }
+  #gacha .gashsp { width:1px; }
 </style>
 </head>
 <body>
@@ -2971,11 +3007,17 @@
     try { return JSON.parse(localStorage.getItem('dj_chdex') || '[]') || []; } catch (e) { return []; } }
   // ---------- v134 천호 뽑기: 친밀도(레벨용 누적)와 별도로 쓸 수 있는 하트 ----------
   var GACHA_P = [['C', 45], ['B', 30], ['A', 16], ['S', 7], ['SS', 2]], GACHA_NM = { C: '일반', B: '특별', A: '희귀', S: '전설', SS: '신화' }, GACHA_ST = { C: '★', B: '★★', A: '★★★', S: '★★★★', SS: '★★★★★' }, GACHA_COL = { C: '#9a9aa3', B: '#5b9bff', A: '#b07cff', S: '#ffc65a', SS: '#ff7fb0' };
-  var HEART_DAY = 30, G1 = 5, G6 = 25, SHARD_N = 5;
+  var HEART_DAY = 30, G1 = 5, G6 = 25, SHARD_N = 20, G_ORD = ['C', 'B', 'A', 'S', 'SS'];   // v135 조각: 등급별 20개 → 같은 등급 없는 천호 열기 / 20개 합치면 윗등급 조각 1개
+  function shards() { var o = {}; try { o = JSON.parse(localStorage.getItem('dj_shards') || '{}') || {}; var old = +localStorage.getItem('dj_shard') || 0; if (old) { o.C = (o.C || 0) + old; localStorage.removeItem('dj_shard'); localStorage.setItem('dj_shards', JSON.stringify(o)); } } catch (e) {} return o; }
+  function shardAdd(t, n) { var o = shards(); o[t] = Math.max(0, (o[t] || 0) + n); try { localStorage.setItem('dj_shards', JSON.stringify(o)); } catch (e) {} return o; }
+  function gaMiss(t) { var have = chDex(); return gaPool(t).filter(function (m) { return have.indexOf(m.id) < 0; }); }
   function lsN(k, v) { try { if (v == null) return +localStorage.getItem(k) || 0; localStorage.setItem(k, v); } catch (e) {} return v; }
   function hearts() { try { if (localStorage.getItem('dj_heart') == null) localStorage.setItem('dj_heart', +localStorage.getItem('dj_chn') || 0); } catch (e) {} return lsN('dj_heart'); }   // 처음엔 지금까지 쌓은 친밀도만큼 하트를 줌
   function heartEarn(add) { hearts(); var d = new Date().toDateString(), h = {}; try { h = JSON.parse(localStorage.getItem('dj_hday') || '{}') || {}; } catch (e) {} if (h.d !== d) h = { d: d, n: 0 };
     var g = Math.max(0, Math.min(add, HEART_DAY - h.n)); if (!g) return; h.n += g; try { localStorage.setItem('dj_hday', JSON.stringify(h)); } catch (e) {} lsN('dj_heart', hearts() + g); var e = document.getElementById('gacha'); if (e) gaPaint(); }
+  var GA_IMG = { idle: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_122312_86749c16-9c1d-4ab1-9aab-4cb349091698.gif', spin: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_122459_626a3529-f89c-4d9d-be22-4742612c44da.gif', open: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_122312_b5ab3c3b-760b-466a-9a86-b90b2896025a.gif' }, GA_TINT = { C: 'grayscale(1) brightness(1.15)', B: 'hue-rotate(170deg) saturate(1.4)', A: 'hue-rotate(228deg) saturate(1.25)', S: 'none', SS: 'hue-rotate(292deg) saturate(1.5)' }, GA_B = {};
+  function gaGif(k) { if (!GA_B[k]) GA_B[k] = fetch(GA_IMG[k]).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return URL.createObjectURL(new Blob([k === 'idle' ? b : wxOnce(b)], { type: 'image/gif' })); }).catch(function () { return GA_IMG[k]; }); return GA_B[k]; }   // 돌리기·열기 GIF는 한 번만 재생
+  function gaPlay(img, k) { return gaGif(k).then(function (u) { return fetch(u).then(function (r) { return r.blob(); }).then(function (b) { var o = img._o; img._o = URL.createObjectURL(b); img.src = img._o; if (o) setTimeout(function () { URL.revokeObjectURL(o); }, 1500); }).catch(function () { img.src = u; }); }); }
   function gaPool(t) { return CH_MOVES.filter(function (m) { return chTier(m.id) === t; }); }
   function gaRoll() {   // 확정: 10번 안에 희귀 이상, 30번 안에 전설 이상
     var p1 = lsN('dj_gp1'), p2 = lsN('dj_gp2'), list = GACHA_P;
@@ -2985,52 +3027,69 @@
     for (var i = 0; i < list.length; i++) { r -= list[i][1]; if (r <= 0) { t = list[i][0]; break; } }
     var pool = gaPool(t); if (!pool.length) pool = gaPool('C'); var m = pool[Math.floor(Math.random() * pool.length)];
     lsN('dj_gp1', (t === 'C' || t === 'B') ? p1 + 1 : 0); lsN('dj_gp2', (t === 'S' || t === 'SS') ? 0 : p2 + 1);
-    var isNew = chDex().indexOf(m.id) < 0; if (isNew) chDexAdd(m.id); else lsN('dj_shard', lsN('dj_shard') + 1);
+    var isNew = chDex().indexOf(m.id) < 0; if (isNew) chDexAdd(m.id); else shardAdd(t, 1);
     return { m: m, t: t, isNew: isNew };
   }
-  function gaCard(x) { var nm = CH_NAME[x.m.id] || '천호'; return '<button class="gacard t' + x.t + '" data-gsave="' + esc(x.m.id) + '" style="--gc:' + GACHA_COL[x.t] + '"><s>' + GACHA_NM[x.t] + ' ' + GACHA_ST[x.t] + '</s><span><img src="' + esc(x.m.dex || x.m.u) + '" alt=""></span><b>' + esc(nm) + '</b>' + (x.isNew ? '<em class="new">NEW<i> · 도감에 추가</i></em>' : '<em>조각 +1</em>') + '</button>'; }
+  function gaCard(x) { var nm = CH_NAME[x.m.id] || '천호'; return '<button class="gacard t' + x.t + '" data-gsave="' + esc(x.m.id) + '" style="--gc:' + GACHA_COL[x.t] + '"><s>' + GACHA_NM[x.t] + ' ' + GACHA_ST[x.t] + '</s><span><img src="' + esc(x.m.dex || x.m.u) + '" alt=""></span><b>' + esc(nm) + '</b>' + (x.isNew ? '<em class="new">NEW<i> · 도감에 추가</i></em>' : '<em>' + GACHA_NM[x.t] + ' 조각 +1</em>') + '</button>'; }
   function gaPaint() {
-    var w = document.getElementById('gacha'); if (!w) return; var h = hearts(), p1 = lsN('dj_gp1'), sh = lsN('dj_shard');
+    var w = document.getElementById('gacha'); if (!w) return; var h = hearts(), p1 = lsN('dj_gp1');
     w.querySelector('.gahp b').textContent = h; w.querySelector('.gapity b').textContent = Math.max(1, 10 - p1);
     w.querySelector('.gapity i i').style.width = Math.min(100, p1 / 9 * 100) + '%';
     w.querySelector('[data-g="1"]').classList.toggle('no', h < G1); w.querySelector('[data-g="6"]').classList.toggle('no', h < G6);
-    var sb = w.querySelector('[data-g="sh"]'); sb.innerHTML = '조각 <b>' + sh + '</b> / ' + SHARD_N + (sh >= SHARD_N ? ' · 교환하기 ›' : ''); sb.classList.toggle('ok', sh >= SHARD_N);
+    var so = shards(), ready = G_ORD.some(function (t) { return (so[t] || 0) >= SHARD_N; }), sb = w.querySelector('[data-g="sh"]');
+    sb.innerHTML = '조각 보관함 ' + G_ORD.map(function (t) { return '<i style="color:' + GACHA_COL[t] + '">' + (so[t] || 0) + '</i>'; }).join('<u>·</u>') + (ready ? ' · 쓸 수 있어요 ›' : ' ›'); sb.classList.toggle('ok', ready);
   }
   function gaOpen() {
     var old = document.getElementById('gacha'); if (old) old.remove();
-    var caps = ''; for (var i = 0; i < 9; i++) { var c = ['#8a8a95', '#5b9bff', '#b07cff', '#8a8a95', '#5b9bff', '#ffc65a', '#8a8a95', '#b07cff', '#ff7fb0'][i]; caps += '<i style="--c:' + c + ';--x:' + [8, 30, 54, 76, 18, 42, 66, 30, 56][i] + '%;--y:' + [70, 76, 70, 76, 46, 50, 46, 22, 24][i] + '%;--d:' + (i * .13).toFixed(2) + 's"></i>'; }
+    gaGif('spin'); gaGif('open');
     var w = document.createElement('div'); w.id = 'gacha'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', '천호 뽑기');
     w.innerHTML = '<div class="gabox"><div class="gatop"><b>천호 뽑기</b><span class="gahp">♥ <b>0</b></span><button class="gax" data-g="x" aria-label="닫기">✕</button></div>' +
-      '<div class="gamain"><div class="gamc"><div class="gadome">' + caps + '</div><div class="gaslot"><i class="gacap"></i></div><span class="gaknob"></span></div>' +
+      '<div class="gamain"><div class="gamc"><img class="gamimg" src="' + GA_IMG.idle + '" alt="천호 뽑기 기계"></div>' +
       '<div class="gatiers">' + GACHA_P.map(function (x) { return '<span style="color:' + GACHA_COL[x[0]] + '">' + GACHA_NM[x[0]] + ' ' + x[1] + '%</span>'; }).join('') + '</div>' +
       '<div class="gapity">희귀 이상 확정까지 <b>10</b>번<i><i></i></i></div>' +
       '<button class="gash" data-g="sh"></button>' +
       '<div class="gabtns"><button class="pill" data-g="1">1번 뽑기<small>♥ ' + G1 + '</small></button><button class="pill gab6" data-g="6">5+1번 뽑기<small>♥ ' + G6 + '</small></button></div>' +
-      '<p class="gainfo">하트는 천호를 만날 때마다 쌓여요 (하루 최대 ' + HEART_DAY + '개) · 친밀도 레벨은 줄지 않아요<br>이미 있는 천호가 나오면 조각 1개 · 조각 ' + SHARD_N + '개로 아직 없는 천호를 골라 받아요</p></div>' +
-      '<div class="gares" hidden></div></div>';
+      '<p class="gainfo">하트는 천호를 만날 때마다 쌓여요 (하루 최대 ' + HEART_DAY + '개) · 친밀도 레벨은 줄지 않아요<br>이미 있는 천호가 나오면 그 등급 조각 1개 · 같은 등급 조각 ' + SHARD_N + '개로 아직 없는 천호 열기 · ' + SHARD_N + '개를 합치면 윗등급 조각 1개</p></div>' +
+      '<div class="gares" hidden></div></div><div class="gafx" aria-hidden="true"><i class="garays"></i><img class="gacap2" alt=""><b class="gatxt"></b></div>';
     document.body.appendChild(w); gaPaint(); requestAnimationFrame(function () { w.classList.add('on'); });
     var close = function () { w.classList.remove('on'); setTimeout(function () { w.remove(); if (document.body.dataset.r === 'ep' && /dex/.test(location.hash) && typeof dexRefresh === 'function') dexRefresh(); }, 200); };
     var res = w.querySelector('.gares'), main = w.querySelector('.gamain'), busy = false;
+    var reveal = function (out, n, cost) {   // v135 연출: 기계가 덜컹덜컹 돌고(1.8초) → 등급 색 캡슐이 튀어나와 커지고 → 흔들리다 펑(1.1초) → 결과
+      busy = true; var best = out.reduce(function (a, b) { return G_ORD.indexOf(b.t) > G_ORD.indexOf(a.t) ? b : a; }), hi = best.t === 'S' || best.t === 'SS';
+      var fx = w.querySelector('.gafx'), cap = fx.querySelector('.gacap2'), txt = fx.querySelector('.gatxt'), mimg = w.querySelector('.gamimg');
+      main.hidden = false; res.hidden = true; w.style.setProperty('--gc', GACHA_COL[best.t]); w.classList.remove('s1', 's2', 's3', 'hi'); void w.offsetWidth;
+      w.classList.add('s1'); gaPlay(mimg, 'spin');
+      setTimeout(function () { mimg.src = GA_IMG.idle; cap.style.filter = GA_TINT[best.t]; gaPlay(cap, 'open');
+        w.classList.remove('s1'); w.classList.add('s2'); if (hi) w.classList.add('hi'); txt.textContent = hi ? GACHA_NM[best.t] + '!!' : ''; }, 1800);
+      setTimeout(function () { w.classList.add('s3'); }, 2750);
+      setTimeout(function () { w.classList.remove('s1', 's2', 's3', 'hi'); busy = false; main.hidden = true; res.hidden = false;
+        res.innerHTML = '<div class="gagrid n' + n + '">' + out.map(gaCard).join('') + '</div><div class="gabtns"><button class="pill" data-g="back">돌아가기</button>' + (cost ? '<button class="pill gab6" data-g="' + n + '">한 번 더<small>♥ ' + cost + '</small></button>' : '') + '</div>';
+        gaPaint(); }, 3500);
+    };
     var run = function (n) {
       var cost = n === 6 ? G6 : G1; if (busy) return; if (hearts() < cost) { toast('하트가 부족해요 · 홈에서 천호를 만나면 쌓여요'); return; }
-      busy = true; lsN('dj_heart', hearts() - cost); gaPaint();
+      lsN('dj_heart', hearts() - cost); gaPaint();
       var out = []; for (var i = 0; i < n; i++) out.push(gaRoll());
-      var best = out.reduce(function (a, b) { return ['C', 'B', 'A', 'S', 'SS'].indexOf(b.t) > ['C', 'B', 'A', 'S', 'SS'].indexOf(a.t) ? b : a; });
-      var cap = w.querySelector('.gacap'); cap.style.setProperty('--c', GACHA_COL[best.t]); w.classList.remove('roll'); void w.offsetWidth; w.classList.add('roll');
-      if (best.t === 'S' || best.t === 'SS') setTimeout(function () { w.classList.add('flash'); setTimeout(function () { w.classList.remove('flash'); }, 700); }, 1000);
-      setTimeout(function () { w.classList.remove('roll'); busy = false; main.hidden = true; res.hidden = false;
-        res.innerHTML = '<div class="gagrid n' + n + '">' + out.map(gaCard).join('') + '</div><div class="gabtns"><button class="pill" data-g="back">돌아가기</button><button class="pill gab6" data-g="' + n + '">한 번 더<small>♥ ' + cost + '</small></button></div>';
-        gaPaint(); }, 1500);
+      reveal(out, n, cost);
     };
-    var shard = function () {
-      if (lsN('dj_shard') < SHARD_N) { toast('조각 ' + SHARD_N + '개가 모이면 원하는 천호를 받을 수 있어요'); return; }
-      var have = chDex(), miss = CH_MOVES.filter(function (m) { return have.indexOf(m.id) < 0 && chTier(m.id) !== 'X'; });
-      if (!miss.length) { toast('이미 모든 천호를 모았어요!'); return; }
-      main.hidden = true; res.hidden = false;
-      res.innerHTML = '<p class="gaq">받고 싶은 천호를 골라 주세요 · 조각 ' + SHARD_N + '개</p><div class="gapick">' + miss.map(function (m) { var t = chTier(m.id); return '<button data-gpick="' + esc(m.id) + '" style="--gc:' + GACHA_COL[t] + '"><span><img src="' + esc(m.dex || m.u) + '" alt="" loading="lazy" class="sil"></span><s>' + GACHA_NM[t] + '</s></button>'; }).join('') + '</div><div class="gabtns"><button class="pill" data-g="back">돌아가기</button></div>';
+    var shard = function () {   // 조각 보관함: 등급별 개수, 열기(같은 등급 없는 천호), 합치기(윗등급 조각)
+      var so = shards(); main.hidden = true; res.hidden = false;
+      res.innerHTML = '<p class="gaq">조각 보관함 · 등급마다 ' + SHARD_N + '개씩 모아요</p><div class="gashl">' + G_ORD.map(function (t, k) { var n = so[t] || 0, miss = gaMiss(t).length, nx = G_ORD[k + 1];
+        return '<div class="gashr" style="--gc:' + GACHA_COL[t] + '"><b>' + GACHA_NM[t] + ' <s>' + GACHA_ST[t] + '</s></b><span class="gashc"><em>' + n + '</em> / ' + SHARD_N + '<i><i style="width:' + Math.min(100, n / SHARD_N * 100) + '%"></i></i></span>' +
+          '<button class="pill' + (n >= SHARD_N && miss ? ' ok' : '') + '" data-gsh="open:' + t + '"' + (miss ? '' : ' disabled') + '>' + (miss ? '열기' : '다 모음') + '</button>' +
+          (nx ? '<button class="pill' + (n >= SHARD_N ? ' ok' : '') + '" data-gsh="up:' + t + '">합치기 ↑</button>' : '<span class="gashsp"></span>') + '</div>'; }).join('') + '</div><div class="gabtns"><button class="pill" data-g="back">돌아가기</button></div>';
+    };
+    var shardDo = function (v) {
+      var a = v.split(':'), t = a[1], so = shards(), n = so[t] || 0, k = G_ORD.indexOf(t);
+      if (n < SHARD_N) { toast(GACHA_NM[t] + ' 조각이 ' + (SHARD_N - n) + '개 더 필요해요'); return; }
+      if (a[0] === 'up') { shardAdd(t, -SHARD_N); shardAdd(G_ORD[k + 1], 1); toast(GACHA_NM[t] + ' 조각 ' + SHARD_N + '개 → ' + GACHA_NM[G_ORD[k + 1]] + ' 조각 1개'); shard(); gaPaint(); return; }
+      var miss = gaMiss(t); if (!miss.length) { toast('이 등급 천호는 다 모았어요!'); return; }
+      shardAdd(t, -SHARD_N); var m = miss[Math.floor(Math.random() * miss.length)]; chDexAdd(m.id); gaPaint();
+      reveal([{ m: m, t: t, isNew: true }], 1, 0);
     };
     w.addEventListener('click', function (e) {
       if (e.target === w) { close(); return; }
+      var gs = e.target.closest('[data-gsh]'); if (gs) { shardDo(gs.dataset.gsh); return; }
       var pk = e.target.closest('[data-gpick]'); if (pk) { var m = CH_MOVES.filter(function (q) { return q.id === pk.dataset.gpick; })[0]; if (!m) return; lsN('dj_shard', lsN('dj_shard') - SHARD_N); chDexAdd(m.id); res.innerHTML = '<div class="gagrid n1">' + gaCard({ m: m, t: chTier(m.id), isNew: true }) + '</div><div class="gabtns"><button class="pill" data-g="back">돌아가기</button></div>'; gaPaint(); return; }
       var sv = e.target.closest('[data-gsave]'); if (sv) { var m2 = CH_MOVES.filter(function (q) { return q.id === sv.dataset.gsave; })[0]; if (m2) chDlAsk(m2); return; }
       var b = e.target.closest('[data-g]'); if (!b) return; var g = b.dataset.g;
@@ -3935,8 +3994,7 @@
       if (/^https:\/\//.test(x.v)) return;
       v.parentNode.innerHTML = '<iframe src="https://drive.google.com/file/d/' + encodeURIComponent(x.v) + '/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>';
     });
-    var pr = v.play();
-    if (pr && pr.catch) pr.catch(function () { v.muted = true; v.play().catch(function () {}); snd.hidden = false; });
+    // v135 자동재생 안 함 — 눌러서 재생
     snd.onclick = function () { v.muted = false; v.play().catch(function () {}); snd.hidden = true; };
   }
   function seenMap() { try { return JSON.parse(localStorage.getItem('dj_seen') || '{}') || {}; } catch (e) { return {}; } }
