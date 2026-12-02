@@ -1900,6 +1900,20 @@
   .sec { padding-bottom:4px !important; row-gap:4px !important; }
   .sec .secr .pill.sm { padding:5px 11px; min-height:0; height:auto; font-size:12px; }
   .sec .secr .seg button { padding-top:5px; padding-bottom:5px; }
+  /* v98 날씨 줄: 문장형 문구 + 가운데 트리 천호 + 차분한 버튼 */
+  .wxbox .wxtx { min-width:0; flex:1; display:flex; flex-direction:column; gap:2px; }
+  .wxbox .wxtx strong { white-space:normal !important; overflow:visible !important; }
+  .wxbox .wxtx strong small { font-size:12px; font-weight:500; color:#8f8f97; }
+  .wxbox .wxtx .wxtip { display:block !important; white-space:normal !important; font-size:13px; color:#cfcfd6; line-height:1.35; }
+  .wxbox .wxtx .wxlo { font-size:11.5px; color:#8f8f97; }
+  .wxtree { flex:none; width:64px; height:64px; margin:-12px -4px -8px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .wxtree img { width:100%; height:100%; display:block; filter:drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
+  .wxtree.back { animation:wxback .6s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes wxback { 0% { transform:scale(.2) translateY(20px); opacity:0; } 100% { transform:none; opacity:1; } }
+  .wxrun { position:fixed; z-index:60; pointer-events:none; will-change:transform; filter:drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
+  .wxgo1 { color:#d4d4da !important; background:rgba(255,255,255,.05) !important; border:1px solid rgba(255,255,255,.14) !important; font-weight:500 !important; }
+  .wxgo1:active { background:rgba(255,255,255,.12) !important; }
+  @media (max-width:420px) { .wxtree { width:52px; height:52px; margin:-8px -6px -6px; } .wxbox .wxh { gap:8px !important; } }
   /* v88 섹션 머리: 대제목 아래 버튼·본문 간격 줄이기 */
   .sec { gap:4px !important; padding-bottom:6px; }
   .secr .evall { padding-top:2px; padding-bottom:2px; }
@@ -3721,11 +3735,11 @@
     var t = WX.temp, msg, want;
     var has = function (p, list) { return list.indexOf(p.it) >= 0; }, th = function (p, list) { return list.indexOf(p.thick) >= 0; };
     var its;
-    if (t <= 4) { msg = '많이 추워요 · 기모·패딩으로 따뜻하게'; its = ['기모', '패딩']; }
-    else if (t <= 11) { msg = '쌀쌀해요 · 후드·니트로 레이어드'; its = ['후드', '니트']; }
-    else if (t <= 19) { msg = '선선해요 · 맨투맨·셔츠 하나면 딱'; its = ['맨투맨', '셔츠']; }
-    else if (t <= 25) { msg = '따뜻해요 · 가벼운 긴팔·셔츠로 산뜻하게'; its = ['긴팔', '셔츠']; }
-    else { msg = '더워요 · 반팔·반바지로 시원하게'; its = ['반팔', '반바지']; }
+    if (t <= 4) { msg = '많이 추워요 · 기모·패딩으로 따뜻하게 입어요'; its = ['기모', '패딩']; }
+    else if (t <= 11) { msg = '쌀쌀해요 · 후드·니트로 레이어드하기 좋아요'; its = ['후드', '니트']; }
+    else if (t <= 19) { msg = '선선해요 · 맨투맨·셔츠 하나면 딱이에요'; its = ['맨투맨', '셔츠']; }
+    else if (t <= 25) { msg = '따뜻해요 · 가벼운 긴팔·셔츠로 산뜻하게 입어요'; its = ['긴팔', '셔츠']; }
+    else { msg = '더워요 · 반팔·반바지로 시원하게 입어요'; its = ['반팔', '반바지']; }
     its = its.filter(function (q) { return D.items.some(function (p) { return sMatch(p, q); }); });
     return { msg: msg, its: its };   // v87: 상품 추천은 빼고 날씨·품목 문구만
   }
@@ -3737,10 +3751,22 @@
     return '';
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-wxq]'); if (!b) return; e.preventDefault(); st.sq = b.dataset.wxq; saveRecent(st.sq); var q = document.getElementById('sq'); if (q) q.value = st.sq; location.hash = '#/search'; });   // v88 날씨 → 품목 검색
+  var WXT_STILL = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/67f85c97-33ff-48c8-9dc5-7da9135e38b0.png', WXT_POP = CH_HF + '163306_4f81c4c5-2ecf-4fb9-b331-09254426eae6.gif', WXT_RUN = CH_HF + '163310_6f0cb72a-f677-4723-af09-72ccc9a25362.gif';
+  document.addEventListener('click', function (e) {   // v98 날씨 카드 트리 천호: 가만히 서 있다가 누르면 꼼지락 → 쏙 나와서 후다닥 도망
+    var b = e.target.closest && e.target.closest('.wxtree'); if (!b || b.dataset.busy) return; e.preventDefault(); b.dataset.busy = 1; chDexAdd('tree');
+    var im = b.querySelector('img'); (new Image()).src = WXT_RUN; im.src = WXT_POP + '?t=' + Date.now();
+    setTimeout(function () {
+      var r = im.getBoundingClientRect(), dir = r.left + r.width / 2 > innerWidth / 2 ? 1 : -1; if (Math.random() < .35) dir = -dir;
+      var run = document.createElement('img'); run.src = WXT_RUN; run.alt = ''; run.className = 'wxrun'; run.style.width = r.width + 'px'; run.style.height = r.height + 'px'; run.style.left = r.left + 'px'; run.style.top = r.top + 'px'; document.body.appendChild(run);
+      b.style.visibility = 'hidden'; var t0 = performance.now(), dist = (dir > 0 ? innerWidth - r.left : r.right) + r.width, dur = Math.max(1400, dist / .16);
+      (function step(now) { var k = Math.min(1, (now - t0) / dur), x = dir * dist * (k * k * .35 + k * .65), y = -Math.abs(Math.sin(k * 26)) * 5; run.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)' + (dir < 0 ? ' scaleX(-1)' : ''); if (k < 1) requestAnimationFrame(step); else run.remove(); })(t0);
+      setTimeout(function () { im.src = WXT_STILL; b.style.visibility = ''; b.classList.add('back'); setTimeout(function () { b.classList.remove('back'); delete b.dataset.busy; }, 700); }, 20000);
+    }, 1550);
+  });
   function wxSection() {   // v87: 얇은 카드 — 다른 섹션처럼 영어 대제목 + 한국어 소제목, 상품 줄 없음
     var w = wxPick(); if (!w) return '';
     var m = w.msg.split(' · ');
-    return '<div class="box wxbox" id="wxbox">' + secHead('', 'TODAY\'S FIT', '오늘의 날씨') + '<div class="wxh">' + wxBear() + '<b class="wxt">' + WX.temp + '°</b><div><strong>' + m[0] + (m[1] ? '<em class="wxtip"> · ' + m[1] + '</em>' : '') + '</strong><span>천호동 ' + WX_TXT(WX.code) + ' · 최저 ' + WX.lo + '° / 최고 ' + WX.hi + '°</span></div>' + (w.its.length ? '<button class="wxgo1" data-wxq="' + esc(w.its.join('·')) + '">' + esc(w.its.join('·')) + ' 보러가기 ›</button>' : '') + '</div></div>';
+    return '<div class="box wxbox" id="wxbox">' + secHead('', 'TODAY\'S FIT', '오늘의 날씨') + '<div class="wxh">' + wxBear() + '<b class="wxt">' + WX.temp + '°</b><div class="wxtx"><strong>' + m[0] + ' <small>· 천호동 ' + WX_TXT(WX.code) + '</small></strong>' + (m[1] ? '<span class="wxtip">' + m[1] + '</span>' : '') + '<span class="wxlo">최저 ' + WX.lo + '° / 최고 ' + WX.hi + '°</span></div><button class="wxtree" type="button" aria-label="트리 천호"><img src="' + WXT_STILL + '" alt=""></button>' + (w.its.length ? '<button class="wxgo1" data-wxq="' + esc(w.its.join('·')) + '">' + esc(w.its.join('·')) + ' 보러가기 ›</button>' : '') + '</div></div>';
   }
 
 
