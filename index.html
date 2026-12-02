@@ -3770,14 +3770,14 @@
     return '';
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-wxq]'); if (!b) return; e.preventDefault(); st.sq = b.dataset.wxq; saveRecent(st.sq); var q = document.getElementById('sq'); if (q) q.value = st.sq; location.hash = '#/search'; });   // v88 날씨 → 품목 검색
-  var WXT = { idle: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_064727_b7b4c5c3-acab-4931-b96a-5f90b6d9c66b.gif', wig: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_070635_de74f692-df9e-4c67-acec-b9d31666929e.gif', hop: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_070634_f7f49200-4c93-4000-953a-8346cf9a596b.gif', pop: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_070635_b062b745-e1bc-412b-9045-0228a5cb2b94.gif', turn: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_070635_4bfd9ccc-d13a-4481-b423-ece271a4f29e.gif', run: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_065825_4c362ac5-8735-4d5e-ab89-b2270e2c27a6.gif', sneak: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_065814_d388f8e8-b1a7-4196-9827-a8bb509124cb.gif', sit: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_070636_36db1ab9-05ed-4535-83f6-48ff1f1298fb.gif' };
+  var WXT = { idle: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_064727_b7b4c5c3-acab-4931-b96a-5f90b6d9c66b.gif', wig: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_070635_de74f692-df9e-4c67-acec-b9d31666929e.gif', pop: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_071632_d2e15894-7553-47b3-8e0d-9f62c398a1e5.gif', turn: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_071823_32a6c6cf-14ec-4db6-8135-90e3defe6504.gif', run: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_071632_2e4e95d9-1cd6-404b-bbd9-d8ad4656a558.gif', sneak: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_071632_f4533d5c-809a-43b9-ba47-7e7d213eb8b9.gif', sit: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_070636_36db1ab9-05ed-4535-83f6-48ff1f1298fb.gif' };   // v104: run = 삐쳐서 쿵쿵 걷기, sneak = 도둑 발끝 걸음
   var WXT_STILL = WXT.idle;
   var WXB = {};   // v103: 트리 천호 GIF는 처음 한 번만 받아 두고(blob), 재생할 때마다 새 주소로 붙여 처음부터 끊김 없이
   function wxLoad(k) { if (!WXB[k]) WXB[k] = fetch(WXT[k]).then(function (r) { return r.ok ? r.blob() : null; }).catch(function () { return null; }); return WXB[k]; }
   function wxPlay(img, k) { return wxLoad(k).then(function (bl) { return new Promise(function (res) { var u = bl ? URL.createObjectURL(bl) : WXT[k], old = img._u, done = 0; img._u = bl ? u : null;
     var gh = null; if (img.classList.contains('wxrun') && img.getAttribute('src') && img.style.opacity !== '0') { gh = img.cloneNode(); gh.onload = null; document.body.appendChild(gh); }   // 장면 바뀔 때 앞 장면을 살짝 겹쳐 녹이듯 넘김
     var fin = function () { if (done) return; done = 1; if (gh) { gh.style.transition = 'opacity .18s'; requestAnimationFrame(function () { gh.style.opacity = 0; }); setTimeout(function () { gh.remove(); }, 260); } if (old) setTimeout(function () { URL.revokeObjectURL(old); }, 800); res(); }; img.onload = fin; img.onerror = fin; img.src = u; setTimeout(fin, 2500); }); }); }
-  function wxPreload() { ['idle', 'wig', 'hop', 'pop', 'turn', 'run', 'sneak', 'sit'].forEach(function (k) { if (WXT[k]) wxLoad(k); }); }
+  function wxPreload() { ['idle', 'wig', 'pop', 'turn', 'run', 'sneak', 'sit'].forEach(function (k) { if (WXT[k]) wxLoad(k); }); }
   window.addEventListener('load', function () { setTimeout(wxPreload, 1200); });
   document.addEventListener('click', function (e) {   // 1·2번째 누름 꿈틀꿈틀, 3번째 누름에 깡총깡총 → 팔다리·얼굴 뾱(비니) → 휙 돌아서 → 우다다 도망 → 잠시 뒤 발만 빼꼼 살금살금 돌아와 앉기
     var b = e.target.closest && e.target.closest('.wxtree'); if (!b) return; e.preventDefault(); if (b.dataset.busy) { if (!b.dataset.seq) b.dataset.q = Math.min(2, +(b.dataset.q || 0) + 1); return; } var im = b.querySelector('img'); wxPreload();
@@ -3790,14 +3790,14 @@
     var move = function (from, to, ms, ease) { return new Promise(function (res) { var t0 = performance.now(); (function st(now) { var k = Math.min(1, (now - t0) / ms), q = ease ? k * k * .3 + k * .7 : k; x = from + (to - from) * q; put(); if (k < 1) requestAnimationFrame(st); else res(); })(t0); }); };
     var wait = function (ms) { return new Promise(function (res) { setTimeout(res, ms); }); };
     document.body.appendChild(run); fl = dir < 0; put();
-    wxPlay(run, 'hop').then(function () { run.style.opacity = 1; b.style.visibility = 'hidden'; return move(0, dir * r.width * 1.1, 1800); })
-      .then(function () { fl = false; put(); return wxPlay(run, 'pop'); }).then(function () { return wait(1740); })
-      .then(function () { var d2 = Math.random() < .5 ? -1 : 1; run._d = d2; fl = d2 < 0; put(); return WXT.turn ? wxPlay(run, 'turn').then(function () { return wait(540); }) : null; })
-      .then(function () { var d2 = run._d, x0 = x, dist = (d2 > 0 ? innerWidth - (r.left + x0) : r.left + x0 + r.width) + r.width; return wxPlay(run, 'run').then(function () { return move(x0, x0 + d2 * dist, Math.max(1200, dist / .3), true); }); })
+    fl = false; put();   // v104: 깡총 없이 제자리에서 벌떡 일어나 팔다리·얼굴 뾱
+    wxPlay(run, 'pop').then(function () { run.style.opacity = 1; requestAnimationFrame(function () { b.style.visibility = 'hidden'; }); return wait(1740); })
+      .then(function () { var d2 = Math.random() < .5 ? -1 : 1; run._d = d2; fl = d2 < 0; put(); return wxPlay(run, 'turn').then(function () { return wait(1060); }); })   // 흥! 삐쳐서 돌아섬
+      .then(function () { var d2 = run._d, x0 = x, dist = (d2 > 0 ? innerWidth - (r.left + x0) : r.left + x0 + r.width) + r.width; return wxPlay(run, 'run').then(function () { return move(x0, x0 + d2 * dist, Math.max(2200, dist / .11), false); }); })   // 발망치 쿵쿵, 씩씩거리며 천천히
       .then(function () { run.style.opacity = 0; return wait(9000); })
       .then(function () { var r2 = im.getBoundingClientRect(), side = run._d, from = side > 0 ? innerWidth + 10 - r2.left : -(r2.left + r2.width + 10);
         run.style.left = r2.left + 'px'; run.style.top = r2.top + 'px'; fl = false; x = from; put();
-        return wxPlay(run, 'sneak').then(function () { run.style.opacity = 1; return move(from, 0, Math.max(2600, Math.abs(from) / .09)); }); })
+        return wxPlay(run, 'sneak').then(function () { run.style.opacity = 1; return move(from, 0, Math.max(3800, Math.abs(from) / .055)); }); })   // 도둑처럼 발끝으로 살금살금
       .then(function () { return wxPlay(run, 'sit'); }).then(function () { return wait(1080); })
       .then(function () { return wxPlay(im, 'idle'); }).then(function () { b.style.visibility = ''; run.remove(); delete b.dataset.busy; delete b.dataset.seq; })
       .catch(function () { b.style.visibility = ''; run.remove(); delete b.dataset.busy; delete b.dataset.seq; });
