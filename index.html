@@ -2204,7 +2204,8 @@
   #gacha .gashsp { width:1px; }
   /* v136 도감 필터: 보유 필터(왼쪽)·정렬(오른쪽) 한 줄, 3개씩 붙인 묶음 버튼 */
   .dexf.cust .dfr.dfr2 { display:flex; justify-content:space-between !important; align-items:center; gap:8px; flex-wrap:wrap; }
-  .dexf.cust .dseg { display:inline-flex; }
+  .dexf.cust .dfr > .dseg { display:inline-flex; width:auto !important; flex:none; }
+  .dexf.cust .dseg button { white-space:nowrap; }
   .dexf.cust .dseg button { height:30px; padding:0 10px; border-radius:0 !important; margin:0; border-color:rgba(255,255,255,.16); }
   .dexf.cust .dseg button + button { margin-left:-1px; }
   .dexf.cust .dseg button:first-child { border-radius:6px 0 0 6px !important; }
