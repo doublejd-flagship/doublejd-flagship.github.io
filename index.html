@@ -1965,6 +1965,18 @@
     #wxbox .wxtree { position:absolute !important; right:6px; bottom:-52px; width:112px; height:150px; margin:0; }
     #wxbox .wxtree img { width:150px; height:150px; margin-left:-19px; }
   }
+  .look.again { animation:none !important; }
+  /* v109 날씨 카드: 문구·버튼은 왼쪽에 모으고, 기온은 오른쪽에 크게 (트리 왼쪽) */
+  #wxbox .wxh { display:grid !important; grid-template-columns:minmax(0, 1fr) auto auto; column-gap:14px; row-gap:10px; align-items:center; }
+  #wxbox .wxtx { grid-column:1; grid-row:1; }
+  #wxbox .wxgo1 { grid-column:1; grid-row:2; justify-self:start; order:0 !important; margin:0 !important; }
+  #wxbox .wxt { grid-column:2; grid-row:1 / span 2; align-self:center; font-size:60px !important; line-height:.9; letter-spacing:-.02em; margin:0; }
+  #wxbox .wxtree { grid-column:3; grid-row:1 / span 2; }
+  @media (max-width:520px) {
+    #wxbox .wxh { grid-template-columns:minmax(0, 1fr) auto; padding-right:104px !important; column-gap:10px; }
+    #wxbox .wxt { font-size:50px !important; align-self:start; margin-top:2px; }
+    #wxbox .wxtree { grid-column:auto; grid-row:auto; }
+  }
 </style>
 </head>
 <body>
@@ -3828,8 +3840,8 @@
     if (!sets.length) { location.replace('#/'); return; }
     i = Math.max(0, Math.min(sets.length - 1, i | 0));
     var x = byCode[sets[i][0]], y = byCode[sets[i][1]], key = x.c + '+' + y.c, saved = loadSaved().indexOf(key) >= 0;
-    var no = ('0' + (i + 1)).slice(-2);
-    layer.innerHTML = '<div class="look" id="look">' +
+    var no = ('0' + (i + 1)).slice(-2), again = !!document.getElementById('look');   // v109: 다음 코디로 넘길 땐 페이드 없이(메인이 비쳐 깜빡이던 것)
+    layer.innerHTML = '<div class="look' + (again ? ' again' : '') + '" id="look">' +
       '<div class="lkimg">' + [x, y].map(function (p) { return '<div><span class="lkbg" style="background-image:url(' + img(p.img, 300) + ')"></span>' + imgTag(p.img, 900, name(p)) + heart(p.c, 'lkh') + '</div>'; }).join('') + '</div>' +
       '<div class="lkprog">' + sets.map(function (_, k) { return '<i class="' + (k < i ? 'done' : k === i ? 'now' : '') + '"><em></em></i>'; }).join('') + '</div>' +
       '<div class="lkhd"><span class="av"><img src="assets/store-sign.jpg" alt=""></span><b>천호점 추천 코디</b><small>' + (i + 1) + ' / ' + sets.length + '</small><button class="lkx" data-lkclose="1" aria-label="닫기">✕</button></div>' +
@@ -3839,6 +3851,7 @@
       '<div class="lkbtn"><button class="pill" data-lksave="' + esc(key) + '">' + (saved ? '저장됨 ✓' : '♡ 코디 저장') + '</button><a class="pill light" href="#/fit/' + esc(key) + '">코디해보기</a></div></div></div>';
     document.body.style.overflow = 'hidden';
     lookFit();
+    [sets[i + 1], sets[i - 1]].forEach(function (k) { if (k) [byCode[k[0]], byCode[k[1]]].forEach(function (p) { if (p && p.img) { (new Image()).src = img(p.img, 900); (new Image()).src = img(p.img, 300); } }); });   // 앞뒤 코디 사진 미리 받아두기
     if (!REDUCE) lookTimer = setTimeout(function () { if (location.hash === '#/look/' + i) { if (i + 1 < sets.length) location.replace('#/look/' + (i + 1)); else location.replace('#/'); } }, LOOK_MS);
   }
   // 사진 두 장: 세로로 쌓을지 나란히 둘지 — 사진(3:4)이 더 크게 보이는 쪽
