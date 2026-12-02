@@ -2021,6 +2021,11 @@
   #wxbox .wxrow { flex-wrap:nowrap !important; justify-content:flex-start; gap:10px !important; }
   #wxbox .wxrow .wxtip { flex:0 1 auto; min-width:0; word-break:keep-all; }
   #wxbox .wxrow .wxgo1 { flex:none; }
+  /* v115 저장/공유 안내 토스트가 팝업·블러 뒤에 숨지 않게, 보러가기 버튼 라운딩 줄임 */
+  .toast { z-index:10050 !important; }
+  #chdl .chdlb .pill { flex:1; }
+  #wxbox .wxrow .wxgo1 { border-radius:6px !important; }
+  .wxrun.tap { pointer-events:auto !important; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -2890,9 +2895,10 @@
     var w = document.createElement('div');
     w.id = 'chdl'; w.className = o.wide ? 'wide' : o.tall ? 'tall' : ''; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', o.q);
     w.innerHTML = '<div class="chdlc"><img src="' + esc(o.pv || o.u) + '" alt="' + esc(o.t) + '"><b>' + esc(o.q) + '</b>' + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') +
-      '<div class="chdlb"><button class="pill" data-chdl="no">닫기</button><button class="pill dark" data-chdl="yes">저장</button></div>' + (o.ep ? '<a href="#/ep" data-chdl="ep">천호 에피소드 보러 가기 ›</a>' : '') + '</div>';
+      '<div class="chdlb"><button class="pill" data-chdl="no">닫기</button><button class="pill" data-chdl="share">공유</button><button class="pill dark" data-chdl="yes">저장</button></div>' + (o.ep ? '<a href="#/ep" data-chdl="ep">천호 에피소드 보러 가기 ›</a>' : '') + '</div>';
     var close = function () { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 200); };
     w.addEventListener('click', function (e) { var b = e.target.closest('[data-chdl]'); if (e.target === w) { close(); return; } if (!b) return;
+      if (b.dataset.chdl === 'share') { emoShare({ u: o.u, t: o.t }); return; }
       if (b.dataset.chdl === 'yes') emoGet({ u: o.u, t: o.t }); close(); });
     document.body.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
     var x = w.querySelector('[data-chdl="yes"]'); if (x) x.focus();
@@ -3572,6 +3578,18 @@
   // 천호 이모티콘: D.emo = [{u, t}] (앱스 스크립트가 아직 저장 안 했으면 기본 9종)
   function emoDefault() { return CH_ACT.map(function (x, i) { return { u: chSrc(i), t: ['행거 정리', '옷 개기', '코디 고민', '사이즈 찾기', '스팀', '바코드', '오픈', '실측', '빼꼼'][i] || '천호' }; }); }
   function emoList() { return D && Array.isArray(D.emo) ? D.emo : emoDefault(); }
+  function emoShare(x) {   // v115 이모티콘 공유: 휴대폰 공유창(카톡·메시지 등)에 GIF 파일째로, 안 되면 링크, 그것도 안 되면 링크 복사
+    var ext = (String(x.u).match(/\.(gif|webp|png|jpe?g|mp4|mov)(\?|$)/i) || [0, 'gif'])[1].toLowerCase(), name = '천호_' + String(x.t || '이모티콘').replace(/[\\/:*?"<>|\s]+/g, '_') + '.' + ext;
+    var typ = ext === 'mp4' ? 'video/mp4' : ext === 'mov' ? 'video/quicktime' : ext === 'png' ? 'image/png' : /jpe?g/.test(ext) ? 'image/jpeg' : ext === 'webp' ? 'image/webp' : 'image/gif';
+    var link = { title: '천호 · ' + (x.t || '이모티콘'), text: '더블제이디 천호점 천호 이모티콘', url: 'https://dbjd.ch/' };
+    var byLink = function () { if (navigator.share) return navigator.share(link).catch(function () {}); try { navigator.clipboard.writeText(link.url); toast('링크를 복사했어요'); } catch (e) { toast('이 브라우저는 공유를 지원하지 않아요'); } };
+    if (!navigator.share || !window.File) { byLink(); return; }
+    fetch(x.u).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+      var f = new File([b], name, { type: b.type || typ });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: link.title }).catch(function (e) { if (e && e.name !== 'AbortError') byLink(); });
+      byLink();
+    }).catch(byLink);
+  }
   function emoGet(x) {
     var ext = (String(x.u).match(/\.(gif|webp|png|jpe?g|mp4|mov)(\?|$)/i) || [0, 'gif'])[1].toLowerCase(), name = '천호_' + String(x.t || '이모티콘').replace(/[\\/:*?"<>|\s]+/g, '_') + '.' + ext;
     fetch(x.u).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
@@ -3833,7 +3851,7 @@
   var WX_ONCE = { wig: 1, pop: 1, turn: 1, sit: 1 };   // v105: 한 번만 재생할 장면은 GIF 반복 표시를 빼서 마지막 프레임에 멈추게(처음 트리로 되감겨 번쩍 보이던 것 방지)
   function wxOnce(buf) { var a = new Uint8Array(buf); for (var i = 0; i < a.length - 19; i++) { if (a[i] === 0x21 && a[i + 1] === 0xFF && a[i + 2] === 0x0B && a[i + 3] === 0x4E && a[i + 4] === 0x45 && a[i + 5] === 0x54) { var o = new Uint8Array(a.length - 19); o.set(a.subarray(0, i)); o.set(a.subarray(i + 19), i); return o; } } return a; }
   function wxLoad(k) { if (!WXB[k]) WXB[k] = fetch(WXT[k]).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (buf) { return buf ? new Blob([WX_ONCE[k] ? wxOnce(buf) : buf], { type: 'image/gif' }) : null; }).catch(function () { return null; }); return WXB[k]; }
-  function wxPlay(img, k) { return wxLoad(k).then(function (bl) { return new Promise(function (res) { var u = bl ? URL.createObjectURL(bl) : WXT[k], old = img._u, done = 0; img._u = bl ? u : null;
+  function wxPlay(img, k) { img._k = k; return wxLoad(k).then(function (bl) { return new Promise(function (res) { var u = bl ? URL.createObjectURL(bl) : WXT[k], old = img._u, done = 0; img._u = bl ? u : null;
     var gh = null;   // v107: 겹쳐 넘기기 제거 — 복제 이미지가 GIF 첫 프레임(맨 트리)부터 다시 재생돼 얼굴 위에 트리가 비쳤음
     var fin = function () { if (done) return; done = 1; if (gh) { gh.style.transition = 'opacity .18s'; requestAnimationFrame(function () { gh.style.opacity = 0; }); setTimeout(function () { gh.remove(); }, 260); } if (old) setTimeout(function () { URL.revokeObjectURL(old); }, 800); res(); }; img.onload = fin; img.onerror = fin; img.src = u; setTimeout(fin, 2500); }); }); }
   var WXC = {};   // v113: 돌아오기 GIF 프레임별 무게중심 x — GIF 속에서 몸이 앞으로 갔다 뒤로 되돌아오는(우드득) 움직임을 코드 이동으로 상쇄
@@ -3847,7 +3865,7 @@
     var n = +(b.dataset.n || 0) + 1; b.dataset.n = n; b.dataset.busy = 1;   // 꿈틀하는 중에 누른 것도 세어 둠
     if (n < 3) { wxPlay(im, 'wig').then(function () { setTimeout(function () { wxPlay(im, 'idle').then(function () { delete b.dataset.busy; if (+b.dataset.q > 0) { b.dataset.q = +b.dataset.q - 1; setTimeout(function () { b.click(); }, 60); } }); }, 950); }); return; }
     b.dataset.n = 0; b.dataset.seq = 1; delete b.dataset.q; WX_OUT = true; window.__wxSeq = true;
-    var r = im.getBoundingClientRect(), dir = -1, x = 0, fl = false, run = document.createElement('img'); run.alt = ''; run.className = 'wxrun';
+    var r = im.getBoundingClientRect(), dir = -1, x = 0, fl = false, run = document.createElement('img'); run.alt = ''; run.className = 'wxrun'; run.classList.add('tap'); run.addEventListener('click', function (ev) { ev.stopPropagation(); var k2 = run._k || 'run'; chSaveAsk({ u: WXT[k2] || WXT.idle, t: '트리 천호', q: '트리 천호를 저장할까요?' }); });   // v115 움직이는 중에 누르면 저장 물어보기
     run.style.cssText += ';width:' + r.width + 'px;height:' + r.height + 'px;left:' + r.left + 'px;top:' + r.top + 'px;opacity:0';
     var put = function () { run.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)' + (fl ? ' scaleX(-1)' : ''); };
     var move = function (from, to, ms, ease) { return new Promise(function (res) { var t0 = performance.now(); (function st(now) { var k = Math.min(1, (now - t0) / ms), q = ease ? k * k * .3 + k * .7 : k; x = from + (to - from) * q; put(); if (k < 1) requestAnimationFrame(st); else res(); })(t0); }); };
