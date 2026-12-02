@@ -1913,7 +1913,7 @@
   .wxrun { position:fixed; z-index:60; pointer-events:none; will-change:transform; filter:drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
   .wxgo1 { color:#d4d4da !important; background:rgba(255,255,255,.05) !important; border:1px solid rgba(255,255,255,.14) !important; font-weight:500 !important; }
   .wxgo1:active { background:rgba(255,255,255,.12) !important; }
-  @media (max-width:420px) { .wxtree { width:52px; height:52px; margin:-8px -6px -6px; } .wxbox .wxh { gap:8px !important; } }
+  @media (max-width:520px) { .wxbox .wxh { flex-wrap:wrap; gap:6px 10px !important; } .wxtree { width:58px; height:58px; margin:-10px -6px -6px; } .wxgo1 { order:5; margin-left:auto; margin-top:4px; } }
   /* v88 섹션 머리: 대제목 아래 버튼·본문 간격 줄이기 */
   .sec { gap:4px !important; padding-bottom:6px; }
   .secr .evall { padding-top:2px; padding-bottom:2px; }
@@ -3766,7 +3766,7 @@
   function wxSection() {   // v87: 얇은 카드 — 다른 섹션처럼 영어 대제목 + 한국어 소제목, 상품 줄 없음
     var w = wxPick(); if (!w) return '';
     var m = w.msg.split(' · ');
-    return '<div class="box wxbox" id="wxbox">' + secHead('', 'TODAY\'S FIT', '오늘의 날씨') + '<div class="wxh">' + wxBear() + '<b class="wxt">' + WX.temp + '°</b><div class="wxtx"><strong>' + m[0] + ' <small>· 천호동 ' + WX_TXT(WX.code) + '</small></strong>' + (m[1] ? '<span class="wxtip">' + m[1] + '</span>' : '') + '<span class="wxlo">최저 ' + WX.lo + '° / 최고 ' + WX.hi + '°</span></div><button class="wxtree" type="button" aria-label="트리 천호"><img src="' + WXT_STILL + '" alt=""></button>' + (w.its.length ? '<button class="wxgo1" data-wxq="' + esc(w.its.join('·')) + '">' + esc(w.its.join('·')) + ' 보러가기 ›</button>' : '') + '</div></div>';
+    return '<div class="box wxbox" id="wxbox">' + secHead('', 'TODAY\'S FIT', '오늘의 날씨') + '<div class="wxh">' + wxBear() + '<b class="wxt">' + WX.temp + '°</b><div class="wxtx"><strong>' + m[0] + '</strong>' + (m[1] ? '<span class="wxtip">' + m[1] + '</span>' : '') + '<span class="wxlo">천호동 ' + WX_TXT(WX.code) + ' · 최저 ' + WX.lo + '° / 최고 ' + WX.hi + '°</span></div><button class="wxtree" type="button" aria-label="트리 천호"><img src="' + WXT_STILL + '" alt=""></button>' + (w.its.length ? '<button class="wxgo1" data-wxq="' + esc(w.its.join('·')) + '">' + esc(w.its.join('·')) + ' 보러가기 ›</button>' : '') + '</div></div>';
   }
 
 
