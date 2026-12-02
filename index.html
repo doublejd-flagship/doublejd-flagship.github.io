@@ -2081,8 +2081,8 @@
   body:not([data-r="home"]).ntclosed #nbar.drag { cursor:grabbing; transition:none; box-shadow:0 8px 22px rgba(0,0,0,.6); }
   body[data-r="ep"].ntclosed #nbar { --nb:calc(14px + env(safe-area-inset-bottom)); }
   /* v131 화면별 기본 자리: 버튼 안 가리게 */
-  body[data-r="look"].ntclosed #nbar { --nb:calc(124px + env(safe-area-inset-bottom)); }   /* 룩북: 아래 상품·버튼줄 위 */
-  body[data-r="detail"].ntclosed #nbar { --nb:calc(var(--tab-h, 61px) + 82px + env(safe-area-inset-bottom)); }   /* 상세: 찜·문의·맡아두기 줄 위 */
+  body[data-r="look"].ntclosed #nbar { --nb:calc(198px + env(safe-area-inset-bottom)); }   /* v132 룩북: LOOK 제목 바로 위(사진 아래 끝) */
+  body[data-r="detail"].ntclosed #nbar { --nb:calc(var(--tab-h, 61px) + 8px + env(safe-area-inset-bottom)); }   /* v132 상세: 하단 메뉴와 버튼줄 사이(아래 여백 조금) */
   body[data-r="fit"].ntclosed #nbar { top:var(--nbfit, 150px) !important; bottom:auto !important; }   /* 코디: 제목줄 바로 아래(안내 문구 자리) */
   body[data-r="fit"].ntclosed .fhint { visibility:hidden; }
   /* v129 몰래 구경 줄 옮기기 표시(사방 화살표) — 홈에선 숨김 */
@@ -4883,11 +4883,11 @@
       else {
         var when = /영업 전/.test(o.t) ? '오픈 전' : '마감 후';
         var nx = /영업 전/.test(o.t) ? '오늘 10:30 오픈' : (o.t.split(' · ')[1] || '').replace('내일 휴점', '내일은 백화점 휴점일');
-        bar.innerHTML = '<i>🔦</i>쉿… ' + when + ' 몰래 구경 중' + (nx ? ' · ' + nx : '');
+        bar.innerHTML = '<i>🔦</i>쉿… ' + when + ' 몰래 구경 중' + (nx ? '<span class="nbx"> · ' + nx + '</span>' : '');
       }
       bar.innerHTML = '<i class="nbmv" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></i><span class="nbt">' + bar.innerHTML + '</span><button class="lsw2' + (NT.dark ? '' : ' on') + '" role="switch" aria-checked="' + (NT.dark ? 'false' : 'true') + '" aria-label="백화점 몰래 전등 켜기"><span class="trk"><b>' + (NT.dark ? 'OFF' : 'ON') + '</b><i class="kn">💡</i></span></button>';
     }
-    if (bar) { ntPlaceBar(bar); setTimeout(nbarPos, 0); }
+    if (bar) { ntPlaceBar(bar); setTimeout(nbarPos, 0); setTimeout(nbFit, 30); }
     [].forEach.call(document.querySelectorAll('.lsw, #lswg'), function (s) { s.classList.toggle('on', !NT.dark); s.setAttribute('aria-checked', NT.dark ? 'false' : 'true'); });
     // 손전등 처음 켜질 때 스위치 알려 주기(탭마다 한 번)
 
@@ -4917,6 +4917,10 @@
     var keep = function () { var b = document.getElementById('nbar'); if (b && document.body.dataset.r !== 'home') { var fh = document.querySelector('.fith2'); if (fh && document.body.dataset.r === 'fit') b.style.setProperty('--nbfit', Math.round(fh.getBoundingClientRect().bottom - 2) + 'px'); put(b); requestAnimationFrame(function () { clamp(b); }); } };
     addEventListener('hashchange', function () { setTimeout(keep, 60); }); addEventListener('resize', keep); setTimeout(keep, 800);
   })();
+  function nbFit() {   // v132 '내일 10:30 오픈'이 다 안 들어가면 통째로 빼기
+    var t = document.querySelector('#nbar .nbt'), x = t && t.querySelector('.nbx'); if (!x) return; x.style.display = ''; if (t.scrollWidth > t.clientWidth + 1) x.style.display = 'none';
+  }
+  addEventListener('resize', function () { setTimeout(nbFit, 50); }); addEventListener('hashchange', function () { setTimeout(nbFit, 120); });
   function ntPlaceBar(bar) {
     var W = innerWidth, H = innerHeight, cfg = NT_R.home, rad = Math.round(Math.min(cfg[0], Math.max(W, 320) * .66));
     bar.style.top = '';   // 261128b: 화면 아래에서 같은 높이(코디 화면의 사진과 LOOK 제목 사이)
