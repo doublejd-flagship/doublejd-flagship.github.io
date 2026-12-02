@@ -2068,6 +2068,14 @@
   /* v125 관리자 통계: 천호 손님 반응 */
   .str.chst .th img { width:100%; height:100%; object-fit:contain; }
   .str.chst .chn { width:auto !important; flex:none; font-style:normal; font-size:12px; color:#ff8fa6; white-space:nowrap; }
+  /* v126 배경화면 해상도별 저장 */
+  #chdl .chdlo { width:100%; display:flex; flex-direction:column; gap:6px; margin-top:10px; }
+  #chdl .chdlr { display:flex; align-items:center; gap:8px; width:100%; min-height:46px; padding:8px 12px; border:1px solid rgba(255,255,255,.14); border-radius:8px !important; background:rgba(255,255,255,.04); color:#eee; font:inherit; text-align:left; cursor:pointer; }
+  #chdl .chdlr b { font-size:14px; font-weight:700; color:#fff; }
+  #chdl .chdlr small { flex:1; font-size:11.5px; color:#9a9aa2; }
+  #chdl .chdlr em { display:inline-flex; align-items:center; gap:5px; font-style:normal; font-size:12px; color:#ff8fa6; font-weight:600; }
+  #chdl .chdlr em svg { width:15px; height:15px; }
+  #chdl .chdlr:active { background:rgba(255,143,166,.12); }
 </style>
 </head>
 <body>
@@ -2945,10 +2953,11 @@
     var w = document.createElement('div');
     w.id = 'chdl'; w.className = o.wide ? 'wide' : o.tall ? 'tall' : ''; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', o.q);
     w.innerHTML = '<div class="chdlc"><img src="' + esc(o.pv || o.u) + '" alt="' + esc(o.t) + '"><b>' + esc(o.q) + '</b>' + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') +
-      '<div class="chdlb"><button class="pill" data-chdl="no">닫기</button><button class="pill" data-chdl="share">공유</button><button class="pill dark" data-chdl="yes">저장</button></div>' + (o.ep ? '<a href="#/ep" data-chdl="ep">천호 에피소드 보러 가기 ›</a>' : '') + '</div>';
+      (o.opts ? '<div class="chdlo">' + o.opts.map(function (x, k) { return '<button class="chdlr" data-chdl="opt" data-k="' + k + '"><b>' + esc(x[0]) + '</b><small>' + esc(x[1]) + '</small><em>' + esc(x[2]) + ' ' + ICON_DL + '</em></button>'; }).join('') + '</div><div class="chdlb"><button class="pill" data-chdl="no">닫기</button><button class="pill" data-chdl="share">공유</button></div>' : '<div class="chdlb"><button class="pill" data-chdl="no">닫기</button><button class="pill" data-chdl="share">공유</button><button class="pill dark" data-chdl="yes">저장</button></div>') + (o.ep ? '<a href="#/ep" data-chdl="ep">천호 에피소드 보러 가기 ›</a>' : '') + '</div>';
     var close = function () { w.classList.remove('on'); setTimeout(function () { w.remove(); }, 200); };
     w.addEventListener('click', function (e) { var b = e.target.closest('[data-chdl]'); if (e.target === w) { close(); return; } if (!b) return;
-      if (b.dataset.chdl === 'share') { if (o.id) logE('ch', o.id, true); emoShare({ u: o.u, t: o.t }); return; }
+      if (b.dataset.chdl === 'opt') { var x = o.opts[+b.dataset.k]; emoGet({ u: x[3], t: o.t + '_' + x[0] }); close(); return; }
+      if (b.dataset.chdl === 'share') { if (o.id) logE('ch', o.id, true); emoShare({ u: o.opts ? o.opts[0][3] : o.u, t: o.t }); return; }
       if (b.dataset.chdl === 'yes') { if (o.id) logE('cs', o.id, true); emoGet({ u: o.u, t: o.t }); } close(); });
     document.body.appendChild(w); requestAnimationFrame(function () { w.classList.add('on'); });
     var x = w.querySelector('[data-chdl="yes"]'); if (x) x.focus();
@@ -3652,14 +3661,14 @@
   function epSrc(v) { return /^(assets\/|https:\/\/)/.test(v) ? v : 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(v) + '&export=download'; }
   function epThumb(x) { return !x.th ? 'assets/bear-cap.png' : /^(assets\/|https:\/\/)/.test(x.th) ? x.th : img(x.th, 400); }
   var WALLS = [   // 배경화면: u 원본(저장), s 미리보기, k phone|pc, g bear(천호)|mood(무드)
-    { u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_095210_4f01eccd-b445-424e-aa7a-2115d07a08bb.png', s: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_093819_5b371de7-d8aa-4387-9da8-4cdde2843c58.png', t: '트리 키링', k: 'phone', g: 'bear' },   // v118 트리 근접 + 덥제·천호 키링 (2160×3856)
-    { u: 'assets/wall/bear_xmas.png', s: 'assets/wall/bear_xmas_s.jpg', t: '눈 오는 밤', k: 'phone', g: 'bear' },
-    { u: 'assets/wall/bear_platform.png', s: 'assets/wall/bear_platform_s.jpg', t: '천호역', k: 'phone', g: 'bear' },
-    { u: 'assets/wall/bear_duo.png', s: 'assets/wall/bear_duo_s.jpg', t: '천호와 덥제', k: 'pc', g: 'bear' },
-    { u: 'assets/wall/mood_platform.png', s: 'assets/wall/mood_platform_s.jpg', t: '승강장', k: 'phone', g: 'mood' },
-    { u: 'assets/wall/mood_tunnel.png', s: 'assets/wall/mood_tunnel_s.jpg', t: '네온 통로', k: 'phone', g: 'mood' },
-    { u: 'assets/wall/mood_train.png', s: 'assets/wall/mood_train_s.jpg', t: '막차', k: 'phone', g: 'mood' },
-    { u: 'assets/wall/mood_graffiti.png', s: 'assets/wall/mood_graffiti_s.jpg', t: '그래피티 승강장', k: 'phone', g: 'mood' }];
+    { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/26f74f39-33e1-45c6-ba93-8d9e86ca8bf0.jpg', s: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/8fe694e8-da13-45f4-9490-0e89bfe93626.jpg', t: '트리 키링', k: 'phone', g: 'bear', dl: [['일반', '1080×1928', '0.6MB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/a6a98eba-2f0a-425c-9dcc-8c00caf6f7b3.jpg'], ['고화질', '2160×3856', '1.3MB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/26f74f39-33e1-45c6-ba93-8d9e86ca8bf0.jpg']] },   // v126 해상도별(JPG) — 원본 PNG 19MB는 빼고
+    { u: 'assets/wall/bear_xmas.png', s: 'assets/wall/bear_xmas_s.jpg', dl: [['가볍게', '752×1344 · JPG', '185KB', 'assets/wall/bear_xmas.jpg'], ['원본', '752×1344 · PNG', '1.4MB', 'assets/wall/bear_xmas.png']], t: '눈 오는 밤', k: 'phone', g: 'bear' },
+    { u: 'assets/wall/bear_platform.png', s: 'assets/wall/bear_platform_s.jpg', dl: [['가볍게', '752×1344 · JPG', '179KB', 'assets/wall/bear_platform.jpg'], ['원본', '752×1344 · PNG', '1.3MB', 'assets/wall/bear_platform.png']], t: '천호역', k: 'phone', g: 'bear' },
+    { u: 'assets/wall/bear_duo.png', s: 'assets/wall/bear_duo_s.jpg', dl: [['가볍게', '1344×752 · JPG', '164KB', 'assets/wall/bear_duo.jpg'], ['원본', '1344×752 · PNG', '1.3MB', 'assets/wall/bear_duo.png']], t: '천호와 덥제', k: 'pc', g: 'bear' },
+    { u: 'assets/wall/mood_platform.png', s: 'assets/wall/mood_platform_s.jpg', dl: [['가볍게', '752×1344 · JPG', '167KB', 'assets/wall/mood_platform.jpg'], ['원본', '752×1344 · PNG', '1.2MB', 'assets/wall/mood_platform.png']], t: '승강장', k: 'phone', g: 'mood' },
+    { u: 'assets/wall/mood_tunnel.png', s: 'assets/wall/mood_tunnel_s.jpg', dl: [['가볍게', '752×1344 · JPG', '239KB', 'assets/wall/mood_tunnel.jpg'], ['원본', '752×1344 · PNG', '1.7MB', 'assets/wall/mood_tunnel.png']], t: '네온 통로', k: 'phone', g: 'mood' },
+    { u: 'assets/wall/mood_train.png', s: 'assets/wall/mood_train_s.jpg', dl: [['가볍게', '752×1344 · JPG', '210KB', 'assets/wall/mood_train.jpg'], ['원본', '752×1344 · PNG', '1.5MB', 'assets/wall/mood_train.png']], t: '막차', k: 'phone', g: 'mood' },
+    { u: 'assets/wall/mood_graffiti.png', s: 'assets/wall/mood_graffiti_s.jpg', dl: [['가볍게', '752×1344 · JPG', '243KB', 'assets/wall/mood_graffiti.jpg'], ['원본', '752×1344 · PNG', '1.6MB', 'assets/wall/mood_graffiti.png']], t: '그래피티 승강장', k: 'phone', g: 'mood' }];
   // v81 관리자 도감: 수정 상태(chstat.json)·필터·정렬
   var CHST = {}, CHST_LOADED = false;
   try { CHST = JSON.parse(localStorage.getItem('dj_chst') || '{}') || {}; } catch (e) {}
@@ -3748,7 +3757,7 @@
       try { localStorage.setItem('dj_dexf', JSON.stringify(F)); } catch (er) {} dexRefresh(); }; });
     if (tab === 'dex' && chIsAdm() && !CHST_LOADED) chStLoad(function () { if (/#\/ep\/dex/.test(location.hash)) dexRefresh(); });
     [].forEach.call(layer.querySelectorAll('[data-dexcall]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); chSummon(b.dataset.dexcall); }; });
-    [].forEach.call(layer.querySelectorAll('[data-wall]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var w = WALLS[+b.dataset.wall]; if (w) chSaveAsk({ u: w.u, pv: w.s || w.u, t: '배경화면_' + w.t, q: w.t + ' 배경화면을 저장할까요?', sub: '원본 화질로 저장돼요', wide: w.k === 'pc', tall: w.k !== 'pc' }); }; });
+    [].forEach.call(layer.querySelectorAll('[data-wall]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var w = WALLS[+b.dataset.wall]; if (w) chSaveAsk({ u: w.u, pv: w.s || w.u, t: '배경화면_' + w.t, q: w.t + ' 배경화면', sub: w.dl ? '원하는 화질을 골라 저장하세요' : '원본 화질로 저장돼요', wide: w.k === 'pc', tall: w.k !== 'pc', opts: w.dl }); }; });
     var dl = layer.querySelector('[data-epdl]'); if (dl) dl.onclick = function (e) { e.preventDefault(); e.stopPropagation(); emoGet({ u: epSrc(x.v), t: (x.n || 'EP') + '_' + (x.t || '천호') }); };
     if (tab !== 'ep') return;
     var v = document.getElementById('epvid'), snd = document.getElementById('epsound'); if (!v) return;
