@@ -2290,6 +2290,21 @@
   .fwls button img { width:100%; height:100%; object-fit:cover; display:block; }
   .fwls button i { position:absolute; left:3px; bottom:3px; font-style:normal; font-size:9.5px; font-weight:700; color:#fff; background:rgba(0,0,0,.6); padding:1px 4px; border-radius:3px !important; }
   .fwls button.on { border-color:var(--pink, #ff8fa6); }
+  /* v140 프로필 메뉴 */
+  .pbtn { cursor:pointer; font:inherit; }
+  .pbtn.on { border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35); }
+  .pbtn .pbi { font-size:14px; font-weight:800; color:#fff; line-height:1; }
+  #pmenu { position:fixed; z-index:10040; width:212px; padding:6px; background:#1a1a1f; border:1px solid rgba(255,255,255,.12); border-radius:12px !important; box-shadow:0 12px 32px rgba(0,0,0,.55); animation:pmin .14s ease-out; }
+  @keyframes pmin { from { opacity:0; transform:translateY(-4px); } }
+  #pmenu .pmh { display:flex; align-items:center; gap:9px; width:100%; padding:9px 8px 10px; margin-bottom:4px; border:0; border-bottom:1px solid rgba(255,255,255,.08); background:none; color:#fff; text-align:left; font:inherit; }
+  #pmenu .pmlog { cursor:pointer; background:rgba(3,199,90,.1); border:1px solid rgba(3,199,90,.4); border-radius:9px !important; margin-bottom:6px; }
+  #pmenu .nvn { display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:6px !important; background:#03C75A; color:#fff; font:900 15px/1 Arial, sans-serif; flex:none; }
+  #pmenu .pmt b { display:block; font-size:13.5px; font-weight:700; } #pmenu .pmt small { display:block; font-size:11px; color:#9a9aa3; margin-top:1px; }
+  #pmenu .pmi { display:flex; align-items:center; gap:10px; width:100%; min-height:42px; padding:0 9px; border:0; background:none; color:#e9e9ee; text-decoration:none; font:inherit; font-size:14px; text-align:left; border-radius:8px !important; cursor:pointer; }
+  #pmenu .pmi:hover, #pmenu .pmi:active { background:rgba(255,255,255,.06); }
+  #pmenu .pmi svg { flex:none; color:#bdbdc6; } #pmenu .pmi span { flex:1; }
+  #pmenu .pmi em { font-style:normal; font-size:12px; color:var(--pink); font-weight:700; }
+  #pmenu .pmout { color:#8d8d96; font-size:12.5px; min-height:36px; border-top:1px solid rgba(255,255,255,.08); border-radius:0 !important; margin-top:4px; }
 </style>
 </head>
 <body>
@@ -2329,7 +2344,7 @@
     if (!s2 || decodeURIComponent(s2[1]) !== want) { setTimeout(function () { toast('로그인을 다시 시도해 주세요'); }, 800); return; }
     fetch(API + '?hp=nlogin&code=' + m[1] + '&state=' + s2[1], { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j || !j.ok) { toast((j && j.error) || '로그인에 실패했어요'); return; }
-      nvLS('dj_ntok', j.token); nvLS('dj_nnick', j.nick || ''); nvLS('dj_nltest', '1'); nvMerge(j.data); nvSave(true);
+      nvLS('dj_ntok', j.token); nvLS('dj_nnick', j.nick || ''); nvLS('dj_nltest', '1'); nvMerge(j.data); nvSave(true); setTimeout(function () { if (typeof pbRefresh === 'function') pbRefresh(); }, 50);
       toast((j.nick ? j.nick + '님, ' : '') + '도감을 계정에 저장했어요'); if (typeof dexRefresh === 'function' && /#\/ep\/dex/.test(location.hash)) setTimeout(dexRefresh, 300);
     }).catch(function () { toast('로그인 중 문제가 생겼어요'); });
   })();
@@ -2417,7 +2432,35 @@
     if (document.body.dataset.r === 'wish') renderWish();
   }
   function wishCount() { return loadWish().filter(function (c) { return byCode[c]; }).length; }
-  function wishBtn() { var n = wishCount(); return '<a class="icb wbtn" href="#/wish" aria-label="찜한 상품">' + ICON_HEART + '<i class="dot wdot"' + (n ? '' : ' hidden') + '>' + n + '</i></a>'; }
+  // v140 우상단 프로필 동그라미 하나: 로그인·찜한 옷·도감·앱 설치를 작은 메뉴로 (좁은 폰에서도 버튼 2개)
+  var ICON_USER = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.6 3.7-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg>';
+  function pbIn() { var t = nvLS('dj_ntok'), nk = nvLS('dj_nnick') || ''; return t ? '<span class="pbi">' + esc((nk.trim() || 'N').charAt(0)) + '</span>' : ICON_USER; }
+  function wishBtn() { var n = wishCount(), on = !!nvLS('dj_ntok'); return '<button class="icb wbtn pbtn' + (on ? ' on' : '') + '" data-pmenu="1" aria-label="내 메뉴" aria-haspopup="true">' + pbIn() + '<i class="dot wdot"' + (n ? '' : ' hidden') + '>' + n + '</i></button>'; }
+  function pbRefresh() { var on = !!nvLS('dj_ntok'); [].forEach.call(document.querySelectorAll('.pbtn'), function (b) { b.classList.toggle('on', on); var d = b.querySelector('.wdot'); b.innerHTML = pbIn(); if (d) b.appendChild(d); }); }
+  function pmClose() { var m = document.getElementById('pmenu'); if (m) m.remove(); }
+  function pmOpen(btn) {
+    pmClose(); var t = nvLS('dj_ntok'), nk = nvLS('dj_nnick') || '', n = wishCount(), dx = 0;
+    try { dx = JSON.parse(localStorage.getItem('dj_chdex') || '[]').length; } catch (e) {}
+    var top = t ? '<div class="pmh on"><span class="nvn">N</span><span class="pmt"><b>' + esc(nk || '네이버 계정') + '님</b><small>찜·도감이 계정에 저장돼요</small></span></div>'
+      : (nvShow() ? '<button class="pmh pmlog" data-pm="in"><span class="nvn">N</span><span class="pmt"><b>네이버 로그인</b><small>찜·도감을 계정에 저장해요</small></span></button>' : '');
+    var m = document.createElement('div'); m.id = 'pmenu'; m.setAttribute('role', 'menu');
+    m.innerHTML = top +
+      '<a class="pmi" href="#/wish" data-pm="go">' + ICON_HEART + '<span>찜한 옷</span><em>' + (n || '') + '</em></a>' +
+      '<a class="pmi" href="#/ep/dex" data-pm="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>천호 도감</span><em>' + (dx || '') + '</em></a>' +
+      (standalone() ? '' : '<button class="pmi" data-pm="inst">' + ICON_DL + '<span>' + (IS_MOBILE ? '앱으로 설치' : '즐겨찾기 추가') + '</span></button>') +
+      (t ? '<button class="pmi pmout" data-pm="out"><span>로그아웃</span></button>' : '');
+    document.body.appendChild(m);
+    var r = btn.getBoundingClientRect(), w = m.offsetWidth;
+    m.style.top = Math.round(r.bottom + 8) + 'px'; m.style.left = Math.round(Math.max(8, Math.min(innerWidth - w - 8, r.right - w))) + 'px';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-pmenu]');
+    if (b) { e.preventDefault(); if (document.getElementById('pmenu')) pmClose(); else pmOpen(b); return; }
+    var it = e.target.closest && e.target.closest('[data-pm]');
+    if (it) { var k = it.dataset.pm; if (k !== 'go') e.preventDefault(); pmClose(); if (k === 'in') nvGo(); else if (k === 'out') { nvOut(); pbRefresh(); } else if (k === 'inst') instClick(); return; }
+    if (!(e.target.closest && e.target.closest('#pmenu'))) pmClose();
+  });
+  window.addEventListener('hashchange', pmClose); window.addEventListener('scroll', pmClose, { passive: true }); window.addEventListener('resize', pmClose);
   function wishBadge() { var n = wishCount(); [].forEach.call(document.querySelectorAll('.wdot'), function (d) { d.textContent = n; d.hidden = !n; }); }
   function atText(at) {
     var m = String(at || '').match(/^\d{4}-(\d{2})-(\d{2})(?:\s+(\d{2}:\d{2}))?/);
@@ -2479,7 +2522,7 @@
     if (!document.getElementById('content')) {
       app.innerHTML =
         '<div class="topwrap hcard"><header class="top"><div class="trow"><a class="brand hb" href="#/" aria-label="더블제이디 현대백화점 천호점"><span class="av"><img src="assets/store-sign.jpg" alt=""></span><span class="bt"><span class="lgrow"><img src="assets/logo-white.png" alt="DOUBLEJD"><span class="fskw"><i class="fsk">플래그십(자칭)</i></span></span><b class="hstore">현대백화점 천호점</b>' + openLine() + '</span></a>' +
-        '<div class="hact"><button class="inst" id="inst" hidden>' + ICON_DL + '<span>앱 설치</span></button>' + callBtn() + wishBtn() + '<a class="icb" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a></div></div></header></div>' +
+        '<div class="hact">' + callBtn() + wishBtn() + '<a class="icb" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a></div></div></header></div>' +
         '<div class="ticker" id="ticker" aria-hidden="true"></div><div class="stories hs" id="stories"></div>' +
         '<div id="hometop"></div>' +
         '<nav class="catbar" id="catbar" aria-label="품목"><div class="chips hs" id="cats"></div></nav>' +
