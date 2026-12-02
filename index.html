@@ -2026,6 +2026,9 @@
   #chdl .chdlb .pill { flex:1; }
   #wxbox .wxrow .wxgo1 { border-radius:6px !important; }
   .wxrun.tap { pointer-events:auto !important; cursor:pointer; }
+  /* v116 보러가기: 핑크 글자 링크처럼(누르는 범위는 버튼 크기 그대로), 날씨 글자 대신 아이콘 */
+  #wxbox .wxrow .wxgo1 { background:none !important; border-color:transparent !important; color:#ff8fa6 !important; font-weight:600 !important; padding:7px 10px !important; margin:-7px -10px -7px 0 !important; min-height:32px; }
+  #wxbox .wxrow .wxgo1:active { background:rgba(255,143,166,.12) !important; }
 </style>
 </head>
 <body>
@@ -3902,7 +3905,7 @@
     var w = wxPick(); if (!w) return '';
     var m = w.msg.split(' · ');
     var band = WX.temp <= 4 ? 'cold' : WX.temp <= 11 ? 'cool' : WX.temp <= 19 ? 'mild' : WX.temp <= 25 ? 'warm' : 'hot', c0 = WX.code, ic = c0 === 0 ? '☀️' : c0 === 1 ? '🌤️' : c0 <= 3 ? '⛅' : c0 <= 48 ? '🌫️' : (c0 >= 71 && c0 <= 77) || c0 === 85 || c0 === 86 ? '❄️' : c0 >= 95 ? '⛈️' : '🌧️';
-    return '<div class="box wxbox wx-' + band + '" id="wxbox">' + secHead('', 'TODAY\'S FIT', '오늘 날씨') + '<div class="wxh"><div class="wxtop"><div class="wxtag"><b class="wxt" data-ic="' + ic + '">' + WX.temp + '°</b></div><span class="wxtg"><strong><i class="wxic">' + ic + '</i>' + m[0] + '</strong><span class="wxlo">천호동 ' + WX_TXT(WX.code) + '<br>최저 ' + WX.lo + '° / 최고 ' + WX.hi + '°</span></span></div>' + '<div class="wxrow">' + (m[1] ? '<span class="wxtip">' + m[1] + '</span>' : '') + (w.its.length ? '<button class="wxgo1" data-wxq="' + esc(w.its.join('·')) + '">보러가기 ›</button>' : '') + '' + '</div>' + '<button class="wxtree" type="button" aria-label="트리 천호"' + (WX_OUT ? ' style="visibility:hidden" data-busy="1" data-seq="1"' : '') + '><img src="' + WXT_STILL + '" alt=""></button></div></div>';
+    return '<div class="box wxbox wx-' + band + '" id="wxbox">' + secHead('', 'TODAY\'S FIT', '오늘 날씨') + '<div class="wxh"><div class="wxtop"><div class="wxtag"><b class="wxt" data-ic="' + ic + '">' + WX.temp + '°</b></div><span class="wxtg"><strong><i class="wxic">' + ic + '</i>' + m[0] + '</strong><span class="wxlo">최저 ' + WX.lo + '° / 최고 ' + WX.hi + '°</span></span></div>' + '<div class="wxrow">' + (m[1] ? '<span class="wxtip">' + m[1] + '</span>' : '') + (w.its.length ? '<button class="wxgo1" data-wxq="' + esc(w.its.join('·')) + '">보러가기 ›</button>' : '') + '' + '</div>' + '<button class="wxtree" type="button" aria-label="트리 천호"' + (WX_OUT ? ' style="visibility:hidden" data-busy="1" data-seq="1"' : '') + '><img src="' + WXT_STILL + '" alt=""></button></div></div>';
   }
 
 
