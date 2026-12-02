@@ -2151,6 +2151,7 @@
   #gacha .gacard em { font-style:normal; font-size:10.5px; color:#9a9aa3; }
   #gacha .gacard em.new { color:#3a0f1c; background:#ff8fa6; padding:2px 6px; border-radius:4px !important; font-weight:700; }
   #gacha .gacard.tS, #gacha .gacard.tSS { box-shadow:0 0 16px color-mix(in srgb, var(--gc) 45%, transparent); }
+  #gacha .gacard em i { font-style:normal; } #gacha .gagrid.n6 .gacard em i { display:none; }
   #gacha .gaq { margin:0 0 10px; font-size:13px; color:#ddd; text-align:center; }
   #gacha .gapick { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; max-height:46vh; overflow:auto; }
   #gacha .gapick button { display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px 4px; border:1px solid rgba(255,255,255,.1); border-radius:8px !important; background:#1a1a1f; cursor:pointer; }
@@ -2987,7 +2988,7 @@
     var isNew = chDex().indexOf(m.id) < 0; if (isNew) chDexAdd(m.id); else lsN('dj_shard', lsN('dj_shard') + 1);
     return { m: m, t: t, isNew: isNew };
   }
-  function gaCard(x) { var nm = CH_NAME[x.m.id] || '천호'; return '<button class="gacard t' + x.t + '" data-gsave="' + esc(x.m.id) + '" style="--gc:' + GACHA_COL[x.t] + '"><s>' + GACHA_NM[x.t] + ' ' + GACHA_ST[x.t] + '</s><span><img src="' + esc(x.m.dex || x.m.u) + '" alt=""></span><b>' + esc(nm) + '</b>' + (x.isNew ? '<em class="new">NEW · 도감에 추가</em>' : '<em>조각 +1</em>') + '</button>'; }
+  function gaCard(x) { var nm = CH_NAME[x.m.id] || '천호'; return '<button class="gacard t' + x.t + '" data-gsave="' + esc(x.m.id) + '" style="--gc:' + GACHA_COL[x.t] + '"><s>' + GACHA_NM[x.t] + ' ' + GACHA_ST[x.t] + '</s><span><img src="' + esc(x.m.dex || x.m.u) + '" alt=""></span><b>' + esc(nm) + '</b>' + (x.isNew ? '<em class="new">NEW<i> · 도감에 추가</i></em>' : '<em>조각 +1</em>') + '</button>'; }
   function gaPaint() {
     var w = document.getElementById('gacha'); if (!w) return; var h = hearts(), p1 = lsN('dj_gp1'), sh = lsN('dj_shard');
     w.querySelector('.gahp b').textContent = h; w.querySelector('.gapity b').textContent = Math.max(1, 10 - p1);
