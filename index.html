@@ -3780,9 +3780,9 @@
   function wxPreload() { ['idle', 'wig', 'hop', 'pop', 'turn', 'run', 'sneak', 'sit'].forEach(function (k) { if (WXT[k]) wxLoad(k); }); }
   window.addEventListener('load', function () { setTimeout(wxPreload, 1200); });
   document.addEventListener('click', function (e) {   // 1·2번째 누름 꿈틀꿈틀, 3번째 누름에 깡총깡총 → 팔다리·얼굴 뾱(비니) → 휙 돌아서 → 우다다 도망 → 잠시 뒤 발만 빼꼼 살금살금 돌아와 앉기
-    var b = e.target.closest && e.target.closest('.wxtree'); if (!b) return; e.preventDefault(); if (b.dataset.busy) { if (!b.dataset.seq) b.dataset.q = 1; return; } var im = b.querySelector('img'); wxPreload();
+    var b = e.target.closest && e.target.closest('.wxtree'); if (!b) return; e.preventDefault(); if (b.dataset.busy) { if (!b.dataset.seq) b.dataset.q = Math.min(2, +(b.dataset.q || 0) + 1); return; } var im = b.querySelector('img'); wxPreload();
     var n = +(b.dataset.n || 0) + 1; b.dataset.n = n; b.dataset.busy = 1;   // 꿈틀하는 중에 누른 것도 세어 둠
-    if (n < 3) { wxPlay(im, 'wig').then(function () { setTimeout(function () { wxPlay(im, 'idle').then(function () { delete b.dataset.busy; if (b.dataset.q) { delete b.dataset.q; setTimeout(function () { b.click(); }, 60); } }); }, 950); }); return; }
+    if (n < 3) { wxPlay(im, 'wig').then(function () { setTimeout(function () { wxPlay(im, 'idle').then(function () { delete b.dataset.busy; if (+b.dataset.q > 0) { b.dataset.q = +b.dataset.q - 1; setTimeout(function () { b.click(); }, 60); } }); }, 950); }); return; }
     b.dataset.n = 0; b.dataset.seq = 1; chDexAdd('tree');
     var r = im.getBoundingClientRect(), dir = -1, x = 0, fl = false, run = document.createElement('img'); run.alt = ''; run.className = 'wxrun';
     run.style.cssText += ';width:' + r.width + 'px;height:' + r.height + 'px;left:' + r.left + 'px;top:' + r.top + 'px;opacity:0';
