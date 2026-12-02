@@ -2029,6 +2029,25 @@
   /* v116 보러가기: 핑크 글자 링크처럼(누르는 범위는 버튼 크기 그대로), 날씨 글자 대신 아이콘 */
   #wxbox .wxrow .wxgo1 { background:none !important; border-color:transparent !important; color:#ff8fa6 !important; font-weight:600 !important; padding:7px 10px !important; margin:-7px -10px -7px 0 !important; min-height:32px; }
   #wxbox .wxrow .wxgo1:active { background:rgba(255,143,166,.12) !important; }
+  /* v120 에피소드 목록: 세로 줄 목록(썸네일 + EP·제목·한줄), 재생 중 표시, 준비 중 예고 */
+  .eplh { max-width:720px; margin:18px auto 8px; padding:0 16px; display:flex; align-items:baseline; justify-content:space-between; }
+  .eplh b { font-size:15px; font-weight:700; color:#fff; }
+  .eplh small { font-size:11.5px; color:#8f8f97; }
+  .eprows { max-width:720px; margin:0 auto 24px; padding:0 16px; display:flex; flex-direction:column; gap:10px; }
+  .eprow { display:flex; gap:12px; align-items:center; width:100%; padding:8px; border:1px solid rgba(255,255,255,.08); border-radius:10px !important; background:#141417; color:#eee; font:inherit; text-align:left; cursor:pointer; }
+  .eprow.on { border-color:var(--pink); background:#1a1418; }
+  .eprow .ept { position:relative; flex:none; width:132px; aspect-ratio:16/9; border-radius:6px !important; overflow:hidden; background:#000; }
+  .eprow .ept img { width:100%; height:100%; object-fit:cover; display:block; }
+  .eprow .ept i { position:absolute; font-style:normal; }
+  .eprow .epplay { left:50%; top:50%; width:28px; height:28px; margin:-14px 0 0 -14px; border-radius:50% !important; background:rgba(0,0,0,.55); color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; padding-left:2px; }
+  .eprow .epnow { left:6px; bottom:6px; font-size:10.5px; font-weight:700; color:#fff; background:var(--pink); padding:2px 6px; border-radius:4px !important; }
+  .eprow .epcs { inset:0; display:flex; align-items:center; justify-content:center; background:rgba(8,20,32,.35); color:#fff; font:700 11px/1 'Pretendard Variable', sans-serif; letter-spacing:.14em; text-shadow:0 1px 6px rgba(0,0,0,.5); }
+  .eprow .epx { min-width:0; display:flex; flex-direction:column; gap:3px; }
+  .eprow .epx em { font-style:normal; font-size:11px; font-weight:700; color:var(--pink); }
+  .eprow .epx em u { text-decoration:none; margin-left:4px; padding:1px 6px; border-radius:4px !important; background:rgba(126,200,255,.14); color:#9fd4ff; font-size:10.5px; }
+  .eprow .epx b { font-size:14.5px; font-weight:700; color:#fff; }
+  .eprow .epx small { font-size:12px; line-height:1.45; color:#9a9aa3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .eprow.soon .ept img { filter:saturate(1.05); }
 </style>
 </head>
 <body>
@@ -3578,9 +3597,11 @@
   //  D.ep = [{ n:'EP.0', t:제목, d:설명, v:영상(assets/…·드라이브 ID·https), th:썸네일, at }] — 앱스 스크립트가 아직 안 주면 EP.0 기본값
   var EP_DEFAULT = [{ n: 'EP.0', t: '천호가 나타났다', d: '천호점에 수상한 곰이 이사 왔대요. 정체는 다음 화에서!', v: 'assets/chunho/ep0.mp4', th: 'assets/chunho/ep0.jpg', at: '2026.11.29' }];
   function epList() { return D && D.ep && D.ep.length ? D.ep : EP_DEFAULT; }
+  var EP_SOON = [{ n: 'EP.1', t: '그의 정체는?', d: '얼음 속에 잠들어 있던 분홍 곰 한 마리. 얼음이 녹기 시작했다…', th: 'assets/chunho/ep1-teaser_s.jpg' }];   // v120 다음 화 예고(준비 중) — 영상이 올라오면 같은 EP 번호는 자동으로 빠짐
   // 천호 이모티콘: D.emo = [{u, t}] (앱스 스크립트가 아직 저장 안 했으면 기본 9종)
   function emoDefault() { return CH_ACT.map(function (x, i) { return { u: chSrc(i), t: ['행거 정리', '옷 개기', '코디 고민', '사이즈 찾기', '스팀', '바코드', '오픈', '실측', '빼꼼'][i] || '천호' }; }); }
   function emoList() { return D && Array.isArray(D.emo) ? D.emo : emoDefault(); }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-epsoon]'); if (!b) return; e.preventDefault(); toast(b.dataset.epsoon + '는 준비 중이에요. 곧 공개돼요!'); });
   function emoShare(x) {   // v115 이모티콘 공유: 휴대폰 공유창(카톡·메시지 등)에 GIF 파일째로, 안 되면 링크, 그것도 안 되면 링크 복사
     var ext = (String(x.u).match(/\.(gif|webp|png|jpe?g|mp4|mov)(\?|$)/i) || [0, 'gif'])[1].toLowerCase(), name = '천호_' + String(x.t || '이모티콘').replace(/[\\/:*?"<>|\s]+/g, '_') + '.' + ext;
     var typ = ext === 'mp4' ? 'video/mp4' : ext === 'mov' ? 'video/quicktime' : ext === 'png' ? 'image/png' : /jpe?g/.test(ext) ? 'image/jpeg' : ext === 'webp' ? 'image/webp' : 'image/gif';
@@ -3652,7 +3673,10 @@
       body = (x.v ? '<div class="epbox"><video id="epvid" src="' + esc(epSrc(x.v)) + '" poster="' + esc(epThumb(x)) + '" playsinline controls preload="metadata"></video><button class="epsound" id="epsound" hidden>🔈 소리 켜기</button></div>' +
         '<div class="epmeta"><span class="stk pink">' + esc(x.n || 'EP') + '</span><i class="epsp"></i>' + (x.at ? '<span>업로드 ' + esc(String(x.at).replace(/-/g, '.').slice(0, 10)) + '</span>' : '') + '<button class="epdl" data-epdl="1">' + ICON_DL + '<span>다운로드</span></button></div>' +
         '<div class="epinfo"><b>' + esc(x.t || '') + '</b>' + (x.d ? '<p>' + esc(x.d) + '</p>' : '') + '</div>' : '<p class="epwait">에피소드 준비 중이에요</p>') +
-        (eps.length > 1 ? '<div class="eplist">' + eps.map(function (y, k) { return '<button class="' + (k === i ? 'on' : '') + '" data-ep="' + k + '"><span><img src="' + esc(epThumb(y)) + '" alt="" loading="lazy"></span><em>' + esc(y.n || '') + '</em><small>' + esc(y.t || '') + '</small></button>'; }).join('') + '</div>' : '');
+        (function () { var soon = EP_SOON.filter(function (z) { return !eps.some(function (y) { return y.n === z.n; }); }), n = eps.length + soon.length;   // v120 전체 회차 목록: 0화부터 시간순, 준비 중인 다음 화도 같이
+          return '<div class="eplh"><b>전체 에피소드</b><small>' + n + '화 · 오래된 순</small></div><div class="eprows">' +
+            eps.map(function (y, k) { return '<button class="eprow' + (k === i ? ' on' : '') + '" data-ep="' + k + '"><span class="ept"><img src="' + esc(epThumb(y)) + '" alt="" loading="lazy">' + (k === i ? '<i class="epnow">재생 중</i>' : '<i class="epplay">▶</i>') + '</span><span class="epx"><em>' + esc(y.n || '') + '</em><b>' + esc(y.t || '') + '</b>' + (y.d ? '<small>' + esc(y.d) + '</small>' : '') + '</span></button>'; }).join('') +
+            soon.map(function (z) { return '<button class="eprow soon" data-epsoon="' + esc(z.n) + '"><span class="ept"><img src="' + esc(z.th) + '" alt="" loading="lazy"><i class="epcs">COMING SOON</i></span><span class="epx"><em>' + esc(z.n) + ' <u>준비 중</u></em><b>' + esc(z.t) + '</b><small>' + esc(z.d) + '</small></span></button>'; }).join('') + '</div>'; })();
     } else if (tab === 'dex') {
       var adm = chIsAdm(), F = dexF(), rk = function (id) { var r = CH_RANK.indexOf(id); return r < 0 ? 999 : r; };
       if (!adm) { F.st = 'all'; if (F.sort === 'mod') F.sort = 'rare'; }
