@@ -2300,6 +2300,7 @@
   #app .sec.v2 .sstk .stk { margin:0 !important; display:inline-flex !important; white-space:nowrap; }
   #app .sec.v2 .secr { grid-column:1 / -1 !important; grid-row:2 !important; justify-self:end !important; align-self:auto !important; display:flex !important; flex-direction:row !important; align-items:center !important; gap:8px !important; }
   #app .sec.v2 .secr:empty { display:none !important; }
+  #app .sec.v2:not(:has(.sstk)) .secr { grid-column:2 !important; grid-row:1 !important; align-self:center !important; }
   @media (max-width:400px) { #app .sec.v2 .sht .ksub { font-size:12px !important; } #app .sec.v2 .sstk .stk { font-size:11px; } }
   /* v142 오늘 날씨: 글자 왼쪽, 기온 태그 오른쪽 */
   #wxbox .wxtop .wxtg { order:-1; }
@@ -2326,6 +2327,49 @@
   .fit2 .fnav[data-mv$=":-1"] { left:16px; } .fit2 .fnav[data-mv$=":1"] { right:16px; }
   .fit2 .fov .fnm b { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .fit2 .fov .fnm small, .fit2 .fov .fnm .bd { white-space:nowrap; }
+  /* v143 LED 띠를 머리줄 바로 아래에 붙임 */
+  #app > .topwrap.hcard:has(+ .ticker:not(:empty)) { border-bottom-left-radius:0 !important; border-bottom-right-radius:0 !important; }
+  #app > .topwrap.hcard + .ticker { margin-top:0 !important; border-radius:0 0 4px 4px !important; border-top:0 !important; }
+  /* v143 박스 안 품목 필터·행사 토글(한 덩어리, 라운딩 최소) */
+  .bcat, .evseg { display:flex; margin:0 16px 14px; border:1px solid rgba(255,255,255,.14); border-radius:4px !important; overflow:hidden; background:rgba(255,255,255,.02); }
+  .bcat button, .evseg button { flex:1 1 0; min-width:0; height:34px; padding:0 6px; border:0; border-left:1px solid rgba(255,255,255,.1); border-radius:0 !important; background:none; color:#a8a8b0; font:inherit; font-size:13px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; }
+  .bcat button:first-child, .evseg button:first-child { border-left:0; }
+  .bcat button.on, .evseg button.on { background:#f2f2f3; color:#111; font-weight:700; }
+  .evseg button { font-size:12.5px; }
+  .bsub { padding:0 16px 12px !important; }
+  @media (max-width:400px) { .bcat button, .evseg button { font-size:12px; padding:0 3px; } .evseg button { font-size:11.5px; } }
+  /* v143 큰 박스 버튼 줄(스토리형 추천코디·코디해보기 공통) */
+  .bbar { display:flex !important; gap:8px; align-items:stretch; }
+  .bbar .bb { flex:1 1 0; min-width:0; height:52px; display:flex; align-items:center; justify-content:center; gap:6px; border-radius:8px !important; border:1px solid rgba(255,255,255,.2); background:#1a1a1e; color:#f2f2f4; font:inherit; font-size:14.5px; font-weight:600; text-decoration:none; white-space:nowrap; cursor:pointer; position:relative; }
+  .bbar .bb.light { background:#fff; color:#0d0d0f; border-color:#fff; }
+  .bbar .bb.mid { flex:0 0 64px; padding:0; font-size:13px; }
+  .bbar .bb .dot { position:absolute; top:-6px; right:-6px; }
+  .bbar .bb:active { transform:scale(.98); }
+  /* v143 스토리형 추천코디: LOOK 위로, 아래 정보 없애고 사진 크게 */
+  .look .lkhd { top:calc(env(safe-area-inset-top) + 20px) !important; gap:10px; }
+  .look .lkhd .stk { margin:0; font-size:13px; }
+  .look .lkhd small { color:#b8b8c0; font-size:12px; }
+  .look .lksh { margin-left:auto; width:36px; height:36px; border-radius:50% !important; border:0; background:rgba(255,255,255,.1); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .look .lksh + .lkx { margin-left:0; }
+  .look .lkimg { padding:calc(env(safe-area-inset-top) + 64px) 10px 88px !important; gap:8px !important; }
+  .look .lkb { padding:0 12px calc(14px + env(safe-area-inset-bottom)) !important; background:linear-gradient(transparent, #000 30%) !important; }
+  .look .lkbtn { margin:0 !important; }
+  .look .lknav { top:64px; bottom:96px !important; }
+  .look .lkgo { position:absolute; top:56px; right:8px; z-index:6; width:38px; height:38px; border-radius:50% !important; display:flex; align-items:center; justify-content:center; background:rgba(12,12,16,.55); border:1px solid rgba(255,255,255,.22); color:#fff; backdrop-filter:blur(4px); }
+  .look.paused .lkprog i.now em { animation-play-state:paused; }
+  /* v143 코디해보기: 시트 모양, 사진 1:1, 머리줄 살짝 덮음 */
+  .fit2 .fsheet { flex:1; min-height:0; display:flex; flex-direction:column; position:relative; z-index:2; margin-top:-14px; background:#0b0b0d; border-radius:12px 12px 0 0 !important; box-shadow:0 -10px 28px rgba(0,0,0,.55); padding-top:10px; }
+  .fit2 .fith2 { margin:0 12px 6px !important; padding:0 !important; border:0 !important; background:none !important; gap:8px; justify-content:flex-start !important; }
+  .fit2 .fith2 .stk { margin:0; font-size:13px; }
+  .fit2 .fsrnd { margin-left:auto; height:36px; display:inline-flex; align-items:center; gap:6px; padding:0 12px; border-radius:8px !important; border:1px solid rgba(255,255,255,.2); background:#1a1a1e; color:#eee; font:inherit; font-size:12.5px; font-weight:600; white-space:nowrap; cursor:pointer; }
+  .fit2 .fith2 .lkx { margin-left:0; width:36px; height:36px; display:flex; align-items:center; justify-content:center; text-decoration:none; background:rgba(255,255,255,.1); }
+  .fit2 .fhint { display:none !important; }
+  body.ntclosed .fit2 .fhint { display:flex !important; visibility:hidden; height:30px; margin:0; }
+  .fit2 .fstage { margin:0 8px !important; padding:4px 0 !important; border:0 !important; background:none !important; gap:8px !important; }
+  .fit2 .fbox { flex:none !important; width:auto !important; aspect-ratio:1/1 !important; height:100% !important; max-width:100% !important; }
+  .fit2 .fh { justify-content:center !important; }
+  .fit2 .fstage.hasw > .fh { justify-content:center !important; }
+  .fit2 .fbar { margin:8px 12px calc(10px + env(safe-area-inset-bottom)) !important; }
   /* v140 프로필 메뉴 */
   .pbtn { cursor:pointer; font:inherit; }
   .pbtn.on { border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35); }
@@ -2563,8 +2607,7 @@
         '<div class="hact">' + callBtn() + wishBtn() + '<a class="icb" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a></div></div></header></div>' +
         '<div class="ticker" id="ticker" aria-hidden="true"></div><div class="stories hs" id="stories"></div>' +
         '<div id="hometop"></div>' +
-        '<nav class="catbar" id="catbar" aria-label="품목"><div class="chips hs" id="cats"></div></nav>' +
-        '<div class="box" id="bestbox"><div class="chips sub hs" id="subs"></div><div id="content"></div></div><div id="hometop2"></div><div id="content2"></div>';
+        '<div class="box" id="bestbox"><div id="content"></div></div><div id="hometop2"></div><div id="content2"></div>';
     }
     renderTop(); renderFilters(); renderContent(); instInit(); tabBar(); loadWx(); grain();
   }
@@ -2572,18 +2615,19 @@
   var SUB_MIN = 3;
   var SUB_RULE = { 'ACC': { only: [] }, '상의': { only: ['맨투맨', '니트', '후드'] }, '아우터': { not: ['자켓', '재킷', '가디건', '베스트', '패딩'] } };
   function subOk(cat, n) { var r = SUB_RULE[cat]; if (!r) return true; if (r.only) return r.only.indexOf(n) >= 0; return !r.not.some(function (x) { return n.indexOf(x) >= 0; }); }
+  // v143 품목 필터는 인기·전체 박스 안에 각각(서로 따로): 인기 st.cat/st.sub, 전체 st.acat
+  function catRow(key, cur) { return '<div class="bcat" role="group" aria-label="품목">' + CATS.map(function (c) { return '<button class="' + (c === cur ? 'on' : '') + '" data-' + key + '="' + c + '">' + c + '</button>'; }).join('') + '</div>'; }
   function renderFilters() {
-    document.getElementById('cats').innerHTML = CATS.map(function (c) { return '<button class="pill' + (c === st.cat ? ' on' : '') + '" data-cat="' + c + '">' + c + '</button>'; }).join('');
-    var subs = document.getElementById('subs');
-    if (st.cat === '전체') { subs.innerHTML = ''; subs.style.display = 'none'; return; }
+    var subs = { innerHTML: '', style: {} }; st._subs = '';
+    if (st.cat === '전체') return;
     var cnt = {};
     D.items.forEach(function (p) { if (group(p) === st.cat && p.it) cnt[p.it] = (cnt[p.it] || 0) + 1; });
     // 261127~ ACC는 아래 칸 없음, 상의는 맨투맨·니트·후드만, 아우터는 자켓·가디건·베스트·패딩 빼고, 그 밖에도 품번 3개 아래 품목은 뺌
     var names = Object.keys(cnt).filter(function (n) { return cnt[n] >= SUB_MIN && subOk(st.cat, n); }).sort(function (a, b) { return cnt[b] - cnt[a]; });
     if (names.indexOf(st.sub) < 0) st.sub = '';
-    subs.style.display = names.length > 1 ? '' : 'none';
-    subs.innerHTML = '<button class="sb' + (!st.sub ? ' on' : '') + '" data-sub="">' + st.cat + ' 전체</button>' +
-      names.map(function (n) { return '<button class="sb' + (st.sub === n ? ' on' : '') + '" data-sub="' + esc(n) + '" style="--c:' + badgeColor(n) + '"><i></i>' + esc(n) + '</button>'; }).join('');
+    if (names.length < 2) return;
+    st._subs = '<div class="chips sub hs bsub">' + '<button class="sb' + (!st.sub ? ' on' : '') + '" data-sub="">' + st.cat + ' 전체</button>' +
+      names.map(function (n) { return '<button class="sb' + (st.sub === n ? ' on' : '') + '" data-sub="' + esc(n) + '" style="--c:' + badgeColor(n) + '"><i></i>' + esc(n) + '</button>'; }).join('') + '</div>';
   }
   // 맨 위: 신상품 → 천호점 소식(인스타) → 천호점 추천 코디 → 천호점 행사 안내 (검색·필터와 상관없이 전체 기준)
   function homeSets(reshuffle) {
@@ -2614,7 +2658,7 @@
   function igDate(d) { var m = String(d || '').match(/^\d{4}-(\d{2})-(\d{2})/); return m ? (+m[1]) + '.' + (+m[2]) : ''; }
   function igSection() {
     if (!D.ig || !D.ig.length) return '';
-    return '<div class="box" id="igbox">' + secHead(secNo('ig'), 'SHOW-OFF ZONE', '자랑', '<a class="evall" href="' + IG_HOME + '" target="_blank" rel="noopener">인스타 ›</a>') +
+    return '<div class="box" id="igbox">' + secHead(secNo('ig'), 'SHOW-OFF ZONE', '자랑', '<a class="evall" href="' + IG_HOME + '" target="_blank" rel="noopener">Instagram ›</a>') +
       '<div class="row hs igrow">' + D.ig.map(function (x) {
         return '<a class="igc" href="' + esc(x.u) + '" target="_blank" rel="noopener"><span class="ip">' + imgTag(x.id, 500, x.t || '천호점 인스타 게시물') + '<i class="ic">' + ICON_IG + '</i></span>' +
           '<b>' + (x.t ? esc(x.t) : '&nbsp;') + '</b><small>' + (igDate(x.d) || '&nbsp;') + '</small>' + '</a>';
@@ -2632,7 +2676,7 @@
     if (fb && sk) { fb.classList.add('hasstk'); fb.insertAdjacentHTML('beforeend', '<span class="boxstk">' + sk + '</span>'); }
     var sets = homeSets(false);
     if (sets.length) {
-      h += '<div class="box" id="stybox">' + secHead(secNo('sty'), 'FLAGSHIP* STYLING', '추천 코디', '<button class="pill sm" data-hroll="1">' + ICON_DICE + '랜덤</button><a class="evall" href="#/look/0">더보기 ›</a>', D.homeAll.length + ' LOOKS') +
+      h += '<div class="box" id="stybox">' + secHead(secNo('sty'), 'FLAGSHIP* STYLING', '추천 코디', '<a class="evall" href="#/look/0">더보기 ›</a>') +
         '<div class="hroll' + (st.hrolling ? ' rolling' : '') + '"><div class="svl hs home" id="hsets">' + sets.map(function (k) {
           var x = byCode[k[0]], y = byCode[k[1]];
           return '<button class="sv" data-hset="' + esc(k[0] + '+' + k[1]) + '" aria-label="' + esc(name(x) + ' + ' + name(y)) + '"><span data-zc="' + esc(x.c) + '">' + imgTag(x.img, 300, '') + '</span><span data-zc="' + esc(y.c) + '">' + imgTag(y.img, 300, '') + '</span></button>';
@@ -2657,7 +2701,7 @@
     var LIMIT = 10;
     h += secHead(secNo('best'), 'HOT IN CHEONHO', (label ? esc(label) + ' ' : '') + '인기', '<div class="seg" role="group" aria-label="순위 기준">' +
          '<button data-best="own" class="' + (st.best === 'own' ? 'on' : '') + '">천호점</button>' +
-         '<button data-best="all" class="' + (st.best === 'all' ? 'on' : '') + '">전국</button></div>', (function () { var m = String((D.rankAt || {})[st.best === 'own' ? 'own' : 'all'] || '').match(/-(\d{2})-(\d{2})$/); return m ? 'WEEK ~' + (+m[1]) + '.' + m[2] : ''; })());
+         '<button data-best="all" class="' + (st.best === 'all' ? 'on' : '') + '">전국</button></div>', (function () { var m = String((D.rankAt || {})[st.best === 'own' ? 'own' : 'all'] || '').match(/-(\d{2})-(\d{2})$/); return m ? 'WEEK ~' + (+m[1]) + '.' + m[2] : ''; })()) + catRow('cat', st.cat) + (st._subs || '');
     var pk = st.best === 'own' ? 'po' : 'pa', hasPrev = D.rankAt && D.rankAt[st.best === 'own' ? 'prevOwn' : 'prevAll'];
     var mv = function (p) {
       if (!hasPrev) return '';
@@ -2682,9 +2726,9 @@
     } else h += emptyX({ t: '이번 주 순위를 모으고 있어요', s: '곧 천호점 인기 상품이 여기에 올라와요.' });
 
     document.getElementById('content').innerHTML = h;
-    var all = items.slice().sort(newOrder);
-    h = '<div class="box" id="allbox">' + secHead(secNo('all'), 'EVERYTHING @ B1', label ? esc(label) + ' 전체' : '매장 상품 전체', '<small>' + all.length + '개</small>');
-    h += (all.length ? '<div class="grid">' + all.map(function (p) { return card(p, { isNew: true }); }).join('') + '</div>' : emptyX({ t: '이 품목은 지금 매장에 없어요', s: '다른 품목을 골라 보시거나 매장에 물어봐 주세요.', acts: ['<button class="pill sm" data-cat="전체">전체 보기</button>', '<button class="pill sm" data-ask="1">' + ICON_SMS + '매장에 물어보기</button>'] })) + '</div><div class="foot">';
+    var acat = st.acat || '전체', all = D.items.filter(function (p) { return acat === '전체' || group(p) === acat; }).sort(newOrder);
+    h = '<div class="box" id="allbox">' + secHead(secNo('all'), 'EVERYTHING @ B1', acat !== '전체' ? esc(acat) + ' 전체' : '매장 상품 전체', '<small>' + all.length + '개</small>') + catRow('allcat', acat);
+    h += (all.length ? '<div class="grid">' + all.map(function (p) { return card(p, { isNew: true }); }).join('') + '</div>' : emptyX({ t: '이 품목은 지금 매장에 없어요', s: '다른 품목을 골라 보시거나 매장에 물어봐 주세요.', acts: ['<button class="pill sm" data-allcat="전체">전체 보기</button>', '<button class="pill sm" data-ask="1">' + ICON_SMS + '매장에 물어보기</button>'] })) + '</div><div class="foot">';
     h += '<a class="visitcard" href="#/visit"><img src="assets/b1-map-v3.png" alt=""><span><b>찾아오시는 길</b><small>천호역 3·4번 출구에서 백화점 지하로 바로 연결 · 지하1층 영스트리트</small></span>' + chev('r') + '</a>';
     h += '<p class="note">매장 재고는 수시로 바뀌어요. 방문 전 매장에 문의해 주세요.' + (atText(D.at) ? '<br>' + atText(D.at) + ' 기준' : '') + '</p>';
     h += floorHtml() + '</div>';
@@ -2706,7 +2750,7 @@
     if (!EV.popup.length && !EV.gift.length) return '<p class="evnone">지금 진행 중인 행사가 없어요. <a href="' + EV_PAGE + '" target="_blank" rel="noopener">현대백화점 행사 보기 ›</a></p>';
     var tabs = [['popup', '팝업 스토어'], ['buy', '백화점카드 사은품'], ['gift', '사은행사 전체']];
     var list = st.ev === 'popup' ? EV.popup : (st.ev === 'gift' ? EV.gift : EV.gift.filter(function (x) { return EV_GIFT.test(x.t); }));
-    var h = '<div class="chips sub hs evt">' + tabs.map(function (t) { return '<button class="sb' + (st.ev === t[0] ? ' on' : '') + '" data-ev="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>';
+    var h = '<div class="evseg" role="group" aria-label="행사 종류">' + tabs.map(function (t) { return '<button class="' + (st.ev === t[0] ? 'on' : '') + '" data-ev="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>';   // v143 세 버튼을 한 덩어리 토글로
     h += evBox(list, st.ev === 'popup' ? '지금 진행 중인 팝업 스토어가 없어요.' : '지금 진행 중인 사은행사가 없어요.');
     return h;
   }
@@ -3951,15 +3995,16 @@
     var fitHtml = '<div class="fit fit2"><div class="fitin">' +
       '<div class="topwrap hcard"><header class="top"><div class="trow"><a class="brand hb" href="#/" aria-label="더블제이디 현대백화점 천호점 메인으로"><span class="av"><img src="assets/store-sign.jpg" alt=""></span><span class="bt"><span class="lgrow"><img src="assets/logo-white.png" alt="DOUBLEJD"><span class="fskw"><i class="fsk">플래그십(자칭)</i></span></span><b class="hstore">현대백화점 천호점</b>' + openLine() + '</span></a>' +
       '<div class="hact">' + callBtn() + wishBtn() + '<a class="icb" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a></div></div></header></div>' +
-      '<div class="fith2"><a class="ib" href="#/" aria-label="메인으로">' + chev('l') + '</a><b>코디해보기</b><button class="pill sm" data-rnd="all">' + ICON_DICE + '전체 랜덤</button></div>' +
+      '<div class="fsheet">' +   // v143 스토리형 추천코디와 같은 시트: 머리줄 살짝 덮고, 우상단 닫기, 큰 박스 버튼
+      '<div class="fith2"><span class="stk pink">코디해보기</span><button class="fsrnd" data-rnd="all">' + ICON_DICE + '전체 랜덤</button><a class="lkx" href="#/" aria-label="닫기">✕</a></div>' +
       ('ontouchstart' in window ? '<p class="fhint"><span class="sw"><i>👆</i>사진을 옆으로 밀면 다음 옷</span><span class="sk"><i>📱</i>폰을 흔들면 전체 랜덤</span></p>' : '<p class="fhint"><span class="sw"><i>‹ ›</i>화살표로 다음 옷</span><span><i>🎲</i>주사위로 랜덤</span></p>') +
       '<div class="fstage' + (wl ? ' hasw' : '') + '">' + wl +
       half(t, 't', st.fitT, L.tops.length, recs(t, isBot, 3), '추천 하의', b.c) +
       half(b, 'b', st.fitB, L.bots.length, recs(b, isTop, 3), '추천 상의', t.c) + '</div>' +
-      '<div class="fbar"><a class="pill" href="' + smsSet(t, b) + '">' + ICON_MSG + '문자 문의</a>' +
-      '<button class="pill' + (on ? '' : ' blue') + '" id="save">' + (on ? '저장됨 ✓' : '코디 저장') + '</button>' +
-      '<button class="pill svbtn" id="svopen">저장' + (saved.length ? ' <i class="dot">' + saved.length + '</i>' : '') + '</button></div>' +
-      '</div></div>';
+      '<div class="fbar bbar"><a class="bb" href="' + smsSet(t, b) + '">' + ICON_MSG + '문자 문의</a>' +
+      '<button class="bb mid svbtn" id="svopen" aria-label="저장한 코디">저장' + (saved.length ? '<i class="dot">' + saved.length + '</i>' : '') + '</button>' +
+      '<button class="bb' + (on ? '' : ' light') + '" id="save">' + (on ? '저장됨 ✓' : '♡ 코디 저장') + '</button></div>' +
+      '</div></div></div>';
     var oldFit = layer.querySelector('.fit2'), fresh = !oldFit;
     if (oldFit) patchFit(oldFit, fitHtml); else layer.innerHTML = fitHtml;
     if (oldFit) { var stg = layer.querySelector('.fstage'), ow = stg && stg.querySelector('.fwl'), sc0 = ow ? ow.querySelector('.fwls').scrollTop : 0; if (ow) ow.remove(); if (stg) { stg.classList.toggle('hasw', !!wl); if (wl) { stg.insertAdjacentHTML('afterbegin', wl); stg.querySelector('.fwls').scrollTop = sc0; } } }
@@ -4452,21 +4497,38 @@
     clearTimeout(lookTimer);
     var sets = homeSets(false), layer = document.getElementById('layer');
     if (!sets.length) { location.replace('#/'); return; }
+    if (i && typeof i === 'object') {   // v143 공유 링크 #/look/s/상의+하의 → 그 코디를 맨 앞에 두고 멈춘 채로
+      var two = String(i.k || '').split('+'), ix = -1; sets.forEach(function (k, n) { if (k[0] === two[0] && k[1] === two[1]) ix = n; });
+      if (ix < 0 && byCode[two[0]] && byCode[two[1]]) { sets.unshift([two[0], two[1]]); ix = 0; }
+      window.__lkPause = true; window.__lkKeep = true; location.replace('#/look/' + Math.max(0, ix)); return;
+    }
+    if (!document.getElementById('look') && !window.__lkKeep) window.__lkPause = false; window.__lkKeep = false;
     i = Math.max(0, Math.min(sets.length - 1, i | 0));
     var x = byCode[sets[i][0]], y = byCode[sets[i][1]], key = x.c + '+' + y.c, saved = loadSaved().indexOf(key) >= 0;
     var no = ('0' + (i + 1)).slice(-2), again = !!document.getElementById('look');   // v109: 다음 코디로 넘길 땐 페이드 없이(메인이 비쳐 깜빡이던 것)
     layer.innerHTML = '<div class="look' + (again ? ' again' : '') + '" id="look">' +
-      '<div class="lkimg">' + [x, y].map(function (p) { return '<div><span class="lkbg" style="background-image:url(' + img(p.img, 300) + ')"></span>' + imgTag(p.img, 900, name(p)) + heart(p.c, 'lkh') + '</div>'; }).join('') + '</div>' +
+      '<div class="lkimg">' + [x, y].map(function (p) { return '<div><span class="lkbg" style="background-image:url(' + img(p.img, 300) + ')"></span>' + imgTag(p.img, 900, name(p)) + heart(p.c, 'lkh') + '<a class="lkgo" href="#/p/' + esc(p.c) + '" aria-label="' + esc(name(p)) + ' 상품 보기"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></a></div>'; }).join('') + '</div>' +
       '<div class="lkprog">' + sets.map(function (_, k) { return '<i class="' + (k < i ? 'done' : k === i ? 'now' : '') + '"><em></em></i>'; }).join('') + '</div>' +
-      '<div class="lkhd"><span class="av"><img src="assets/store-sign.jpg" alt=""></span><b>천호점 추천 코디</b><small>' + (i + 1) + ' / ' + sets.length + '</small><button class="lkx" data-lkclose="1" aria-label="닫기">✕</button></div>' +
+      '<div class="lkhd"><span class="stk pink">LOOK ' + no + '</span><small>' + (i + 1) + ' / ' + sets.length + '</small><button class="lksh" id="lksh" aria-label="이 코디 공유"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="lkx" data-lkclose="1" aria-label="닫기">✕</button></div>' +
       '<button class="lknav l" data-lk="' + (i - 1) + '" aria-label="이전 코디"></button><button class="lknav r" data-lk="' + (i + 1) + '" aria-label="다음 코디"></button>' +
-      '<div class="lkb"><div class="lkt1"><span class="stk pink">LOOK ' + no + '</span><div class="lkttl">FLAGSHIP-ISH</div></div><div class="lksub">(SELF-PROCLAIMED) · 천호점 크루 추천</div>' +
-      '<div class="lkit">' + [x, y].map(function (p) { return '<button data-p="' + esc(p.c) + '"><span>' + imgTag(p.img, 160, '') + '</span><span>' + badge(p.it) + '<b>' + esc(name(p)) + '</b></span></button>'; }).join('') + '</div>' +
-      '<div class="lkbtn"><button class="pill" data-lksave="' + esc(key) + '">' + (saved ? '저장됨 ✓' : '♡ 코디 저장') + '</button><a class="pill light" href="#/fit/' + esc(key) + '">코디해보기</a></div></div></div>';
+      '<div class="lkb"><div class="lkbtn bbar"><button class="bb" data-lksave="' + esc(key) + '">' + (saved ? '저장됨 ✓' : '♡ 코디 저장') + '</button>' +
+      '<button class="bb mid" id="lkpp" aria-label="' + (window.__lkPause ? '재생' : '일시정지') + '">' + (window.__lkPause ? '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>') + '</button>' +
+      '<a class="bb light" href="#/fit/' + esc(key) + '">코디해보기</a></div></div></div>';
     document.body.style.overflow = 'hidden';
     lookFit();
     [sets[i + 1], sets[i - 1]].forEach(function (k) { if (k) [byCode[k[0]], byCode[k[1]]].forEach(function (p) { if (p && p.img) { (new Image()).src = img(p.img, 900); (new Image()).src = img(p.img, 300); } }); });   // 앞뒤 코디 사진 미리 받아두기
-    if (!REDUCE) lookTimer = setTimeout(function () { if (location.hash === '#/look/' + i) { if (i + 1 < sets.length) location.replace('#/look/' + (i + 1)); else location.replace('#/'); } }, LOOK_MS);
+    var goNext = function () { if (location.hash === '#/look/' + i) { if (i + 1 < sets.length) location.replace('#/look/' + (i + 1)); else location.replace('#/'); } };
+    var lk = document.getElementById('look'), rem = LOOK_MS, t0 = Date.now();   // v143 재생·일시정지
+    var setPP = function () { var pb = document.getElementById('lkpp'); lk.classList.toggle('paused', !!window.__lkPause); if (pb) { pb.setAttribute('aria-label', window.__lkPause ? '재생' : '일시정지'); pb.innerHTML = window.__lkPause ? '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>'; } };
+    setPP();
+    if (!REDUCE && !window.__lkPause) lookTimer = setTimeout(goNext, rem);
+    document.getElementById('lkpp').onclick = function (e) { e.preventDefault(); e.stopPropagation();
+      if (window.__lkPause) { window.__lkPause = false; t0 = Date.now(); if (!REDUCE) lookTimer = setTimeout(goNext, rem); }
+      else { window.__lkPause = true; clearTimeout(lookTimer); rem = Math.max(300, rem - (Date.now() - t0)); }
+      setPP(); };
+    document.getElementById('lksh').onclick = function (e) { e.preventDefault(); e.stopPropagation();   // v143 공유: 받은 사람은 이 코디에서 멈춘 채로 열림
+      var url = 'https://dbjd.ch/#/look/s/' + encodeURIComponent(key), d = { title: '천호점 추천 코디 LOOK ' + no, text: name(x) + ' + ' + name(y) + ' · 더블제이디 천호점', url: url };
+      if (navigator.share) navigator.share(d).catch(function () {}); else { try { navigator.clipboard.writeText(url); toast('링크를 복사했어요'); } catch (er) { toast(url); } } };
   }
   // 사진 두 장: 세로로 쌓을지 나란히 둘지 — 사진(3:4)이 더 크게 보이는 쪽
   function lookFit() {
@@ -5516,7 +5578,7 @@
     if (r === 'visit') { renderVisit(); return; }
     if (r === 'search') { renderSearch(); return; }
     if (r === 'wish') { renderWish(); return; }
-    if (r === 'look') { renderLook(+(h.split('/')[2] || 0)); return; }
+    if (r === 'look') { var lp = h.split('/'); renderLook(lp[2] === 's' ? { k: decodeURIComponent(lp[3] || '') } : +(lp[2] || 0)); return; }
     if (r === 'ep') { var seg = h.split('/')[2] || ''; renderEp(seg === 'dex' || seg === 'wall' ? 0 : +seg || 0, seg === 'dex' || seg === 'wall' ? seg : 'ep'); return; }
     clearTimeout(lookTimer);
     if ((m = h.match(/^#\/p\/(J[A-Z]{3}\d{2}[0-9A-Z]\d{2})/))) { renderDetail(m[1]); return; }
@@ -5525,7 +5587,7 @@
     document.body.style.overflow = '';
   }
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-p],[data-cat],[data-sub],[data-best],[data-more],[data-mv],[data-rnd],[data-rec],[data-load],[data-acat],[data-ahide],[data-aedit],[data-opt],[data-pk],[data-delph],[data-main],[data-addsz],[data-hset],[data-admhome],[data-ev],[data-hroll],[data-allnew],[data-sq],[data-sqdel],[data-sqclr],[data-ask],[data-wish],[data-wclr],[data-story],[data-lk],[data-lkclose],[data-lksave],[data-askp],[data-share],[data-hold],[data-sqclr2],[data-rest],[data-totop],[data-exit],[data-ep],[data-epclose],[data-scl],[data-nonew]');
+    var t = e.target.closest('[data-p],[data-cat],[data-sub],[data-best],[data-more],[data-mv],[data-rnd],[data-rec],[data-load],[data-acat],[data-allcat],[data-ahide],[data-aedit],[data-opt],[data-pk],[data-delph],[data-main],[data-addsz],[data-hset],[data-admhome],[data-ev],[data-hroll],[data-allnew],[data-sq],[data-sqdel],[data-sqclr],[data-ask],[data-wish],[data-wclr],[data-story],[data-lk],[data-lkclose],[data-lksave],[data-askp],[data-share],[data-hold],[data-sqclr2],[data-rest],[data-totop],[data-exit],[data-ep],[data-epclose],[data-scl],[data-nonew]');
     if (!t) return;
     var d = t.dataset;
     if (d.ev) { st.ev = d.ev; renderTop(); evVisit(); return; }
@@ -5549,14 +5611,15 @@
     if (d.sqclr) { try { localStorage.removeItem('dj_recent'); } catch (er) {} renderSearchBody(); return; }
     if (d.sqdel) { try { localStorage.setItem('dj_recent', JSON.stringify(loadRecent().filter(function (x) { return x !== d.sqdel; }))); } catch (er) {} renderSearchBody(); return; }
     if (d.sq) { st.sq = d.sq; saveRecent(d.sq); var sqi = document.getElementById('sq'); if (sqi) sqi.value = d.sq; renderSearchBody(); var sb = document.getElementById('sbody'); if (sb) sb.scrollTop = 0; return; }
-    if (d.allnew) { st.cat = '전체'; st.sub = ''; st.more = false; renderFilters(); renderContent(); var ab = document.getElementById('allbox'); if (ab) ab.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (d.allnew) { st.acat = '전체'; renderContent(); var ab = document.getElementById('allbox'); if (ab) ab.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (d.hroll) { hroll(); return; }
     if (d.admhome) { A.epOpen = false; A.stkOpen = null; A.stats = null; A.igOpen = false; A.edit = null; A.pq = ''; A.askMain = ''; if (location.hash !== '#/admin') location.hash = '#/admin'; else renderAdmin(); return; }
     if (d.p) {
       if (document.body.dataset.r === 'search' && st.sq) saveRecent(st.sq);
       location.hash = '#/p/' + d.p; return;
     }
-    if (d.cat) { st.cat = d.cat; st.sub = ''; st.more = false; renderFilters(); renderContent(); var bb = document.getElementById('bestbox'); if (bb && t.closest('#catbar') && bb.getBoundingClientRect().top < 0) bb.scrollIntoView({ behavior: 'smooth', block: 'start' }); /* 고정된 상태에서 누르면 순위 처음으로 */ return; }
+    if (d.cat) { st.cat = d.cat; st.sub = ''; st.more = false; renderFilters(); renderContent(); return; }
+    if (d.allcat) { st.acat = d.allcat; renderContent(); var ab2 = document.getElementById('allbox'); if (ab2 && ab2.getBoundingClientRect().top < 0) ab2.scrollIntoView({ block: 'start' }); return; }
     if (d.sub !== undefined) { st.sub = d.sub; st.more = false; renderFilters(); renderContent(); return; }
     if (d.best) { st.best = d.best; st.more = false; renderContent(); return; }
     if (d.more) { st.more = !st.more; renderContent(); return; }
