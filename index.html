@@ -2355,7 +2355,7 @@
   .look .lkb { padding:0 12px calc(14px + env(safe-area-inset-bottom)) !important; background:linear-gradient(transparent, #000 30%) !important; }
   .look .lkbtn { margin:0 !important; }
   .look .lknav { top:64px; bottom:96px !important; }
-  .look .lkgo { position:absolute; top:56px; right:8px; z-index:6; width:38px; height:38px; border-radius:50% !important; display:flex; align-items:center; justify-content:center; background:rgba(12,12,16,.55); border:1px solid rgba(255,255,255,.22); color:#fff; backdrop-filter:blur(4px); }
+  .look .lkgo { position:absolute; top:56px; right:8px; z-index:6; width:38px; height:38px; font-size:11.5px; font-weight:700; text-decoration:none; letter-spacing:-.02em; border-radius:50% !important; display:flex; align-items:center; justify-content:center; background:rgba(12,12,16,.55); border:1px solid rgba(255,255,255,.22); color:#fff; backdrop-filter:blur(4px); }
   .look.paused .lkprog i.now em { animation-play-state:paused; }
   /* v143 코디해보기: 시트 모양, 사진 1:1, 머리줄 살짝 덮음 */
   .fit2 .fsheet { flex:1; min-height:0; display:flex; flex-direction:column; position:relative; z-index:2; margin-top:-14px; background:#0b0b0d; border-radius:12px 12px 0 0 !important; box-shadow:0 -10px 28px rgba(0,0,0,.55); padding-top:10px; }
@@ -4507,7 +4507,7 @@
     var x = byCode[sets[i][0]], y = byCode[sets[i][1]], key = x.c + '+' + y.c, saved = loadSaved().indexOf(key) >= 0;
     var no = ('0' + (i + 1)).slice(-2), again = !!document.getElementById('look');   // v109: 다음 코디로 넘길 땐 페이드 없이(메인이 비쳐 깜빡이던 것)
     layer.innerHTML = '<div class="look' + (again ? ' again' : '') + '" id="look">' +
-      '<div class="lkimg">' + [x, y].map(function (p) { return '<div><span class="lkbg" style="background-image:url(' + img(p.img, 300) + ')"></span>' + imgTag(p.img, 900, name(p)) + heart(p.c, 'lkh') + '<a class="lkgo" href="#/p/' + esc(p.c) + '" aria-label="' + esc(name(p)) + ' 상품 보기"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></a></div>'; }).join('') + '</div>' +
+      '<div class="lkimg">' + [x, y].map(function (p) { return '<div><span class="lkbg" style="background-image:url(' + img(p.img, 300) + ')"></span>' + imgTag(p.img, 900, name(p)) + heart(p.c, 'lkh') + '<a class="lkgo" href="#/p/' + esc(p.c) + '" aria-label="' + esc(name(p)) + ' 상품 보기">상세</a></div>'; }).join('') + '</div>' +
       '<div class="lkprog">' + sets.map(function (_, k) { return '<i class="' + (k < i ? 'done' : k === i ? 'now' : '') + '"><em></em></i>'; }).join('') + '</div>' +
       '<div class="lkhd"><span class="stk pink">LOOK ' + no + '</span><small>' + (i + 1) + ' / ' + sets.length + '</small><button class="lksh" id="lksh" aria-label="이 코디 공유"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="lkx" data-lkclose="1" aria-label="닫기">✕</button></div>' +
       '<button class="lknav l" data-lk="' + (i - 1) + '" aria-label="이전 코디"></button><button class="lknav r" data-lk="' + (i + 1) + '" aria-label="다음 코디"></button>' +
