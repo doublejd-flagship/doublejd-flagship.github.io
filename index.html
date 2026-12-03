@@ -2385,6 +2385,36 @@
   #wxbox .wxrow .wxgo1 { display:inline-block !important; vertical-align:baseline; margin:0 0 0 2px !important; padding:0 4px !important; min-height:0 !important; line-height:1.4 !important; }
   /* v144 신상품 카드 DROP 날짜 */
   .ph .nw.drp { font-family:'DJDisplay', sans-serif; font-size:11px; font-weight:400; letter-spacing:.05em; color:#efe1f6; background:rgba(28,14,38,.86); border:1px solid #996CAC; border-radius:3px !important; padding:3px 6px 2px; line-height:1; }
+  /* v145 인기: 품목 + 천호점/전국 한 줄 */
+  .bcrow { display:flex; align-items:stretch; gap:10px; margin:0 16px 14px; }
+  .bcrow .bcat { flex:1; min-width:0; margin:0; }
+  .bcrow .bcat button { height:30px; font-size:12.5px; padding:0 4px; }
+  .bcrow .bseg { flex:none; display:flex; margin:0; border:1px solid rgba(255,255,255,.14); border-radius:4px !important; overflow:hidden; }
+  .bcrow .bseg button { height:30px; padding:0 9px !important; font-size:12px !important; border:0 !important; border-radius:0 !important; background:none; color:#a8a8b0; }
+  .bcrow .bseg button + button { border-left:1px solid rgba(255,255,255,.1) !important; }
+  .bcrow .bseg button.on { background:#f2f2f3 !important; color:#111 !important; font-weight:700; }
+  @media (max-width:400px) { .bcrow { gap:6px; } .bcrow .bcat button { font-size:11.5px; } .bcrow .bseg button { padding:0 6px !important; font-size:11px !important; } }
+  /* v145 LED 띠: 전광판 틀(얇은 금속 테) */
+  #app .ticker { border:2px solid #2b2b30 !important; border-top-width:1px !important; box-shadow:inset 0 0 0 1px #050506, inset 0 2px 6px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.07) !important; background-color:#0c0b0d !important; }
+  /* v145 스토리형: 위 여백 없이 꽉, 상세 버튼은 찜과 같은 줄·크기 */
+  .look { top:0 !important; border-radius:0 !important; }
+  .look .lkimg { padding-top:calc(env(safe-area-inset-top) + 60px) !important; }
+  .look .lkhd { top:calc(env(safe-area-inset-top) + 18px) !important; }
+  .look .lkprog { top:calc(env(safe-area-inset-top) + 8px) !important; }
+  .look .lkimg > div .wh.lkh { top:8px !important; right:8px !important; }
+  .look .lkgo { top:8px !important; right:52px !important; width:36px !important; height:36px !important; font-weight:400 !important; font-size:11.5px !important; }
+  /* v145 코디해보기 머리줄·추천·찜 칸·배경 */
+  .fit2 .fttl { font-size:17px; font-weight:700; color:#fff; letter-spacing:-.02em; }
+  .fit2 .frl { display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+  .fit2 .frl > span { display:flex; gap:4px; }
+  .fit2 .frec > div { align-items:flex-end; }
+  .fwls.fwe { align-items:center; justify-content:center; gap:6px; border:1px dashed rgba(255,255,255,.16); border-radius:8px !important; text-align:center; }
+  .fwls.fwe span { font-size:18px; color:#ff8fa6; }
+  .fwls.fwe p { margin:0; font-size:10.5px; line-height:1.45; color:#8a8a92; word-break:keep-all; }
+  .fit2 .fsheet { background:#111014 !important; isolation:isolate; overflow:hidden; }
+  .fit2 .fsheet::before { content:''; position:absolute; top:0; right:0; width:80%; height:260px; background:var(--plate); opacity:.1; -webkit-mask-image:radial-gradient(120% 100% at 100% 0, #000, transparent 70%); mask-image:radial-gradient(120% 100% at 100% 0, #000, transparent 70%); pointer-events:none; z-index:-1; }
+  /* v145 전체 랜덤 천호 작게 */
+  .froll img { width:min(42vw, 200px) !important; }
   /* v140 프로필 메뉴 */
   .pbtn { cursor:pointer; font:inherit; }
   .pbtn.on { border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35); }
@@ -2635,7 +2665,7 @@
   var SUB_RULE = { 'ACC': { only: [] }, '상의': { only: ['맨투맨', '니트', '후드'] }, '아우터': { not: ['자켓', '재킷', '가디건', '베스트', '패딩'] } };
   function subOk(cat, n) { var r = SUB_RULE[cat]; if (!r) return true; if (r.only) return r.only.indexOf(n) >= 0; return !r.not.some(function (x) { return n.indexOf(x) >= 0; }); }
   // v143 품목 필터는 인기·전체 박스 안에 각각(서로 따로): 인기 st.cat/st.sub, 전체 st.acat
-  function catRow(key, cur) { return '<div class="bcat" role="group" aria-label="품목">' + CATS.map(function (c) { return '<button class="' + (c === cur ? 'on' : '') + '" data-' + key + '="' + c + '">' + c + '</button>'; }).join('') + '</div>'; }
+  function catRow(key, cur, skip) { return '<div class="bcat" role="group" aria-label="품목">' + CATS.filter(function (c) { return !skip || skip.indexOf(c) < 0; }).map(function (c) { return '<button class="' + (c === cur ? 'on' : '') + '" data-' + key + '="' + c + '">' + c + '</button>'; }).join('') + '</div>'; }
   function renderFilters() {
     var subs = { innerHTML: '', style: {} }; st._subs = '';
     if (st.cat === '전체') return;
@@ -2712,15 +2742,14 @@
   }
 
   function renderContent() {
+    if (st.cat === 'ACC') { st.cat = '전체'; st.sub = ''; renderFilters(); }
     var items = D.items.filter(match);
     var label = st.sub || (st.cat === '전체' ? '' : st.cat);
     var h = '';
     var rk = st.best === 'own' ? 'ro' : 'ra';
     var pop = items.filter(function (p) { return p[rk] > 0 && (st.cat === 'ACC' || group(p) !== 'ACC'); }).sort(function (a, b) { return a[rk] - b[rk]; });
     var LIMIT = 10;
-    h += secHead(secNo('best'), 'HOT IN CHEONHO', (label ? esc(label) + ' ' : '') + '인기', '<div class="seg" role="group" aria-label="순위 기준">' +
-         '<button data-best="own" class="' + (st.best === 'own' ? 'on' : '') + '">천호점</button>' +
-         '<button data-best="all" class="' + (st.best === 'all' ? 'on' : '') + '">전국</button></div>', (function () { var m = String((D.rankAt || {})[st.best === 'own' ? 'own' : 'all'] || '').match(/-(\d{2})-(\d{2})$/); return m ? 'WEEK ~' + (+m[1]) + '.' + m[2] : ''; })()) + catRow('cat', st.cat) + (st._subs || '');
+    h += secHead(secNo('best'), 'HOT IN CHEONHO', (label ? esc(label) + ' ' : '') + '인기', '', (function () { var m = String((D.rankAt || {})[st.best === 'own' ? 'own' : 'all'] || '').match(/-(\d{2})-(\d{2})$/); return m ? 'WEEK ~' + (+m[1]) + '.' + m[2] : ''; })()) + '<div class="bcrow">' + catRow('cat', st.cat, ['ACC']) + '<div class="seg bseg" role="group" aria-label="순위 기준"><button data-best="own" class="' + (st.best === 'own' ? 'on' : '') + '">천호점</button><button data-best="all" class="' + (st.best === 'all' ? 'on' : '') + '">전국</button></div></div>' + (st._subs || '');   // v145 인기: ACC 탭 없음, 품목·천호점/전국 한 줄
     var pk = st.best === 'own' ? 'po' : 'pa', hasPrev = D.rankAt && D.rankAt[st.best === 'own' ? 'prevOwn' : 'prevAll'];
     var mv = function (p) {
       if (!hasPrev) return '';
@@ -3965,7 +3994,7 @@
     el.onclick = function () { bye(); chSaveAsk({ u: img.src, t: '매장 천호', q: '매장 천호를 저장할까요?', sub: '움직이는 이모티콘(GIF)으로 저장돼요' }); };   // v137 누르면 저장·공유
   }
   function rollTick() { rollCh = (rollCh + 1 + Math.floor(Math.random() * (CH_ACT.length - 1))) % CH_ACT.length; rollIx++; setTimeout(function () { rollIx++; [].forEach.call(document.querySelectorAll('.roll .rmsg'), function (e) { e.style.opacity = 0; setTimeout(function () { e.textContent = ROLL_MSG[rollIx % ROLL_MSG.length]; e.style.opacity = 1; }, 140); }); }, 560); }
-  var ROLL_MS = 1150;
+  var ROLL_MS = 760;   // v145 랜덤 때 매장 천호 더 빨리 사라지게(예전 1150)
   var ICON_SEARCH = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
   var TAB_ICON = {
     home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
@@ -3993,9 +4022,9 @@
     function half(p, which, i, n, rec, recLabel, curOther) {
       var rolling = st.rolling === which || st.rolling === 'all';
       var dice = '<button class="fdice" data-rnd="' + which + '" aria-label="' + (which === 't' ? '상의' : '하의') + ' 랜덤">' + ICON_DICE + '<small>랜덤</small></button>';
-      var r = '<div class="frec"><small>' + (rec.length ? recLabel : '&nbsp;') + '</small><div>' + rec.map(function (x) {
+      var r = '<div class="frec"><div>' + (rec.length ? '<span class="frl"><small>' + recLabel + '</small><span>' + rec.map(function (x) {   // v145 '추천 상의/하의'는 추천 사진 위에만
         return '<button data-rec="' + (which === 't' ? 'b' : 't') + ':' + esc(x.c) + '" class="' + (x.c === curOther ? 'on' : '') + '" aria-label="' + esc(name(x)) + '">' + imgTag(x.img, 160, name(x)) + '</button>';
-      }).join('') + (rec.length ? '<i class="fsep"></i>' : '') + dice + '</div></div>';
+      }).join('') + '</span></span><i class="fsep"></i>' : '') + dice + '</div></div>';
       return '<div class="fh"><button class="fnav" data-mv="' + which + ':-1" aria-label="이전">' + chev('l') + '</button>' +
         '<div class="fbox stage' + (rolling ? ' rolling' : '') + '" data-half="' + which + '">' + imgTag(p.img, 900, name(p), 'main') +
         '<span class="fcnt">' + (i + 1) + ' / ' + n + '</span>' +
@@ -4007,7 +4036,7 @@
     }
     var wl = (function () {   // v139 찜한 옷 세로 줄(오른쪽): 누르면 상의/하의 칸으로 바로
       var ws = loadWish().map(function (c) { return byCode[c]; }).filter(function (p) { return p && p.img && (isTop(p) || isBot(p)); });
-      if (!ws.length) return '';
+      if (!ws.length) return '<div class="fwl"><b>찜한 옷</b><div class="fwls fwe"><span>♡</span><p>찜한 옷이<br>여기<br>모여요</p></div></div>';   // v145 비어도 자리 마련
       return '<div class="fwl"><b>찜한 옷</b><div class="fwls">' + ws.map(function (p) { var w2 = isTop(p) ? 't' : 'b', cur = (w2 === 't' ? t.c : b.c) === p.c;
         return '<button class="' + (cur ? 'on' : '') + '" data-rec="' + w2 + ':' + esc(p.c) + '" aria-label="' + esc(name(p)) + ' 코디칸으로">' + imgTag(p.img, 160, name(p)) + '<i>' + (w2 === 't' ? '상의' : '하의') + '</i></button>'; }).join('') + '</div></div>';
     })();
@@ -4015,7 +4044,7 @@
       '<div class="topwrap hcard"><header class="top"><div class="trow"><a class="brand hb" href="#/" aria-label="더블제이디 현대백화점 천호점 메인으로"><span class="av"><img src="assets/store-sign.jpg" alt=""></span><span class="bt"><span class="lgrow"><img src="assets/logo-white.png" alt="DOUBLEJD"><span class="fskw"><i class="fsk">플래그십(자칭)</i></span></span><b class="hstore">현대백화점 천호점</b>' + openLine() + '</span></a>' +
       '<div class="hact">' + callBtn() + wishBtn() + '<a class="icb" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a></div></div></header></div>' +
       '<div class="fsheet">' +   // v143 스토리형 추천코디와 같은 시트: 머리줄 살짝 덮고, 우상단 닫기, 큰 박스 버튼
-      '<div class="fith2"><span class="stk pink">코디해보기</span><button class="fsrnd" data-rnd="all">' + ICON_DICE + '전체 랜덤</button><a class="lkx" href="#/" aria-label="닫기">✕</a></div>' +
+      '<div class="fith2"><b class="fttl">코디해보기</b><button class="fsrnd" data-rnd="all">' + ICON_DICE + '전체 랜덤</button><a class="lkx" href="#/" aria-label="닫기">✕</a></div>' +
       ('ontouchstart' in window ? '<p class="fhint"><span class="sw"><i>👆</i>사진을 옆으로 밀면 다음 옷</span><span class="sk"><i>📱</i>폰을 흔들면 전체 랜덤</span></p>' : '<p class="fhint"><span class="sw"><i>‹ ›</i>화살표로 다음 옷</span><span><i>🎲</i>주사위로 랜덤</span></p>') +
       '<div class="fstage' + (wl ? ' hasw' : '') + '">' + wl +
       half(t, 't', st.fitT, L.tops.length, recs(t, isBot, 3), '추천 하의', b.c) +
