@@ -2448,6 +2448,8 @@
   #chbond .cblp circle { fill:none; stroke:#fff; stroke-width:2.2; stroke-linecap:round; stroke-dasharray:104; stroke-dashoffset:104; opacity:0; transition:stroke-dashoffset .15s ease, opacity .15s; }
   #chbond.lp .cblp circle { stroke-dashoffset:0; opacity:1; transition:stroke-dashoffset .58s linear, opacity .1s; }
   #chbond { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+  /* v149 LED 띠: 위로 바짝, 테 두께 통일 + 금속 베벨(밝은 윗면·어두운 아랫면) + 안쪽 퍼플 실선으로 깊이 */
+  #app > .topwrap.hcard + .ticker { margin-top:-6px !important; position:relative; z-index:3; border:2px solid !important; border-color:#4a4a52 #34343a #18181c #34343a !important; border-radius:0 0 4px 4px !important; box-shadow:0 0 0 1px #060607, inset 0 0 0 1px #000, inset 0 0 0 2px rgba(153,108,172,.28), inset 0 3px 8px rgba(0,0,0,.75), 0 4px 10px rgba(0,0,0,.45) !important; }
   /* v140 프로필 메뉴 */
   .pbtn { cursor:pointer; font:inherit; }
   .pbtn.on { border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35); }
