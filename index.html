@@ -2561,6 +2561,24 @@
   #chbond .cblp { inset:-4px; width:calc(100% + 8px); height:calc(100% + 8px); }
   /* v153 상품 상세: 팝업 대신 천호 화면처럼 위만 조금 비우고 꽉 */
   .sheet.dsheet { width:100% !important; max-width:720px !important; height:calc(100% - 64px - env(safe-area-inset-top)) !important; margin:0 !important; border-radius:10px 10px 0 0 !important; }
+  /* v154 시트 배경은 검정 그대로, 우상단 무늬만 연하게 */
+  .epv, .ov .sheet.dsheet, .look, .fit2 .fsheet { background-color:#0b0b0d !important; }
+  .ephd { background:linear-gradient(#0b0b0d 70%, rgba(11,11,13,0)) !important; }
+  .epv::before, .ephd::before, .ov .sheet.dsheet::before, .look::before, .fit2 .fsheet::before { opacity:.05 !important; }
+  /* v154 스토리형: 안경 천호 크게 + 그 오른쪽에 제목(코디 저장 위, 사진 위) */
+  .look .lkme2 { position:absolute; left:12px; bottom:calc(100% - 8px); width:auto !important; height:auto; display:flex; align-items:flex-end; gap:6px; filter:none !important; pointer-events:none; z-index:4; }
+  .look .lkme2 img { width:84px; height:auto; display:block; filter:drop-shadow(0 4px 8px rgba(0,0,0,.5)); }
+  .look .lkme2 .lkct { margin-bottom:14px; padding:4px 8px 4px 7px; background:rgba(11,11,13,.62); border-radius:2px !important; text-shadow:none; }
+  /* v154 상품 상세: 위 빈자리에 매장 안내(마네킹 사진 사각) */
+  .dsheet .dstore { display:flex; align-items:center; gap:10px; margin:10px 60px 0 18px; padding:0; text-decoration:none; color:#eee; min-height:44px; }
+  .dsheet .dsimg { width:44px; height:44px; flex:none; border-radius:3px !important; background:#222 url(https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/e22335f4-4584-4e8c-ab2d-b03800fc0cf8.png) 38% 26% / 190% auto no-repeat; border:1px solid rgba(255,255,255,.14); }
+  .dsheet .dstore .sx { display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .dsheet .dstore b { font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dsheet .dstore small { font-size:11.5px; color:#9a9aa3; }
+  .dsheet .shotwrap { padding-top:12px !important; }
+  /* v154 가로 스크롤 방지 */
+  html, body { overflow-x:clip; }
+  .tabbar, .tabbar > div { overflow-x:clip; }
   /* v140 프로필 메뉴 */
   .pbtn { cursor:pointer; font:inherit; }
   .pbtn.on { border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35); }
@@ -3008,6 +3026,7 @@
     var h = '<div class="ov" id="ov"><div class="sheet dsheet" role="dialog" aria-modal="true" aria-label="' + esc(name(p)) + '">';
     h += '<button class="x" id="close" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     var links = recs(p, function () { return true; }, 8);
+    h += '<a class="dstore" href="#/visit"><span class="dsimg" aria-hidden="true"></span><span class="sx"><b>천호점에서 바로 입어볼 수 있어요</b><small>지하1층 영스트리트 ›</small></span></a>';   // v154 위 빈자리에 간결한 매장 안내(매장 마네킹 사진)
     h += '<div class="shotwrap"><div class="shotbox"><div class="shots hs" id="shots">' + (shots.length ? shots.map(function (id) { return '<div class="ph">' + imgTag(id, 1000, name(p)) + '</div>'; }).join('') : '<div class="ph">' + imgTag('') + '</div>') + '</div>';
     if (shots.length > 1) h += '<span class="fcnt" id="cnt">1 / ' + shots.length + '</span><div class="dots" id="dots">' + shots.map(function (_, i) { return '<i class="' + (i ? '' : 'on') + '"></i>'; }).join('') + '</div>';
     h += '<div class="ftr"><button class="ib2" data-share="' + esc(p.c) + '" aria-label="공유하기">' + ICON_SHARE + '</button>' + heart(p.c, 'ib2') + '</div>';
@@ -3032,7 +3051,6 @@
     if (rows) h += '<dl class="info">' + rows + '</dl>';
     if (p.so && p.so.length) h += '<button class="holdrow rest" data-rest="' + esc(p.c) + '"><span class="hi">' + ICON_BELL + '</span><span class="sx"><b>입고 알림 신청</b><small>품절된 색상·사이즈가 들어오면 문자로 알려 드려요</small></span>' + chev('r') + '</button>';
     if (holdCols(p).length) h += '<button class="holdrow" data-hold="' + esc(p.c) + '"><span class="hi">' + ICON_BAG + '</span><span class="sx"><b>매장에 맡아두기</b><small>색상·사이즈·방문일을 고르면 문자로 요청돼요</small></span>' + chev('r') + '</button>';
-    h += '<a class="storerow" href="#/visit"><span class="av"><img src="assets/store-sign.jpg" alt=""></span><span class="sx"><b>천호점에서 바로 입어볼 수 있어요</b><small>지하1층 영스트리트 · 월–목 10:30–20:00 · 금–일 ~20:30</small></span>' + chev('r') + '</a>';
     if (links.length) h += '<div class="sub">천호점 추천 조합</div><div class="mini hs">' + links.map(function (x) { return card(x); }).join('') + '</div>';
     var same = D.items.filter(function (x) { return x.c !== p.c && x.it === p.it; }).sort(newOrder).slice(0, 8);
     if (same.length) h += '<div class="sub">다른 ' + esc(p.it) + '</div><div class="mini hs">' + same.map(function (x) { return card(x); }).join('') + '</div>';
@@ -4715,9 +4733,9 @@
     layer.innerHTML = '<div class="look' + (again ? ' again' : '') + '" id="look">' +
       '<div class="lkimg">' + [x, y].map(function (p) { return '<div><span class="lkbg" style="background-image:url(' + img(p.img, 300) + ')"></span>' + imgTag(p.img, 900, name(p)) + heart(p.c, 'lkh') + '<a class="lkgo" href="#/p/' + esc(p.c) + '" aria-label="' + esc(name(p)) + ' 상품 보기">상세</a></div>'; }).join('') + '</div>' +
       '<div class="lkprog">' + sets.map(function (_, k) { return '<i class="' + (k < i ? 'done' : k === i ? 'now' : '') + '"><em></em></i>'; }).join('') + '</div>' +
-      '<div class="lkhd"><b class="lkct">천호 추천 코디</b><span class="lkmid"><span class="stk pink">LOOK ' + no + '</span><small>' + (i + 1) + ' / ' + sets.length + '</small></span><button class="lksh" id="lksh" aria-label="이 코디 공유"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="lkx" data-lkclose="1" aria-label="닫기">✕</button></div>' +
+      '<div class="lkhd"><span class="lkmid"><span class="stk pink">LOOK ' + no + '</span><small>' + (i + 1) + ' / ' + sets.length + '</small></span><button class="lksh" id="lksh" aria-label="이 코디 공유"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="lkx" data-lkclose="1" aria-label="닫기">✕</button></div>' +
       '<button class="lknav l" data-lk="' + (i - 1) + '" aria-label="이전 코디"></button><button class="lknav r" data-lk="' + (i + 1) + '" aria-label="다음 코디"></button>' +
-      '<div class="lkb"><img class="lkme2" src="' + CH_GLASS + '" alt=""><div class="lkbtn bbar"><button class="bb" data-lksave="' + esc(key) + '">' + (saved ? '저장됨 ✓' : '♡ 코디 저장') + '</button>' +
+      '<div class="lkb"><div class="lkme2"><img src="' + CH_GLASS + '" alt=""><b class="lkct">천호 추천 코디</b></div><div class="lkbtn bbar"><button class="bb" data-lksave="' + esc(key) + '">' + (saved ? '저장됨 ✓' : '♡ 코디 저장') + '</button>' +
       '<button class="bb mid" id="lkpp" aria-label="' + (window.__lkPause ? '재생' : '일시정지') + '">' + (window.__lkPause ? '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>') + '</button>' +
       '<a class="bb light" href="#/fit/' + esc(key) + '">코디해보기</a></div></div></div>';
     document.body.style.overflow = 'hidden';
