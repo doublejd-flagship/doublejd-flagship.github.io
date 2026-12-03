@@ -2452,6 +2452,35 @@
   #app > .topwrap.hcard + .ticker { margin-top:-6px !important; position:relative; z-index:3; border:2px solid !important; border-color:#4a4a52 #34343a #18181c #34343a !important; border-radius:0 0 4px 4px !important; box-shadow:0 0 0 1px #060607, inset 0 0 0 1px #000, inset 0 0 0 2px rgba(153,108,172,.28), inset 0 3px 8px rgba(0,0,0,.75), 0 4px 10px rgba(0,0,0,.45) !important; }
   /* v150 LED 띠 윗변 정리: 바깥 검정선은 옆·아래만, 윗변은 옆면과 같은 색으로 머리줄에 자연스럽게 */
   #app > .topwrap.hcard + .ticker { border-top-color:#38383e !important; box-shadow:1px 0 0 #060607, -1px 0 0 #060607, 0 1px 0 #060607, inset 0 0 0 1px #000, inset 0 0 0 2px rgba(153,108,172,.28), inset 0 3px 8px rgba(0,0,0,.75), 0 4px 10px rgba(0,0,0,.45) !important; }
+  /* v151 천호 뽑기 창: 한 화면에(스크롤 없이), 라운딩 적게, 정렬·여백 정리 */
+  #gacha .gabox { max-width:380px !important; padding:14px 14px 12px !important; border-radius:8px !important; overflow:hidden !important; max-height:none !important; }
+  #gacha .gatop { gap:8px !important; margin-bottom:10px !important; }
+  #gacha .gatop > b { font-size:16px; }
+  #gacha .gahp { border-radius:3px !important; padding:4px 8px !important; font-size:12.5px !important; }
+  #gacha .gax { width:28px !important; height:28px !important; }
+  #gacha .gahero { display:grid; grid-template-columns:128px minmax(0,1fr); gap:12px; align-items:center; }
+  #gacha .gamc { width:128px !important; height:150px !important; margin:0 !important; }
+  #gacha .gatl { gap:3px !important; margin:0 !important; }
+  #gacha .gath { grid-template-columns:1fr 34px 44px !important; padding:0 6px !important; font-size:10px !important; margin-bottom:1px; }
+  #gacha .gatr { grid-template-columns:1fr 34px 44px !important; padding:4px 6px !important; border-radius:3px !important; min-height:0 !important; }
+  #gacha .gatr b { font-size:12px !important; white-space:nowrap; }
+  #gacha .gatr b s { font-size:8px !important; margin-left:2px !important; }
+  #gacha .gatr em { font-size:12px !important; }
+  #gacha .gats > i { display:none !important; }
+  #gacha .gats u { font-size:11px !important; min-width:0 !important; }
+  #gacha .gatr.full { box-shadow:none !important; }
+  #gacha .garow { display:flex; align-items:center; gap:12px; margin-top:12px; }
+  #gacha .garow .gapity { flex:1; min-width:0; text-align:left !important; font-size:11.5px !important; white-space:nowrap; }
+  #gacha .garow .gapity > i { height:3px !important; border-radius:1px !important; margin-top:5px !important; }
+  #gacha .garow .gash { flex:none; margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; background:none !important; font-size:12px !important; color:#c9c9d0 !important; white-space:nowrap; }
+  #gacha .garow .gash.ok { color:#ffc65a !important; }
+  #gacha .gabtns { margin-top:12px !important; }
+  #gacha .gabtns .pill { min-height:48px !important; border-radius:3px !important; }
+  #gacha .gainfo { margin-top:10px !important; font-size:10.5px !important; line-height:1.5 !important; }
+  #gacha .gares { max-height:calc(100vh - 120px); overflow-y:auto; }
+  #gacha .gacard, #gacha .gashr .pill, #gacha .gashr, #gacha .gagrid > * { border-radius:4px !important; }
+  #gacha .gashr .pill { border-radius:3px !important; }
+  @media (max-height:640px) { #gacha .gamc { height:120px !important; } #gacha .gainfo { display:none; } }
   /* v140 프로필 메뉴 */
   .pbtn { cursor:pointer; font:inherit; }
   .pbtn.on { border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35); }
@@ -3394,7 +3423,7 @@
     w.querySelector('.gapity i i').style.width = Math.min(100, p1 / 9 * 100) + '%';
     w.querySelector('[data-g="1"]').classList.toggle('no', h < G1); w.querySelector('[data-g="6"]').classList.toggle('no', h < G6);
     var so = shards(), ready = G_ORD.some(function (t) { return (so[t] || 0) >= SHARD_N; }), sb = w.querySelector('[data-g="sh"]');
-    sb.innerHTML = ready ? '조각 20개 모은 등급이 있어요 · 열기/합치기 ›' : '조각 보관함 (열기·합치기) ›'; sb.classList.toggle('ok', ready);
+    sb.innerHTML = ready ? '조각 다 모음 · 열기 ›' : '조각 보관함 ›'; sb.classList.toggle('ok', ready);
     [].forEach.call(w.querySelectorAll('.gatr'), function (r) { var n = so[r.dataset.tr] || 0; r.querySelector('.gats u').textContent = n + ' / ' + SHARD_N; r.querySelector('.gats i i').style.width = Math.min(100, n / SHARD_N * 100) + '%'; r.classList.toggle('full', n >= SHARD_N); });
   }
   function gaOpen() {
@@ -3402,27 +3431,29 @@
     gaGif('spin'); gaGif('open');
     var w = document.createElement('div'); w.id = 'gacha'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', '천호 뽑기');
     w.innerHTML = '<div class="gabox"><div class="gatop"><b>천호 뽑기</b><span class="gahp">♥ <b>0</b></span><button class="gasnd' + (GASND.on() ? ' on' : '') + '" data-g="snd" aria-label="효과음 켜고 끄기"></button><button class="gax" data-g="x" aria-label="닫기">✕</button></div>' +
-      '<div class="gamain"><div class="gamc"><img class="gamimg" src="' + GA_IMG.idle + '" alt="천호 뽑기 기계"></div>' +
-      '<div class="gatl"><div class="gath"><span>등급</span><span>확률</span><span>조각</span></div>' + GACHA_P.map(function (x) { return '<div class="gatr" style="--gc:' + GACHA_COL[x[0]] + '" data-tr="' + x[0] + '"><b>' + GACHA_NM[x[0]] + ' <s>' + GACHA_ST[x[0]] + '</s></b><em>' + x[1] + '%</em><span class="gats"><i><i></i></i><u>0 / ' + SHARD_N + '</u></span></div>'; }).join('') + '</div>' +
-      '<div class="gapity">희귀 이상 확정까지 <b>10</b>번<i><i></i></i></div>' +
-      '<button class="gash" data-g="sh"></button>' +
+      '<div class="gamain"><div class="gahero"><div class="gamc"><img class="gamimg" src="' + GA_IMG.idle + '" alt="천호 뽑기 기계"></div>' +
+      '<div class="gatl"><div class="gath"><span>등급</span><span>확률</span><span>조각</span></div>' + GACHA_P.map(function (x) { return '<div class="gatr" style="--gc:' + GACHA_COL[x[0]] + '" data-tr="' + x[0] + '"><b>' + GACHA_NM[x[0]] + ' <s>' + GACHA_ST[x[0]] + '</s></b><em>' + x[1] + '%</em><span class="gats"><i><i></i></i><u>0 / ' + SHARD_N + '</u></span></div>'; }).join('') + '</div></div>' +   // v151 기계 왼쪽·확률표 오른쪽(세로 스크롤 없게)
+      '<div class="garow"><div class="gapity">희귀 이상 확정까지 <b>10</b>번<i><i></i></i></div>' +
+      '<button class="gash" data-g="sh"></button></div>' +
       '<div class="gabtns"><button class="pill" data-g="1">1번 뽑기<small>♥ ' + G1 + '</small></button><button class="pill gab6" data-g="6">5+1번 뽑기<small>♥ ' + G6 + '</small></button></div>' +
-      '<p class="gainfo">하트는 천호를 만날 때마다 쌓여요 (하루 최대 ' + HEART_DAY + '개) · 친밀도 레벨은 줄지 않아요<br>이미 있는 천호가 나오면 그 등급 조각 1개 · 같은 등급 조각 ' + SHARD_N + '개로 아직 없는 천호 열기 · ' + SHARD_N + '개를 합치면 윗등급 조각 1개</p></div>' +
+      '<p class="gainfo">하트는 천호를 만나면 쌓여요(하루 ' + HEART_DAY + '개) · 겹치면 조각 1개<br>조각 ' + SHARD_N + '개로 새 천호 열기 또는 윗등급 조각으로 합치기</p></div>' +
       '<div class="gares" hidden></div></div><div class="gafx" aria-hidden="true"><i class="garays"></i><i class="garing r1"></i><i class="garing r2"></i><i class="garing r3"></i><span class="gaspk">' + (function () { var h = ''; for (var q = 0; q < 22; q++) h += '<i style="--x:' + (Math.random() * 100).toFixed(1) + '%;--y:' + (55 + Math.random() * 45).toFixed(1) + '%;--d:' + (Math.random() * 1.6).toFixed(2) + 's;--s:' + (4 + Math.random() * 6).toFixed(1) + 'px"></i>'; return h; })() + '</span><img class="gacap2" alt=""><b class="gatxt"></b></div>';
     document.body.appendChild(w); gaPaint(); requestAnimationFrame(function () { w.classList.add('on'); });
     var close = function () { w.classList.remove('on'); setTimeout(function () { w.remove(); if (document.body.dataset.r === 'ep' && /dex/.test(location.hash) && typeof dexRefresh === 'function') dexRefresh(); }, 200); };
     var res = w.querySelector('.gares'), main = w.querySelector('.gamain'), busy = false;
-    var reveal = function (out, n, cost) {   // v135 연출: 기계가 덜컹덜컹 돌고(1.8초) → 등급 색 캡슐이 튀어나와 커지고 → 흔들리다 펑(1.1초) → 결과
-      busy = true; var best = out.reduce(function (a, b) { return G_ORD.indexOf(b.t) > G_ORD.indexOf(a.t) ? b : a; }), hi = best.t === 'S' || best.t === 'SS';
+    var gaT = [], gaFin = null;
+    var reveal = function (out, n, cost) {   // v135 연출: 기계가 덜컹덜컹 돌고(1.8초) → 등급 색 캡슐이 튀어나와 커지고 → 흔들리다 펑(1.1초) → 결과 · v151 연출 중 누르면 바로 결과
+      busy = true; gaT.forEach(clearTimeout); gaT = []; var best = out.reduce(function (a, b) { return G_ORD.indexOf(b.t) > G_ORD.indexOf(a.t) ? b : a; }), hi = best.t === 'S' || best.t === 'SS';
       var fx = w.querySelector('.gafx'), cap = fx.querySelector('.gacap2'), txt = fx.querySelector('.gatxt'), mimg = w.querySelector('.gamimg');
       main.hidden = false; res.hidden = true; w.style.setProperty('--gc', GACHA_COL[best.t]); w.classList.remove('s1', 's2', 's3', 'hi'); void w.offsetWidth;
       w.classList.add('s1'); gaPlay(mimg, 'spin'); GASND.spin();
-      setTimeout(function () { mimg.src = GA_IMG.idle; cap.style.filter = GA_TINT[best.t]; gaPlay(cap, 'open');
-        w.classList.remove('s1'); w.classList.add('s2'); if (hi) w.classList.add('hi'); GASND.pop(); txt.textContent = hi ? GACHA_NM[best.t] + '!!' : ''; }, 1800);
-      setTimeout(function () { w.classList.add('s3'); GASND.reveal(best.t); }, 2750);
-      setTimeout(function () { w.classList.remove('s1', 's2', 's3', 'hi'); busy = false; main.hidden = true; res.hidden = false;
+      gaT.push(setTimeout(function () { mimg.src = GA_IMG.idle; cap.style.filter = GA_TINT[best.t]; gaPlay(cap, 'open');
+        w.classList.remove('s1'); w.classList.add('s2'); if (hi) w.classList.add('hi'); GASND.pop(); txt.textContent = hi ? GACHA_NM[best.t] + '!!' : ''; }, 1800));
+      gaT.push(setTimeout(function () { w.classList.add('s3'); GASND.reveal(best.t); }, 2750));
+      gaFin = function () { gaT.forEach(clearTimeout); gaT = []; gaFin = null; mimg.src = GA_IMG.idle; w.classList.remove('s1', 's2', 's3', 'hi'); busy = false; main.hidden = true; res.hidden = false;
         res.innerHTML = '<div class="gagrid n' + n + '">' + out.map(gaCard).join('') + '</div><div class="gabtns"><button class="pill" data-g="back">돌아가기</button>' + (cost ? '<button class="pill gab6" data-g="' + n + '">한 번 더<small>♥ ' + cost + '</small></button>' : '') + '</div>';
-        gaPaint(); }, 3500);
+        gaPaint(); };
+      gaT.push(setTimeout(gaFin, 3500));
     };
     var run = function (n) {
       var cost = n === 6 ? G6 : G1; if (busy) return; if (hearts() < cost) { toast('하트가 부족해요 · 홈에서 천호를 만나면 쌓여요'); return; }
@@ -3446,6 +3477,7 @@
       reveal([{ m: m, t: t, isNew: true }], 1, 0);
     };
     w.addEventListener('click', function (e) {
+      if (busy && gaFin) { e.preventDefault(); e.stopPropagation(); gaFin(); return; }   // v151 연출 중엔 어디를 눌러도 바로 결과(창 안 닫힘)
       if (e.target === w) { close(); return; }
       var tr = e.target.closest('.gatr'); if (tr) { GASND.click(); shard(); return; }
       var gs = e.target.closest('[data-gsh]'); if (gs) { GASND.click(); shardDo(gs.dataset.gsh); return; }
