@@ -2432,6 +2432,15 @@
   .fit2 .fdice, .fit2 .frec button, .fit2 .fwls button, .fwls.fwe { border-radius:3px !important; }
   .fit2 .fsheet { border-radius:8px 8px 0 0 !important; border-top:1px solid rgba(255,255,255,.14); box-shadow:0 -1px 0 rgba(0,0,0,.6), 0 -10px 24px rgba(0,0,0,.5) !important; }
   .fit2 .fsheet::after { content:''; position:absolute; left:8%; right:8%; top:-1px; height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); pointer-events:none; }
+  /* v147 스토리형 공유·닫기는 아이콘만, 한글 제목은 제목답게 */
+  .look .lksh, .look .lkx { background:none !important; border:0 !important; box-shadow:none !important; }
+  .look .lkct { font-size:15.5px !important; font-weight:800 !important; color:#fff !important; letter-spacing:-.03em !important; display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+  .look .lkct::before { content:''; width:3px; height:.9em; border-radius:1px; background:linear-gradient(180deg, var(--p5), var(--pink)); flex:none; }
+  /* v147 천호·상품 상세도 코디해보기 시트처럼: 진회색 + 우상단 무늬 + 얇은 경계 */
+  .epv, .ov .sheet.dsheet { background-color:#111014 !important; isolation:isolate; border-top:1px solid rgba(255,255,255,.14) !important; box-shadow:0 -1px 0 rgba(0,0,0,.6), 0 -10px 24px rgba(0,0,0,.5), 0 0 0 100vmax rgba(0,0,0,.6) !important; }
+  .ov .sheet.dsheet { box-shadow:0 -1px 0 rgba(0,0,0,.6), 0 -10px 24px rgba(0,0,0,.5) !important; border:1px solid rgba(255,255,255,.1) !important; border-top-color:rgba(255,255,255,.16) !important; }
+  .epv::before, .ov .sheet.dsheet::before { content:''; position:absolute; top:0; right:0; width:80%; height:280px; background:var(--plate); opacity:.1; -webkit-mask-image:radial-gradient(120% 100% at 100% 0, #000, transparent 70%); mask-image:radial-gradient(120% 100% at 100% 0, #000, transparent 70%); pointer-events:none; z-index:-1; }
+  .epv::after, .ov .sheet.dsheet::after { content:''; position:absolute; left:8%; right:8%; top:-1px; height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); pointer-events:none; }
   /* v140 프로필 메뉴 */
   .pbtn { cursor:pointer; font:inherit; }
   .pbtn.on { border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35); }
