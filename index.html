@@ -2370,6 +2370,21 @@
   .fit2 .fh { justify-content:center !important; }
   .fit2 .fstage.hasw > .fh { justify-content:center !important; }
   .fit2 .fbar { margin:8px 12px calc(10px + env(safe-area-inset-bottom)) !important; }
+  /* v144 머리줄 조명 스위치: ON/OFF 같은 모양, 손잡이 위치만 바뀜 */
+  #app .lsw { width:38px !important; height:18px !important; border-radius:4px !important; background:#17171b !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3) !important; }
+  #app .lsw .lever { top:3px !important; left:3px !important; width:12px !important; height:12px !important; border-radius:2px !important; background:#e4e4e8 !important; box-shadow:none !important; transition:left .16s ease !important; }
+  #app .lsw .lever::after { display:none !important; }
+  #app .lsw.on .lever { left:23px !important; }
+  #app .lsw::after, #app .lsw.on::after { color:#b4b4bc !important; font-size:7.5px !important; font-weight:700 !important; line-height:18px !important; top:0 !important; }
+  #app .lsw::after { right:4px !important; left:auto !important; }
+  #app .lsw.on::after { left:5px !important; right:auto !important; }
+  #app .lsw.on { background:#17171b !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3) !important; }
+  /* v144 날씨 추천 문구 바로 뒤에 보러가기 */
+  #wxbox .wxrow { display:block !important; }
+  #wxbox .wxrow .wxtip { display:inline !important; }
+  #wxbox .wxrow .wxgo1 { display:inline-block !important; vertical-align:baseline; margin:0 0 0 2px !important; padding:0 4px !important; min-height:0 !important; line-height:1.4 !important; }
+  /* v144 신상품 카드 DROP 날짜 */
+  .ph .nw.drp { font-family:'DJDisplay', sans-serif; font-size:11px; font-weight:400; letter-spacing:.05em; color:#efe1f6; background:rgba(28,14,38,.86); border:1px solid #996CAC; border-radius:3px !important; padding:3px 6px 2px; line-height:1; }
   /* v140 프로필 메뉴 */
   .pbtn { cursor:pointer; font:inherit; }
   .pbtn.on { border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35); }
@@ -2493,7 +2508,7 @@
   function card(p, opt) {
     opt = opt || {};
     var ph2 = p.img && (p.ph || [])[0];
-    return '<button class="card" data-p="' + esc(p.c) + '"><div class="ph">' + imgTag(p.img, 400, name(p)) + (ph2 ? imgTag(ph2, 400, '', 'ph2') : '') + (opt.isNew && isNew(p) ? '<span class="nw">NEW</span>' : '') + (p.low ? '<span class="lowb">품절 임박</span>' : '') + heart(p.c) + '</div>' +
+    return '<button class="card" data-p="' + esc(p.c) + '"><div class="ph">' + imgTag(p.img, 400, name(p)) + (ph2 ? imgTag(ph2, 400, '', 'ph2') : '') + (opt.isNew && isNew(p) ? '<span class="nw drp">DROP ' + (+p.seen.split('-')[1]) + '.' + p.seen.split('-')[2] + '</span>' : '') + (p.low ? '<span class="lowb">품절 임박</span>' : '') + heart(p.c) + '</div>' +
       '<span class="cn"><span class="cnr">' + badge(p.it) + '</span><span class="cnr cnm"><b>' + esc(name(p)) + '</b>' + swatches(p) + '</span></span></button>';
   }
   // ---------- 찜 (관심 상품, 이 기기에만 저장) ----------
@@ -2611,6 +2626,10 @@
     }
     renderTop(); renderFilters(); renderContent(); instInit(); tabBar(); loadWx(); grain();
   }
+  document.addEventListener('click', function (e) {   // v144 머리줄 로고·매장명 누르면 홈으로 새로고침
+    var a = e.target.closest && e.target.closest('a.brand.hb'); if (!a || e.ctrlKey || e.metaKey) return;
+    e.preventDefault(); try { history.replaceState(null, '', location.pathname + '#/'); } catch (er) {} location.reload();
+  });
   function grain() { if (document.getElementById('grain')) return; var g = document.createElement('div'); g.id = 'grain'; g.className = 'grain'; g.setAttribute('aria-hidden', 'true'); document.body.appendChild(g); }
   var SUB_MIN = 3;
   var SUB_RULE = { 'ACC': { only: [] }, '상의': { only: ['맨투맨', '니트', '후드'] }, '아우터': { not: ['자켓', '재킷', '가디건', '베스트', '패딩'] } };
@@ -2669,7 +2688,7 @@
     var h = wxSection();
     var news = D.items.slice().sort(newOrder).slice(0, 16);
     var drop = lastDrop();
-    h += '<div class="box" id="newbox">' + secHead(secNo('new'), 'FRESH DROP', '신상품', '<button class="evall" data-allnew="1">전체 보기 ›</button>', drop ? 'DROP ' + drop : '');
+    h += '<div class="box" id="newbox">' + secHead(secNo('new'), 'FRESH DROP', '신상품', '<button class="evall" data-allnew="1">전체 보기 ›</button>');   // v144 DROP 날짜는 카드마다
     h += (news.length ? '<div class="row hs">' + news.map(function (p) { return card(p, { isNew: true }); }).join('') + '</div>' : empty('새로 들어온 상품을 정리하고 있어요.')) + '</div>';
     el.innerHTML = h; h = '';
     var fb = el.querySelector('.box'), sk = stkTag();
