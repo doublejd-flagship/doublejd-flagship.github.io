@@ -2450,6 +2450,8 @@
   #chbond { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
   /* v149 LED 띠: 위로 바짝, 테 두께 통일 + 금속 베벨(밝은 윗면·어두운 아랫면) + 안쪽 퍼플 실선으로 깊이 */
   #app > .topwrap.hcard + .ticker { margin-top:-6px !important; position:relative; z-index:3; border:2px solid !important; border-color:#4a4a52 #34343a #18181c #34343a !important; border-radius:0 0 4px 4px !important; box-shadow:0 0 0 1px #060607, inset 0 0 0 1px #000, inset 0 0 0 2px rgba(153,108,172,.28), inset 0 3px 8px rgba(0,0,0,.75), 0 4px 10px rgba(0,0,0,.45) !important; }
+  /* v150 LED 띠 윗변 정리: 바깥 검정선은 옆·아래만, 윗변은 옆면과 같은 색으로 머리줄에 자연스럽게 */
+  #app > .topwrap.hcard + .ticker { border-top-color:#38383e !important; box-shadow:1px 0 0 #060607, -1px 0 0 #060607, 0 1px 0 #060607, inset 0 0 0 1px #000, inset 0 0 0 2px rgba(153,108,172,.28), inset 0 3px 8px rgba(0,0,0,.75), 0 4px 10px rgba(0,0,0,.45) !important; }
   /* v140 프로필 메뉴 */
   .pbtn { cursor:pointer; font:inherit; }
   .pbtn.on { border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35); }
