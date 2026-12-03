@@ -2415,6 +2415,23 @@
   .fit2 .fsheet::before { content:''; position:absolute; top:0; right:0; width:80%; height:260px; background:var(--plate); opacity:.1; -webkit-mask-image:radial-gradient(120% 100% at 100% 0, #000, transparent 70%); mask-image:radial-gradient(120% 100% at 100% 0, #000, transparent 70%); pointer-events:none; z-index:-1; }
   /* v145 전체 랜덤 천호 작게 */
   .froll img { width:min(42vw, 200px) !important; }
+  /* v146 라운딩·효과 덜어내기 + 경계 정리 */
+  #app > .topwrap.hcard + .ticker { border-top:3px solid #2b2b30 !important; }
+  .look .lkct { flex:1; text-align:center; font-size:13px; font-weight:600; color:#e6e6ea; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .look .lksh { margin-left:0 !important; }
+  .look .lkhd .stk, .fit2 .stk { border-radius:2px !important; }
+  .look .lksh, .look .lkx, .fit2 .fith2 .lkx { border-radius:0 !important; background:rgba(255,255,255,.08) !important; border:1px solid rgba(255,255,255,.16) !important; width:36px; height:36px; }
+  .look .lkgo { width:32px !important; height:32px !important; top:7px !important; right:46px !important; border:0 !important; background:rgba(0,0,0,.38) !important; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px) !important; font-size:10.5px !important; font-weight:400 !important; }
+  .look .lkimg > div .wh.lkh { top:7px !important; right:7px !important; }
+  .look .lkimg > div, .look .lkimg > div:first-child { border-radius:4px !important; }
+  .bbar .bb { border-radius:3px !important; }
+  .fit2 .fttl { position:relative; padding-left:12px; margin-left:4px; }
+  .fit2 .fttl::before { content:''; position:absolute; left:0; top:50%; width:4px; height:.95em; transform:translateY(-50%); border-radius:1px; background:linear-gradient(180deg, var(--p5), var(--pink)); }
+  .fit2 .fsrnd { border-radius:3px !important; }
+  .fit2 .fbox { border-radius:4px !important; }
+  .fit2 .fdice, .fit2 .frec button, .fit2 .fwls button, .fwls.fwe { border-radius:3px !important; }
+  .fit2 .fsheet { border-radius:8px 8px 0 0 !important; border-top:1px solid rgba(255,255,255,.14); box-shadow:0 -1px 0 rgba(0,0,0,.6), 0 -10px 24px rgba(0,0,0,.5) !important; }
+  .fit2 .fsheet::after { content:''; position:absolute; left:8%; right:8%; top:-1px; height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); pointer-events:none; }
   /* v140 프로필 메뉴 */
   .pbtn { cursor:pointer; font:inherit; }
   .pbtn.on { border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35); }
@@ -4557,7 +4574,7 @@
     layer.innerHTML = '<div class="look' + (again ? ' again' : '') + '" id="look">' +
       '<div class="lkimg">' + [x, y].map(function (p) { return '<div><span class="lkbg" style="background-image:url(' + img(p.img, 300) + ')"></span>' + imgTag(p.img, 900, name(p)) + heart(p.c, 'lkh') + '<a class="lkgo" href="#/p/' + esc(p.c) + '" aria-label="' + esc(name(p)) + ' 상품 보기">상세</a></div>'; }).join('') + '</div>' +
       '<div class="lkprog">' + sets.map(function (_, k) { return '<i class="' + (k < i ? 'done' : k === i ? 'now' : '') + '"><em></em></i>'; }).join('') + '</div>' +
-      '<div class="lkhd"><span class="stk pink">LOOK ' + no + '</span><small>' + (i + 1) + ' / ' + sets.length + '</small><button class="lksh" id="lksh" aria-label="이 코디 공유"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="lkx" data-lkclose="1" aria-label="닫기">✕</button></div>' +
+      '<div class="lkhd"><span class="stk pink">LOOK ' + no + '</span><small>' + (i + 1) + ' / ' + sets.length + '</small><b class="lkct">천호 추천 코디</b><button class="lksh" id="lksh" aria-label="이 코디 공유"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="lkx" data-lkclose="1" aria-label="닫기">✕</button></div>' +
       '<button class="lknav l" data-lk="' + (i - 1) + '" aria-label="이전 코디"></button><button class="lknav r" data-lk="' + (i + 1) + '" aria-label="다음 코디"></button>' +
       '<div class="lkb"><div class="lkbtn bbar"><button class="bb" data-lksave="' + esc(key) + '">' + (saved ? '저장됨 ✓' : '♡ 코디 저장') + '</button>' +
       '<button class="bb mid" id="lkpp" aria-label="' + (window.__lkPause ? '재생' : '일시정지') + '">' + (window.__lkPause ? '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>') + '</button>' +
