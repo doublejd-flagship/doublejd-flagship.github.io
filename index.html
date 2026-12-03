@@ -2290,6 +2290,43 @@
   .fwls button img { width:100%; height:100%; object-fit:cover; display:block; }
   .fwls button i { position:absolute; left:3px; bottom:3px; font-style:normal; font-size:9.5px; font-weight:700; color:#fff; background:rgba(0,0,0,.6); padding:1px 4px; border-radius:3px !important; }
   .fwls button.on { border-color:var(--pink, #ff8fa6); }
+  /* v142 섹션 머리: 대제목 | 소제목 한 줄, 스티커 오른쪽 위, 버튼 아랫줄 */
+  #app .sec.v2 { display:grid !important; grid-template-columns:minmax(0,1fr) auto !important; column-gap:10px !important; row-gap:10px !important; align-items:center !important; }
+  #app .sec.v2 .sht { grid-column:1 !important; grid-row:1 !important; display:flex !important; flex-direction:row !important; flex-wrap:wrap !important; align-items:center !important; justify-content:flex-start !important; column-gap:11px !important; row-gap:4px !important; min-width:0; }
+  #app .sec.v2 .sht .dsp { flex:none !important; grid-row:auto !important; }
+  #app .sec.v2 .sht .ksub { position:relative; padding-left:9px !important; margin:0 !important; white-space:nowrap !important; align-self:center !important; font-size:13px !important; color:#a8a8b0; justify-self:auto !important; }
+  #app .sec.v2 .sht .ksub::before { content:'' !important; display:block !important; position:absolute; left:0; top:50%; width:2px !important; height:.95em !important; margin:0 !important; transform:translateY(-50%); border-radius:1px !important; background:linear-gradient(180deg, var(--p5), var(--pink)) !important; box-shadow:none !important; vertical-align:0; }
+  #app .sec.v2 .sstk { grid-column:2; grid-row:1; justify-self:end; align-self:center; display:flex; }
+  #app .sec.v2 .sstk .stk { margin:0 !important; display:inline-flex !important; white-space:nowrap; }
+  #app .sec.v2 .secr { grid-column:1 / -1 !important; grid-row:2 !important; justify-self:end !important; align-self:auto !important; display:flex !important; flex-direction:row !important; align-items:center !important; gap:8px !important; }
+  #app .sec.v2:not(:has(.sstk)) .secr { grid-column:2 !important; grid-row:1 !important; align-self:center !important; }
+  #app .sec.v2 .secr:empty { display:none !important; }
+  @media (max-width:400px) { #app .sec.v2 .sht .ksub { font-size:12px !important; } #app .sec.v2 .sstk .stk { font-size:11px; } }
+  /* v142 오늘 날씨: 글자 왼쪽, 기온 태그 오른쪽 */
+  #wxbox .wxtop .wxtg { order:-1; }
+  #wxbox .wxtop .wxtag { margin-left:14px; }
+  /* v142 상단 조명 스위치 차분하게 */
+  #app .hcard .lsw, #app .lsw { border-radius:4px !important; box-shadow:inset 0 1px 2px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.16) !important; background:#232328 !important; }
+  #app .lsw .lever { border-radius:3px !important; background:#d8d8dc !important; }
+  #app .lsw .lever::after { border-radius:50% !important; }
+  #app .lsw.on { background:#2c2c32 !important; box-shadow:inset 0 1px 2px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.26) !important; }
+  #app .lsw.on::after { color:#d6d6dc !important; }
+  #app .lsw.on .lever::after { background:#5fd08e !important; box-shadow:none !important; }
+  /* v142 천호 뽑기 버튼 컬러 */
+  .gasm { background:linear-gradient(110deg, #42203f 0%, #2c1d45 55%, #1f1b33 100%) !important; border-color:rgba(255,128,180,.65) !important; box-shadow:0 6px 18px rgba(210,80,170,.22), inset 0 1px 0 rgba(255,255,255,.06); }
+  .gasm small { color:#c9b6d6 !important; } .gasm em { color:#ffa3c4 !important; } .gasm > i { color:#d9a8c8 !important; }
+  .gasm:active { background:linear-gradient(110deg, #4c2448, #33214f) !important; }
+  /* v142 글자 버튼 줄바꿈 막기 */
+  .seg button, .dseg button, .epdl, .epdl span, .pill, .evall, .nvx, .nvbtn, .secr small { white-space:nowrap !important; word-break:keep-all; flex-shrink:0; }
+  .epmeta { flex-wrap:wrap; row-gap:8px; }
+  /* v142 코디해보기 사진 크게: 정사각 대신 칸 가득, 화살표는 사진 위에 */
+  .fit2 .fh { position:relative; padding:0 8px !important; gap:0 !important; }
+  .fit2 .fbox { flex:1 1 auto !important; width:100% !important; max-width:820px !important; aspect-ratio:auto !important; height:100% !important; }
+  .fit2 .fstage.hasw > .fh .fbox { max-width:100% !important; }
+  .fit2 .fnav { position:absolute; top:50%; margin-top:-20px; z-index:4; width:40px; height:40px; background:rgba(12,12,16,.55) !important; border-color:rgba(255,255,255,.22) !important; backdrop-filter:blur(4px); }
+  .fit2 .fnav[data-mv$=":-1"] { left:16px; } .fit2 .fnav[data-mv$=":1"] { right:16px; }
+  .fit2 .fov .fnm b { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .fit2 .fov .fnm small, .fit2 .fov .fnm .bd { white-space:nowrap; }
   /* v140 프로필 메뉴 */
   .pbtn { cursor:pointer; font:inherit; }
   .pbtn.on { border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35); }
@@ -2470,7 +2507,8 @@
   var SEC_AC = { 'TODAY\'S FIT': ['#9ad7ff', '#06131c'], 'FRESH DROP': ['#ff4d8d', '#fff'], 'HOT IN CHEONHO': ['#ffc21a', '#111'], 'FLAGSHIP* STYLING': ['#62c6ff', '#06131c'], 'SHOW-OFF ZONE': ['#b48cff', '#150b26'], 'DEPT. STORE NEWS': ['#3fe0b0', '#05201a'], 'EVERYTHING @ B1': ['#ff8a3d', '#1e0c02'] };
   function secHead(no, en, title, right, sticker) {
     var ac = SEC_AC[en];
-    return '<div class="sec"' + (ac ? ' data-ac style="--ac:' + ac[0] + ';--aci:' + ac[1] + '"' : '') + '><div class="sht"><div class="dsp">' + en + (sticker ? ' <span class="stk">' + sticker + '</span>' : '') + '</div><h2 class="ksub"><em>' + no + '</em>' + title + '</h2></div><div class="secr">' + (right || '') + '</div></div>';
+    // v142 소제목은 대제목 오른쪽(얇은 막대), 스티커(DROP·WEEK·LOOKS)는 오른쪽 위, 버튼은 아랫줄 오른쪽
+    return '<div class="sec v2"' + (ac ? ' data-ac style="--ac:' + ac[0] + ';--aci:' + ac[1] + '"' : '') + '><div class="sht"><div class="dsp">' + en + '</div><h2 class="ksub">' + title + '</h2></div>' + (sticker ? '<div class="sstk"><span class="stk">' + sticker + '</span></div>' : '') + '<div class="secr">' + (right || '') + '</div></div>';
   }
   // 빈 화면: 곰돌이 + 제목 + 설명 + 버튼 + '이런 건 어때요?' 줄
   function emptyX(o) {
@@ -2595,7 +2633,7 @@
     if (fb && sk) { fb.classList.add('hasstk'); fb.insertAdjacentHTML('beforeend', '<span class="boxstk">' + sk + '</span>'); }
     var sets = homeSets(false);
     if (sets.length) {
-      h += '<div class="box" id="stybox">' + secHead(secNo('sty'), 'FLAGSHIP* STYLING', '추천 코디', '<button class="pill sm" data-hroll="1">' + ICON_DICE + '랜덤</button>', D.homeAll.length + ' LOOKS') +
+      h += '<div class="box" id="stybox">' + secHead(secNo('sty'), 'FLAGSHIP* STYLING', '추천 코디', '<button class="pill sm" data-hroll="1">' + ICON_DICE + '랜덤</button><a class="evall" href="#/look/0">더보기 ›</a>', D.homeAll.length + ' LOOKS') +
         '<div class="hroll' + (st.hrolling ? ' rolling' : '') + '"><div class="svl hs home" id="hsets">' + sets.map(function (k) {
           var x = byCode[k[0]], y = byCode[k[1]];
           return '<button class="sv" data-hset="' + esc(k[0] + '+' + k[1]) + '" aria-label="' + esc(name(x) + ' + ' + name(y)) + '"><span data-zc="' + esc(x.c) + '">' + imgTag(x.img, 300, '') + '</span><span data-zc="' + esc(y.c) + '">' + imgTag(y.img, 300, '') + '</span></button>';
@@ -2616,7 +2654,7 @@
     var label = st.sub || (st.cat === '전체' ? '' : st.cat);
     var h = '';
     var rk = st.best === 'own' ? 'ro' : 'ra';
-    var pop = items.filter(function (p) { return p[rk] > 0; }).sort(function (a, b) { return a[rk] - b[rk]; });
+    var pop = items.filter(function (p) { return p[rk] > 0 && (st.cat === 'ACC' || group(p) !== 'ACC'); }).sort(function (a, b) { return a[rk] - b[rk]; });
     var LIMIT = 10;
     h += secHead(secNo('best'), 'HOT IN CHEONHO', (label ? esc(label) + ' ' : '') + '인기', '<div class="seg" role="group" aria-label="순위 기준">' +
          '<button data-best="own" class="' + (st.best === 'own' ? 'on' : '') + '">천호점</button>' +
@@ -3472,6 +3510,7 @@
   function flyby(forced) {
     var next = function () { clearTimeout(window.__flyT); var f = chWeather() === 'rain' || chWeather() === 'snow' ? .6 : 1; window.__flyT = setTimeout(flyby, (45000 + Math.random() * 105000) * f); };
     if (window.__flyOn) { if (!forced) next(); return false; }
+    if (window.__wxSeq && !window.__chForce) { if (!forced) next(); return false; }   // v142 트리 천호가 일어나 돌아와 앉을 때까지 부르기·랜덤 등장 모두 멈춤
     var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!forced && (rm || window.__wxSeq || document.hidden || (typeof NT !== 'undefined' && NT.dark) || document.body.dataset.r !== 'home' || document.querySelector('.ov'))) { next(); return false; }
     clearTimeout(window.__flyT); window.__flyOn = true;
@@ -4134,7 +4173,7 @@
     var tabs = '<div class="eptabs" role="tablist">' + [['dex', '컬렉션', '#/ep/dex'], ['ep', '에피소드', '#/ep'], ['wall', '배경화면', '#/ep/wall']].map(function (t) { return '<a role="tab" aria-selected="' + (tab === t[0]) + '" class="' + (tab === t[0] ? 'on' : '') + '" href="' + t[2] + '">' + t[1] + '</a>'; }).join('') + '</div>';
     var body = '';
     if (tab === 'ep') {
-      body = (x.v ? '<div class="epbox"><video id="epvid" src="' + esc(epSrc(x.v)) + '" poster="' + esc(epThumb(x)) + '" playsinline preload="metadata"></video><button class="epplay" id="epplay" aria-label="재생"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><button class="epsound" id="epsound" hidden>🔈 소리 켜기</button></div>' +
+      body = (x.v ? '<div class="epbox"><video id="epvid" src="' + esc(epSrc(x.v)) + '"' + ((window.__epPv || {})[x.v] ? ' poster="' + window.__epPv[x.v] + '"' : ' style="opacity:0"') + ' playsinline preload="metadata"></video><button class="epplay" id="epplay" aria-label="재생"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><button class="epsound" id="epsound" hidden>🔈 소리 켜기</button></div>' +
         '<div class="epmeta"><span class="stk pink">' + esc(x.n || 'EP') + '</span><i class="epsp"></i>' + (x.at ? '<span>업로드 ' + esc(String(x.at).replace(/-/g, '.').slice(0, 10)) + '</span>' : '') + '<button class="epdl" data-epsh="1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>공유</span></button>' + '<button class="epdl" data-epdl="1">' + ICON_DL + '<span>다운로드</span></button></div>' +
         '<div class="epinfo"><b>' + esc(x.t || '') + '</b>' + (x.d ? '<p>' + esc(x.d) + '</p>' : '') + '</div>' : '<p class="epwait">에피소드 준비 중이에요</p>') +
         (function () { var soon = EP_SOON.filter(function (z) { return !eps.some(function (y) { return y.n === z.n; }); }), n = eps.length + soon.length;   // v120 전체 회차 목록: 0화부터 시간순, 준비 중인 다음 화도 같이
@@ -4190,8 +4229,12 @@
     if (tab !== 'ep') return;
     var v = document.getElementById('epvid'), snd = document.getElementById('epsound'); if (!v) return;
     var pb = document.getElementById('epplay'), box = v.parentNode, shot = false;   // v137 가운데 재생 버튼 + 영상 비율 그대로 썸네일
-    v.addEventListener('loadedmetadata', function () { if (v.videoWidth) box.style.aspectRatio = v.videoWidth + ' / ' + v.videoHeight; try { v.currentTime = Math.min(.6, (v.duration || 2) / 3); } catch (e) {} });
-    v.addEventListener('seeked', function () { if (shot || !v.paused || v.controls) return; shot = true; try { var c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); v.poster = c.toDataURL('image/jpeg', .85); } catch (e) {} });
+    var EPV = window.__epPv = window.__epPv || {}, EPA = window.__epAr = window.__epAr || {}, show = function () { v.style.opacity = ''; };   // v142 예전 썸네일이 잠깐 떴다 바뀌는 것 없앰: 첫 프레임 잡을 때까지 숨김, 한 번 잡은 건 기억
+    if (EPA[x.v]) box.style.aspectRatio = EPA[x.v];
+    if (EPV[x.v]) shot = true; else setTimeout(function () { if (v.style.opacity === '0') { v.poster = epThumb(x); show(); } }, 2500);
+    v.addEventListener('loadedmetadata', function () { if (v.videoWidth) box.style.aspectRatio = EPA[x.v] = v.videoWidth + ' / ' + v.videoHeight; if (shot) return; try { v.currentTime = Math.min(.6, (v.duration || 2) / 3); } catch (e) {} });
+    v.addEventListener('seeked', function () { if (shot || !v.paused || v.controls) return; shot = true; try { var c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); v.poster = EPV[x.v] = c.toDataURL('image/jpeg', .85); } catch (e) {} show(); });
+    v.addEventListener('play', show); v.addEventListener('error', show);
     var go = function () { pb.hidden = true; v.controls = true; try { v.currentTime = 0; } catch (e) {} v.play().catch(function () {}); };
     if (pb) pb.onclick = go; v.addEventListener('play', function () { if (pb) pb.hidden = true; v.controls = true; });
     v.addEventListener('error', function () {   // 드라이브 영상을 바로 못 틀면 드라이브 보기 화면으로
@@ -5466,7 +5509,7 @@
     var r = h.indexOf('#/admin') === 0 ? 'admin' : h === '#/visit' ? 'visit' : h.indexOf('#/p/') === 0 ? 'detail' : h.indexOf('#/fit') === 0 ? 'fit' : h === '#/search' ? 'search' : h === '#/wish' ? 'wish' : h.indexOf('#/look') === 0 ? 'look' : h.indexOf('#/ep') === 0 ? 'ep' : 'home';
     var prevR = document.body.dataset.r;
     document.body.dataset.r = r; markTab(); setTimeout(ntSync, 0);
-    if (prevR && prevR !== r && r !== 'admin' && prevR !== 'admin') chHop();
+    // v142 메뉴 옮길 때 매장 천호(chHop) 안 나오게
     favFor(r === 'admin'); admSw(r === 'admin'); setTimeout(tabH, 0);
     if (r !== 'admin') { try { sessionStorage.setItem('dj_last', h || '#/'); } catch (e) {} }
     if (r === 'admin') { if (h === '#/admin') A.edit = null; renderAdmin(); return; }
