@@ -2371,14 +2371,14 @@
   .fit2 .fstage.hasw > .fh { justify-content:center !important; }
   .fit2 .fbar { margin:8px 12px calc(10px + env(safe-area-inset-bottom)) !important; }
   /* v144 머리줄 조명 스위치: ON/OFF 같은 모양, 손잡이 위치만 바뀜 */
-  #app .lsw { width:38px !important; height:18px !important; border-radius:4px !important; background:#17171b !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3) !important; }
-  #app .lsw .lever { top:3px !important; left:3px !important; width:12px !important; height:12px !important; border-radius:2px !important; background:#e4e4e8 !important; box-shadow:none !important; transition:left .16s ease !important; }
-  #app .lsw .lever::after { display:none !important; }
-  #app .lsw.on .lever { left:23px !important; }
-  #app .lsw::after, #app .lsw.on::after { color:#b4b4bc !important; font-size:7.5px !important; font-weight:700 !important; line-height:18px !important; top:0 !important; }
-  #app .lsw::after { right:4px !important; left:auto !important; }
-  #app .lsw.on::after { left:5px !important; right:auto !important; }
-  #app .lsw.on { background:#17171b !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3) !important; }
+  :is(#app, #layer) .lsw { width:38px !important; height:18px !important; border-radius:4px !important; background:#17171b !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3) !important; }
+  :is(#app, #layer) .lsw .lever { top:3px !important; left:3px !important; width:12px !important; height:12px !important; border-radius:2px !important; background:#e4e4e8 !important; box-shadow:none !important; transition:left .16s ease !important; }
+  :is(#app, #layer) .lsw .lever::after { display:none !important; }
+  :is(#app, #layer) .lsw.on .lever { left:23px !important; }
+  :is(#app, #layer) .lsw::after, :is(#app, #layer) .lsw.on::after { color:#b4b4bc !important; font-size:7.5px !important; font-weight:700 !important; line-height:18px !important; top:0 !important; }
+  :is(#app, #layer) .lsw::after { right:4px !important; left:auto !important; }
+  :is(#app, #layer) .lsw.on::after { left:5px !important; right:auto !important; }
+  :is(#app, #layer) .lsw.on { background:#17171b !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3) !important; }
   /* v144 날씨 추천 문구 바로 뒤에 보러가기 */
   #wxbox .wxrow { display:block !important; }
   #wxbox .wxrow .wxtip { display:inline !important; }
