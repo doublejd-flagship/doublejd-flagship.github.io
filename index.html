@@ -2579,6 +2579,8 @@
   /* v154 가로 스크롤 방지 */
   html, body { overflow-x:clip; }
   .tabbar, .tabbar > div { overflow-x:clip; }
+  .tabbar > div > * { min-width:0 !important; flex:1 1 0 !important; }
+  #chbond .cbhv { right:-4px !important; }
   /* v140 프로필 메뉴 */
   .pbtn { cursor:pointer; font:inherit; }
   .pbtn.on { border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35); }
