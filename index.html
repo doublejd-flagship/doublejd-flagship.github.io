@@ -2528,6 +2528,39 @@
   .epv::before { -webkit-mask-image:radial-gradient(330px 280px at 100% 0, #000, transparent 70%) !important; mask-image:radial-gradient(330px 280px at 100% 0, #000, transparent 70%) !important; }
   /* v152 코디해보기 닫기 아이콘만 */
   .fit2 .fith2 .lkx { background:none !important; border:0 !important; }
+  /* v153 시트 배경 조금 더 연하게 */
+  .epv, .ov .sheet.dsheet, .look, .fit2 .fsheet { background-color:#1b1a20 !important; }
+  .ephd { background:linear-gradient(#1b1a20 70%, rgba(27,26,32,0)) !important; }
+  /* v153 천호 탭: 색 빼고 세그먼트 */
+  .eptabs { border-radius:4px !important; padding:3px !important; background:rgba(255,255,255,.04) !important; border:1px solid rgba(255,255,255,.1); }
+  .eptabs a { border-radius:3px !important; }
+  .eptabs a.on { background:#f2f2f3 !important; color:#111 !important; box-shadow:none !important; }
+  /* v153 네이버 작은 버튼(천호 머리줄) */
+  .nvchip { display:inline-flex; align-items:center; gap:5px; height:28px; padding:0 9px 0 5px; border:1px solid rgba(3,199,90,.45); border-radius:3px !important; background:rgba(3,199,90,.08); color:#e9f9ef; font:inherit; font-size:12px; font-weight:600; white-space:nowrap; cursor:pointer; max-width:120px; }
+  .nvchip .nvn { width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center; border-radius:2px !important; background:#03C75A; color:#fff; font:900 11px/1 Arial, sans-serif; flex:none; }
+  .nvchip .nvcn { overflow:hidden; text-overflow:ellipsis; }
+  /* v153 코디해보기: 뒤 메인을 어둡게 비침(천호 화면처럼) */
+  .fit.fit2 { background:transparent !important; }
+  .fit2::before { display:none !important; }
+  .fit2 .fsheet { box-shadow:0 -1px 0 rgba(0,0,0,.6), 0 -10px 24px rgba(0,0,0,.5), 0 0 0 100vmax rgba(0,0,0,.6) !important; overflow:visible !important; }
+  .fit2 .fsheet::before { overflow:hidden; }
+  /* v153 스토리형: 제목 왼쪽 컬러바·왼쪽 붙임, 안경 천호는 코디 저장 위 왼쪽 */
+  .look .lkct::before { display:block !important; content:'' !important; width:3px; height:.9em; border-radius:1px; background:linear-gradient(180deg, var(--p5), var(--pink)); flex:none; }
+  .look .lkct { justify-content:flex-start !important; gap:8px; margin-left:0; }
+  .look .lkb { position:absolute; }
+  .look .lkme2 { position:absolute; left:14px; bottom:calc(100% - 6px); width:58px; height:auto; pointer-events:none; filter:drop-shadow(0 4px 8px rgba(0,0,0,.5)); z-index:4; }
+  /* v153 코디해보기 찜 줄 맨 아래 전체 랜덤 */
+  .fwl .fwls { flex:1; min-height:0; }
+  .fwrnd { flex:none; margin-top:6px; width:100%; aspect-ratio:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; border:1px solid rgba(255,255,255,.2); border-radius:3px !important; background:#24222a; color:#eee; font:inherit; cursor:pointer; }
+  .fwrnd svg { width:20px; height:20px; }
+  .fwrnd small { font-size:10px; font-weight:600; line-height:1.15; white-space:nowrap; }
+  .fwrnd:active { background:#2e2b35; }
+  /* v153 부르기 버튼 크게, 동그랗게, 하단바 위로 살짝 */
+  #chbond.intab .cbn { width:46px !important; height:46px !important; margin-top:-22px !important; box-shadow:0 0 0 3px #111014, 0 4px 12px rgba(0,0,0,.5); }
+  #chbond.intab .cbl { margin-top:1px; }
+  #chbond .cblp { inset:-4px; width:calc(100% + 8px); height:calc(100% + 8px); }
+  /* v153 상품 상세: 팝업 대신 천호 화면처럼 위만 조금 비우고 꽉 */
+  .sheet.dsheet { width:100% !important; max-width:720px !important; height:calc(100% - 64px - env(safe-area-inset-top)) !important; margin:0 !important; border-radius:10px 10px 0 0 !important; }
   /* v140 프로필 메뉴 */
   .pbtn { cursor:pointer; font:inherit; }
   .pbtn.on { border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35); }
@@ -2592,7 +2625,11 @@
   function nvBar() { if (!nvShow()) return ''; var t = nvLS('dj_ntok'), nk = nvLS('dj_nnick') || '';
     return t ? '<div class="nvbar on"><span class="nvn">N</span><span class="nvt"><b>' + esc(nk || '네이버 계정') + '님</b><small>도감·하트가 계정에 저장되고 있어요</small></span><button class="nvx" data-nv="out">로그아웃</button></div>'
       : '<div class="nvbar"><span class="nvt"><b>도감을 계정에 저장하기</b><small>폰을 바꿔도 모은 천호가 그대로 남아요</small></span><button class="nvbtn" data-nv="in"><span class="nvn">N</span>네이버 로그인</button></div>'; }
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-nv]'); if (!b) return; e.preventDefault(); if (b.dataset.nv === 'in') nvGo(); else nvOut(); });
+  function nvChip() { if (!nvShow()) return ''; var t = nvLS('dj_ntok'), nk = nvLS('dj_nnick') || '';   // v153 천호 화면 머리줄 닫기 왼쪽 작은 네이버 버튼
+    return t ? '<button class="nvchip on" data-nv="out1" title="두 번 누르면 로그아웃"><span class="nvn">N</span><span class="nvcn">' + esc(nk || '계정') + '</span></button>' : '<button class="nvchip" data-nv="in"><span class="nvn">N</span>로그인</button>'; }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-nv]'); if (!b) return; e.preventDefault(); if (b.dataset.nv === 'in') { nvGo(); return; }
+    if (b.dataset.nv === 'out1' && !b._arm) { b._arm = 1; var c = b.querySelector('.nvcn'), o = c ? c.textContent : ''; if (c) c.textContent = '로그아웃?'; setTimeout(function () { b._arm = 0; if (c) c.textContent = o; }, 3000); return; }
+    nvOut(); var ch = document.querySelector('.nvchip'); if (ch) ch.outerHTML = nvChip(); });
   var STORE = { tel: '02-2225-8934', sms: '010-4896-8934' };
   var ITEM_GROUP = { '40':'아우터','41':'아우터','52':'아우터','54':'아우터','60':'아우터','61':'아우터','62':'아우터','63':'아우터',
     '80':'하의','81':'하의','55':'하의', '75':'ACC','76':'ACC','77':'ACC','78':'ACC','79':'ACC','90':'ACC','95':'ACC' };
@@ -4156,15 +4193,16 @@
     }
     var wl = (function () {   // v139 찜한 옷 세로 줄(오른쪽): 누르면 상의/하의 칸으로 바로
       var ws = loadWish().map(function (c) { return byCode[c]; }).filter(function (p) { return p && p.img && (isTop(p) || isBot(p)); });
-      if (!ws.length) return '<div class="fwl"><b>찜한 옷</b><div class="fwls fwe"><span>♡</span><p>찜한 옷이<br>여기<br>모여요</p></div></div>';   // v145 비어도 자리 마련
+      var rnd = '<button class="fwrnd" data-rnd="all" aria-label="상의·하의 전체 랜덤">' + ICON_DICE + '<small>전체 랜덤</small></button>';   // v153 전체 랜덤은 찜 줄 맨 아래
+      if (!ws.length) return '<div class="fwl"><b>찜한 옷</b><div class="fwls fwe"><span>♡</span><p>찜한 옷이<br>여기<br>모여요</p></div>' + rnd + '</div>';   // v145 비어도 자리 마련
       return '<div class="fwl"><b>찜한 옷</b><div class="fwls">' + ws.map(function (p) { var w2 = isTop(p) ? 't' : 'b', cur = (w2 === 't' ? t.c : b.c) === p.c;
-        return '<button class="' + (cur ? 'on' : '') + '" data-rec="' + w2 + ':' + esc(p.c) + '" aria-label="' + esc(name(p)) + ' 코디칸으로">' + imgTag(p.img, 160, name(p)) + '<i>' + (w2 === 't' ? '상의' : '하의') + '</i></button>'; }).join('') + '</div></div>';
+        return '<button class="' + (cur ? 'on' : '') + '" data-rec="' + w2 + ':' + esc(p.c) + '" aria-label="' + esc(name(p)) + ' 코디칸으로">' + imgTag(p.img, 160, name(p)) + '<i>' + (w2 === 't' ? '상의' : '하의') + '</i></button>'; }).join('') + '</div>' + rnd + '</div>';
     })();
     var fitHtml = '<div class="fit fit2"><div class="fitin">' +
       '<div class="topwrap hcard"><header class="top"><div class="trow"><a class="brand hb" href="#/" aria-label="더블제이디 현대백화점 천호점 메인으로"><span class="av"><img src="assets/store-sign.jpg" alt=""></span><span class="bt"><span class="lgrow"><img src="assets/logo-white.png" alt="DOUBLEJD"><span class="fskw"><i class="fsk">플래그십(자칭)</i></span></span><b class="hstore">현대백화점 천호점</b>' + openLine() + '</span></a>' +
       '<div class="hact">' + callBtn() + wishBtn() + '<a class="icb" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a></div></div></header></div>' +
       '<div class="fsheet">' +   // v143 스토리형 추천코디와 같은 시트: 머리줄 살짝 덮고, 우상단 닫기, 큰 박스 버튼
-      '<div class="fith2"><b class="fttl">코디해보기</b><button class="fsrnd" data-rnd="all">' + ICON_DICE + '전체 랜덤</button><a class="lkx" href="#/" aria-label="닫기">✕</a></div>' +
+      '<div class="fith2"><b class="fttl">코디해보기</b><a class="lkx" href="#/" aria-label="닫기">✕</a></div>' +
       ('ontouchstart' in window ? '<p class="fhint"><span class="sw"><i>👆</i>사진을 옆으로 밀면 다음 옷</span><span class="sk"><i>📱</i>폰을 흔들면 전체 랜덤</span></p>' : '<p class="fhint"><span class="sw"><i>‹ ›</i>화살표로 다음 옷</span><span><i>🎲</i>주사위로 랜덤</span></p>') +
       '<div class="fstage' + (wl ? ' hasw' : '') + '">' + wl +
       half(t, 't', st.fitT, L.tops.length, recs(t, isBot, 3), '추천 하의', b.c) +
@@ -4397,7 +4435,7 @@
       if (!adm) { F.st = 'all'; if (F.sort === 'mod') F.sort = 'rare'; }
       var seen = chDex(), mv2 = CH_MOVES.slice().sort(function (a, b) { return rk(b.id) - rk(a.id); }),
         got = mv2.filter(function (m) { return seen.indexOf(m.id) >= 0; }).length, star = { X: '★★★★★★', SS: '★★★★★', S: '★★★★', A: '★★★', B: '★★', C: '★' };
-      body = nvBar() + chBff() + dexFBar(F, mv2, adm) + '<div class="dexh dexh1"><b>천호 도감</b></div>' +
+      body = chBff() + dexFBar(F, mv2, adm) + '<div class="dexh dexh1"><b>천호 도감</b></div>' +
         '<div class="dexh"><b>' + got + ' <i>/ ' + mv2.length + '</i></b><small>홈 화면에 놀러 온 천호가 하나씩 채워져요 · 만난 천호는 눌러서 불러오기</small></div><div class="dexbar"><i style="width:' + Math.round(got / mv2.length * 100) + '%"></i></div>' +
         (function () {
           var cell = function (m) { var on = seen.indexOf(m.id) >= 0, tr = chTier(m.id), sm = m.dex || m.u, tm = adm && (F.sort === 'made' || F.sort === 'mod') && CH_TIME[m.id] ? CH_TIME[m.id][F.sort === 'made' ? 0 : 1] : 0;
@@ -4425,7 +4463,7 @@
         '<div class="dexsep"><span>무드</span></div><div class="dexh"><b>무드 배경화면</b><small>천호가 없는 분위기 배경</small></div>' + grp('mood');
     }
     layer.innerHTML = '<div class="epv" role="dialog" aria-modal="true" aria-label="천호">' +
-      '<div class="ephd"><span class="av"><img src="' + esc(eps[0] ? epThumb(eps[0]) : CH_GLASS) + '" alt=""></span><b>천호</b><small>천호점 캐릭터</small><button class="x" data-epclose="1" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+      '<div class="ephd"><span class="av"><img src="' + esc(eps[0] ? epThumb(eps[0]) : CH_GLASS) + '" alt=""></span><b>천호</b><small>천호점 캐릭터</small>' + nvChip() + '<button class="x" data-epclose="1" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
       tabs + '<div class="eptab ' + tab + '">' + body + '</div></div>';
     document.body.style.overflow = 'hidden';
     [].forEach.call(layer.querySelectorAll('[data-emo]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var y = emoList()[+b.dataset.emo]; if (y) chSaveAsk({ u: y.u, t: y.t || '천호', q: '매장 천호를 저장할까요?', sub: '움직이는 이모티콘(GIF)으로 저장돼요' }); }; });
@@ -4677,9 +4715,9 @@
     layer.innerHTML = '<div class="look' + (again ? ' again' : '') + '" id="look">' +
       '<div class="lkimg">' + [x, y].map(function (p) { return '<div><span class="lkbg" style="background-image:url(' + img(p.img, 300) + ')"></span>' + imgTag(p.img, 900, name(p)) + heart(p.c, 'lkh') + '<a class="lkgo" href="#/p/' + esc(p.c) + '" aria-label="' + esc(name(p)) + ' 상품 보기">상세</a></div>'; }).join('') + '</div>' +
       '<div class="lkprog">' + sets.map(function (_, k) { return '<i class="' + (k < i ? 'done' : k === i ? 'now' : '') + '"><em></em></i>'; }).join('') + '</div>' +
-      '<div class="lkhd"><span class="lkme"><img src="' + CH_GLASS + '" alt=""></span><b class="lkct">천호 추천 코디</b><span class="lkmid"><span class="stk pink">LOOK ' + no + '</span><small>' + (i + 1) + ' / ' + sets.length + '</small></span><button class="lksh" id="lksh" aria-label="이 코디 공유"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="lkx" data-lkclose="1" aria-label="닫기">✕</button></div>' +
+      '<div class="lkhd"><b class="lkct">천호 추천 코디</b><span class="lkmid"><span class="stk pink">LOOK ' + no + '</span><small>' + (i + 1) + ' / ' + sets.length + '</small></span><button class="lksh" id="lksh" aria-label="이 코디 공유"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="lkx" data-lkclose="1" aria-label="닫기">✕</button></div>' +
       '<button class="lknav l" data-lk="' + (i - 1) + '" aria-label="이전 코디"></button><button class="lknav r" data-lk="' + (i + 1) + '" aria-label="다음 코디"></button>' +
-      '<div class="lkb"><div class="lkbtn bbar"><button class="bb" data-lksave="' + esc(key) + '">' + (saved ? '저장됨 ✓' : '♡ 코디 저장') + '</button>' +
+      '<div class="lkb"><img class="lkme2" src="' + CH_GLASS + '" alt=""><div class="lkbtn bbar"><button class="bb" data-lksave="' + esc(key) + '">' + (saved ? '저장됨 ✓' : '♡ 코디 저장') + '</button>' +
       '<button class="bb mid" id="lkpp" aria-label="' + (window.__lkPause ? '재생' : '일시정지') + '">' + (window.__lkPause ? '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>') + '</button>' +
       '<a class="bb light" href="#/fit/' + esc(key) + '">코디해보기</a></div></div></div>';
     document.body.style.overflow = 'hidden';
