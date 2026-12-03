@@ -2484,6 +2484,50 @@
   #gacha .gagrid.n1 .gacard { padding:14px 10px 12px; gap:5px; } #gacha .gagrid.n1 .gacard s { font-size:13px; } #gacha .gagrid.n1 .gacard b { font-size:17px; } #gacha .gagrid.n1 .gacard em { font-size:12.5px; }
   #gacha .gacard.tS, #gacha .gacard.tSS { box-shadow:none !important; }
   #gacha .gacard em.new { border-radius:2px !important; }
+  /* v152 불 꺼졌을 때 뜨는 스위치(#lswg)도 켜졌을 때와 같은 모양 */
+  #lswg { width:38px !important; height:18px !important; border-radius:4px !important; background:#17171b !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3) !important; }
+  #lswg .lever { top:3px !important; left:3px !important; width:12px !important; height:12px !important; border-radius:2px !important; background:#e4e4e8 !important; box-shadow:none !important; transition:left .16s ease !important; }
+  #lswg .lever::after { display:none !important; }
+  #lswg.on .lever { left:23px !important; }
+  #lswg::after, #lswg.on::after { color:#b4b4bc !important; font-size:7.5px !important; font-weight:700 !important; line-height:18px !important; top:0 !important; }
+  #lswg::after { right:4px !important; left:auto !important; }
+  #lswg.on::after { left:5px !important; right:auto !important; }
+  #lswg.on { background:#17171b !important; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3) !important; }
+  #lswg { width:38px !important; height:18px !important; border-radius:4px !important; }
+  /* v152 LED 띠 양끝 머리줄과 딱 맞게, 윗변 더 어둡고 가늘게 */
+  #app > .topwrap.hcard + .ticker { border-top:1px solid #222227 !important; box-shadow:0 1px 0 #060607, inset 0 0 0 1px #000, inset 0 0 0 2px rgba(153,108,172,.28), inset 0 3px 8px rgba(0,0,0,.75), 0 4px 10px rgba(0,0,0,.45) !important; box-sizing:border-box; }
+  /* v152 뽑기창·결과창 같은 크기, 버튼 같은 자리(맨 아래) */
+  #gacha .gabox { display:flex; flex-direction:column; height:min(452px, calc(100vh - 40px)); }
+  #gacha .gamain { flex:1; min-height:0; display:flex; flex-direction:column; }
+  #gacha .gamain[hidden], #gacha .gares[hidden] { display:none !important; }
+  #gacha .gamc { height:186px !important; width:150px !important; }
+  #gacha .gahero { grid-template-columns:150px minmax(0,1fr) !important; }
+  #gacha .gatr { padding:6px 6px !important; }
+  #gacha .gamain .gainfo { margin:auto 0 0 !important; padding-top:10px; }
+  #gacha .gamain .gabtns, #gacha .gares .gabtns { margin-top:10px !important; flex:none; }
+  #gacha .gares { flex:1; min-height:0; display:flex; flex-direction:column; max-height:none !important; overflow:hidden; }
+  #gacha .gares > .gagrid, #gacha .gares > .gashl { flex:1; min-height:0; overflow-y:auto; align-content:center; }
+  #gacha .gares > .gaq { flex:none; }
+  #gacha .gares .gabtns { margin-top:auto !important; padding-top:10px; }
+  #gacha .gagrid.n1 { justify-items:center; } #gacha .gagrid.n1 .gacard { width:100%; max-width:220px; } #gacha .gagrid.n1 .gacard span { max-width:160px !important; }
+  #gacha .gagrid.n6 .gacard { padding:8px 4px; } #gacha .gagrid.n6 .gacard span { max-width:84px; margin:0 auto; }
+  /* v152 스토리형 머리줄: 안경 천호 + 제목(가늘게) 왼쪽, LOOK 가운데, 공유·닫기 오른쪽 + 우상단 무늬 */
+  .look { background:#111014 !important; }
+  .look::before { content:''; position:absolute; top:0; right:0; width:80%; height:260px; background:var(--plate); opacity:.12; -webkit-mask-image:radial-gradient(330px 260px at 100% 0, #000, transparent 75%); mask-image:radial-gradient(330px 260px at 100% 0, #000, transparent 75%); pointer-events:none; z-index:0; }
+  .look .lkme { width:30px; height:30px; flex:none; border-radius:50% !important; overflow:hidden; border:1px solid rgba(255,255,255,.25); background:#1d1b22; }
+  .look .lkme img { width:100%; height:100%; object-fit:cover; }
+  .look .lkct { flex:none !important; font-size:15px !important; font-weight:500 !important; letter-spacing:-.02em !important; }
+  .look .lkct::before { display:none !important; }
+  .look .lkmid { position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); display:flex; align-items:center; gap:6px; white-space:nowrap; }
+  .look .lkmid small { color:#b8b8c0; font-size:12px; }
+  .look .lksh { margin-left:auto !important; }
+  @media (max-width:380px) { .look .lkct { font-size:13.5px !important; } .look .lkmid small { display:none; } }
+  /* v152 천호 화면 무늬가 맨 위부터 */
+  .ephd { background:linear-gradient(#111014 70%, rgba(17,16,20,0)) !important; isolation:isolate; }
+  .ephd::before { content:''; position:absolute; top:0; right:0; width:100%; height:100%; background:var(--plate); opacity:.1; -webkit-mask-image:radial-gradient(330px 280px at 100% 0, #000, transparent 70%); mask-image:radial-gradient(330px 280px at 100% 0, #000, transparent 70%); pointer-events:none; z-index:-1; }
+  .epv::before { -webkit-mask-image:radial-gradient(330px 280px at 100% 0, #000, transparent 70%) !important; mask-image:radial-gradient(330px 280px at 100% 0, #000, transparent 70%) !important; }
+  /* v152 코디해보기 닫기 아이콘만 */
+  .fit2 .fith2 .lkx { background:none !important; border:0 !important; }
   /* v140 프로필 메뉴 */
   .pbtn { cursor:pointer; font:inherit; }
   .pbtn.on { border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35); }
@@ -3438,8 +3482,8 @@
       '<div class="gatl"><div class="gath"><span>등급</span><span>확률</span><span>조각</span></div>' + GACHA_P.map(function (x) { return '<div class="gatr" style="--gc:' + GACHA_COL[x[0]] + '" data-tr="' + x[0] + '"><b>' + GACHA_NM[x[0]] + ' <s>' + GACHA_ST[x[0]] + '</s></b><em>' + x[1] + '%</em><span class="gats"><i><i></i></i><u>0 / ' + SHARD_N + '</u></span></div>'; }).join('') + '</div></div>' +   // v151 기계 왼쪽·확률표 오른쪽(세로 스크롤 없게)
       '<div class="garow"><div class="gapity">희귀 이상 확정까지 <b>10</b>번<i><i></i></i></div>' +
       '<button class="gash" data-g="sh"></button></div>' +
-      '<div class="gabtns"><button class="pill" data-g="1">1번 뽑기<small>♥ ' + G1 + '</small></button><button class="pill gab6" data-g="6">5+1번 뽑기<small>♥ ' + G6 + '</small></button></div>' +
-      '<p class="gainfo">하트는 천호를 만나면 쌓여요(하루 ' + HEART_DAY + '개) · 겹치면 조각 1개<br>조각 ' + SHARD_N + '개로 새 천호 열기 또는 윗등급 조각으로 합치기</p></div>' +
+      '<p class="gainfo">하트는 천호를 만나면 쌓여요(하루 ' + HEART_DAY + '개) · 겹치면 조각 1개<br>조각 ' + SHARD_N + '개로 새 천호 열기 또는 윗등급 조각으로 합치기</p>' +
+      '<div class="gabtns"><button class="pill" data-g="1">1번 뽑기<small>♥ ' + G1 + '</small></button><button class="pill gab6" data-g="6">5+1번 뽑기<small>♥ ' + G6 + '</small></button></div></div>' +
       '<div class="gares" hidden></div></div><div class="gafx" aria-hidden="true"><i class="garays"></i><i class="garing r1"></i><i class="garing r2"></i><i class="garing r3"></i><span class="gaspk">' + (function () { var h = ''; for (var q = 0; q < 22; q++) h += '<i style="--x:' + (Math.random() * 100).toFixed(1) + '%;--y:' + (55 + Math.random() * 45).toFixed(1) + '%;--d:' + (Math.random() * 1.6).toFixed(2) + 's;--s:' + (4 + Math.random() * 6).toFixed(1) + 'px"></i>'; return h; })() + '</span><img class="gacap2" alt=""><b class="gatxt"></b></div>';
     document.body.appendChild(w); gaPaint(); requestAnimationFrame(function () { w.classList.add('on'); });
     var close = function () { w.classList.remove('on'); setTimeout(function () { w.remove(); if (document.body.dataset.r === 'ep' && /dex/.test(location.hash) && typeof dexRefresh === 'function') dexRefresh(); }, 200); };
@@ -3454,7 +3498,7 @@
         w.classList.remove('s1'); w.classList.add('s2'); if (hi) w.classList.add('hi'); GASND.pop(); txt.textContent = hi ? GACHA_NM[best.t] + '!!' : ''; }, 1800));
       gaT.push(setTimeout(function () { w.classList.add('s3'); GASND.reveal(best.t); }, 2750));
       gaFin = function () { gaT.forEach(clearTimeout); gaT = []; gaFin = null; mimg.src = GA_IMG.idle; w.classList.remove('s1', 's2', 's3', 'hi'); busy = false; main.hidden = true; res.hidden = false;
-        res.innerHTML = '<div class="gagrid n' + n + '">' + out.map(gaCard).join('') + '</div><div class="gabtns"><button class="pill" data-g="back">돌아가기</button>' + (cost ? '<button class="pill gab6" data-g="' + n + '">한 번 더<small>♥ ' + cost + '</small></button>' : '') + '</div>';
+        res.innerHTML = '<div class="gagrid n' + n + '">' + out.map(gaCard).join('') + '</div><div class="gabtns"><button class="pill" data-g="back">닫기</button>' + (cost ? '<button class="pill gab6" data-g="' + n + '">' + (n === 6 ? '5+1번 ' : '') + '다시 뽑기<small>♥ ' + cost + '</small></button>' : '') + '</div>';
         gaPaint(); };
       gaT.push(setTimeout(gaFin, 3500));
     };
@@ -4633,7 +4677,7 @@
     layer.innerHTML = '<div class="look' + (again ? ' again' : '') + '" id="look">' +
       '<div class="lkimg">' + [x, y].map(function (p) { return '<div><span class="lkbg" style="background-image:url(' + img(p.img, 300) + ')"></span>' + imgTag(p.img, 900, name(p)) + heart(p.c, 'lkh') + '<a class="lkgo" href="#/p/' + esc(p.c) + '" aria-label="' + esc(name(p)) + ' 상품 보기">상세</a></div>'; }).join('') + '</div>' +
       '<div class="lkprog">' + sets.map(function (_, k) { return '<i class="' + (k < i ? 'done' : k === i ? 'now' : '') + '"><em></em></i>'; }).join('') + '</div>' +
-      '<div class="lkhd"><span class="stk pink">LOOK ' + no + '</span><small>' + (i + 1) + ' / ' + sets.length + '</small><b class="lkct">천호 추천 코디</b><button class="lksh" id="lksh" aria-label="이 코디 공유"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="lkx" data-lkclose="1" aria-label="닫기">✕</button></div>' +
+      '<div class="lkhd"><span class="lkme"><img src="' + CH_GLASS + '" alt=""></span><b class="lkct">천호 추천 코디</b><span class="lkmid"><span class="stk pink">LOOK ' + no + '</span><small>' + (i + 1) + ' / ' + sets.length + '</small></span><button class="lksh" id="lksh" aria-label="이 코디 공유"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="lkx" data-lkclose="1" aria-label="닫기">✕</button></div>' +
       '<button class="lknav l" data-lk="' + (i - 1) + '" aria-label="이전 코디"></button><button class="lknav r" data-lk="' + (i + 1) + '" aria-label="다음 코디"></button>' +
       '<div class="lkb"><div class="lkbtn bbar"><button class="bb" data-lksave="' + esc(key) + '">' + (saved ? '저장됨 ✓' : '♡ 코디 저장') + '</button>' +
       '<button class="bb mid" id="lkpp" aria-label="' + (window.__lkPause ? '재생' : '일시정지') + '">' + (window.__lkPause ? '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>') + '</button>' +
