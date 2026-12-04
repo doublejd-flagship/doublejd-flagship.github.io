@@ -22,7 +22,7 @@
   /* 1. 첫 화면: 트리 키링 꽉 */
   .hero { background:#140d08 url(https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/a6a98eba-2f0a-425c-9dcc-8c00caf6f7b3.jpg) center 42% / cover no-repeat; }
   .hero::before { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,6,10,.72) 0%, rgba(8,6,10,0) 26%, rgba(8,6,10,0) 62%, rgba(8,6,10,.85) 100%); }
-  .hero .top { position:absolute; left:0; right:0; top:0; padding:calc(env(safe-area-inset-top) + 22px) 22px 0; }
+  .hero .top { position:absolute; left:0; right:0; top:0; padding:calc(env(safe-area-inset-top) + 22px) 60px 0 22px; }
   .hero .top img { height:20px; display:block; }
   .hero .top b { display:block; margin-top:10px; font-size:26px; font-weight:800; letter-spacing:-.03em; }
   .hero .top small { display:inline-block; margin-top:8px; font-family:'DJDisplay', sans-serif; font-size:12px; letter-spacing:.08em; color:#111; background:#ffb800; padding:4px 7px 3px; border-radius:2px; transform:rotate(-3deg); }
@@ -45,7 +45,7 @@
   .new { background:#2a1338; }
   .new::before { content:''; position:absolute; inset:0; background:radial-gradient(120% 70% at 100% 0, rgba(231,78,109,.55), transparent 60%), radial-gradient(90% 60% at 0 100%, rgba(153,108,172,.6), transparent 65%); pointer-events:none; }
   .new > * { position:relative; }
-  .nhd { padding:calc(env(safe-area-inset-top) + 26px) 22px 0; }
+  .nhd { padding:calc(env(safe-area-inset-top) + 26px) 60px 0 22px; }
   .eyebrow { font-family:'DJDisplay', sans-serif; font-size:13px; letter-spacing:.1em; color:#ffb4c6; }
   .nhd h1 { margin:10px 0 0; font-size:30px; line-height:1.18; font-weight:800; letter-spacing:-.04em; }
   .big { display:flex; align-items:flex-end; gap:10px; margin-top:6px; }
@@ -63,7 +63,7 @@
   .hot { background:#120d26; }
   .hot .img { position:absolute; left:0; right:0; top:0; height:58%; background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/564ba6a9-9f8a-4b70-b0d5-9ea2321540c4.jpg) center 62% / cover no-repeat; }
   .hot .img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,13,38,.55) 0%, rgba(18,13,38,0) 30%, rgba(18,13,38,0) 55%, #120d26 100%); }
-  .hot .hhd { position:relative; padding:calc(env(safe-area-inset-top) + 26px) 22px 0; }
+  .hot .hhd { position:relative; padding:calc(env(safe-area-inset-top) + 26px) 60px 0 22px; }
   .hot .hhd h1 { margin:10px 0 0; font-size:30px; line-height:1.18; font-weight:800; letter-spacing:-.04em; text-shadow:0 2px 12px rgba(0,0,0,.4); }
   .seg { display:inline-flex; margin-top:12px; border:1px solid rgba(255,255,255,.3); border-radius:3px; overflow:hidden; background:rgba(10,8,20,.35); }
   .seg button { height:28px; padding:0 11px; border:0; background:none; color:#ddd; font:inherit; font-size:12px; font-weight:600; cursor:pointer; }
@@ -80,6 +80,7 @@
   .rank .t small i { font-style:normal; margin-left:6px; font-weight:700; } .up { color:#ff8fa6; } .dn { color:#8fb6ff; }
   .rank a.more { display:block; margin-top:6px; text-align:right; font-size:12.5px; color:#ff8fa6; }
 
+  .cls { position:absolute; top:calc(env(safe-area-inset-top) + 14px); right:12px; z-index:6; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border:0; background:none; color:#fff; cursor:pointer; filter:drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
   .ld { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; color:var(--sub); font-size:13px; pointer-events:none; }
   @media (min-width:700px) { #v > section { max-width:none; } .ngrid { grid-template-columns:repeat(4, minmax(0,1fr)); max-width:720px; } .rank, .hhd, .nhd { max-width:720px; } }
   @media (max-height:700px) { .big .dsp { font-size:92px; } .nhd h1, .hot .hhd h1 { font-size:26px; } .rank a { grid-template-columns:40px 48px minmax(0,1fr); } .rank .th { width:48px; height:48px; } .rank .n { font-size:34px; } }
@@ -87,7 +88,7 @@
 </head>
 <body>
 <main id="v">
-  <section class="hero" aria-label="첫 화면">
+  <section class="hero" aria-label="첫 화면"><button class="cls" data-close aria-label="닫고 홈페이지로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="top"><img src="logo-white.png" alt="DOUBLEJD"><b>현대백화점 천호점</b><small>WINTER 2026</small></div>
     <div class="bot">
       <div class="dsp">THIS WEEK<br>AT CHEONHO</div>
@@ -97,7 +98,7 @@
   </section>
   <section aria-label="신상품과 인기순위">
     <div id="h">
-      <article class="new" aria-label="신상품">
+      <article class="new" aria-label="신상품"><button class="cls" data-close aria-label="닫고 홈페이지로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <div class="nhd">
           <div class="eyebrow" id="ndrop">FRESH DROP</div>
           <h1>이번 주 천호점에<br>새로 들어온 옷</h1>
@@ -107,7 +108,7 @@
         <div class="ngrid" id="ngrid"></div>
         <div class="nhint">인기순위 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>
       </article>
-      <article class="hot" aria-label="인기순위">
+      <article class="hot" aria-label="인기순위"><button class="cls" data-close aria-label="닫고 홈페이지로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <div class="img" aria-hidden="true"></div>
         <div class="hhd">
           <div class="eyebrow" id="hweek">HOT IN CHEONHO</div>
@@ -133,7 +134,10 @@
   function newOrder(a, b) { return (b.seq || 0) - (a.seq || 0) || skey(b.c) - skey(a.c); }
   function isNew(p) { if (!/^\d{4}-\d{2}-\d{2}$/.test(p.seen)) return false; var a = p.seen.split('-'), d = new Date(+a[0], +a[1] - 1, +a[2]), t = new Date(); t.setHours(0, 0, 0, 0); return (t - d) / 86400000 < 14; }
   function md(s) { var a = String(s || '').split('-'); return a.length === 3 ? (+a[1]) + '.' + a[2] : ''; }
-  var D = null, B = 'ro';
+  var D = null, B = 'ro', EMB = window.parent !== window;   // 홈페이지 첫 화면 팝업(iframe) 안이면 부모에게 알림
+  function home(code) { if (EMB) { window.parent.postMessage({ mag: code ? 'go' : 'close', code: code || '' }, location.origin); } else location.href = 'index.html#/' + (code ? 'p/' + code : ''); }
+  document.addEventListener('click', function (e) { var c = e.target.closest('[data-close]'); if (c) { e.preventDefault(); home(); return; }
+    var a = e.target.closest('a[href^="index.html#/"]'); if (a && EMB) { e.preventDefault(); var m = a.getAttribute('href').match(/#\/p\/(\w+)/); home(m ? m[1] : ''); } });
   var v = document.getElementById('v'), h = document.getElementById('h');
   document.getElementById('go').onclick = function () { v.scrollTo({ top: innerHeight, behavior: 'smooth' }); };
   h.addEventListener('scroll', function () { var k = Math.round(h.scrollLeft / h.clientWidth); [].forEach.call(document.querySelectorAll('.pg i'), function (e, i) { e.classList.toggle('on', i === k); }); }, { passive: true });

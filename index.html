@@ -2581,6 +2581,10 @@
   .tabbar, .tabbar > div { overflow-x:clip; }
   .tabbar > div > * { min-width:0 !important; flex:1 1 0 !important; }
   #chbond .cbhv { right:-4px !important; }
+  /* v155 첫 화면 매거진 팝업 */
+  #mag { position:fixed; inset:0; z-index:10045; background:#0b0b0d; opacity:0; transform:scale(1.02); transition:opacity .25s ease, transform .25s ease; }
+  #mag.on { opacity:1; transform:none; }
+  #mag iframe { width:100%; height:100%; border:0; display:block; }
   /* v140 프로필 메뉴 */
   .pbtn { cursor:pointer; font:inherit; }
   .pbtn.on { border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35); }
@@ -5961,7 +5965,19 @@
     data.items.forEach(function (p) { byCode[p.c] = p; });
     return data;
   }
-  function start(data) { D = prep(data); renderHome(); route(); }
+  function start(data) { D = prep(data); renderHome(); route(); magOpen(); }
+  // v155 첫 화면 매거진 팝업(wrapped.html): 홈으로 들어왔을 때 한 번(탭을 닫기 전까지는 다시 안 뜸), ?nomag면 안 뜸
+  function magOpen(force) {
+    if (!force) { var h0 = location.hash || ''; if ((h0 && h0 !== '#/' && h0 !== '#') || /[?&]nomag/.test(location.search) || sessionStorage.getItem('dj_mag') || /[?&]code=/.test(location.search)) return; }
+    try { sessionStorage.setItem('dj_mag', '1'); } catch (e) {}
+    if (document.getElementById('mag')) return;
+    var m = document.createElement('div'); m.id = 'mag'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '이번 주 천호점');
+    m.innerHTML = '<iframe src="wrapped.html" title="이번 주 천호점"></iframe>'; document.body.appendChild(m); document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function () { m.classList.add('on'); });
+  }
+  function magClose() { var m = document.getElementById('mag'); if (!m) return; m.classList.remove('on'); document.body.style.overflow = ''; setTimeout(function () { m.remove(); }, 260); }
+  window.addEventListener('message', function (e) { if (e.origin !== location.origin || !e.data || !e.data.mag) return; if (e.data.mag === 'go' && e.data.code) location.hash = '#/p/' + e.data.code; magClose(); });
+  window.__magOpen = magOpen;
   // 새 자료가 오면 보고 있는 화면은 그대로 두고 목록만 바꿈
   function refresh(data) {
     if (!D) return start(data);
