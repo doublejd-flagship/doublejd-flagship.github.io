@@ -5972,7 +5972,7 @@
     try { sessionStorage.setItem('dj_mag', '1'); } catch (e) {}
     if (document.getElementById('mag')) return;
     var m = document.createElement('div'); m.id = 'mag'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '이번 주 천호점');
-    m.innerHTML = '<iframe src="wrapped.html" title="이번 주 천호점"></iframe>'; document.body.appendChild(m); document.body.style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden';   // 뒤 페이지 스크롤바까지 덮음
+    m.innerHTML = '<iframe src="wrapped.html?v=156" title="이번 주 천호점"></iframe>'; document.body.appendChild(m); document.body.style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden';   // 뒤 페이지 스크롤바까지 덮음
     requestAnimationFrame(function () { m.classList.add('on'); });
   }
   function magClose() { var m = document.getElementById('mag'); if (!m) return; m.classList.remove('on'); document.body.style.overflow = ''; document.documentElement.style.overflow = ''; setTimeout(function () { m.remove(); }, 260); }
