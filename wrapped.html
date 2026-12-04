@@ -78,7 +78,7 @@
   .rank .t b { display:block; font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .rank .t small { display:block; margin-top:2px; font-size:12px; color:#b9b3d3; }
   .rank .t small i { font-style:normal; margin-left:6px; font-weight:700; } .up { color:#ff8fa6; } .dn { color:#8fb6ff; }
-  .more { display:block; margin-top:6px; text-align:right; font-size:12.5px; color:#ff8fa6; }
+  .rank a.more { display:block; margin-top:6px; text-align:right; font-size:12.5px; color:#ff8fa6; }
 
   .ld { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; color:var(--sub); font-size:13px; pointer-events:none; }
   @media (min-width:700px) { #v > section { max-width:none; } .ngrid { grid-template-columns:repeat(4, minmax(0,1fr)); max-width:720px; } .rank, .hhd, .nhd { max-width:720px; } }
@@ -148,12 +148,14 @@
     document.getElementById('ngrid').innerHTML = items.slice(0, 9).map(function (p) { return '<a href="index.html#/p/' + esc(p.c) + '"><img src="' + img(p.img, 360) + '" alt="" loading="lazy"><em>DROP ' + md(p.seen) + '</em><b>' + esc(name(p)) + '</b></a>'; }).join('');
   }
   function paintRank() {
-    var pk = B === 'ro' ? 'po' : 'pa';
-    var pop = D.items.filter(function (p) { return p[B] > 0 && group(p) !== 'ACC'; }).sort(function (a, b) { return a[B] - b[B]; }).slice(0, 5);
+    var pk = B === 'ro' ? 'po' : 'pa', K = B;
+    var pop = D.items.filter(function (p) { return p[K] > 0 && group(p) !== 'ACC'; });
+    if (!pop.length) { K = pk; pk = ''; pop = D.items.filter(function (p) { return p[K] > 0 && group(p) !== 'ACC'; }); }   // 이번 주 순위가 비었으면 지난 순위로
+    pop = pop.sort(function (a, b) { return a[K] - b[K]; }).slice(0, 5);
     var at = String((D.rankAt || {})[B === 'ro' ? 'own' : 'all'] || '').match(/-(\d{2})-(\d{2})$/);
     document.getElementById('hweek').textContent = 'HOT IN CHEONHO' + (at ? ' · WEEK ~' + (+at[1]) + '.' + at[2] : '');
     document.getElementById('rank').innerHTML = pop.map(function (p, i) {
-      var prev = p[pk] || 0, d = prev - p[B], mv = !prev ? '<i class="up">NEW</i>' : d > 0 ? '<i class="up">▲' + d + '</i>' : d < 0 ? '<i class="dn">▼' + (-d) + '</i>' : '';
+      var prev = pk ? (p[pk] || 0) : -1, d = prev - p[K], mv = prev < 0 ? '' : !prev ? '<i class="up">NEW</i>' : d > 0 ? '<i class="up">▲' + d + '</i>' : d < 0 ? '<i class="dn">▼' + (-d) + '</i>' : '';
       return '<a href="index.html#/p/' + esc(p.c) + '"><span class="n">' + (i + 1) + '</span><span class="th"><img src="' + img(p.img, 200) + '" alt="" loading="lazy"></span><span class="t"><b>' + esc(name(p)) + '</b><small>' + esc(p.it || group(p)) + mv + '</small></span></a>';
     }).join('') + '<a class="more" href="index.html#/">홈페이지에서 전체 순위 보기 ›</a>';
   }
