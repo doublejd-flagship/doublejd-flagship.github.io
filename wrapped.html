@@ -157,7 +157,7 @@
     var step = function (t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 380), e = 1 - Math.pow(1 - k, 3); el[prop] = from + (to - from) * e; if (k < 1) requestAnimationFrame(step); else fin(); };
     requestAnimationFrame(step); setTimeout(function () { if (el[prop] !== to) fin(); }, 600);
   }
-  var pgK = 0, goH = function (k) { k = Math.max(0, Math.min(1, k)); tween(h, 'scrollLeft', k * h.clientWidth); };
+  var pgK = 0, goH = function (k) { k = Math.max(0, Math.min(1, k)); tween(h, 'scrollLeft', k * h.clientWidth); setTimeout(pgPaint, 650); };
   var pgPaint = function () { var r = h.scrollLeft / Math.max(1, h.clientWidth), k = Math.round(r); pgK = k;
     document.querySelector('.pgl i').style.width = Math.max(0, Math.min(1, r)) * 100 + '%';
     [].forEach.call(document.querySelectorAll('.pgt'), function (b, i) { b.classList.toggle('on', i === k); });
