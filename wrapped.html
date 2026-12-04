@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0d">
+<title>DOUBLEJD 현대백화점 천호점 · 테스트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  @font-face { font-family:'DJDisplay'; src:url(assets/anton.woff) format('woff'); font-display:swap; }
+  :root { --p5:#996CAC; --pink:#E74E6D; --bg:#0b0b0d; --ink:#f4f4f5; --sub:#a8a8b0; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', sans-serif; letter-spacing:-.01em; -webkit-tap-highlight-color:transparent; overflow:hidden; }
+  a { color:inherit; text-decoration:none; }
+  .dsp { font-family:'DJDisplay', 'Pretendard Variable', sans-serif; text-transform:uppercase; letter-spacing:.005em; line-height:.9; }
+
+  /* 세로: 첫 화면 → 아래로 */
+  #v { height:100%; overflow-y:auto; scroll-snap-type:y mandatory; overscroll-behavior:none; }
+  #v > section { height:100vh; height:100dvh; scroll-snap-align:start; position:relative; overflow:hidden; }
+
+  /* 1. 첫 화면: 트리 키링 꽉 */
+  .hero { background:#140d08 url(https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/a6a98eba-2f0a-425c-9dcc-8c00caf6f7b3.jpg) center 42% / cover no-repeat; }
+  .hero::before { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,6,10,.72) 0%, rgba(8,6,10,0) 26%, rgba(8,6,10,0) 62%, rgba(8,6,10,.85) 100%); }
+  .hero .top { position:absolute; left:0; right:0; top:0; padding:calc(env(safe-area-inset-top) + 22px) 22px 0; }
+  .hero .top img { height:20px; display:block; }
+  .hero .top b { display:block; margin-top:10px; font-size:26px; font-weight:800; letter-spacing:-.03em; }
+  .hero .top small { display:inline-block; margin-top:8px; font-family:'DJDisplay', sans-serif; font-size:12px; letter-spacing:.08em; color:#111; background:#ffb800; padding:4px 7px 3px; border-radius:2px; transform:rotate(-3deg); }
+  .hero .bot { position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 26px); text-align:center; }
+  .hero .bot .dsp { font-size:58px; color:#fff; }
+  .hero .bot p { margin:10px 0 18px; font-size:14px; color:#e8e1ea; }
+  .down { display:inline-flex; flex-direction:column; align-items:center; gap:4px; border:0; background:none; color:#fff; font:inherit; font-size:12px; letter-spacing:.02em; cursor:pointer; }
+  .down svg { animation:dn 1.8s ease-in-out infinite; }
+  @keyframes dn { 0%, 100% { transform:translateY(0); opacity:.7; } 50% { transform:translateY(6px); opacity:1; } }
+
+  /* 가로: 신상품 → 인기순위 */
+  #h { height:100%; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; }
+  #h::-webkit-scrollbar { display:none; }
+  #h > article { flex:0 0 100%; height:100%; scroll-snap-align:start; position:relative; overflow:hidden; display:flex; flex-direction:column; }
+  .pg { position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 12px); display:flex; justify-content:center; gap:6px; z-index:5; pointer-events:none; }
+  .pg i { width:18px; height:3px; background:rgba(255,255,255,.3); border-radius:1px; transition:background .2s, width .2s; }
+  .pg i.on { background:#fff; width:28px; }
+
+  /* 2-A 신상품 */
+  .new { background:#2a1338; }
+  .new::before { content:''; position:absolute; inset:0; background:radial-gradient(120% 70% at 100% 0, rgba(231,78,109,.55), transparent 60%), radial-gradient(90% 60% at 0 100%, rgba(153,108,172,.6), transparent 65%); pointer-events:none; }
+  .new > * { position:relative; }
+  .nhd { padding:calc(env(safe-area-inset-top) + 26px) 22px 0; }
+  .eyebrow { font-family:'DJDisplay', sans-serif; font-size:13px; letter-spacing:.1em; color:#ffb4c6; }
+  .nhd h1 { margin:10px 0 0; font-size:30px; line-height:1.18; font-weight:800; letter-spacing:-.04em; }
+  .big { display:flex; align-items:flex-end; gap:10px; margin-top:6px; }
+  .big .dsp { font-size:120px; color:#fff; }
+  .big span { font-size:22px; font-weight:800; margin-bottom:14px; }
+  .nsub { margin:4px 0 0; font-size:13.5px; color:#d9c8e3; }
+  .ngrid { flex:1; min-height:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; padding:18px 22px calc(env(safe-area-inset-bottom) + 40px); align-content:start; overflow:hidden; }
+  .ngrid a { position:relative; aspect-ratio:1; overflow:hidden; border-radius:3px; background:#1a0e24; }
+  .ngrid img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ngrid em { position:absolute; left:4px; top:4px; font-style:normal; font-family:'DJDisplay', sans-serif; font-size:10px; letter-spacing:.05em; color:#efe1f6; background:rgba(28,14,38,.86); border:1px solid #996CAC; border-radius:2px; padding:2px 4px 1px; }
+  .ngrid b { position:absolute; left:0; right:0; bottom:0; padding:14px 6px 5px; font-size:11px; font-weight:600; background:linear-gradient(transparent, rgba(0,0,0,.75)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .nhint { position:absolute; right:18px; bottom:calc(env(safe-area-inset-bottom) + 30px); font-size:12px; color:#fff; opacity:.85; display:flex; align-items:center; gap:4px; z-index:4; }
+
+  /* 2-B 인기순위: 위 눈 오는 밤 천호 */
+  .hot { background:#120d26; }
+  .hot .img { position:absolute; left:0; right:0; top:0; height:58%; background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/564ba6a9-9f8a-4b70-b0d5-9ea2321540c4.jpg) center 62% / cover no-repeat; }
+  .hot .img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,13,38,.55) 0%, rgba(18,13,38,0) 30%, rgba(18,13,38,0) 55%, #120d26 100%); }
+  .hot .hhd { position:relative; padding:calc(env(safe-area-inset-top) + 26px) 22px 0; }
+  .hot .hhd h1 { margin:10px 0 0; font-size:30px; line-height:1.18; font-weight:800; letter-spacing:-.04em; text-shadow:0 2px 12px rgba(0,0,0,.4); }
+  .seg { display:inline-flex; margin-top:12px; border:1px solid rgba(255,255,255,.3); border-radius:3px; overflow:hidden; background:rgba(10,8,20,.35); }
+  .seg button { height:28px; padding:0 11px; border:0; background:none; color:#ddd; font:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+  .seg button + button { border-left:1px solid rgba(255,255,255,.2); }
+  .seg button.on { background:#fff; color:#111; }
+  .rank { position:relative; margin-top:auto; padding:0 22px calc(env(safe-area-inset-bottom) + 40px); display:flex; flex-direction:column; gap:8px; }
+  .rank a { display:grid; grid-template-columns:44px 56px minmax(0,1fr); align-items:center; gap:12px; }
+  .rank .n { font-family:'DJDisplay', sans-serif; font-size:40px; line-height:1; color:#fff; text-align:center; }
+  .rank a:first-child .n { color:#ffb800; font-size:52px; }
+  .rank .th { width:56px; height:56px; border-radius:3px; overflow:hidden; background:#1e1838; }
+  .rank .th img { width:100%; height:100%; object-fit:cover; display:block; }
+  .rank .t b { display:block; font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rank .t small { display:block; margin-top:2px; font-size:12px; color:#b9b3d3; }
+  .rank .t small i { font-style:normal; margin-left:6px; font-weight:700; } .up { color:#ff8fa6; } .dn { color:#8fb6ff; }
+  .more { display:block; margin-top:6px; text-align:right; font-size:12.5px; color:#ff8fa6; }
+
+  .ld { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; color:var(--sub); font-size:13px; pointer-events:none; }
+  @media (min-width:700px) { #v > section { max-width:none; } .ngrid { grid-template-columns:repeat(4, minmax(0,1fr)); max-width:720px; } .rank, .hhd, .nhd { max-width:720px; } }
+  @media (max-height:700px) { .big .dsp { font-size:92px; } .nhd h1, .hot .hhd h1 { font-size:26px; } .rank a { grid-template-columns:40px 48px minmax(0,1fr); } .rank .th { width:48px; height:48px; } .rank .n { font-size:34px; } }
+</style>
+</head>
+<body>
+<main id="v">
+  <section class="hero" aria-label="첫 화면">
+    <div class="top"><img src="logo-white.png" alt="DOUBLEJD"><b>현대백화점 천호점</b><small>WINTER 2026</small></div>
+    <div class="bot">
+      <div class="dsp">THIS WEEK<br>AT CHEONHO</div>
+      <p>이번 주 천호점에 무슨 일이 있었을까?</p>
+      <button class="down" id="go" aria-label="아래로">보러 가기<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+  </section>
+  <section aria-label="신상품과 인기순위">
+    <div id="h">
+      <article class="new" aria-label="신상품">
+        <div class="nhd">
+          <div class="eyebrow" id="ndrop">FRESH DROP</div>
+          <h1>이번 주 천호점에<br>새로 들어온 옷</h1>
+          <div class="big"><div class="dsp" id="ncount">0</div><span>벌</span></div>
+          <p class="nsub" id="nsub">매장에서 바로 입어볼 수 있어요</p>
+        </div>
+        <div class="ngrid" id="ngrid"></div>
+        <div class="nhint">인기순위 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>
+      </article>
+      <article class="hot" aria-label="인기순위">
+        <div class="img" aria-hidden="true"></div>
+        <div class="hhd">
+          <div class="eyebrow" id="hweek">HOT IN CHEONHO</div>
+          <h1>이번 주 천호점<br>가장 많이 찾은 옷</h1>
+          <div class="seg" role="group" aria-label="순위 기준"><button class="on" data-b="ro">천호점</button><button data-b="ra">전국</button></div>
+        </div>
+        <div class="rank" id="rank"></div>
+      </article>
+    </div>
+    <div class="pg"><i class="on"></i><i></i></div>
+  </section>
+</main>
+<div class="ld" id="ld">불러오는 중…</div>
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbwH2g-V2rRrxohamc6uhoH8fLHupxrtYLxBXwxEGZSoKaIvhSaUkoDzfL0l_wnnRK6S/exec';
+  var ITEM_GROUP = { '40':'아우터','41':'아우터','52':'아우터','54':'아우터','60':'아우터','61':'아우터','62':'아우터','63':'아우터','80':'하의','81':'하의','55':'하의','75':'ACC','76':'ACC','77':'ACC','78':'ACC','79':'ACC','90':'ACC','95':'ACC' };
+  function group(p) { var k = p.c.substr(4, 2); return ITEM_GROUP[k] || ((k === '25' || k === '99') ? '기타' : '상의'); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+  function img(id, w) { return id ? 'https://lh3.googleusercontent.com/d/' + id + '=w' + (w || 400) : 'assets/bear-line.png'; }
+  function name(p) { return p.nm || p.it || p.c; }
+  function skey(c) { var y = c.charCodeAt(1) - 70 + 2024, m = '123456789ABC'.indexOf(c.charAt(6)) + 1; return y * 100 + Math.max(0, m); }
+  function newOrder(a, b) { return (b.seq || 0) - (a.seq || 0) || skey(b.c) - skey(a.c); }
+  function isNew(p) { if (!/^\d{4}-\d{2}-\d{2}$/.test(p.seen)) return false; var a = p.seen.split('-'), d = new Date(+a[0], +a[1] - 1, +a[2]), t = new Date(); t.setHours(0, 0, 0, 0); return (t - d) / 86400000 < 14; }
+  function md(s) { var a = String(s || '').split('-'); return a.length === 3 ? (+a[1]) + '.' + a[2] : ''; }
+  var D = null, B = 'ro';
+  var v = document.getElementById('v'), h = document.getElementById('h');
+  document.getElementById('go').onclick = function () { v.scrollTo({ top: innerHeight, behavior: 'smooth' }); };
+  h.addEventListener('scroll', function () { var k = Math.round(h.scrollLeft / h.clientWidth); [].forEach.call(document.querySelectorAll('.pg i'), function (e, i) { e.classList.toggle('on', i === k); }); }, { passive: true });
+  [].forEach.call(document.querySelectorAll('.seg button'), function (b) { b.onclick = function () { B = b.dataset.b; [].forEach.call(document.querySelectorAll('.seg button'), function (x) { x.classList.toggle('on', x === b); }); paintRank(); }; });
+
+  function paintNew() {
+    var items = D.items.filter(function (p) { return isNew(p) && group(p) !== 'ACC'; }).sort(newOrder);
+    if (!items.length) items = D.items.slice().sort(newOrder).slice(0, 9);
+    var last = items.reduce(function (m, p) { return p.seen > m ? p.seen : m; }, '');
+    document.getElementById('ncount').textContent = items.length;
+    document.getElementById('ndrop').textContent = 'FRESH DROP' + (last ? ' · ' + md(last) : '');
+    document.getElementById('ngrid').innerHTML = items.slice(0, 9).map(function (p) { return '<a href="index.html#/p/' + esc(p.c) + '"><img src="' + img(p.img, 360) + '" alt="" loading="lazy"><em>DROP ' + md(p.seen) + '</em><b>' + esc(name(p)) + '</b></a>'; }).join('');
+  }
+  function paintRank() {
+    var pk = B === 'ro' ? 'po' : 'pa';
+    var pop = D.items.filter(function (p) { return p[B] > 0 && group(p) !== 'ACC'; }).sort(function (a, b) { return a[B] - b[B]; }).slice(0, 5);
+    var at = String((D.rankAt || {})[B === 'ro' ? 'own' : 'all'] || '').match(/-(\d{2})-(\d{2})$/);
+    document.getElementById('hweek').textContent = 'HOT IN CHEONHO' + (at ? ' · WEEK ~' + (+at[1]) + '.' + at[2] : '');
+    document.getElementById('rank').innerHTML = pop.map(function (p, i) {
+      var prev = p[pk] || 0, d = prev - p[B], mv = !prev ? '<i class="up">NEW</i>' : d > 0 ? '<i class="up">▲' + d + '</i>' : d < 0 ? '<i class="dn">▼' + (-d) + '</i>' : '';
+      return '<a href="index.html#/p/' + esc(p.c) + '"><span class="n">' + (i + 1) + '</span><span class="th"><img src="' + img(p.img, 200) + '" alt="" loading="lazy"></span><span class="t"><b>' + esc(name(p)) + '</b><small>' + esc(p.it || group(p)) + mv + '</small></span></a>';
+    }).join('') + '<a class="more" href="index.html#/">홈페이지에서 전체 순위 보기 ›</a>';
+  }
+  function start(d) { D = d; D.items = (D.items || []).filter(function (p) { return /^J[A-Z]{3}\d{2}[0-9A-Z]\d{2}$/.test(p.c); }); document.getElementById('ld').remove(); paintNew(); paintRank(); }
+  var c = null; try { c = JSON.parse(localStorage.getItem('dj_cache_v1') || 'null'); } catch (e) {}
+  if (c && c.d && c.d.ok) start(c.d);
+  else fetch(API + '?hp=1', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) { try { localStorage.setItem('dj_cache_v1', JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} start(d); } }).catch(function () { document.getElementById('ld').textContent = '상품을 불러오지 못했어요'; });
+})();
+</script>
+</body>
+</html>
