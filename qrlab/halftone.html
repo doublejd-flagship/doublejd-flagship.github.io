@@ -17,18 +17,20 @@ h1{font-size:16px;font-weight:600;border-left:3px solid #996CAC;padding-left:8px
 .ft a{color:#111;background:#fff;border-radius:3px;padding:4px 9px;text-decoration:none;font-size:12px;white-space:nowrap}
 #more{display:block;margin:14px auto;background:#fff;color:#111;border:0;border-radius:3px;padding:10px 24px;font:inherit;cursor:pointer}
 </style></head><body>
-<h1>천호티콘 하프톤 QR</h1><p class="sub">dbjd.ch 연결 · 그림 속 작은 점이 QR 데이터 · 인식 표시는 이 기기 스캐너 기준(크기 5단계)</p>
+<h1>천호티콘 하프톤 QR</h1><p class="sub">dbjd.ch 연결 · 그림 속 작은 점이 QR 데이터 · '최소 px' = 이 크기로 줄여도 읽힘(작을수록 작게 인쇄 가능)</p>
 <div class="bar"><div class="seg" id="bg"><button data-v="dot" class="on">배경 동그라미</button><button data-v="sq">배경 네모</button></div>
+<div class="seg" id="ver"><button data-v="4">작게도 OK</button><button data-v="5" class="on">균형</button><button data-v="7">디테일</button><button data-v="10">최대 디테일</button></div>
+<div class="seg" id="dsz"><button data-v="5">데이터점 작게</button><button data-v="3" class="on">데이터점 크게</button></div>
 <div class="seg" id="okf"><button data-v="all" class="on">전체</button><button data-v="ok">잘 읽히는 것만</button></div></div>
 <div class="grid" id="grid"></div><button id="more">더 보기</button>
 <script>
-let D,BG='dot',OKF='all',shown=0;const PAGE=12;const results=[];
+let D,VER='5',KK=3,BG='dot',OKF='all',shown=0;const PAGE=12;const results=[];
 const L=u=>new Promise((r,j)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=j;i.src=u});
 const det=('BarcodeDetector' in window)?new BarcodeDetector({formats:['qr_code']}):null;
 function fn(r,c,N){if((r<8&&c<8)||(r<8&&c>=N-8)||(r>=N-8&&c<8))return'f';if(r==6||c==6)return't';return null}
-function alSet(N){const ac=[6,28,50],s=new Set();for(const a of ac)for(const b of ac){if((a<9&&b<9)||(a<9&&b>N-10)||(a>N-10&&b<9))continue;for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)s.add((a+i)*999+(b+j))}return s}
-async function render(img,K=5,u=6,Q=3,Td=110,Tl=160){
- const M=D.M,N=M.length,AL=alSet(N),S=N*K;
+const ACT={4:[6,26],5:[6,30],7:[6,22,38],10:[6,28,50]};function alSet(N){const ac=ACT[VER],s=new Set();for(const a of ac)for(const b of ac){if((a<9&&b<9)||(a<9&&b>N-10)||(a>N-10&&b<9))continue;for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)s.add((a+i)*999+(b+j))}return s}
+async function render(img,K=KK,u=Math.round(30/KK)*(VER<7?2:1),Q=3,Td=110,Tl=160){
+ const M=D.Ms[VER],N=M.length,AL=alSet(N),S=N*K;
  // 알파 bbox
  const t=document.createElement('canvas');t.width=img.naturalWidth;t.height=img.naturalHeight;const tx=t.getContext('2d');tx.drawImage(img,0,0);
  const td=tx.getImageData(0,0,t.width,t.height).data;let x0=1e9,y0=1e9,x1=0,y1=0;
@@ -58,17 +60,19 @@ async function render(img,K=5,u=6,Q=3,Td=110,Tl=160){
   g.strokeStyle='#341c48';g.lineWidth=U;g.beginPath();g.roundRect(x+U/2,y+U/2,6*U,6*U,.4*U);g.stroke();
   g.fillStyle='#962a5a';g.beginPath();g.roundRect(x+2*U,y+2*U,3*U,3*U,.3*U);g.fill()}
  return o}
-async function check(cv){if(!det)return -1;let n=0;for(const w of [900,500,300,200,150]){const c=document.createElement('canvas');c.width=c.height=w;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,w,w);
- try{const r=await det.detect(c);if(r.some(b=>b.rawValue.indexOf('dbjd.ch')>=0))n++}catch(e){}}return n}
-async function one(i){const [u,name]=D.list[i];let img;try{img=await L(u)}catch(e){return}
- const cv=await render(img);const ok=await check(cv);results[i]={cv,ok,name};
- if(OKF=='ok'&&ok<4)return;const d=document.createElement('div');d.className='card';const url=cv.toDataURL('image/png');
+async function check(cv){if(!det)return -1;let mn=0;for(const w of [600,300,200,150,120,100,84,72,60]){const c=document.createElement('canvas');c.width=c.height=w;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,w,w);
+ let ok=false;try{const r=await det.detect(c);ok=r.some(b=>b.rawValue.indexOf('dbjd.ch')>=0)}catch(e){}if(ok)mn=w;else break}return mn}
+async function one(i){const g0=gen;const [u,name]=D.list[i];let img;try{img=await L(u)}catch(e){return}
+ const cv=await render(img);const ok=await check(cv);if(g0!=gen)return;results[i]={cv,ok,name};
+ if(OKF=='ok'&&!(ok&&ok<=120))return;const d=document.createElement('div');d.className='card';const url=cv.toDataURL('image/png');
  d.innerHTML='<img src="'+url+'"><div class="ft"><span>'+name+' · <b class="'+(ok>=4?'ok':'ng')+'">'+(ok<0?'?':ok+'/5')+'</b></span><a download="chunho_halftone_'+i+'.png" href="'+url+'">저장</a></div>';
  document.getElementById('grid').append(d)}
-async function more(){const e=Math.min(D.list.length,shown+PAGE);for(let i=shown;i<e;i++)await one(i);shown=e;document.getElementById('more').style.display=shown<D.list.length?'':'none'}
-function reset(){document.getElementById('grid').innerHTML='';shown=0;more()}
+async function more(){const g0=gen;const e=Math.min(D.list.length,shown+PAGE);for(let i=shown;i<e;i++){if(g0!=gen)return;await one(i)}shown=e;document.getElementById('more').style.display=shown<D.list.length?'':'none'}
+let gen=0;function reset(){gen++;results.length=0;document.getElementById('grid').innerHTML='';shown=0;more()}
 document.querySelectorAll('#bg button').forEach(b=>b.onclick=()=>{BG=b.dataset.v;document.querySelectorAll('#bg button').forEach(x=>x.classList.toggle('on',x==b));reset()});
+document.querySelectorAll('#ver button').forEach(b=>b.onclick=()=>{VER=b.dataset.v;document.querySelectorAll('#ver button').forEach(x=>x.classList.toggle('on',x==b));reset()});
+document.querySelectorAll('#dsz button').forEach(b=>b.onclick=()=>{KK=+b.dataset.v;document.querySelectorAll('#dsz button').forEach(x=>x.classList.toggle('on',x==b));reset()});
 document.querySelectorAll('#okf button').forEach(b=>b.onclick=()=>{OKF=b.dataset.v;document.querySelectorAll('#okf button').forEach(x=>x.classList.toggle('on',x==b));reset()});
 document.getElementById('more').onclick=more;
-fetch('ht.json?v=2').then(r=>r.json()).then(j=>{D=j;more()});
+fetch('ht.json?v=3').then(r=>r.json()).then(j=>{D=j;more()});
 </script></body></html>
