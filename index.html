@@ -870,6 +870,8 @@
   .lowb { position:absolute; left:8px; bottom:8px; z-index:2; font-size:10.5px; font-weight:700; letter-spacing:.02em; color:#111; background:#ffd84d; border-radius:5px; padding:3px 6px 2px; box-shadow:1px 1px 0 #000; }
   .lowt { flex:none; font-size:10px; font-weight:700; color:#111; background:#ffd84d; border-radius:4px; padding:1px 5px; }
   .fk.low { background:#ffd84d; color:#111; font-weight:700; }
+  /* 261213 품절 임박 표시 끔(사용자) — 다시 켜려면 아래 한 줄 지우기 */
+  .lowb, .lowt, .fk.low { display:none !important; }
   /* 직원 한마디 */
   .say { display:flex; gap:10px; align-items:flex-start; }
   .say .av { flex:none; width:38px; height:38px; border-radius:50%; overflow:hidden; border:1px solid var(--stroke); }
