@@ -1,0 +1,74 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>천호티콘 하프톤 QR</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#0b0b0d;color:#eee;font:13px/1.5 -apple-system,'Pretendard',sans-serif;padding:16px;max-width:1100px;margin:auto}
+h1{font-size:16px;font-weight:600;border-left:3px solid #996CAC;padding-left:8px;margin-bottom:4px}
+.sub{color:#999;font-size:12px;margin-bottom:12px}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.seg{display:flex;border:1px solid #333;border-radius:4px;overflow:hidden}
+.seg button{background:#141417;color:#bbb;border:0;border-right:1px solid #333;padding:8px 12px;font:inherit;white-space:nowrap;cursor:pointer}
+.seg button:last-child{border-right:0}.seg button.on{background:#fff;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.card{border:1px solid #2a2a2f;border-radius:6px;background:#141417;overflow:hidden}
+.card img{width:100%;display:block;background:#fff}
+.ft{display:flex;align-items:center;justify-content:space-between;padding:7px 9px;gap:6px}
+.ft span{font-size:12px;color:#ccc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ok{color:#7fd18b}.ng{color:#E74E6D}
+.ft a{color:#111;background:#fff;border-radius:3px;padding:4px 9px;text-decoration:none;font-size:12px;white-space:nowrap}
+#more{display:block;margin:14px auto;background:#fff;color:#111;border:0;border-radius:3px;padding:10px 24px;font:inherit;cursor:pointer}
+</style></head><body>
+<h1>천호티콘 하프톤 QR</h1><p class="sub">dbjd.ch 연결 · 그림 속 작은 점이 QR 데이터 · 인식 표시는 이 기기 스캐너 기준(크기 5단계)</p>
+<div class="bar"><div class="seg" id="bg"><button data-v="dot" class="on">배경 동그라미</button><button data-v="sq">배경 네모</button></div>
+<div class="seg" id="okf"><button data-v="all" class="on">전체</button><button data-v="ok">잘 읽히는 것만</button></div></div>
+<div class="grid" id="grid"></div><button id="more">더 보기</button>
+<script>
+let D,BG='dot',OKF='all',shown=0;const PAGE=12;const results=[];
+const L=u=>new Promise((r,j)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=j;i.src=u});
+const det=('BarcodeDetector' in window)?new BarcodeDetector({formats:['qr_code']}):null;
+function fn(r,c,N){if((r<8&&c<8)||(r<8&&c>=N-8)||(r>=N-8&&c<8))return'f';if(r==6||c==6)return't';return null}
+function alSet(N){const ac=[6,28,50],s=new Set();for(const a of ac)for(const b of ac){if((a<9&&b<9)||(a<9&&b>N-10)||(a>N-10&&b<9))continue;for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)s.add((a+i)*999+(b+j))}return s}
+async function render(img,K=5,u=6,Q=3,Td=110,Tl=160){
+ const M=D.M,N=M.length,AL=alSet(N),S=N*K;
+ // 알파 bbox
+ const t=document.createElement('canvas');t.width=img.naturalWidth;t.height=img.naturalHeight;const tx=t.getContext('2d');tx.drawImage(img,0,0);
+ const td=tx.getImageData(0,0,t.width,t.height).data;let x0=1e9,y0=1e9,x1=0,y1=0;
+ for(let y=0;y<t.height;y+=2)for(let x=0;x<t.width;x+=2)if(td[(y*t.width+x)*4+3]>40){if(x<x0)x0=x;if(y<y0)y0=y;if(x>x1)x1=x;if(y>y1)y1=y}
+ const bw=x1-x0,bh=y1-y0,fit=S*.86/Math.max(bw,bh);
+ const s=document.createElement('canvas');s.width=S;s.height=S;const sx=s.getContext('2d');sx.imageSmoothingQuality='high';
+ sx.drawImage(t,x0,y0,bw,bh,(S-bw*fit)/2,(S-bh*fit)/2+S*.01,bw*fit,bh*fit);
+ const p=sx.getImageData(0,0,S,S).data;
+ const U=K*u,W=N*U,q=Q*U,o=document.createElement('canvas');o.width=o.height=W+2*q;const g=o.getContext('2d');
+ g.fillStyle='#fff';g.fillRect(0,0,o.width,o.height);g.translate(q,q);
+ const inside=new Uint8Array(N*N);
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){const f=fn(r,c,N);if(f||AL.has(r*999+c))continue;
+  let a=0;for(let y=0;y<K;y++)for(let x=0;x<K;x++)a+=p[((r*K+y)*S+c*K+x)*4+3];if(a/(K*K)<128)continue;
+  inside[r*N+c]=1;const d=M[r][c]=='1';
+  for(let y=0;y<K;y++)for(let x=0;x<K;x++){const i=((r*K+y)*S+c*K+x)*4,A=p[i+3]/255;
+   let R=p[i]*A+255*(1-A),G=p[i+1]*A+255*(1-A),B=p[i+2]*A+255*(1-A);const lum=.299*R+.587*G+.114*B;
+   if(y==K>>1&&x==K>>1){[R,G,B]=d?[34,16,44]:[255,255,255]}
+   else if(d){const k=Math.min(1,Td/Math.max(lum,1));R*=k;G*=k;B*=k}
+   else{const k=Math.max(0,Math.min(1,(Tl-lum)/Math.max(255-lum,1)));R+=(255-R)*k;G+=(255-G)*k;B+=(255-B)*k}
+   g.fillStyle=`rgb(${R|0},${G|0},${B|0})`;g.fillRect((c*K+x)*u,(r*K+y)*u,u,u)}}
+ const P5=[110,60,150],PK=[210,50,100];
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(inside[r*N+c]||M[r][c]!='1')continue;const f=fn(r,c,N);if(f=='f')continue;
+  const tt=(r+c)/(2*N);let col=`rgb(${P5.map((v,i)=>((v*(1-tt)+PK[i]*tt)*.62)|0)})`;const al=AL.has(r*999+c);if(al)col='#22102c';
+  g.fillStyle=col;const x=c*U,y=r*U;g.beginPath();
+  if(BG=='dot'&&!f&&!al)g.arc(x+U/2,y+U/2,U*.44,0,7);else g.roundRect(x+U*.04,y+U*.04,U*.92,U*.92,U*.2);g.fill()}
+ for(const [r,c] of [[0,0],[0,N-7],[N-7,0]]){const x=c*U,y=r*U;g.fillStyle='#fff';g.fillRect(x,y,7*U,7*U);
+  g.strokeStyle='#341c48';g.lineWidth=U;g.beginPath();g.roundRect(x+U/2,y+U/2,6*U,6*U,.4*U);g.stroke();
+  g.fillStyle='#962a5a';g.beginPath();g.roundRect(x+2*U,y+2*U,3*U,3*U,.3*U);g.fill()}
+ return o}
+async function check(cv){if(!det)return -1;let n=0;for(const w of [900,500,300,200,150]){const c=document.createElement('canvas');c.width=c.height=w;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(cv,0,0,w,w);
+ try{const r=await det.detect(c);if(r.some(b=>b.rawValue.indexOf('dbjd.ch')>=0))n++}catch(e){}}return n}
+async function one(i){const [u,name]=D.list[i];let img;try{img=await L(u)}catch(e){return}
+ const cv=await render(img);const ok=await check(cv);results[i]={cv,ok,name};
+ if(OKF=='ok'&&ok<4)return;const d=document.createElement('div');d.className='card';const url=cv.toDataURL('image/png');
+ d.innerHTML='<img src="'+url+'"><div class="ft"><span>'+name+' · <b class="'+(ok>=4?'ok':'ng')+'">'+(ok<0?'?':ok+'/5')+'</b></span><a download="chunho_halftone_'+i+'.png" href="'+url+'">저장</a></div>';
+ document.getElementById('grid').append(d)}
+async function more(){const e=Math.min(D.list.length,shown+PAGE);for(let i=shown;i<e;i++)await one(i);shown=e;document.getElementById('more').style.display=shown<D.list.length?'':'none'}
+function reset(){document.getElementById('grid').innerHTML='';shown=0;more()}
+document.querySelectorAll('#bg button').forEach(b=>b.onclick=()=>{BG=b.dataset.v;document.querySelectorAll('#bg button').forEach(x=>x.classList.toggle('on',x==b));reset()});
+document.querySelectorAll('#okf button').forEach(b=>b.onclick=()=>{OKF=b.dataset.v;document.querySelectorAll('#okf button').forEach(x=>x.classList.toggle('on',x==b));reset()});
+document.getElementById('more').onclick=more;
+fetch('ht.json?v=2').then(r=>r.json()).then(j=>{D=j;more()});
+</script></body></html>
