@@ -19,12 +19,12 @@ h1{font-size:16px;font-weight:600;border-left:3px solid #996CAC;padding-left:8px
 </style></head><body>
 <h1>천호티콘 하프톤 QR</h1><p class="sub">dbjd.ch 연결 · 그림 속 작은 점이 QR 데이터 · '최소 px' = 이 크기로 줄여도 읽힘(작을수록 작게 인쇄 가능)</p>
 <div class="bar"><div class="seg" id="bg"><button data-v="dot" class="on">배경 동그라미</button><button data-v="sq">배경 네모</button></div>
-<div class="seg" id="ver"><button data-v="4">작게도 OK</button><button data-v="5" class="on">균형</button><button data-v="7">디테일</button><button data-v="10">최대 디테일</button></div>
+<div class="seg" id="ver"><button data-v="4">작게 인쇄용</button><button data-v="7" class="on">균형 (추천)</button><button data-v="10">디테일</button></div>
 <div class="seg" id="dsz"><button data-v="5">데이터점 작게</button><button data-v="3" class="on">데이터점 크게</button></div>
 <div class="seg" id="okf"><button data-v="all" class="on">전체</button><button data-v="ok">잘 읽히는 것만</button></div></div>
 <div class="grid" id="grid"></div><button id="more">더 보기</button>
 <script>
-let D,VER='5',KK=3,BG='dot',OKF='all',shown=0;const PAGE=12;const results=[];
+let D,VER='7',KK=3,BG='dot',OKF='all',shown=0;const PAGE=12;const results=[];
 const L=u=>new Promise((r,j)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=j;i.src=u});
 const det=('BarcodeDetector' in window)?new BarcodeDetector({formats:['qr_code']}):null;
 function fn(r,c,N){if((r<8&&c<8)||(r<8&&c>=N-8)||(r>=N-8&&c<8))return'f';if(r==6||c==6)return't';return null}
