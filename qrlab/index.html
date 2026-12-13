@@ -1,0 +1,53 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>천호 QR 시안</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#0b0b0d;color:#eee;font:13px/1.5 -apple-system,'Pretendard',sans-serif;padding:16px;max-width:1100px;margin:auto}
+h1{font-size:16px;font-weight:600;border-left:3px solid #996CAC;padding-left:8px;margin-bottom:4px}
+.sub{color:#999;font-size:12px;margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid #333;border-radius:4px;overflow:hidden;margin-bottom:14px}
+.seg button{flex:1 0 auto;background:#141417;color:#bbb;border:0;border-right:1px solid #333;padding:9px 10px;font:inherit;white-space:nowrap;cursor:pointer}
+.seg button:last-child{border-right:0}.seg button.on{background:#fff;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{border:1px solid #2a2a2f;border-radius:6px;background:#141417;overflow:hidden}
+.card .pv{background:#e9e9ec;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.card img{max-width:100%;max-height:100%;display:block}
+.card .ft{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;gap:8px}
+.card .ft span{font-size:12px;color:#ccc;white-space:nowrap}.card .ft em{font-style:normal;color:#E74E6D;font-size:11px}
+.card a{color:#111;background:#fff;border-radius:3px;padding:5px 10px;text-decoration:none;font-size:12px;white-space:nowrap}
+</style></head><body>
+<h1>천호 QR 시안</h1><p class="sub">dbjd.ch로 연결 · 점 모양을 골라 보세요 · 인쇄 전 꼭 폰으로 스캔 테스트</p>
+<div class="seg" id="seg"></div>
+<div class="grid" id="grid"></div>
+<script>
+const CF='https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261213_';
+const CH={hold1:CF+'092000_5d4359d7-0304-4ff4-ac8d-3a3e2fa234ef.png',hold2:CF+'092000_629ff517-cde3-4c6e-8260-fc69e910a9e2.png',peek1:CF+'092006_195f942c-ca87-4daa-9242-e47a0c38e46d.png',peek2:CF+'092007_e4ea134c-c41d-4045-b911-5ef76b475081.png'};
+const ST=[['round','둥근 네모'],['dot','동그라미'],['square','네모'],['diamond','다이아'],['bear','곰돌이'],['blob','몽글'],['mix','섞어서'],['heart','하트',1],['star','별',1]];
+const FACE={round:1,dot:1,square:1};
+const L=u=>new Promise((r,j)=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=j;i.src=u});
+const cache={};const get=u=>cache[u]||(cache[u]=L(u));
+function boardRect(im){const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height).data,w=c.width;
+ const wh=(X,Y)=>{const i=(Y*w+X)*4;return d[i]>238&&d[i+1]>238&&d[i+2]>238&&d[i+3]>250};
+ const cx=w>>1;let my=Math.round(c.height*.58);let y0=my,y1=my;while(y0>0&&wh(cx,y0-1))y0--;while(y1<c.height-1&&wh(cx,y1+1))y1++;
+ const cy=(y0+y1)>>1;let x0=cx,x1=cx;while(x0>0&&wh(x0-1,cy))x0--;while(x1<w-1&&wh(x1+1,cy))x1++;return{x0,y0,x1,y1}}
+async function hold(key,tile){const im=await get(CH[key]),t=await get(tile);const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);
+ const b=boardRect(im);const s=Math.min(b.x1-b.x0,b.y1-b.y0)*.96;x.fillStyle='#fff';x.drawImage(t,(b.x0+b.x1-s)/2,(b.y0+b.y1-s)/2,s,s);
+ // 앞발 다시 위에: 보드 밖(좌우) 원본 픽셀 유지 — 보드 안쪽만 덮었으므로 OK
+ return c}
+async function peek(key,tile){const im=await get(CH[key]),t=await get(tile);const W=1000,S=780,pad=(W-S)/2,ph=Math.round(im.height*(S+60)/im.width);
+ const top=ph-40;const c=document.createElement('canvas');c.width=W;c.height=top+S+pad;const x=c.getContext('2d');
+ x.fillStyle='#fff';x.strokeStyle='#d9d0e0';x.lineWidth=3;x.beginPath();x.roundRect(pad-20,top,S+40,S+40,10);x.fill();x.stroke();
+ x.drawImage(t,pad,top+20,S,S);x.drawImage(im,(W-(S+60))/2,0,S+60,ph);return c}
+async function face(k){const im=await get('f_'+k+'.png');const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);return c}
+function card(c,label,weak,fn){const d=document.createElement('div');d.className='card';const u=c.toDataURL('image/png');
+ d.innerHTML='<div class="pv"><img src="'+u+'"></div><div class="ft"><span>'+label+(weak?' <em>인식 약함</em>':'')+'</span><a download="'+fn+'.png" href="'+u+'">저장</a></div>';return d}
+async function show(k){document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));
+ const G=document.getElementById('grid');G.innerHTML='';const st=ST.find(s=>s[0]==k),tile='t_'+k+'.png',w=st[2];
+ G.append(card(await hold('hold1',tile),'들고 있는 천호 A',w,'chunho_hold_a_'+k));
+ G.append(card(await hold('hold2',tile),'들고 있는 천호 B',w,'chunho_hold_b_'+k));
+ G.append(card(await peek('peek1',tile),'빼꼼 천호 A',w,'chunho_peek_a_'+k));
+ G.append(card(await peek('peek2',tile),'빼꼼 천호 B',w,'chunho_peek_b_'+k));
+ if(FACE[k])G.append(card(await face(k),'천호 얼굴 모양',0,'chunho_face_'+k));
+ const t=await get(tile);const c=document.createElement('canvas');c.width=t.width;c.height=t.height;c.getContext('2d').drawImage(t,0,0);G.append(card(c,'기본 정사각',w,'chunho_qr_'+k));}
+const seg=document.getElementById('seg');ST.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.dataset.k=k;b.onclick=()=>show(k);seg.append(b)});
+show(location.hash.slice(1)||'round');
+</script></body></html>
