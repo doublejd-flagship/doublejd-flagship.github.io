@@ -21,9 +21,12 @@ h1{font-size:16px;font-weight:600;border-left:3px solid #996CAC;padding-left:8px
 </style></head><body>
 <h1>천호티콘 LED 64×64</h1><p class="sub">HXS-002 · iDotMatrix 앱 → Creative Animation에서 GIF 불러오기 · 검은 배경 = LED 꺼짐</p>
 <div class="bar"><div class="seg" id="spd"><button data-v="1">원래 속도</button><button data-v="1.5" class="on">1.5배</button><button data-v="2">2배</button><button data-v="3">3배</button></div></div>
+<h1 style="margin-top:6px;font-size:14px">프레임 수 테스트</h1><p class="sub">장면마다 번호 · 아래 막대가 끝까지 가면 한 바퀴 · 장면당 0.05초 · 숫자가 건너뛰면 그 장수에서 빠진 것</p>
+<div class="grid" id="tgrid" style="margin-bottom:18px"></div>
+<h1 style="font-size:14px">천호티콘</h1><p class="sub">속도는 위 버튼으로</p>
 <div class="grid" id="grid"></div><button id="more">더 보기</button>
 <script>
-const SZ=64,PAGE=12;let L=[],SPD=1.5,shown=0,gen=0;const anim=[];
+const SZ=64,PAGE=12;const TEST=[];let L=[],SPD=1.5,shown=0,gen=0;const anim=[];
 // ---- GIF 읽기 (ImageDecoder) ----
 async function frames(url){const buf=await fetch(url).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});const dec=new ImageDecoder({data:buf,type:'image/gif'});await dec.tracks.ready;
  const n=dec.tracks.selectedTrack.frameCount,out=[];for(let i=0;i<n;i++){const r=await dec.decode({frameIndex:i});const c=document.createElement('canvas');c.width=r.image.displayWidth;c.height=r.image.displayHeight;c.getContext('2d').drawImage(r.image,0,0);out.push({c,d:Math.max(20,Math.round((r.image.duration||100000)/1000))});r.image.close()}return out}
@@ -70,7 +73,7 @@ function lzw(idx,min){const clear=1<<min,eoi=clear+1,out=[];let size=min+1,next=
  emit(pre);emit(eoi);if(bits>0)out.push(cur&255);return out}
 // ---- 화면 ----
 function play(cv,fr){const g=cv.getContext('2d');let i=0,t=0;const a={cv,fr,i:0,t:0,g};anim.push(a);g.drawImage(fr[0].c,0,0)}
-let last=performance.now();(function tick(now){const dt=now-last;last=now;for(const a of anim){a.t+=dt;const d=a.fr[a.i].d/SPD;if(a.t>=d){a.t=0;a.i=(a.i+1)%a.fr.length;a.g.drawImage(a.fr[a.i].c,0,0)}}requestAnimationFrame(tick)})(last);
+let last=performance.now();(function tick(now){const dt=now-last;last=now;for(const a of anim.concat(TEST)){a.t+=dt;const d=a.fr[a.i].d/(a.fixed?1:SPD);if(a.t>=d){a.t=0;a.i=(a.i+1)%a.fr.length;a.g.drawImage(a.fr[a.i].c,0,0)}}requestAnimationFrame(tick)})(last);
 async function card(o,g0){const d=document.createElement('div');d.className='card'+(o.combo?' hl':'');const cv=document.createElement('canvas');cv.width=cv.height=SZ;
  d.innerHTML='<div></div><div class="ft"><span>'+o.n+'<small>…</small></span><a class="wait" href="#">GIF 저장</a></div>';d.firstChild.replaceWith(cv);document.getElementById('grid').append(d);
  let raw;try{raw=await frames(o.u)}catch(e){d.querySelector('small').textContent='불러오기 실패';return}
@@ -82,5 +85,16 @@ async function more(){const g0=gen,e=Math.min(L.length,shown+PAGE);for(let i=sho
 function reset(){gen++;anim.length=0;document.getElementById('grid').innerHTML='';shown=0;more()}
 document.querySelectorAll('#spd button').forEach(b=>b.onclick=()=>{SPD=+b.dataset.v;document.querySelectorAll('#spd button').forEach(x=>x.classList.toggle('on',x==b));reset()});
 document.getElementById('more').onclick=more;
+// ---- 프레임 수 테스트 GIF ----
+function testFrames(N){const out=[];const cols=['#ff5abe','#a06eff','#38d9a9','#ffd84d'];for(let i=0;i<N;i++){const c=document.createElement('canvas');c.width=c.height=SZ;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,SZ,SZ);
+ g.fillStyle='#fff';g.font='bold '+(i+1>=100?22:28)+'px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(String(i+1),32,28);
+ g.fillStyle='#777';g.font='9px Arial';g.fillText('/'+N,32,48);
+ g.fillStyle=cols[Math.floor(i/10)%4];g.fillRect(2,58,Math.max(1,Math.round(60*(i+1)/N)),4);
+ const a=i/N*Math.PI*2;g.fillStyle='#ff5abe';g.fillRect(Math.round(32+26*Math.cos(a)-1),Math.round(28+24*Math.sin(a)*0)-27+1,2,2);
+ out.push({c,d:50})}return out}
+[50,70,100,150,200,300].forEach(N=>{const fr=testFrames(N);const d=document.createElement('div');d.className='card';const cv=document.createElement('canvas');cv.width=cv.height=SZ;
+ d.innerHTML='<div></div><div class="ft"><span>'+N+'장<small>'+(N*.05).toFixed(1)+'초 · 약 '+Math.round(encode(fr,1).length/1024)+'KB</small></span><a href="#">GIF 저장</a></div>';d.firstChild.replaceWith(cv);document.getElementById('tgrid').append(d);
+ const tv={cv,fr,i:0,t:0,g:cv.getContext('2d'),fixed:1};tv.g.drawImage(fr[0].c,0,0);TEST.push(tv);
+ d.querySelector('a').onclick=e=>{e.preventDefault();const u=URL.createObjectURL(new Blob([encode(fr,1)],{type:'image/gif'}));const x=document.createElement('a');x.href=u;x.download='led64_test_'+N+'frames.gif';document.body.append(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}});
 fetch('led.json?v=2').then(r=>r.json()).then(j=>{const a=j.find(o=>o.id==='arrest');L=[{id:'arrest_dance',n:'체포하겠어 · 춤+무대 조명',combo:1,fx:'stage',u:a.s}].concat(j.map(o=>Object.assign({},o,{s:undefined})));more()});
 </script></body></html>
