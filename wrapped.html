@@ -45,7 +45,7 @@
   .new { background:#140f2a; display:flex; flex-direction:column; }
   .new .img { position:absolute; left:0; right:0; top:0; height:76%; background:url(assets/wrap-snow.jpg) center 30% / cover no-repeat; }
   .new .img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,15,42,.55) 0%, rgba(20,15,42,0) 30%, rgba(20,15,42,0) 66%, #140f2a 100%); }
-  .new > :not(.img) { position:relative; }
+  .new > :not(.img):not(.cls):not(.nx) { position:relative; }
   .nhd { padding:calc(env(safe-area-inset-top) + 26px) 60px 0 22px; }
   .eyebrow { font-family:'DJDisplay', sans-serif; font-size:13px; letter-spacing:.1em; color:#ffb4c6; }
   .nhd h1 { margin:10px 0 0; font-size:30px; line-height:1.18; font-weight:800; letter-spacing:-.04em; text-shadow:0 2px 12px rgba(0,0,0,.4); }
