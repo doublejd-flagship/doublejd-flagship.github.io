@@ -33,44 +33,35 @@
   .down svg { animation:dn 1.8s ease-in-out infinite; }
   @keyframes dn { 0%, 100% { transform:translateY(0); opacity:.7; } 50% { transform:translateY(6px); opacity:1; } }
 
-  /* 가로: 신상품 → 인기순위 */
-  #h { height:100%; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; }
-  #h::-webkit-scrollbar { display:none; }
-  #h > article { flex:0 0 100%; height:100%; scroll-snap-align:start; position:relative; overflow:hidden; display:flex; flex-direction:column; }
-  /* 아래 넘김 막대: 이전·다음 버튼 + 두 장 이름(누르면 이동) — PC에서도 옆으로 넘길 수 있게 */
-  .pg { position:absolute; left:50%; bottom:calc(env(safe-area-inset-bottom) + 12px); transform:translateX(-50%); z-index:5; display:flex; align-items:center; gap:2px; padding:4px; background:rgba(10,8,16,.55); border:1px solid rgba(255,255,255,.14); border-radius:4px; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); white-space:nowrap; }
-  .pga { width:32px; height:32px; display:flex; align-items:center; justify-content:center; border:0; background:none; color:#fff; cursor:pointer; border-radius:3px; }
-  .pga:hover:not(:disabled) { background:rgba(255,255,255,.1); }
-  .pga:disabled { opacity:.25; cursor:default; }
-  .pgt { height:32px; display:flex; align-items:center; gap:5px; padding:0 6px; border:0; background:none; color:rgba(255,255,255,.5); font:inherit; font-size:12.5px; font-weight:600; cursor:pointer; transition:color .2s; }
-  .pgt em { font-style:normal; font-family:'DJDisplay', sans-serif; font-size:11px; letter-spacing:.06em; }
-  .pgt.on { color:#fff; }
-  .pgl { position:relative; width:28px; height:2px; background:rgba(255,255,255,.22); border-radius:1px; overflow:hidden; }
-  .pgl i { position:absolute; left:0; top:0; bottom:0; width:0; background:#fff; transition:width .25s ease; }
   #v { scrollbar-width:none; } #v::-webkit-scrollbar { display:none; }
+  /* 오른쪽 세로 페이지 표시(누르면 이동) */
+  .vd { position:fixed; right:10px; top:50%; transform:translateY(-50%); z-index:7; display:flex; flex-direction:column; gap:6px; }
+  .vd button { width:14px; height:22px; padding:0; border:0; background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .vd button::before { content:''; width:3px; height:14px; border-radius:1px; background:rgba(255,255,255,.35); transition:background .2s, height .2s; }
+  .vd button.on::before { background:#fff; height:20px; }
+  .nx { position:absolute; left:50%; transform:translateX(-50%); bottom:calc(env(safe-area-inset-bottom) + 14px); z-index:4; }
 
-  /* 2-A 신상품 */
-  .new { background:#2a1338; }
-  .new::before { content:''; position:absolute; inset:0; background:radial-gradient(120% 70% at 100% 0, rgba(231,78,109,.55), transparent 60%), radial-gradient(90% 60% at 0 100%, rgba(153,108,172,.6), transparent 65%); pointer-events:none; }
-  .new > * { position:relative; }
+  /* 2 신상품: 위 눈 오는 밤 천호 */
+  .new { background:#140f2a; display:flex; flex-direction:column; }
+  .new .img { position:absolute; left:0; right:0; top:0; height:60%; background:url(assets/wrap-snow.jpg) center 66% / cover no-repeat; }
+  .new .img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,15,42,.6) 0%, rgba(20,15,42,0) 34%, rgba(20,15,42,0) 62%, #140f2a 100%); }
+  .new > :not(.img) { position:relative; }
   .nhd { padding:calc(env(safe-area-inset-top) + 26px) 60px 0 22px; }
   .eyebrow { font-family:'DJDisplay', sans-serif; font-size:13px; letter-spacing:.1em; color:#ffb4c6; }
-  .nhd h1 { margin:10px 0 0; font-size:30px; line-height:1.18; font-weight:800; letter-spacing:-.04em; }
-  .big { display:flex; align-items:flex-end; gap:10px; margin-top:6px; }
-  .big .dsp { font-size:120px; color:#fff; }
-  .big span { font-size:22px; font-weight:800; margin-bottom:14px; }
-  .nsub { margin:4px 0 0; font-size:13.5px; color:#d9c8e3; }
-  .ngrid { flex:1; min-height:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; padding:18px 22px calc(env(safe-area-inset-bottom) + 40px); align-content:start; overflow:hidden; }
+  .nhd h1 { margin:10px 0 0; font-size:30px; line-height:1.18; font-weight:800; letter-spacing:-.04em; text-shadow:0 2px 12px rgba(0,0,0,.4); }
+  .big { display:flex; align-items:flex-end; gap:8px; margin-top:4px; }
+  .big .dsp { font-size:96px; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.35); }
+  .big span { font-size:20px; font-weight:800; margin-bottom:10px; }
+  .ngrid { margin-top:auto; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; padding:0 22px calc(env(safe-area-inset-bottom) + 64px); }
   .ngrid a { position:relative; aspect-ratio:1; overflow:hidden; border-radius:3px; background:#1a0e24; }
   .ngrid img { width:100%; height:100%; object-fit:cover; display:block; }
   .ngrid em { position:absolute; left:4px; top:4px; font-style:normal; font-family:'DJDisplay', sans-serif; font-size:10px; letter-spacing:.05em; color:#efe1f6; background:rgba(28,14,38,.86); border:1px solid #996CAC; border-radius:2px; padding:2px 4px 1px; }
   .ngrid b { position:absolute; left:0; right:0; bottom:0; padding:14px 6px 5px; font-size:11px; font-weight:600; background:linear-gradient(transparent, rgba(0,0,0,.75)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .nhint { position:absolute; right:18px; bottom:calc(env(safe-area-inset-bottom) + 30px); font-size:12px; color:#fff; opacity:.85; display:flex; align-items:center; gap:4px; z-index:4; }
 
-  /* 2-B 인기순위: 위 눈 오는 밤 천호 */
-  .hot { background:#120d26; }
-  .hot .img { position:absolute; left:0; right:0; top:0; height:58%; background:url(https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/564ba6a9-9f8a-4b70-b0d5-9ea2321540c4.jpg) center 62% / cover no-repeat; }
-  .hot .img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,13,38,.55) 0%, rgba(18,13,38,0) 30%, rgba(18,13,38,0) 55%, #120d26 100%); }
+  /* 3 인기순위: 위 천호역 천호 */
+  .hot { background:#120d26; display:flex; flex-direction:column; }
+  .hot .img { position:absolute; left:0; right:0; top:0; height:58%; background:url(assets/wrap-subway.jpg) center 58% / cover no-repeat; }
+  .hot .img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,13,38,.7) 0%, rgba(18,13,38,.15) 34%, rgba(18,13,38,0) 55%, #120d26 100%); }
   .hot .hhd { position:relative; padding:calc(env(safe-area-inset-top) + 26px) 60px 0 22px; }
   .hot .hhd h1 { margin:10px 0 0; font-size:30px; line-height:1.18; font-weight:800; letter-spacing:-.04em; text-shadow:0 2px 12px rgba(0,0,0,.4); }
   .seg { display:inline-flex; margin-top:12px; border:1px solid rgba(255,255,255,.3); border-radius:3px; overflow:hidden; background:rgba(10,8,20,.35); }
@@ -104,34 +95,27 @@
       <button class="down" id="go" aria-label="아래로">보러 가기<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
   </section>
-  <section aria-label="신상품과 인기순위">
-    <div id="h">
-      <article class="new" aria-label="신상품"><button class="cls" data-close aria-label="닫고 홈페이지로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <div class="nhd">
-          <div class="eyebrow" id="ndrop">FRESH DROP</div>
-          <h1>이번 주 천호점에<br>새로 들어온 옷</h1>
-          <div class="big"><div class="dsp" id="ncount">0</div><span>벌</span></div>
-          <p class="nsub" id="nsub">매장에서 바로 입어볼 수 있어요</p>
-        </div>
-        <div class="ngrid" id="ngrid"></div>
-      </article>
-      <article class="hot" aria-label="인기순위"><button class="cls" data-close aria-label="닫고 홈페이지로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <div class="img" aria-hidden="true"></div>
-        <div class="hhd">
-          <div class="eyebrow" id="hweek">HOT IN CHEONHO</div>
-          <h1>이번 주 천호점<br>가장 많이 찾은 옷</h1>
-          <div class="seg" role="group" aria-label="순위 기준"><button class="on" data-b="ro">천호점</button><button data-b="ra">전국</button></div>
-        </div>
-        <div class="rank" id="rank"></div>
-      </article>
+  <section class="new" aria-label="신상품"><button class="cls" data-close aria-label="닫고 홈페이지로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="img" aria-hidden="true"></div>
+    <div class="nhd">
+      <div class="eyebrow" id="ndrop">FRESH DROP</div>
+      <h1>이번 주 천호점에<br>새로 들어온 옷</h1>
+      <div class="big"><div class="dsp" id="ncount">0</div><span>벌</span></div>
     </div>
-    <nav class="pg" aria-label="페이지 넘기기">
-      <button class="pga" data-pg="-1" aria-label="이전 장" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <button class="pgt on" data-to="0"><em>01</em>신상품</button><i class="pgl"><i></i></i><button class="pgt" data-to="1"><em>02</em>인기순위</button>
-      <button class="pga" data-pg="1" aria-label="다음 장"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-    </nav>
+    <div class="ngrid" id="ngrid"></div>
+    <button class="down nx" data-to="2" aria-label="인기순위로">인기순위<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  </section>
+  <section class="hot" aria-label="인기순위"><button class="cls" data-close aria-label="닫고 홈페이지로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="img" aria-hidden="true"></div>
+    <div class="hhd">
+      <div class="eyebrow" id="hweek">HOT IN CHEONHO</div>
+      <h1>이번 주 천호점<br>가장 많이 찾은 옷</h1>
+      <div class="seg" role="group" aria-label="순위 기준"><button class="on" data-b="ro">천호점</button><button data-b="ra">전국</button></div>
+    </div>
+    <div class="rank" id="rank"></div>
   </section>
 </main>
+<nav class="vd" aria-label="페이지"><button class="on" data-to="0" aria-label="1 첫 화면"></button><button data-to="1" aria-label="2 신상품"></button><button data-to="2" aria-label="3 인기순위"></button></nav>
 <div class="ld" id="ld">불러오는 중…</div>
 <script>
 (function () {
@@ -150,21 +134,18 @@
   document.addEventListener('click', function (e) { var c = e.target.closest('[data-close]'); if (c) { e.preventDefault(); home(); return; }
     var a = e.target.closest('a[href^="index.html#/"]'); if (a && EMB) { e.preventDefault(); var m = a.getAttribute('href').match(/#\/p\/(\w+)/); home(m ? m[1] : ''); } });
   var v = document.getElementById('v'), h = document.getElementById('h');
-  document.getElementById('go').onclick = function () { tween(v, 'scrollTop', v.clientHeight); };
+  document.getElementById('go').onclick = function () { goV(1); };
   function tween(el, prop, to) {   // 부드럽게 넘기기(브라우저 smooth가 안 먹는 곳 대비, 끝은 반드시 맞춤)
     var from = el[prop], t0 = 0, snap = el.style.scrollSnapType; el.style.scrollSnapType = 'none';
     var fin = function () { el[prop] = to; el.style.scrollSnapType = snap; };
     var step = function (t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 380), e = 1 - Math.pow(1 - k, 3); el[prop] = from + (to - from) * e; if (k < 1) requestAnimationFrame(step); else fin(); };
     requestAnimationFrame(step); setTimeout(function () { if (el[prop] !== to) fin(); }, 600);
   }
-  var pgK = 0, goH = function (k) { k = Math.max(0, Math.min(1, k)); tween(h, 'scrollLeft', k * h.clientWidth); setTimeout(pgPaint, 650); };
-  var pgPaint = function () { var r = h.scrollLeft / Math.max(1, h.clientWidth), k = Math.round(r); pgK = k;
-    document.querySelector('.pgl i').style.width = Math.max(0, Math.min(1, r)) * 100 + '%';
-    [].forEach.call(document.querySelectorAll('.pgt'), function (b, i) { b.classList.toggle('on', i === k); });
-    document.querySelector('[data-pg="-1"]').disabled = k === 0; document.querySelector('[data-pg="1"]').disabled = k === 1; };
-  h.addEventListener('scroll', pgPaint, { passive: true });
-  document.querySelector('.pg').addEventListener('click', function (e) { var a = e.target.closest('[data-pg]'), t = e.target.closest('[data-to]'); if (a) goH(pgK + (+a.dataset.pg)); else if (t) goH(+t.dataset.to); });
-  document.addEventListener('keydown', function (e) { if (v.scrollTop < innerHeight / 2) return; if (e.key === 'ArrowRight') goH(pgK + 1); else if (e.key === 'ArrowLeft') goH(pgK - 1); });
+  var pgK = 0, goV = function (k) { k = Math.max(0, Math.min(2, k)); tween(v, 'scrollTop', k * v.clientHeight); };
+  var vdPaint = function () { var k = Math.round(v.scrollTop / Math.max(1, v.clientHeight)); pgK = k; [].forEach.call(document.querySelectorAll('.vd button'), function (b, i) { b.classList.toggle('on', i === k); }); };
+  v.addEventListener('scroll', vdPaint, { passive: true });
+  document.addEventListener('click', function (e) { var t = e.target.closest('[data-to]'); if (t) goV(+t.dataset.to); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); goV(pgK + 1); } else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); goV(pgK - 1); } });
   [].forEach.call(document.querySelectorAll('.seg button'), function (b) { b.onclick = function () { B = b.dataset.b; [].forEach.call(document.querySelectorAll('.seg button'), function (x) { x.classList.toggle('on', x === b); }); paintRank(); }; });
 
   function paintNew() {
@@ -173,7 +154,7 @@
     var last = items.reduce(function (m, p) { return p.seen > m ? p.seen : m; }, '');
     document.getElementById('ncount').textContent = items.length;
     document.getElementById('ndrop').textContent = 'FRESH DROP' + (last ? ' · ' + md(last) : '');
-    document.getElementById('ngrid').innerHTML = items.slice(0, 9).map(function (p) { return '<a href="index.html#/p/' + esc(p.c) + '"><img src="' + img(p.img, 360) + '" alt="" loading="lazy"><em>DROP ' + md(p.seen) + '</em><b>' + esc(name(p)) + '</b></a>'; }).join('');
+    document.getElementById('ngrid').innerHTML = items.slice(0, 6).map(function (p) { return '<a href="index.html#/p/' + esc(p.c) + '"><img src="' + img(p.img, 360) + '" alt="" loading="lazy"><em>DROP ' + md(p.seen) + '</em><b>' + esc(name(p)) + '</b></a>'; }).join('');
   }
   function paintRank() {
     var pk = B === 'ro' ? 'po' : 'pa', K = B;
