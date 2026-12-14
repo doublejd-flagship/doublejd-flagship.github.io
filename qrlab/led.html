@@ -32,9 +32,22 @@ function toLed(fr){let x0=1e9,y0=1e9,x1=-1,y1=-1;
  for(const f of fr){const w=f.c.width,h=f.c.height,d=f.c.getContext('2d').getImageData(0,0,w,h).data;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
  if(x1<0){x0=y0=0;x1=fr[0].c.width-1;y1=fr[0].c.height-1}
  const pad=8,s=Math.max(x1-x0,y1-y0)+1+pad*2,cx=(x0+x1)/2,cy=(y0+y1)/2;
- return fr.map(f=>{let c=document.createElement('canvas');c.width=c.height=s;let g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,s,s);g.drawImage(f.c,Math.round(s/2-cx),Math.round(s/2-cy));
+ return shrink(fr.map(f=>{let c=document.createElement('canvas');c.width=c.height=s;let g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,s,s);g.drawImage(f.c,Math.round(s/2-cx),Math.round(s/2-cy));return {c,d:f.d}}))}
+function shrink(fr){return fr.map(f=>{let c=f.c;
   while(c.width>SZ*2){const n=document.createElement('canvas');n.width=n.height=Math.max(SZ,Math.round(c.width/2));const ng=n.getContext('2d');ng.imageSmoothingQuality='high';ng.drawImage(c,0,0,n.width,n.height);c=n}
   const o=document.createElement('canvas');o.width=o.height=SZ;const og=o.getContext('2d');og.imageSmoothingQuality='high';og.filter='saturate(1.25) contrast(1.15)';og.drawImage(c,0,0,SZ,SZ);return {c:o,d:f.d}})}
+// ---- 체포하겠어 무대: 홈페이지 .cstage 그대로 — 발밑에서 위로 퍼지는 핑크·보라 조명 2개가 24°↔4° 흔들림(1.9초 왕복) + 발밑 빛 ----
+function stage(fr){const S=256;let x0=1e9,y0=1e9,x1=-1,y1=-1;const W0=fr[0].c.width;
+ for(const f of fr){const w=f.c.width,h=f.c.height,d=f.c.getContext('2d').getImageData(0,0,w,h).data;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+ const k=S*.62/(y1-y0+1),B=W0*k,bx=S/2-((x0+x1)/2)*k,by=S*.93-y1*k,cx=bx+B/2,foot=by+y1*k+B*.03,u=B/117;
+ let t=0;return fr.map(f=>{const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,S,S);
+  const ph=(t%3800)/1900,e=ph<1?(1-Math.cos(Math.PI*ph))/2:(1+Math.cos(Math.PI*(ph-1)))/2,a=(24-20*e)*Math.PI/180;t+=f.d;
+  g.globalCompositeOperation='screen';g.filter='blur('+(2*u).toFixed(1)+'px)';
+  for(const [dx,rot,col] of [[-46,a,'255,90,190'],[46,-a,'160,110,255']]){const w=68*u,h=B*2.4;g.save();g.translate(cx+dx*u,foot);g.rotate(rot);
+   g.beginPath();g.moveTo(-w*.12,0);g.lineTo(w*.12,0);g.lineTo(w/2,-h);g.lineTo(-w/2,-h);g.closePath();
+   const gr=g.createLinearGradient(0,0,0,-h);gr.addColorStop(0,'rgba('+col+',.85)');gr.addColorStop(.6,'rgba('+col+',.25)');gr.addColorStop(1,'rgba('+col+',0)');g.fillStyle=gr;g.fill();g.restore()}
+  g.save();g.translate(cx,foot);g.scale(1,30/120);const rg=g.createRadialGradient(0,0,0,0,0,60*u);rg.addColorStop(0,'rgba(255,150,230,.55)');rg.addColorStop(1,'rgba(255,150,230,0)');g.fillStyle=rg;g.beginPath();g.arc(0,0,60*u,0,7);g.fill();g.restore();
+  g.filter='none';g.globalCompositeOperation='source-over';g.drawImage(f.c,bx,by,B,B*f.c.height/W0);return {c,d:f.d}})}
 // ---- GIF 쓰기: 공통 팔레트 256색(0번 = 검정), 장면마다 지연(1/100초) ----
 function encode(fr,mul){const W=SZ,H=SZ,px=fr.map(f=>f.c.getContext('2d').getImageData(0,0,W,H).data);
  const hist=new Map();for(const d of px)for(let i=0;i<d.length;i+=4){if(d[i]+d[i+1]+d[i+2]<36)continue;const k=(d[i]>>3)<<10|(d[i+1]>>3)<<5|(d[i+2]>>3);hist.set(k,(hist.get(k)||0)+1)}
@@ -60,8 +73,8 @@ function play(cv,fr){const g=cv.getContext('2d');let i=0,t=0;const a={cv,fr,i:0,
 let last=performance.now();(function tick(now){const dt=now-last;last=now;for(const a of anim){a.t+=dt;const d=a.fr[a.i].d/SPD;if(a.t>=d){a.t=0;a.i=(a.i+1)%a.fr.length;a.g.drawImage(a.fr[a.i].c,0,0)}}requestAnimationFrame(tick)})(last);
 async function card(o,g0){const d=document.createElement('div');d.className='card'+(o.combo?' hl':'');const cv=document.createElement('canvas');cv.width=cv.height=SZ;
  d.innerHTML='<div></div><div class="ft"><span>'+o.n+'<small>…</small></span><a class="wait" href="#">GIF 저장</a></div>';d.firstChild.replaceWith(cv);document.getElementById('grid').append(d);
- let raw;try{raw=await frames(o.u);if(o.s){const sp=await frames(o.s);raw=raw.concat(raw).concat(sp)}}catch(e){d.querySelector('small').textContent='불러오기 실패';return}
- if(g0!==gen)return;const fr=toLed(raw);play(cv,fr);
+ let raw;try{raw=await frames(o.u)}catch(e){d.querySelector('small').textContent='불러오기 실패';return}
+ if(g0!==gen)return;const fr=o.fx==='stage'?shrink(stage(raw.concat(raw))):toLed(raw);play(cv,fr);
  const ms=fr.reduce((a,f)=>a+f.d,0);d.querySelector('small').textContent=fr.length+'장 · '+(ms/SPD/1000).toFixed(1)+'초';
  const a=d.querySelector('a');a.classList.remove('wait');a.onclick=e=>{e.preventDefault();const blob=new Blob([encode(fr,SPD)],{type:'image/gif'});const u=URL.createObjectURL(blob);const x=document.createElement('a');x.href=u;x.download='chunho_led64_'+o.id+'_x'+SPD+'.gif';document.body.append(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
  o._fr=fr}
@@ -69,5 +82,5 @@ async function more(){const g0=gen,e=Math.min(L.length,shown+PAGE);for(let i=sho
 function reset(){gen++;anim.length=0;document.getElementById('grid').innerHTML='';shown=0;more()}
 document.querySelectorAll('#spd button').forEach(b=>b.onclick=()=>{SPD=+b.dataset.v;document.querySelectorAll('#spd button').forEach(x=>x.classList.toggle('on',x==b));reset()});
 document.getElementById('more').onclick=more;
-fetch('led.json?v=1').then(r=>r.json()).then(j=>{const a=j.find(o=>o.id==='arrest');L=[Object.assign({},a,{n:'체포하겠어 · 걷기+춤',combo:1,id:'arrest_combo'})].concat(j.map(o=>Object.assign({},o,{s:undefined})));more()});
+fetch('led.json?v=2').then(r=>r.json()).then(j=>{const a=j.find(o=>o.id==='arrest');L=[{id:'arrest_dance',n:'체포하겠어 · 춤+무대 조명',combo:1,fx:'stage',u:a.s}].concat(j.map(o=>Object.assign({},o,{s:undefined})));more()});
 </script></body></html>
