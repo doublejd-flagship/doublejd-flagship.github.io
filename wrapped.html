@@ -41,22 +41,24 @@
   .vd button.on::before { background:#fff; height:20px; }
   .nx { position:absolute; left:50%; transform:translateX(-50%); bottom:calc(env(safe-area-inset-bottom) + 14px); z-index:4; }
 
-  /* 2 신상품: 위 눈 오는 밤 천호 */
-  .new { background:#140f2a; display:flex; flex-direction:column; }
-  .new .img { position:absolute; left:0; right:0; top:0; height:76%; background:url(assets/wrap-snow.jpg) center 30% / cover no-repeat; }
-  .new .img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,15,42,.55) 0%, rgba(20,15,42,0) 30%, rgba(20,15,42,0) 66%, #140f2a 100%); }
+  /* 2 신상품: 눈 오는 밤 천호(캐릭터 아래) — 왼쪽 위 제목, 오른쪽 위 상품 */
+  .new { background:#140f2a; }
+  .new .img { position:absolute; inset:0; background:url(assets/wrap-snow.jpg) center bottom / cover no-repeat; }
+  .new .img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,15,42,.55) 0%, rgba(20,15,42,.2) 40%, rgba(20,15,42,0) 55%); }
   .new > :not(.img):not(.cls):not(.nx) { position:relative; }
-  .nhd { padding:calc(env(safe-area-inset-top) + 26px) 60px 0 22px; }
+  .nwrap { display:flex; gap:12px; align-items:flex-start; padding:calc(env(safe-area-inset-top) + 64px) 14px 0 18px; }
+  .nhd { flex:1 1 0; min-width:0; }
   .eyebrow { font-family:'DJDisplay', sans-serif; font-size:13px; letter-spacing:.1em; color:#ffb4c6; }
-  .nhd h1 { margin:10px 0 0; font-size:30px; line-height:1.18; font-weight:800; letter-spacing:-.04em; text-shadow:0 2px 12px rgba(0,0,0,.4); }
-  .big { display:flex; align-items:flex-end; gap:8px; margin-top:4px; }
-  .big .dsp { font-size:64px; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.35); }
-  .big span { font-size:18px; font-weight:800; margin-bottom:6px; }
-  .ngrid { margin-top:auto; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; padding:0 22px calc(env(safe-area-inset-bottom) + 58px); }
-  .ngrid a { position:relative; aspect-ratio:1; overflow:hidden; border-radius:3px; background:#1a0e24; }
+  .nhd .eyebrow { font-size:12px; }
+  .nhd h1 { margin:8px 0 0; font-size:21px; line-height:1.25; font-weight:800; letter-spacing:-.04em; text-shadow:0 2px 12px rgba(0,0,0,.45); }
+  .big { display:flex; align-items:flex-end; gap:6px; margin-top:6px; }
+  .big .dsp { font-size:60px; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.35); }
+  .big span { font-size:16px; font-weight:800; margin-bottom:5px; }
+  .ngrid { flex:0 0 54%; max-width:320px; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:5px; }
+  .ngrid a { position:relative; aspect-ratio:1; overflow:hidden; border-radius:3px; background:#1a0e24; border:1px solid rgba(255,255,255,.12); }
   .ngrid img { width:100%; height:100%; object-fit:cover; display:block; }
-  .ngrid em { position:absolute; left:4px; top:4px; font-style:normal; font-family:'DJDisplay', sans-serif; font-size:10px; letter-spacing:.05em; color:#efe1f6; background:rgba(28,14,38,.86); border:1px solid #996CAC; border-radius:2px; padding:2px 4px 1px; }
-  .ngrid b { position:absolute; left:0; right:0; bottom:0; padding:14px 6px 5px; font-size:11px; font-weight:600; background:linear-gradient(transparent, rgba(0,0,0,.75)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ngrid em { position:absolute; left:3px; top:3px; font-style:normal; font-family:'DJDisplay', sans-serif; font-size:10px; letter-spacing:.05em; color:#efe1f6; background:rgba(28,14,38,.86); border:1px solid #996CAC; border-radius:2px; padding:2px 3px 1px; }
+  .ngrid b { position:absolute; left:0; right:0; bottom:0; padding:12px 5px 4px; font-size:11px; font-weight:600; background:linear-gradient(transparent, rgba(0,0,0,.75)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
   /* 3 인기순위: 위 천호역 천호 */
   .hot { background:#120d26; display:flex; flex-direction:column; }
@@ -97,12 +99,14 @@
   </section>
   <section class="new" aria-label="신상품"><button class="cls" data-close aria-label="닫고 홈페이지로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="img" aria-hidden="true"></div>
-    <div class="nhd">
-      <div class="eyebrow" id="ndrop">FRESH DROP</div>
-      <h1>이번 주 천호점에<br>새로 들어온 옷</h1>
-      <div class="big"><div class="dsp" id="ncount">0</div><span>벌</span></div>
+    <div class="nwrap">
+      <div class="nhd">
+        <div class="eyebrow" id="ndrop">FRESH DROP</div>
+        <h1>이번 주<br>천호점에<br>새로 들어온 옷</h1>
+        <div class="big"><div class="dsp" id="ncount">0</div><span>벌</span></div>
+      </div>
+      <div class="ngrid" id="ngrid"></div>
     </div>
-    <div class="ngrid" id="ngrid"></div>
     <button class="down nx" data-to="2" aria-label="인기순위로">인기순위<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   </section>
   <section class="hot" aria-label="인기순위"><button class="cls" data-close aria-label="닫고 홈페이지로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
