@@ -1,8 +1,10 @@
 // ==UserScript==
 // @name         SewonPOS 화면 보정 (글꼴·한국어 품명·바코드 변환)
+// @name:ko      Sewon POS for DBJD CH
+// @name:en      Sewon POS for DBJD CH
 // @namespace    http://tampermonkey.net/
-// @version      1.0
-// @description  [코어 1.0] 비공개 GitHub 저장소에서 최신 '플래그십 어시스턴트'·'SewonPOS 화면보정'을 받아 실행합니다. (예전 화면보정 자리에 덮어써서 탬퍼몽키 저장소(품명·백업)를 그대로 이어 씀)
+// @version      1.1
+// @description  [코어] Sewon POS for DBJD CH — 비공개 GitHub 저장소에서 최신 '플래그십 어시스턴트'·'SewonPOS 화면보정'을 받아 실행합니다. (예전 화면보정 자리에 덮어써서 탬퍼몽키 저장소(품명·백업)를 그대로 이어 씀)
 // @match        *://*/*
 // @grant        GM_getValue
 // @grant        GM_setValue
@@ -31,6 +33,8 @@
 // SewonPOS 코어 (loader) — 예전 이름 '껍데기'. 1.0부터 버전은 1.0, 1.1 … (큰 변화 때만 2.0)
 //  · 코어 버전은 각 화면의 window.__tmCore 로 알려 줌 — 어시스턴트·모바일이 버전 앞에 '코어 1.0'으로 표시
 //    (1.0 전 껍데기는 이 값이 없음 → '코어 베타 · 업데이트 필요')
+//  · 1.1~ 보이는 이름 'Sewon POS for DBJD CH'(@name:ko·@name:en). @name 자체는 그대로 둠 —
+//    탬퍼몽키는 @name+@namespace로 같은 스크립트를 알아봐서, 바꾸면 설치 페이지에서 깔 때 새 스크립트로 따로 깔림(설정·품명·백업이 빈 채로 둘이 같이 돎)
 //  · PC마다 이것 하나만 설치. 실제 코드는 비공개 GitHub 저장소의 두 파일:
 //      assistant.js  = 플래그십 어시스턴트  → 전산 페이지 안에서 실행(<script>로 넣음, 예전 @grant none과 같음)
 //      screenfix.js  = SewonPOS 화면보정    → 이 스크립트 안에서 실행(GM 저장소·메뉴를 그대로 넘김)
@@ -74,7 +78,7 @@
     const SITE = SITES.find(x => reOk(x.re, location.hostname) && (!x.path || reOk(x.path, location.pathname)));
     if (!SITE) return;                                   // 목록에 없는 사이트: 아무것도 안 함
     const HOST = SITE.host;
-    const CORE = '1.0';                                  // 코어 버전 — @version과 같이 고칠 것
+    const CORE = '1.1';                                  // 코어 버전 — @version과 같이 고칠 것
     try { (typeof unsafeWindow !== 'undefined' ? unsafeWindow : window).__tmCore = CORE; } catch (e) {}
     let FILES = ALL_FILES.filter(f => f.host === HOST);
     const CFG_KEY = 'loader_cfg';                       // { owner, repo, branch, token }
