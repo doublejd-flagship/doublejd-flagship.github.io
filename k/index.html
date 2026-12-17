@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>껍데기 설치</title>
+<title>코어 설치</title>
 <style>
   * { box-sizing:border-box; }
   body { margin:0; font:15px/1.6 'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif; color:#1a202c; background:#f4f6f9; }
@@ -25,18 +25,18 @@
 </head>
 <body>
 <div class="w">
-  <h1>SewonPOS 껍데기</h1>
+  <h1>SewonPOS 코어</h1>
   <div class="v" id="ver">버전 확인 중…</div>
 
   <div class="bx">
     <h2>1. 탬퍼몽키로 설치 (추천)</h2>
-    <p>누르면 탬퍼몽키 설치 화면이 열립니다. 기존 껍데기와 이름이 같아 [업데이트]로 덮어씁니다. 이렇게 설치하면 다음부터는 탬퍼몽키가 새 버전을 알아서 받습니다.</p>
+    <p>누르면 탬퍼몽키 설치 화면이 열립니다. 기존 코어(예전 이름 껍데기)와 이름이 같아 덮어씁니다. 예전 껍데기(261214.2 등)에서 코어 1.0으로 처음 바꿀 때는 번호 방식이 바뀌어 탬퍼몽키에 <b>[다운그레이드]</b>로 보일 수 있는데, 그대로 누르면 됩니다. 이렇게 설치하면 다음부터는 탬퍼몽키가 새 버전을 알아서 받습니다.</p>
     <a class="b b1" href="loader.user.js">탬퍼몽키로 설치 · 업데이트</a>
   </div>
 
   <div class="bx">
     <h2>2. 코드 복사</h2>
-    <p>설치 화면이 안 뜨면 복사해서 탬퍼몽키의 껍데기 편집 화면에 통째로 붙여 넣으세요.</p>
+    <p>설치 화면이 안 뜨면 복사해서 탬퍼몽키의 코어(예전 껍데기) 편집 화면에 통째로 붙여 넣으세요.</p>
     <button class="b b2" id="cp">코드 복사</button>
     <div class="msg" id="msg"></div>
     <a class="t" href="#" id="sh">코드 보기</a>
@@ -51,7 +51,7 @@
   fetch('loader.user.js', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
     code = t; ta.value = t;
     var m = t.match(/@version\s+(\S+)/);
-    document.getElementById('ver').textContent = '버전 ' + (m ? m[1] : '?');
+    document.getElementById('ver').textContent = '코어 ' + (m ? m[1] : '?');
   }).catch(function () { document.getElementById('ver').textContent = '코드를 불러오지 못했습니다'; });
   document.getElementById('cp').onclick = function () {
     if (!code) return;

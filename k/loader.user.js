@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         SewonPOS 화면 보정 (글꼴·한국어 품명·바코드 변환)
 // @namespace    http://tampermonkey.net/
-// @version      261214.2
-// @description  [껍데기] 비공개 GitHub 저장소에서 최신 '플래그십 어시스턴트'·'SewonPOS 화면보정'을 받아 실행합니다. (예전 화면보정 자리에 덮어써서 탬퍼몽키 저장소(품명·백업)를 그대로 이어 씀)
+// @version      1.0
+// @description  [코어 1.0] 비공개 GitHub 저장소에서 최신 '플래그십 어시스턴트'·'SewonPOS 화면보정'을 받아 실행합니다. (예전 화면보정 자리에 덮어써서 탬퍼몽키 저장소(품명·백업)를 그대로 이어 씀)
 // @match        *://*/*
 // @grant        GM_getValue
 // @grant        GM_setValue
@@ -28,14 +28,16 @@
 // ==/UserScript==
 
 // =====================================================================
-// SewonPOS 껍데기 (loader)
+// SewonPOS 코어 (loader) — 예전 이름 '껍데기'. 1.0부터 버전은 1.0, 1.1 … (큰 변화 때만 2.0)
+//  · 코어 버전은 각 화면의 window.__tmCore 로 알려 줌 — 어시스턴트·모바일이 버전 앞에 '코어 1.0'으로 표시
+//    (1.0 전 껍데기는 이 값이 없음 → '코어 베타 · 업데이트 필요')
 //  · PC마다 이것 하나만 설치. 실제 코드는 비공개 GitHub 저장소의 두 파일:
 //      assistant.js  = 플래그십 어시스턴트  → 전산 페이지 안에서 실행(<script>로 넣음, 예전 @grant none과 같음)
 //      screenfix.js  = SewonPOS 화면보정    → 이 스크립트 안에서 실행(GM 저장소·메뉴를 그대로 넘김)
 //  · 화면을 열 때마다 받아 둔 코드(GM 저장소)로 바로 실행 → 기다림 없음
 //  · 맨 위 창에서 2분마다(그리고 처음 열 때) GitHub에 바뀐 게 있는지 확인(ETag — 안 바뀌면 거의 공짜)
 //    바뀌었으면 받아 두고 오른쪽 아래 알림 [지금 적용] — 누르면 새로고침. 새로 여는 화면(프레임)은 바로 새 코드
-//  · 설정(조직·저장소·토큰)은 탬퍼몽키 메뉴 '껍데기 설정' — 이 PC의 탬퍼몽키 저장소에만 저장
+//  · 설정(조직·저장소·토큰)은 탬퍼몽키 메뉴 '코어 설정' — 이 PC의 탬퍼몽키 저장소에만 저장
 //  · 261214.1~ 속도
 //    ① 전산(ubipos) 코드는 탬퍼몽키 저장소 대신 전산 사이트 localStorage('tmld_<id>')에 둠
 //       (탬퍼몽키는 화면·칸이 열릴 때마다 저장소 전체(코드 포함 약 3MB)를 그 칸에 넘겨 줘서 칸이 많을수록 무거웠음)
@@ -72,13 +74,15 @@
     const SITE = SITES.find(x => reOk(x.re, location.hostname) && (!x.path || reOk(x.path, location.pathname)));
     if (!SITE) return;                                   // 목록에 없는 사이트: 아무것도 안 함
     const HOST = SITE.host;
+    const CORE = '1.0';                                  // 코어 버전 — @version과 같이 고칠 것
+    try { (typeof unsafeWindow !== 'undefined' ? unsafeWindow : window).__tmCore = CORE; } catch (e) {}
     let FILES = ALL_FILES.filter(f => f.host === HOST);
     const CFG_KEY = 'loader_cfg';                       // { owner, repo, branch, token }
     const codeKey = id => 'loader_code_' + id;          // { code, etag, ver, at }
     const CHECK_MS = 2 * 60 * 1000;
     const W = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
     const IS_TOP = (() => { try { return window.top === window; } catch (e) { return false; } })();
-    const log = (...a) => console.info('[SewonPOS 껍데기]', ...a);
+    const log = (...a) => console.info('[SewonPOS 코어]', ...a);
 
     const getCfg = () => { const c = GM_getValue(CFG_KEY, null); return c && c.owner && c.repo && c.token ? Object.assign({ branch: 'main' }, c) : null; };
     const verOf = code => ((code || '').match(/@version\s+([^\s]+)/) || [])[1] || '?';
@@ -143,7 +147,7 @@
                 new Function('GM_getValue', 'GM_setValue', 'GM_addValueChangeListener', 'GM_registerMenuCommand', 'unsafeWindow', 'GMX',
                     code + '\n//# sourceURL=tm-' + f.id + '.js')(GM_getValue, GM_setValue, GM_addValueChangeListener, GM_registerMenuCommand, W, GMX);
             }
-        } catch (e) { console.error('[SewonPOS 껍데기] ' + f.name + ' 실행 오류', e); }
+        } catch (e) { console.error('[SewonPOS 코어] ' + f.name + ' 실행 오류', e); }
     }
     const cached = {};
     FILES.forEach(f => {
@@ -226,7 +230,7 @@
             if (changed.length) log('새 버전 받음', changed.map(f => f.name + ' ' + ((metaOf(f) || {}).ver || '?')).join(', '));
         } catch (e) {
             lastErr = e.message || String(e);
-            console.warn('[SewonPOS 껍데기] 확인 실패:', lastErr);
+            console.warn('[SewonPOS 코어] 확인 실패:', lastErr);
             if (manual) alert('GitHub에서 받지 못했습니다.\n' + lastErr);
         } finally { checking = false; }
         return { changed };
@@ -290,13 +294,13 @@
     function status() {
         const cfg = getCfg();
         const lines = FILES.map(f => { const v = readCode(f), m = metaOf(f); return `${f.name}: ${v ? (m && m.ver || verOf(v.code)) + ' (받은 시각 ' + new Date(v.at).toLocaleString() + ')' + (lsOk(f) ? '' : '') + (fileOk(f) ? '' : ' · 이 화면에선 안 돎') : '없음'}`; });
-        const msg = (cfg ? `저장소: ${cfg.owner}/${cfg.repo} (${cfg.branch})` : '설정 안 됨 — 메뉴 [껍데기 설정]') + '\n' + lines.join('\n') +
+        const msg = (cfg ? `코어 ${CORE}\n저장소: ${cfg.owner}/${cfg.repo} (${cfg.branch})` : '코어 ' + CORE + '\n설정 안 됨 — 메뉴 [코어 설정]') + '\n' + lines.join('\n') +
             (lastErr ? '\n마지막 확인 실패: ' + lastErr : (lastAt ? '\n마지막 확인 ' + new Date(lastAt).toLocaleTimeString() : '')) + '\n\n지금 GitHub에서 최신을 받을까요?';
         if (confirm(msg)) check(true).then(r => { if (r.changed.length) location.reload(); else if (!lastErr) alert('이미 최신입니다.'); });
     }
     if (IS_TOP && typeof GM_registerMenuCommand === 'function') {
-        GM_registerMenuCommand('껍데기: 버전 확인·지금 받기', status);
-        GM_registerMenuCommand('껍데기 설정 (조직·저장소·토큰)', setup);
+        GM_registerMenuCommand('코어 ' + CORE + ': 버전 확인·지금 받기', status);
+        GM_registerMenuCommand('코어 설정 (조직·저장소·토큰)', setup);
     }
 
     // ---------- 맨 위 창: 처음 + 2분마다 확인 ----------
@@ -310,7 +314,7 @@
             if (firstRun) location.reload();
             else toast('새 버전을 받았습니다: ' + names, '지금 적용');
         };
-        if (!getCfg()) toast('스크립트 저장소가 아직 설정되지 않았습니다 — 탬퍼몽키 메뉴 <b>껍데기 설정</b>');
+        if (!getCfg()) toast('스크립트 저장소가 아직 설정되지 않았습니다 — 탬퍼몽키 메뉴 <b>코어 설정</b>');
         else setTimeout(go, firstRun ? 0 : 4000);
         setInterval(go, CHECK_MS);
     }
