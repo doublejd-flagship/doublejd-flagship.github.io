@@ -3,7 +3,7 @@
 // @name:ko      Sewon POS for DBJD CH
 // @name:en      Sewon POS for DBJD CH
 // @namespace    http://tampermonkey.net/
-// @version      1.1
+// @version      1.2
 // @description  [코어] Sewon POS for DBJD CH — 비공개 GitHub 저장소에서 최신 '플래그십 어시스턴트'·'SewonPOS 화면보정'을 받아 실행합니다. (예전 화면보정 자리에 덮어써서 탬퍼몽키 저장소(품명·백업)를 그대로 이어 씀)
 // @match        *://*/*
 // @grant        GM_getValue
@@ -78,8 +78,10 @@
     const SITE = SITES.find(x => reOk(x.re, location.hostname) && (!x.path || reOk(x.path, location.pathname)));
     if (!SITE) return;                                   // 목록에 없는 사이트: 아무것도 안 함
     const HOST = SITE.host;
-    const CORE = '1.1';                                  // 코어 버전 — @version과 같이 고칠 것
+    const CORE = '1.2';                                  // 코어 버전 — @version과 같이 고칠 것
     try { (typeof unsafeWindow !== 'undefined' ? unsafeWindow : window).__tmCore = CORE; } catch (e) {}
+    // 1.2~ 탬퍼몽키 5(MV3)는 이 코드를 페이지와 떨어진 곳에서 돌려 위 값이 페이지 스크립트(어시스턴트·모바일)에 안 보임
+    //  → <html data-tm-core> (문서는 같이 봄) + page 파일 앞머리에 window.__tmCore를 넣어 줌
     let FILES = ALL_FILES.filter(f => f.host === HOST);
     const CFG_KEY = 'loader_cfg';                       // { owner, repo, branch, token }
     const codeKey = id => 'loader_code_' + id;          // { code, etag, ver, at }
@@ -132,7 +134,7 @@
             if (f.mode === 'page') {
                 // 전산 페이지 안에서 (전산 함수 goSave·SetData 등을 바로 부르는 코드)
                 const s = document.createElement('script');
-                s.textContent = code + '\n//# sourceURL=tm-' + f.id + '.js';
+                s.textContent = 'window.__tmCore=' + JSON.stringify(CORE) + ';' + code + '\n//# sourceURL=tm-' + f.id + '.js';
                 (document.head || document.documentElement).appendChild(s);
                 s.remove();
             } else {
@@ -172,6 +174,7 @@
         const mo = new MutationObserver(() => { if (document.documentElement) { mo.disconnect(); fn(); } });
         mo.observe(document, { childList: true });
     }
+    whenRoot(() => { try { document.documentElement.setAttribute('data-tm-core', CORE); } catch (e) {} });
     whenRoot(() => FILES.forEach(f => { const c = cached[f.id]; if (c && c.code && fileOk(f)) runFile(f, c.code); }));
 
     // ---------- GitHub에서 받기 ----------
