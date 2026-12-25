@@ -5321,10 +5321,10 @@
       .then(function () { ov.remove(); A.busy = false; renderIg(); });
   }
   // ---------- 관리자: 디자인 지수 ----------
-  // 기본 점수 = assets/mood.json [품번, [캐릭터(전 귀여움),스트릿(전 거침),그래픽,소재(전 원단),파츠(전 장식),핏], [종류], 메모, 2=사장님 확인, 사진]
+  // 기본 점수 = assets/mood.json [품번, [캐릭터(전 귀여움),스트릿(전 거침),그래픽,텍스처(전 원단),디테일(전 장식),실루엣(전 핏)], [종류], 메모, 2=사장님 확인, 사진]
   // 고친 점수·코멘트 = 시트(kvput, 키 'mood:품번') + 이 기기 저장(dj_mood_v1)
-  var MK = ['캐릭터', '스트릿', '그래픽', '소재', '파츠', '핏', '심플', '화려'], MT = ['레터링', '로고', '그림'];
-  var MO = [0, 1, 2, 4, 5, 3, 6, 7];   // 보이는 순서(저장 번호는 MK 그대로): 캐릭터·스트릿 / 그래픽·파츠 / 핏·소재 / 심플·화려
+  var MK = ['캐릭터', '스트릿', '그래픽', '텍스처', '디테일', '실루엣', '미니멀', '맥시멀'], MT = ['레터링', '로고', '그림'];
+  var MO = [0, 1, 2, 4, 5, 3, 6, 7];   // 보이는 순서(저장 번호는 MK 그대로): 캐릭터·스트릿 / 그래픽·디테일 / 실루엣·텍스처 / 미니멀·맥시멀
   var MGR = [1, 1, 2, 3, 2, 3, 4, 4];   // 같은 그룹 = 같은 색
   var MS = { base: null, e: {}, dirty: {}, since: 0, st: '' };
   try { var ms0 = JSON.parse(localStorage.getItem('dj_mood_v1') || '{}'); MS.e = ms0.e || {}; MS.dirty = ms0.dirty || {}; MS.since = ms0.since || 0; } catch (e) {}
@@ -5367,16 +5367,16 @@
     m.ed = !!e && (e.s.join() !== b[1].join() || g.slice().sort().join() !== b[2].slice().sort().join() || !!m.m);
     var n = s.map(function (v) { return v || 0; });
     m.sum = n[0] + n[1] + n[2] + n[3] + n[4];
-    // 심플 = 전체 점수도 낮고(합계) 튀는 항목도 없어야 함(최고 항목, 소재·파츠는 1점 덜 봄) → 둘 중 낮은 쪽
+    // 미니멀 = 전체 점수도 낮고(합계) 튀는 항목도 없어야 함(최고 항목, 텍스처·디테일은 1점 덜 봄) → 둘 중 낮은 쪽
     var bySum = m.sum <= 2 ? 5 : m.sum <= 4 ? 4 : m.sum <= 6 ? 3 : m.sum <= 9 ? 2 : m.sum <= 12 ? 1 : 0;
     m.simple = Math.min(bySum, 5 - Math.max(n[0], n[1], n[2], n[3] - 1, n[4] - 1, 0));
     var mx = Math.max(n[0], n[1], n[2], n[3], n[4]);
-    m.top = m.simple >= 3 && mx <= 2 ? '심플' : MK.slice(0, 5).filter(function (k, i) { return n[i] === mx; }).slice(0, 2).join('·');
+    m.top = m.simple >= 3 && mx <= 2 ? '미니멀' : MK.slice(0, 5).filter(function (k, i) { return n[i] === mx; }).slice(0, 2).join('·');
     return m;
   }
   function moodOf(c) { return moodRow(MS.base.filter(function (x) { return x[0] === c; })[0]); }
   function moodCk(m, k) { return m.ok || (k < 6 && m.k.indexOf(k) >= 0); }
-  // 줄(티어) 키: 0~5점, 핏 빈칸 = 'x', 화려함은 총점 묶음
+  // 줄(티어) 키: 0~5점, 실루엣 빈칸 = 'x', 맥시멀은 총점 묶음
   var MZ = [[17, 25], [13, 16], [9, 12], [5, 8], [0, 4]];
   function moodTiers(k) { return k === 7 ? ['0', '1', '2', '3', '4'] : ['5', '4', '3', '2', '1', '0'].concat(k === 5 ? ['x'] : []); }
   function moodTier(m, k) {
@@ -5389,10 +5389,10 @@
     '<span>그림이 거친 정도 + 퍼진 넓이.</span> 2~3 가운데에만 · 4~5 옷 전체·데미지',
     '<span>레터링·로고·그림을 묶은 점수.</span> 1 작은 로고 · 3~4 가운데 크게 · 5 소매·전체로 퍼짐',
     '0 부드러운 기본 · 1 맨투맨·후드·팬츠 · 2 니트 · 3 플리스, 다른 소재 섞음',
-    '<span>자수·패치·절개·지퍼.</span> 2 깔끔한 자수 · 3 컬러 부클·독특한 부자재 · 4~5 파츠가 많음',
+    '<span>자수·패치·절개·지퍼.</span> 2 깔끔한 자수 · 3 컬러 부클·독특한 부자재 · 4~5 디테일이 많음',
     '1 우리 표준 오버핏 · 2 더 박시·와이드 · 3 이상 확 크롭·확 오버',
-    '<span>자동 계산.</span> 전체 점수(핏 제외 합계)가 낮고, 확 튀게 높은 항목도 없어야 심플. 둘 중 하나라도 높으면 점수가 내려감',
-    '<span>자동 계산.</span> 핏을 뺀 다섯 지수의 합(25점 만점). 높을수록 화려'
+    '<span>자동 계산.</span> 전체 점수(실루엣 제외 합계)가 낮고, 확 튀게 높은 항목도 없어야 미니멀. 둘 중 하나라도 높으면 점수가 내려감',
+    '<span>자동 계산.</span> 실루엣을 뺀 다섯 지수의 합(25점 만점). 높을수록 맥시멀'
   ];
   var MC = { 5: '#ff7f7f', 4: '#ffbf7f', 3: '#ffdf7f', 2: '#ffff7f', 1: '#bfff7f', 0: '#e2e2e7', x: '#fff' };
   function moodSnap(c) { var m = moodOf(c); return { c: c, s: m.s.slice(), g: m.tg.slice(), ok: m.ok, m: m.m, k: m.k.slice() }; }
@@ -5432,7 +5432,7 @@
       '<div class="mdhint">' + MH[k] + (k < 6 ? '<br><span>사진을 끌어서 맞는 점수 줄로 옮기세요(폰은 길게 눌러서). 누르면 크게 보고 코멘트를 남길 수 있어요. 확인 <b id="mdn"></b></span>' : '') + (miss ? '<br><span>아직 채점 안 한 FW 상품 ' + miss + '개</span>' : '') + '</div>' +
       '<div class="mdbd' + (k > 5 ? ' mdro' : '') + '" style="--ph:' + M.size + 'px">' + moodTiers(k).map(function (t) {
         var L = T[t] || [], big = k === 7 ? (+t === 0 ? '17~' : MZ[t].join('~')) : t === 'x' ? '빈칸' : t;
-        var sm = k === 7 ? ['아주 화려', '', '', '', '차분함'][t] : k === 6 ? { 5: '아주 심플', 0: '심플 아님' }[t] || '' : { 5: '주인공', 3: '눈에 확 띔', 1: '작은 포인트', 0: '없음', x: '아직 모름' }[k === 3 || k === 5 ? (t === 'x' ? 'x' : '') : t] || '';
+        var sm = k === 7 ? ['아주 맥시멀', '', '', '', '차분함'][t] : k === 6 ? { 5: '아주 미니멀', 0: '미니멀 아님' }[t] || '' : { 5: '주인공', 3: '눈에 확 띔', 1: '작은 포인트', 0: '없음', x: '아직 모름' }[k === 3 || k === 5 ? (t === 'x' ? 'x' : '') : t] || '';
         return '<div class="mdtr"><div class="mdlb" style="background:' + MC[k === 7 ? 5 - t : t] + '"><b' + (big.length > 2 ? ' style="font-size:17px"' : '') + '>' + big + '</b>' + (sm ? '<i>' + sm + '</i>' : '') + '<em>' + L.length + '개</em></div><div class="mddz" data-mt="' + t + '">' + L.map(function (c) { return moodCard(by[c], M); }).join('') + '</div></div>';
       }).join('') + '</div>' + (M.open ? moodPanel(by[M.open]) : '');
     layer.innerHTML = '<div class="mdw' + (M.open ? ' pn' : '') + '">' + html + '</div>';
@@ -5449,11 +5449,11 @@
     var u = document.querySelector('[data-ma="undo"]'); if (u) u.disabled = !M.undo.length;
   }
   function moodPanel(m) {
-    return '<div class="mdpn"><div class="big">' + imgTag(m.ph, 800, '') + '</div><h3>' + esc(m.p ? admName(m.p) : m.c) + '</h3><p>' + (m.p ? esc(m.p.it) + ' · ' : '') + m.c + '</p><p>' + esc(m.memo) + '</p><p>대표 ' + m.top + ' · 심플 ' + m.simple + ' · 화려 ' + m.sum + '</p>' +
+    return '<div class="mdpn"><div class="big">' + imgTag(m.ph, 800, '') + '</div><h3>' + esc(m.p ? admName(m.p) : m.c) + '</h3><p>' + (m.p ? esc(m.p.it) + ' · ' : '') + m.c + '</p><p>' + esc(m.memo) + '</p><p>대표 ' + m.top + ' · 미니멀 ' + m.simple + ' · 맥시멀 ' + m.sum + '</p>' +
       '<div class="mde">' + MO.slice(0, 6).map(function (i) {
         return '<div class="mdl"><span class="g' + MGR[i] + '">' + MK[i] + '</span><div>' + (i === 5 ? ['x', 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5]).map(function (v) { return '<button data-ms="' + i + ',' + v + '"' + ((v === 'x' ? m.s[i] == null : m.s[i] === v) ? ' class="on"' : '') + '>' + (v === 'x' ? '빈칸' : v) + '</button>'; }).join('') + '</div></div>';
       }).join('') + '<div class="mdl"><span>종류</span><div>' + MT.map(function (t) { return '<button data-mg="' + t + '"' + (m.tg.indexOf(t) >= 0 ? ' class="on"' : '') + '>' + t + '</button>'; }).join('') + '</div></div>' +
-      '<textarea id="mdm" placeholder="코멘트 (예: 부클 자수라 파츠 3)">' + esc(m.m) + '</textarea>' +
+      '<textarea id="mdm" placeholder="코멘트 (예: 부클 자수라 디테일 3)">' + esc(m.m) + '</textarea>' +
       '<div class="mdf"><button class="ok" data-ma="ok">' + (m.ok ? '확인 취소' : '이 상품 전부 맞음') + '</button><button data-ma="close">닫기</button></div></div></div>';
   }
   function moodClick(e) {
