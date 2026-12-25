@@ -5360,10 +5360,12 @@
     var m = { c: b[0], s: s, tg: g, memo: b[3], ok: e ? !!e.ok : b[4] === 2, k: e && e.k || [], m: e ? e.m || '' : '', p: p, ph: p && (p.main || p.img) || b[5] };
     m.ed = !!e && (e.s.join() !== b[1].join() || g.slice().sort().join() !== b[2].slice().sort().join() || !!m.m);
     var n = s.map(function (v) { return v || 0; });
-    m.simple = Math.max(0, 5 - Math.round(Math.max(n[0], n[1], n[2], n[3] / 2, n[4] / 2)));
     m.sum = n[0] + n[1] + n[2] + n[3] + n[4];
+    // 심플 = 전체 점수도 낮고(합계) 튀는 항목도 없어야 함(최고 항목, 원단·장식은 1점 덜 봄) → 둘 중 낮은 쪽
+    var bySum = m.sum <= 2 ? 5 : m.sum <= 4 ? 4 : m.sum <= 6 ? 3 : m.sum <= 9 ? 2 : m.sum <= 12 ? 1 : 0;
+    m.simple = Math.min(bySum, 5 - Math.max(n[0], n[1], n[2], n[3] - 1, n[4] - 1, 0));
     var mx = Math.max(n[0], n[1], n[2], n[3], n[4]);
-    m.top = m.simple >= 4 ? '심플' : MK.slice(0, 5).filter(function (k, i) { return n[i] === mx; }).slice(0, 2).join('·');
+    m.top = m.simple >= 3 && mx <= 2 ? '심플' : MK.slice(0, 5).filter(function (k, i) { return n[i] === mx; }).slice(0, 2).join('·');
     return m;
   }
   function moodOf(c) { return moodRow(MS.base.filter(function (x) { return x[0] === c; })[0]); }
@@ -5383,7 +5385,7 @@
     '0 부드러운 기본 · 1 맨투맨·후드·팬츠 · 2 니트 · 3 플리스, 다른 원단 섞음',
     '<span>자수·패치·절개·지퍼.</span> 2 깔끔한 자수 · 3 컬러 부클·독특한 부자재 · 4~5 장식이 많음',
     '1 우리 표준 오버핏 · 2 더 박시·와이드 · 3 이상 확 크롭·확 오버',
-    '<span>자동 계산.</span> 가장 높은 항목이 낮을수록 심플(원단·장식은 절반만 반영). 높은 항목이 하나만 있어도 심플이 아님',
+    '<span>자동 계산.</span> 전체 점수(핏 제외 합계)가 낮고, 확 튀게 높은 항목도 없어야 심플. 둘 중 하나라도 높으면 점수가 내려감',
     '<span>자동 계산.</span> 핏을 뺀 다섯 지수의 합(25점 만점). 높을수록 화려함'
   ];
   var MC = { 5: '#ff7f7f', 4: '#ffbf7f', 3: '#ffdf7f', 2: '#ffff7f', 1: '#bfff7f', 0: '#e2e2e7', x: '#fff' };
