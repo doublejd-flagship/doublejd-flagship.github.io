@@ -5320,6 +5320,7 @@
   // 기본 점수 = assets/mood.json [품번, [귀여움,거침,그래픽,원단,장식,핏], [종류], 메모, 2=사장님 확인, 사진]
   // 고친 점수·코멘트 = 시트(kvput, 키 'mood:품번') + 이 기기 저장(dj_mood_v1)
   var MK = ['귀여움', '거침', '그래픽', '원단', '장식', '핏', '심플', '화려함'], MT = ['레터링', '로고', '그림'];
+  var MO = [0, 1, 2, 4, 5, 3, 6, 7];   // 보이는 순서(저장 번호는 MK 그대로): 귀여움·거침·그래픽·장식·핏·원단·심플·화려함
   var MS = { base: null, e: {}, dirty: {}, since: 0, st: '' };
   try { var ms0 = JSON.parse(localStorage.getItem('dj_mood_v1') || '{}'); MS.e = ms0.e || {}; MS.dirty = ms0.dirty || {}; MS.since = ms0.since || 0; } catch (e) {}
   function moodKeep() { try { localStorage.setItem('dj_mood_v1', JSON.stringify({ e: MS.e, dirty: MS.dirty, since: MS.since })); } catch (e) {} }
@@ -5419,7 +5420,7 @@
     var T = {}; M.list.forEach(function (c) { var t = moodTier(by[c], k); (T[t] = T[t] || []).push(c); });
     var miss = A.items.filter(function (p) { return p.c.charAt(1) === 'H' && '789ABC'.indexOf(p.c.charAt(6)) >= 0 && !by[p.c]; }).length;
     var g = function (at, cur, list) { return '<div class="g">' + list.map(function (x) { return '<button data-' + at + '="' + x[0] + '"' + (String(x[0]) === String(cur) ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>'; };
-    var html = hd + '<div class="mdbar"><div class="mdseg">' + MK.map(function (n, i) { return '<button data-mk="' + i + '"' + (i === k ? ' class="on"' : '') + '>' + n + '</button>'; }).join('') + '</div><div class="mdctl">' +
+    var html = hd + '<div class="mdbar"><div class="mdseg">' + MO.map(function (i) { return '<button data-mk="' + i + '"' + (i === k ? ' class="on"' : '') + '>' + MK[i] + '</button>'; }).join('') + '</div><div class="mdctl">' +
       g('mc', M.cat, CATS.map(function (c) { return [c, c]; })) + g('mf', M.f, [[0, '모두'], [1, '확인 전'], [2, '고친 것']]) + g('mz', M.size, [[72, '작게'], [104, '보통'], [150, '크게']]) +
       '<input id="mdq" type="search" placeholder="품명·품번 검색" value="' + esc(M.q) + '" autocomplete="off"><span class="sp"></span>' +
       '<button data-ma="undo"' + (M.undo.length ? '' : ' disabled') + '>되돌리기</button>' + (k < 6 ? '<button class="ok" data-ma="all">나머지 다 맞음</button>' : '') + '<button data-ma="copy">결과 복사</button><button data-ma="back">상품 목록</button></div></div>' +
@@ -5444,8 +5445,8 @@
   }
   function moodPanel(m) {
     return '<div class="mdpn"><div class="big">' + imgTag(m.ph, 800, '') + '</div><h3>' + esc(m.p ? admName(m.p) : m.c) + '</h3><p>' + (m.p ? esc(m.p.it) + ' · ' : '') + m.c + '</p><p>' + esc(m.memo) + '</p><p>대표 ' + m.top + ' · 심플 ' + m.simple + ' · 화려함 ' + m.sum + '</p>' +
-      '<div class="mde">' + MK.slice(0, 6).map(function (k, i) {
-        return '<div class="mdl"><span>' + k + '</span><div>' + (i === 5 ? ['x', 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5]).map(function (v) { return '<button data-ms="' + i + ',' + v + '"' + ((v === 'x' ? m.s[i] == null : m.s[i] === v) ? ' class="on"' : '') + '>' + (v === 'x' ? '빈칸' : v) + '</button>'; }).join('') + '</div></div>';
+      '<div class="mde">' + MO.slice(0, 6).map(function (i) {
+        return '<div class="mdl"><span>' + MK[i] + '</span><div>' + (i === 5 ? ['x', 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5]).map(function (v) { return '<button data-ms="' + i + ',' + v + '"' + ((v === 'x' ? m.s[i] == null : m.s[i] === v) ? ' class="on"' : '') + '>' + (v === 'x' ? '빈칸' : v) + '</button>'; }).join('') + '</div></div>';
       }).join('') + '<div class="mdl"><span>종류</span><div>' + MT.map(function (t) { return '<button data-mg="' + t + '"' + (m.tg.indexOf(t) >= 0 ? ' class="on"' : '') + '>' + t + '</button>'; }).join('') + '</div></div>' +
       '<textarea id="mdm" placeholder="코멘트 (예: 부클 자수라 장식 3)">' + esc(m.m) + '</textarea>' +
       '<div class="mdf"><button class="ok" data-ma="ok">' + (m.ok ? '확인 취소' : '이 상품 전부 맞음') + '</button><button data-ma="close">닫기</button></div></div></div>';
@@ -5525,11 +5526,11 @@
   function moodCopy() {
     var all = MS.base.map(moodRow), rows = MS.base.map(function (b, i) {
       var m = all[i]; if (!m.ed) return '';
-      var ch = MK.slice(0, 6).map(function (k, i) { return b[1][i] === m.s[i] ? '' : k + ' ' + (b[1][i] == null ? '-' : b[1][i]) + '→' + (m.s[i] == null ? '-' : m.s[i]); }).filter(Boolean);
+      var ch = MO.slice(0, 6).map(function (i) { return b[1][i] === m.s[i] ? '' : MK[i] + ' ' + (b[1][i] == null ? '-' : b[1][i]) + '→' + (m.s[i] == null ? '-' : m.s[i]); }).filter(Boolean);
       if (b[2].slice().sort().join() !== m.tg.slice().sort().join()) ch.push('종류 ' + (m.tg.join('·') || '없음'));
       return m.c + ' ' + ch.join(', ') + (m.m ? ' / ' + m.m.replace(/\s+/g, ' ') : '');
     }).filter(Boolean);
-    var t = '디자인 지수 수정 ' + rows.length + '개\n확인: ' + MK.slice(0, 6).map(function (k, i) { return k + ' ' + all.filter(function (m) { return moodCk(m, i); }).length; }).join(' · ') + ' (전체 ' + all.length + ')\n' + rows.join('\n');
+    var t = '디자인 지수 수정 ' + rows.length + '개\n확인: ' + MO.slice(0, 6).map(function (i) { return MK[i] + ' ' + all.filter(function (m) { return moodCk(m, i); }).length; }).join(' · ') + ' (전체 ' + all.length + ')\n' + rows.join('\n');
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('고친 상품 ' + rows.length + '개를 복사했어요'); }, function () { toast('복사가 막혔어요'); });
   }
   function findA(c) { for (var i = 0; i < A.items.length; i++) if (A.items[i].c === c) return A.items[i]; return null; }
