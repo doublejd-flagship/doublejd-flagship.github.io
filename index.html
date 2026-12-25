@@ -249,11 +249,14 @@
   body:has(.mdw) #admsw { display:none; }
   .mdw { --ink:#17171a; --sub:#55555d; --mute:#7a7a83; --line:#e6e6ea; --soft:#f3f3f5; --stroke:#cfcfd6; color-scheme:light; position:fixed; inset:0; z-index:15; background:#fff; color:var(--ink); overflow-y:auto; -webkit-overflow-scrolling:touch; }
   .mdw button { font:inherit; color:inherit; cursor:pointer; white-space:nowrap; }
-  .mdw .hd { display:flex; align-items:center; gap:14px; padding:14px 28px 12px; }
+  .mdw .hd { position:sticky; top:0; z-index:4; background:#fff; box-sizing:border-box; height:52px; display:flex; align-items:center; gap:12px; padding:0 28px; }
+  .mdw .hd .sp { flex:1; } .mdw .hd #mdst { font-size:12.5px; color:var(--sub); text-align:right; line-height:1.3; word-break:keep-all; }
+  .mdw .hd button { flex:none; border:1px solid; border-radius:4px; min-height:36px; padding:0 14px; font-size:13px; }
+  .mdw.pn .hd { padding-right:404px; }
   .mdw .hd img { height:15px; display:block; filter:brightness(0); }
   .mdw .hd b { font-size:18px; font-weight:700; white-space:nowrap; }
   .mdw .hd small { font-size:12.5px; color:var(--mute); }
-  .mdbar { position:sticky; top:0; z-index:3; background:#fff; border-bottom:1px solid var(--line); padding:8px 28px 10px; display:flex; flex-direction:column; gap:8px; }
+  .mdbar { position:sticky; top:52px; z-index:3; background:#fff; border-bottom:1px solid var(--line); padding:8px 28px 10px; display:flex; flex-direction:column; gap:8px; }
   .mdseg { display:grid; grid-template-columns:repeat(6,1fr); border:1px solid var(--stroke); border-radius:6px; overflow:hidden; }
   .mdseg button { border:0; border-right:1px solid var(--line); min-height:42px; background:#fff; color:var(--sub); font-size:15px; padding:0; }
   .mdseg button:last-child { border-right:0; }
@@ -315,7 +318,7 @@
   .mdf { display:flex; gap:8px; }
   @media (min-width:900px) and (max-width:1400px) { .mdctl { gap:6px 8px; } .mdctl input { width:130px; } .mdctl .g button { padding:0 10px; } }
   @media (max-width:899px) {
-    .mdw .hd { padding:14px 14px 8px; gap:10px; flex-wrap:wrap; } .mdw .hd b { font-size:16px; }
+    .mdw .hd, .mdw.pn .hd { padding:0 14px; gap:8px; } .mdw .hd b { font-size:15px; } .mdw .hd small { display:none; } .mdw .hd button { padding:0 10px; } .mdw .hd .sp { display:none; } .mdw .hd #mdst { font-size:11.5px; flex:1; min-width:0; } .mdw .hd img { height:12px; }
     .mdbar { position:static; padding:6px 14px 10px; } .mdseg { grid-template-columns:repeat(3,1fr); } .mdseg button { font-size:13.5px; min-height:38px; } .mdseg small { font-size:10.5px; letter-spacing:-.04em; } .mdseg button:nth-child(3n) { border-right:0; } .mdseg button:nth-child(-n+3) { border-bottom:1px solid var(--line); }
     .mdctl .g button { padding:0 9px; } .mdhint { padding:10px 14px 8px; font-size:12px; } .mdhint .ln { font-size:12.5px; } .mdbd { margin:0 10px 40px; } .mdlb { width:58px; } .mdlb i { display:none; } .mddz { padding:4px; gap:3px; }
     .mdw.pn .mdbd, .mdw.pn .mdhint { margin-right:0; } .mdw.pn .mdbar { padding-right:14px; } .mdw.pn .mdbd { margin:0 10px 72vh; }
@@ -5330,11 +5333,11 @@
   // ---------- 관리자: 디자인 지수 ----------
   // 기본 점수 = assets/mood.json [품번, 점수 6개(MK 순서), [그래픽 종류], 메모, [직접 확인한 항목 번호], 사진]
   // 고친 점수·코멘트 = 시트(kvput, 키 'mood:품번') + 이 기기 저장(dj_mood_v1)
-  // 저장 번호(순서 바꾸지 말 것): 0 캐릭터 1 빈티지(예전 스트릿) 2 캐릭터 외 그래픽 3 소재 4 디테일 5 핏. 261225에 기준을 바꿔 다시 채점 → 고친 기록에 r:2
+  // 저장 번호(순서 바꾸지 말 것): 0 캐릭터 1 빈티지(예전 스트릿) 2 캐릭터 외 그래픽 3 소재 4 디테일 5 핏. 고친 기록의 r = 기준 판(2: 0~5점, 3: 1~5점)
   var MK = ['캐릭터', '빈티지', '캐릭터 외 그래픽', '소재', '디테일', '핏'], MT = ['레터링', '로고', '그림'];
   var MO = [0, 2, 1, 4, 5, 3];   // 보이는 순서: 캐릭터·캐릭터 외 그래픽 / 빈티지·디테일 / 핏·소재
   var MSB = ['곰·동물 그림', '워싱·데미지', '글자·로고·그림', '원단 종류·질감', '패치·절개·부자재', '크기·모양'];   // 이름 밑 소제목(폰에서 한 줄 = 9자까지)
-  var MSC = ['1 작은 곰 · 3 눈에 띔 · 5 주인공', '1 살짝 · 3 워싱 뚜렷 · 5 데미지', '1 작은 로고 · 3 가운데 · 5 전체', '0 트레이닝 · 3 니트 · 5 헤비', '1 살짝 · 3 눈에 띔 · 5 가득', '1 표준 · 2 박시 · 3~ 도전'];   // PC 버튼 둘째 줄
+  var MSC = ['2 작은 곰 · 3 눈에 띔 · 5 주인공', '2 살짝 · 4 뚜렷 · 5 데미지', '2 작은 로고 · 3 가운데 · 5 전체', '1 트레이닝 · 4 니트 · 5 헤비', '2 살짝 · 4 눈에 띔 · 5 가득', '1 표준 · 2 박시 · 3~ 도전'];   // PC 버튼 둘째 줄
   var MGR = [1, 2, 1, 3, 2, 3];   // 같은 그룹 = 같은 색
   var MS = { base: null, e: {}, dirty: {}, since: 0, st: '' };
   try { var ms0 = JSON.parse(localStorage.getItem('dj_mood_v1') || '{}'); MS.e = ms0.e || {}; MS.dirty = ms0.dirty || {}; MS.since = ms0.since || 0; } catch (e) {}
@@ -5363,48 +5366,79 @@
       if (!up.length) return;
       return post({ op: 'kvput', items: up.map(function (c) { sent[c] = MS.e[c].t; return { s: 'set', k: 'mood:' + c, v: JSON.stringify(MS.e[c]), ts: MS.e[c].t }; }) })
         .then(function () { up.forEach(function (c) { if (MS.e[c].t === sent[c]) delete MS.dirty[c]; }); });
-    }).then(function () { MS.st = '저장됨'; }, function () { MS.st = '시트 연결 안 됨 · 이 기기에만 저장'; }).then(function () {
+    }).then(function () { MS.st = '저장됨 ' + hm(); }, function () { MS.st = '시트 연결 안 됨 · 이 기기에만 저장'; }).then(function () {
       MS.busy = false; moodKeep(); moodSt();
+      if (MS.save) { if (ch) moodRe(); MS.again = false; return moodSave(); }
       if (ch && A.mood && !A.mood.open && !MD) moodRe();
+      if (MS.again) { MS.again = false; moodSync(); }
+    });
+  }
+  function hm() { var d = new Date(); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  // [저장·동기화] 시트를 처음부터 다시 받아 합치고, 시트에 없거나 더 새로운 기록을 올린 뒤, 한 번 더 읽어 똑같은지 확인
+  function moodAll() {
+    return post({ op: 'kvget', since: 0 }).then(function (j) {
+      var o = {}; (j.items || []).forEach(function (it) { if (it.s !== 'set' || String(it.k).indexOf('mood:') !== 0) return; try { var v = JSON.parse(it.v); if (v && Array.isArray(v.s)) o[it.k.slice(5)] = v; } catch (e) {} });
+      return o;
+    });
+  }
+  function moodSave() {
+    if (MS.busy) { MS.save = true; return; }
+    clearTimeout(MS.t); MS.busy = true; MS.st = '시트와 맞추는 중'; moodSt();
+    var got = 0, sent = {}, up = [], msg;
+    moodAll().then(function (o) {
+      Object.keys(o).forEach(function (c) { if (!MS.e[c] || (o[c].t || 0) > (MS.e[c].t || 0)) { MS.e[c] = o[c]; delete MS.dirty[c]; got++; } });
+      up = Object.keys(MS.e).filter(function (c) { return !o[c] || (MS.e[c].t || 0) > (o[c].t || 0); });
+      if (!up.length) return o;
+      return post({ op: 'kvput', items: up.map(function (c) { sent[c] = MS.e[c].t; return { s: 'set', k: 'mood:' + c, v: JSON.stringify(MS.e[c]), ts: MS.e[c].t }; }) }).then(moodAll);
+    }).then(function (o) {
+      var bad = up.filter(function (c) { return !o[c] || (o[c].t || 0) < sent[c]; });
+      up.forEach(function (c) { if (bad.indexOf(c) < 0 && MS.e[c].t === sent[c]) delete MS.dirty[c]; else MS.dirty[c] = 1; });
+      if (bad.length) { MS.st = bad.length + '개 저장 안 됨 ' + hm(); msg = bad.length + '개가 시트에 안 들어갔어요. 다시 눌러 주세요'; return; }
+      MS.st = '시트와 같음 ' + hm();
+      msg = '시트와 똑같아요' + (up.length || got ? ' · ' + [up.length ? '올림 ' + up.length + '개' : '', got ? '받음 ' + got + '개' : ''].filter(Boolean).join(', ') : '');
+    }).catch(function () { MS.st = '시트 연결 안 됨 · 이 기기에만 저장'; msg = '시트에 연결하지 못했어요. 고친 것은 이 기기에 남아 있어요'; }).then(function () {
+      MS.busy = false; MS.save = false; moodKeep(); moodSt(); toast(msg);
+      if (got && A.mood && !A.mood.open && !MD) moodRe();
       if (MS.again) { MS.again = false; moodSync(); }
     });
   }
   function moodSt() { var el = document.getElementById('mdst'); if (el) el.textContent = MS.st; }
   // 확인 표시는 지수마다 따로(k = 확인한 지수 번호). ok = 상품 전체 확인
-  //  기준을 바꾸기 전에 고친 기록(r 없음)은 새 점수에 이미 넣었으니 안 봄. 그 뒤 옛 화면에서 고친 캐릭터만 살림
-  var MSNAP = 1798209598701;
+  //  1~5점으로 바꾸기 전 기록(r 3 미만)은 MSNAP까지 기본 점수에 이미 넣었으니 안 봄. 그 뒤 옛 화면(r:2, 0~5점)에서 고친 것은 새 점수로 바꿔 살림
+  var MSNAP = 1798215495416, M5 = [[1, 2, 2, 3, 4, 5], [1, 2, 3, 4, 5, 5], [1, 2, 2, 3, 4, 5], [1, 2, 3, 4, 5, 5], [1, 2, 3, 4, 5, 5], [1, 1, 2, 3, 4, 5]];
   function moodE(b) {
-    var e = MS.e[b[0]]; if (!e || e.r === 2) return e;
-    if (e.t <= MSNAP || (e.k || []).indexOf(0) < 0 || e.s[0] === b[1][0]) return null;
-    var s = b[1].slice(); s[0] = e.s[0]; return { s: s, g: b[2], m: e.m, k: b[4].concat(b[4].indexOf(0) < 0 ? [0] : []), t: e.t };
+    var e = MS.e[b[0]]; if (!e || e.r === 3) return e;
+    if (e.r !== 2 || e.t <= MSNAP) return null;
+    return { s: e.s.map(function (v, i) { return M5[i][v || 0]; }), g: e.g, ok: e.ok, m: e.m, k: e.k, t: e.t };
   }
   function moodRow(b) {
     var e = moodE(b), s = (e ? e.s : b[1]), p = findA(b[0]), g = e ? e.g || [] : b[2];
     var m = { c: b[0], s: s, tg: g, memo: b[3], ok: !!(e && e.ok), k: e ? e.k || [] : b[4], m: e ? e.m || '' : '', p: p, ph: p && (p.main || p.img) || b[5] };
     m.ed = !!e && (e.s.join() !== b[1].join() || g.slice().sort().join() !== b[2].slice().sort().join() || !!m.m);
-    // 심플 지수 = 전체 점수(낮을수록 심플). 핏은 1점이 표준이라 표준보다 벗어난 만큼만, 빈칸은 0
-    m.sum = s[0] + s[1] + s[2] + s[3] + s[4] + Math.max((s[5] || 1) - 1, 0);
+    m.sum = s.reduce(function (a, v) { return a + v; }, 0);   // 심플 지수 = 여섯 항목 합(6~30, 낮을수록 심플)
     return m;
   }
   function moodOf(c) { return moodRow(MS.base.filter(function (x) { return x[0] === c; })[0]); }
   function moodCk(m, k) { return m.ok || m.k.indexOf(k) >= 0; }
-  // 줄(티어) 키: 0~5점, 핏 빈칸 = 'x', 's' = 심플 지수
-  var MZ = [[0, 3], [4, 5], [6, 7], [8, 9], [10, 12], [13, 99]];   // 심플 지수 줄: 낮은 점수부터
-  function moodTiers(k) { return k === 's' ? ['0', '1', '2', '3', '4', '5'] : ['5', '4', '3', '2', '1', '0'].concat(k === 5 ? ['x'] : []); }
-  function moodTier(m, k) { if (k === 's') { for (var i = 0; m.sum > MZ[i][1]; i++); return String(i); } return m.s[k] == null ? (k === 5 ? 'x' : '0') : String(m.s[k]); }
+  // 줄(티어) 키: 1~5점, 's' = 심플 지수(합계 6~30, 낮은 줄부터)
+  var MZ = [[6, 8], [9, 10], [11, 13], [14, 16], [17, 30]];
+  function moodTiers(k) { return k === 's' ? ['1', '2', '3', '4', '5'] : ['5', '4', '3', '2', '1']; }
+  function moodTier(m, k) { if (k === 's') { for (var i = 0; m.sum > MZ[i][1]; i++); return String(i + 1); } return String(m.s[k]); }
   // [항목 설명, 점수 기준]
   var MH = [
-    ['곰·동물 같은 캐릭터가 얼마나 주인공인지', '0 없음 · 1 작은 곰 하나 · 3 눈에 확 띔 · 4 크게 · 5 캐릭터가 옷의 주인공'],
-    ['워싱과 데미지가 얼마나 들어갔는지. 그래픽이 거친 것은 보지 않음', '0 없음 · 1 피그먼트처럼 살짝 · 2 은은한 워싱 · 3 워싱이 뚜렷함 · 4 강한 워싱·할퀸 자국 · 5 올 풀림·찢김까지'],
-    ['캐릭터를 뺀 글자·로고·그림이 얼마나 크게 들어갔는지', '0 없음 · 1 작은 로고 · 3 가운데 · 4 등판·앞판 크게 · 5 소매나 옷 전체로 퍼짐'],
-    ['원단의 종류와 질감. 뻣뻣함·두께·무게, 화려한 무늬 원단, 여러 원단을 섞은 것까지 호불호가 갈릴수록 높음', '0 부드러운 맨투맨·트레이닝 · 1 살짝 탄탄 · 2 데님·패딩·새틴 · 3 니트·플리스·레더 느낌 · 4 두꺼운 가디건·털·호피 · 5 여러 원단을 크게 섞음'],
-    ['패치·절개·부자재·배색, 그리고 발포·입체 프린팅과 부클 자수. 평범한 프린팅·자수는 안 봄', '0 없음 · 1 살짝 · 2 절개·주머니 정도 · 3 눈에 띄는 부클·입체·배색 · 4 여러 개 · 5 가득'],
-    ['너무 크거나 모양이 특이해서 찾는 사람이 적거나 도전하기 힘든 정도. 사진으로 모르면 빈칸', '1 표준 오버핏 · 2 더 박시·와이드 · 3 이상 확 크롭·확 오버라 취향을 탐']
+    ['곰·동물 같은 캐릭터가 얼마나 주인공인지', '1 없음 · 2 작은 곰 · 3 눈에 확 띔 · 4 크게 · 5 캐릭터가 옷의 주인공'],
+    ['워싱과 데미지가 얼마나 들어갔는지. 그래픽이 거친 것은 보지 않음', '1 없음 · 2 피그먼트처럼 살짝 · 3 은은한 워싱 · 4 워싱이 뚜렷함 · 5 강한 워싱·할퀸 자국·올 풀림'],
+    ['캐릭터를 뺀 글자·로고·그림이 얼마나 크게 들어갔는지', '1 없음 · 2 작은 로고 · 3 가운데 · 4 등판·앞판 크게 · 5 소매나 옷 전체로 퍼짐'],
+    ['원단의 종류와 질감. 뻣뻣함·두께·무게, 화려한 무늬 원단, 여러 원단을 섞은 것까지 호불호가 갈릴수록 높음', '1 부드러운 맨투맨·트레이닝·패딩 · 2 살짝 탄탄·얇은 데님 · 3 생지 데님·스웨이드 · 4 니트·플리스·레더 느낌 · 5 두꺼운 가디건·여러 원단을 크게 섞음'],
+    ['패치·절개·부자재·배색, 그리고 발포·입체 프린팅과 부클 자수. 평범한 프린팅·자수는 안 봄', '1 없음 · 2 줄무늬·배색 살짝 · 3 절개·주머니 정도 · 4 눈에 띄는 부클·입체·배색 · 5 여러 개로 가득'],
+    ['너무 크거나 모양이 특이해서 찾는 사람이 적거나 도전하기 힘든 정도', '1 표준(모자·가방 포함) · 2 박시·와이드 · 3 확 크거나 작아 취향을 탐 · 4 도전이 필요함 · 5 찾는 사람이 적음']
   ];
-  var MC = { 5: '#ff7f7f', 4: '#ffbf7f', 3: '#ffdf7f', 2: '#ffff7f', 1: '#bfff7f', 0: '#e2e2e7', x: '#fff' };
+  // 줄 이름 밑 작은 글씨(1~5점)
+  var ML = [['없음', '작은 곰', '눈에 확 띔', '크게', '주인공'], ['없음', '살짝', '은은함', '뚜렷함', '강함·데미지'], ['없음', '작은 로고', '가운데', '크게', '전체'], ['부드러움', '살짝 탄탄', '생지 데님', '니트·레더', '헤비·혼합'], ['없음', '살짝', '절개·주머니', '눈에 띔', '가득'], ['표준', '박시·와이드', '취향 탐', '도전', '찾는 이 적음']];
+  var MC = { 5: '#ff7f7f', 4: '#ffbf7f', 3: '#ffdf7f', 2: '#ffff7f', 1: '#bfff7f' };
   function moodSnap(c) { var m = moodOf(c); return { c: c, s: m.s.slice(), g: m.tg.slice(), ok: m.ok, m: m.m, k: m.k.slice() }; }
   function moodPut(c, v) {
-    v.t = Math.max(Date.now(), ((MS.e[c] || {}).t || 0) + 1); delete v.c; v.r = 2; MS.e[c] = v; MS.dirty[c] = 1;
+    v.t = Math.max(Date.now(), ((MS.e[c] || {}).t || 0) + 1); delete v.c; v.r = 3; MS.e[c] = v; MS.dirty[c] = 1;
     MS.st = '저장 중'; clearTimeout(MS.t); MS.t = setTimeout(moodSync, 1200);
   }
   function moodEdit(cs, fn, quiet) {
@@ -5414,13 +5448,13 @@
     moodSt();
   }
   function moodMark(v, k) { if (v.k.indexOf(k) < 0) v.k.push(k); }
-  function moodSet(c, k, t) { moodEdit(c, function (v) { v.s[k] = t === 'x' ? null : +t; moodMark(v, k); }); }
+  function moodSet(c, k, t) { moodEdit(c, function (v) { v.s[k] = +t; moodMark(v, k); }); }
   function moodCard(m, M) {
     return '<div class="mdp' + (!M.n && moodCk(m, M.k) ? ' ck' : '') + (M.open === m.c ? ' sel' : '') + '" data-mp="' + m.c + '" title="' + esc((m.p ? admName(m.p) + ' ' : '') + m.c) + '">' + imgTag(m.ph, 300, m.p ? admName(m.p) : m.c) + (M.n ? '<u>' + m.sum + '</u>' : '') + '</div>';
   }
   function renderMood() {
     var layer = document.getElementById('layer'), M = A.mood, old = layer.querySelector('.mdw'), y = old ? old.scrollTop : 0, k = M.k;
-    var hd = '<div class="hd"><img src="assets/logo-white.png" alt="DOUBLEJD"><b>디자인 지수</b><small>26FW' + (MS.base ? ' ' + MS.base.length + '개' : '') + ' · <span id="mdst">' + esc(MS.st) + '</span></small></div>';
+    var hd = '<div class="hd"><img src="assets/logo-white.png" alt="DOUBLEJD"><b>디자인 지수</b><small>26FW' + (MS.base ? ' ' + MS.base.length + '개' : '') + '</small><span class="sp"></span><span id="mdst">' + esc(MS.st) + '</span><button class="ok" data-ma="save">저장·동기화</button></div>';
     if (!MS.base) { layer.innerHTML = '<div class="mdw">' + hd + '<div class="mdhint">불러오는 중…</div></div>'; return; }
     var all = MS.base.map(moodRow), by = {}; all.forEach(function (m) { by[m.c] = m; });
     if (!M.list) M.list = all.filter(function (m) {
@@ -5436,11 +5470,11 @@
       g('mc', M.cat, CATS.map(function (c) { return [c, c]; })) + g('mf', M.f, M.n ? [[0, '모두'], [2, '고친 것']] : [[0, '모두'], [1, '확인 전'], [2, '고친 것']]) + g('mn', M.n, [[0, '항목별'], [1, '심플 지수']]) + g('mz', M.size, [[72, '작게'], [104, '보통'], [150, '크게']]) +
       '<input id="mdq" type="search" placeholder="품명·품번 검색" value="' + esc(M.q) + '" autocomplete="off"><span class="sp"></span>' +
       '<button data-ma="undo"' + (M.undo.length ? '' : ' disabled') + '>되돌리기</button>' + (M.n ? '' : '<button class="ok" data-ma="all">나머지 다 맞음</button>') + '<button data-ma="copy">결과 복사</button><button data-ma="back">상품 목록</button></div></div>' +
-      '<div class="mdhint">' + (M.n ? '<div class="ln"><b>심플 지수</b><p>여섯 항목을 더한 전체 점수. 낮을수록 심플하고, 위에서 아래로 갈수록 화려해요</p></div><div class="ln"><b>계산</b><p>자동이라 끌어 옮길 수 없어요. 핏은 표준(1점)을 0으로 봐요. 사진을 누르면 항목 점수를 고칠 수 있어요</p></div>' : '<div class="ln"><b>항목 설명</b><p>' + MH[k][0] + '</p></div><div class="ln"><b>점수 기준</b><p>' + MH[k][1] + '</p></div>' + '<span>사진을 끌어서 맞는 점수 줄로 옮기세요(폰은 길게 눌러서). 누르면 크게 보고 코멘트를 남길 수 있어요. 확인 <b id="mdn"></b></span><br>') + (miss ? '<span>아직 채점 안 한 FW 상품 ' + miss + '개</span>' : '') + '</div>' +
+      '<div class="mdhint">' + (M.n ? '<div class="ln"><b>심플 지수</b><p>여섯 항목을 더한 전체 점수(6~30점). 낮을수록 심플하고, 아래로 갈수록 화려해요</p></div><div class="ln"><b>계산</b><p>자동이라 끌어 옮길 수 없어요. 사진을 누르면 항목 점수를 고칠 수 있어요</p></div>' : '<div class="ln"><b>항목 설명</b><p>' + MH[k][0] + '</p></div><div class="ln"><b>점수 기준</b><p>' + MH[k][1] + '</p></div>' + '<span>사진을 끌어서 맞는 점수 줄로 옮기세요(폰은 길게 눌러서). 누르면 크게 보고 코멘트를 남길 수 있어요. 확인 <b id="mdn"></b></span><br>') + (miss ? '<span>아직 채점 안 한 FW 상품 ' + miss + '개</span>' : '') + '</div>' +
       '<div class="mdbd" style="--ph:' + M.size + 'px">' + moodTiers(M.n ? 's' : k).map(function (t) {
-        var L = T[t] || [], big = M.n ? ['0~3', '4~5', '6~7', '8~9', '10~12', '13~'][t] : t === 'x' ? '빈칸' : t;
-        var sm = M.n ? ['가장 심플', '', '', '', '', '가장 화려'][t] : { 5: '주인공', 3: '눈에 확 띔', 1: '작은 포인트', 0: '없음', x: '아직 모름' }[k !== 0 && k !== 2 ? (t === 'x' || t === '0' && k !== 5 && k !== 3 ? t : '') : k === 2 && t === '5' ? '' : t] || '';
-        return '<div class="mdtr"><div class="mdlb" style="background:' + MC[M.n ? [0, 1, 2, 3, 4, 5][t] : t] + '"><b' + (big.length > 2 ? ' style="font-size:17px"' : '') + '>' + big + '</b>' + (sm ? '<i>' + sm + '</i>' : '') + '<em>' + L.length + '개</em></div><div class="mddz" data-mt="' + t + '">' + L.map(function (c) { return moodCard(by[c], M); }).join('') + '</div></div>';
+        var L = T[t] || [], z = MZ[t - 1], big = M.n ? (z[1] === 30 ? z[0] + '~' : z.join('~')) : t;
+        var sm = M.n ? { 1: '가장 심플', 5: '가장 화려' }[t] || '' : ML[k][t - 1];
+        return '<div class="mdtr"><div class="mdlb" style="background:' + MC[t] + '"><b' + (big.length > 2 ? ' style="font-size:17px"' : '') + '>' + big + '</b>' + (sm ? '<i>' + sm + '</i>' : '') + '<em>' + L.length + '개</em></div><div class="mddz" data-mt="' + t + '">' + L.map(function (c) { return moodCard(by[c], M); }).join('') + '</div></div>';
       }).join('') + '</div>' + (M.open ? moodPanel(by[M.open]) : '');
     layer.innerHTML = '<div class="mdw' + (M.open ? ' pn' : '') + '">' + html + '</div>';
     var w = layer.querySelector('.mdw'); w.scrollTop = y; moodCnt();
@@ -5458,9 +5492,9 @@
   function moodPanel(m) {
     return '<div class="mdpn"><div class="big">' + imgTag(m.ph, 800, '') + '</div><h3>' + esc(m.p ? admName(m.p) : m.c) + '</h3><p>' + (m.p ? esc(m.p.it) + ' · ' : '') + m.c + '</p><p>' + esc(m.memo) + '</p>' +
       '<div class="mde">' + MO.map(function (i) {
-        return '<div class="mdl"><span class="g' + MGR[i] + '">' + MK[i] + '</span><div>' + (i === 5 ? ['x', 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5]).map(function (v) { return '<button data-ms="' + i + ',' + v + '"' + ((v === 'x' ? m.s[i] == null : m.s[i] === v) ? ' class="on"' : '') + '>' + (v === 'x' ? '빈칸' : v) + '</button>'; }).join('') + '</div></div>';
+        return '<div class="mdl"><span class="g' + MGR[i] + '">' + MK[i] + '</span><div>' + [1, 2, 3, 4, 5].map(function (v) { return '<button data-ms="' + i + ',' + v + '"' + (m.s[i] === v ? ' class="on"' : '') + '>' + v + '</button>'; }).join('') + '</div></div>';
       }).join('') + '<div class="mdl"><span>종류</span><div>' + MT.map(function (t) { return '<button data-mg="' + t + '"' + (m.tg.indexOf(t) >= 0 ? ' class="on"' : '') + '>' + t + '</button>'; }).join('') + '</div></div>' +
-      '<textarea id="mdm" placeholder="코멘트 (예: 부클 자수라 디테일 3)">' + esc(m.m) + '</textarea>' +
+      '<textarea id="mdm" placeholder="코멘트 (예: 부클 자수라 디테일 4)">' + esc(m.m) + '</textarea>' +
       '<div class="mdf"><button class="ok" data-ma="ok">' + (m.ok ? '확인 취소' : '이 상품 전부 맞음') + '</button><button data-ma="close">닫기</button></div></div></div>';
   }
   function moodClick(e) {
@@ -5477,6 +5511,7 @@
     else if (d.mg) moodEdit(M.open, function (v) { var i = v.g.indexOf(d.mg); if (i < 0) v.g.push(d.mg); else v.g.splice(i, 1); });
     else if (d.ma === 'close') M.open = '';
     else if (d.ma === 'ok') moodEdit(M.open, function (v) { v.ok = !v.ok; if (!v.ok) v.k = []; });
+    else if (d.ma === 'save') return moodSave();
     else if (d.ma === 'copy') return moodCopy();
     else if (d.ma === 'back') { location.hash = '#/admin'; return; }
     else if (d.ma === 'undo') { var U = M.undo.pop(); if (!U) return; U.forEach(function (v) { moodPut(v.c, v); }); moodKeep(); }
@@ -5503,7 +5538,7 @@
   }
   function moodTick() {
     if (!MD || !MD.on) return;
-    var w = document.querySelector('.mdw'), bar = w && w.querySelector('.mdbar'), top = bar && getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0, z = 70;
+    var w = document.querySelector('.mdw'), bar = w && w.querySelector(innerWidth < 900 ? '.hd' : '.mdbar'), top = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0, z = 70;
     if (w) { if (MD.y < top + z) w.scrollTop -= Math.ceil((top + z - MD.y) / 5); else if (MD.y > innerHeight - z) w.scrollTop += Math.ceil((MD.y - innerHeight + z) / 5); }
     MD.gh.style.left = (MD.x - MD.dx) + 'px'; MD.gh.style.top = (MD.y - MD.dy) + 'px';
     var u = document.elementFromPoint(MD.x, MD.y), tr = u && u.closest('.mdtr'), dz = tr && tr.querySelector('.mddz');
