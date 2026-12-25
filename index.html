@@ -244,6 +244,48 @@
   .fit .svl, .svempty { height:calc((min(100vw, 560px) - 64px) / 5 * 2 + 4px); }
   .svempty { font-size:12px; color:var(--mute); display:flex; align-items:center; justify-content:center; border:1px dashed #dcdcdc; border-radius:5px; }
 
+  /* 관리자 디자인 지수 */
+  .mdseg { display:grid; grid-template-columns:repeat(4,1fr); margin:12px 20px 0; border:1px solid var(--stroke); border-radius:6px; overflow:hidden; }
+  .mdseg button { border:0; border-right:1px solid var(--line); min-height:38px; background:none; color:var(--sub); font-size:13px; font-weight:500; cursor:pointer; white-space:nowrap; padding:0; }
+  .mdseg button:nth-child(4n) { border-right:0; }
+  .mdseg button:nth-child(-n+4) { border-bottom:1px solid var(--line); }
+  .mdseg button.on { background:#f2f2f3; color:#0d0d0f; font-weight:700; }
+  .mdsub { display:flex; align-items:center; gap:6px; padding:10px 20px 0; flex-wrap:wrap; }
+  .mdsub button { border:1px solid var(--stroke); border-radius:4px; background:none; color:var(--sub); min-height:32px; padding:0 10px; font-size:12.5px; cursor:pointer; white-space:nowrap; }
+  .mdsub button.on { background:#f2f2f3; color:#0d0d0f; font-weight:700; border-color:#f2f2f3; }
+  .mdsub .sp { flex:1; }
+  .mdmeta { padding:10px 20px 0; font-size:12px; line-height:1.5; color:var(--mute); }
+  .mdlist { padding:0 20px 40px; }
+  .mdg { display:flex; align-items:baseline; gap:8px; padding:20px 0 6px; border-bottom:1px solid var(--stroke); font-size:15px; font-weight:700; }
+  .mdg small { font-size:12px; font-weight:500; color:var(--mute); }
+  .mdr { border-bottom:1px solid var(--line); padding:10px 0; }
+  .mdt { display:flex; gap:12px; cursor:pointer; }
+  .mdt .th { width:76px; height:76px; flex:none; border-radius:4px; overflow:hidden; background:var(--soft); }
+  .mdt .th img { width:100%; height:100%; object-fit:cover; display:block; }
+  .mdr.mdop .mdt .th { width:150px; height:150px; }
+  .mdb { flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+  .mdb .n { display:flex; gap:6px; align-items:center; font-size:14px; min-width:0; }
+  .mdb .n b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; }
+  .mdb small { font-size:11.5px; color:var(--mute); line-height:1.4; }
+  .mdb small em { font-style:normal; color:var(--ink); }
+  .mdv { display:grid; grid-template-columns:repeat(6,1fr); gap:3px; max-width:330px; }
+  .mdv i { font-style:normal; font-size:10.5px; color:var(--mute); text-align:center; background:var(--soft); border-radius:3px; padding:3px 0; white-space:nowrap; }
+  .mdv i b { color:var(--ink); font-size:12px; margin-left:2px; }
+  .mdv i.k { box-shadow:inset 0 0 0 1px #996CAC; color:var(--ink); }
+  .mdr.mdop .mdv { display:none; }
+  .mde { padding:12px 0 6px; display:flex; flex-direction:column; gap:8px; }
+  .mdl { display:flex; align-items:center; gap:10px; font-size:13px; }
+  .mdl > span { width:44px; flex:none; color:var(--sub); }
+  .mdl div { flex:1; display:flex; border:1px solid var(--stroke); border-radius:4px; overflow:hidden; max-width:420px; }
+  .mdl button { flex:1; border:0; border-right:1px solid var(--line); background:none; color:var(--sub); min-height:36px; font-size:13px; cursor:pointer; padding:0; white-space:nowrap; }
+  .mdl button:last-child { border-right:0; }
+  .mdl button.on { background:#f2f2f3; color:#0d0d0f; font-weight:700; }
+  .mde textarea { width:100%; min-height:60px; border:1px solid var(--stroke); border-radius:4px; background:rgba(255,255,255,.04); color:var(--ink); padding:9px 10px; font:inherit; font-size:14px; line-height:1.5; resize:vertical; outline:none; }
+  .mdf { display:flex; gap:8px; }
+  .mdf button { min-height:38px; padding:0 14px; border-radius:4px; border:1px solid var(--stroke); background:none; color:var(--ink); font-size:13px; cursor:pointer; white-space:nowrap; }
+  .mdf button.ok { background:#996CAC; border-color:#996CAC; color:#fff; font-weight:600; }
+  @media (min-width:900px) { .app.adm:has(.mdlist) { max-width:1040px; } .mdc { display:grid; grid-template-columns:1fr 1fr; column-gap:28px; align-items:start; } }
+
   /* 관리자 */
   .adm .row2 { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); }
   .adm .row2 .th { width:44px; height:54px; flex:none; border-radius:6px; overflow:hidden; background:var(--soft); }
@@ -4881,7 +4923,7 @@
   function post(payload) {
     return fetch(API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ key: A.key }, payload)) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j.ok) throw new Error(j.error === 'key' ? '비밀번호가 달라요' : (j.error || '저장 실패')); if (payload.op !== 'hpadmin') cacheDrop(); return j; });
+      .then(function (j) { if (!j.ok) throw new Error(j.error === 'key' ? '비밀번호가 달라요' : (j.error || '저장 실패')); if (payload.op !== 'hpadmin' && payload.op.indexOf('kv') !== 0) cacheDrop(); return j; });
   }
   function admHead(title) {
     return '<header class="top"><div class="brand"><div class="brow"><a href="#/" aria-label="고객용 페이지로"><img src="assets/logo-white.png" alt="DOUBLEJD"></a>' +
@@ -4890,7 +4932,7 @@
   }
   function admWrap(inner) { return '<div class="fit" style="overflow-y:auto;display:block" id="admscroll"><div class="app adm">' + inner + '</div></div>'; }
   function admScroll() { var el = document.getElementById('admscroll'); return el ? el.scrollTop : 0; }
-  function admLogout() { A.epOpen = false; A.stkOpen = null; A.stats = null; A.igOpen = false; A.key = ''; A.items = null; A.edit = null; A.order = null; try { localStorage.removeItem('dj_admin_key'); } catch (e) {} admSw(true); renderAdmin(); }
+  function admLogout() { A.mood = null; A.epOpen = false; A.stkOpen = null; A.stats = null; A.igOpen = false; A.key = ''; A.items = null; A.edit = null; A.order = null; try { localStorage.removeItem('dj_admin_key'); } catch (e) {} admSw(true); renderAdmin(); }
   function admName(p) { return p.rename || p.nm || p.it; }
   function renderAdmin() {
     var layer = document.getElementById('layer');
@@ -4916,6 +4958,7 @@
     if (A.epOpen) return renderEpAdm();
     if (A.stats) return renderStats();
     if (A.stkOpen) return renderStk();
+    if (A.mood) return renderMood();
     // 정렬: 노출 상품(입고 순번 → 품번 시즌 최신순) 위, 숨김(DP 아웃) 아래. 노출/숨김을 눌러도 그 자리에 둠(목록을 새로 열 때 다시 정렬)
     var okey = A.cat + '|' + A.q;
     if (!A.order || A.orderKey !== okey) {
@@ -4931,7 +4974,8 @@
     layer.innerHTML = admWrap(admHead('상품 ' + A.items.length + '개 · 숨김 ' + hidden + '개') +
       '<div class="search"><input id="aq" type="search" placeholder="품명·품번 검색" value="' + esc(A.q) + '" autocomplete="off"></div>' +
       '<div class="chips hs">' + CATS.map(function (c) { return '<button class="pill' + (c === A.cat ? ' on' : '') + '" data-acat="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
-      '<div style="padding:4px 20px 0;display:flex;justify-content:space-between;align-items:center"><button class="pill sm" id="igopen">' + '인스타 게시물 ' + (A.ig || []).length + '개 관리' + '</button><button class="pill sm" id="epopen">천호 에피소드 ' + (A.ep || []).length + '개</button><button class="pill sm" id="stopen">손님 관심 통계</button><button class="pill sm" id="stkopen">연말 스티커' + (A.stk && A.stk.on ? ' ON' : '') + '</button><button class="linkfix" id="fixlinks">추천 조합 양쪽 맞추기</button></div>' +
+      '<div style="padding:10px 20px 0"><button class="pill sm" id="mdopen" style="width:100%">디자인 지수 리스트</button></div>' +
+      '<div style="padding:8px 20px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="pill sm" id="igopen">' + '인스타 게시물 ' + (A.ig || []).length + '개 관리' + '</button><button class="pill sm" id="epopen">천호 에피소드 ' + (A.ep || []).length + '개</button><button class="pill sm" id="stopen">손님 관심 통계</button><button class="pill sm" id="stkopen">연말 스티커' + (A.stk && A.stk.on ? ' ON' : '') + '</button><button class="linkfix" id="fixlinks">추천 조합 양쪽 맞추기</button></div>' +
       '<div style="padding:6px 20px 40px">' + A.order.map(findA).filter(Boolean).map(function (p) {
         var extra = [p.link && p.link.length ? '조합 ' + p.link.length : '', p.fit || p.size ? '정보' : '', p.ph && p.ph.length ? '사진 ' + p.ph.length : ''].filter(String).join(' · ');
         return '<div class="row2' + (p.hide ? ' off' : '') + '"><span class="th">' + imgTag(p.main || p.img, 120, '') + '</span>' +
@@ -4943,6 +4987,7 @@
     aq.addEventListener('input', function () { A.q = aq.value.trim(); var pos = aq.selectionStart; clearTimeout(A.t); A.t = setTimeout(function () { renderAdmin(); document.getElementById('admscroll').scrollTop = 0; var x = document.getElementById('aq'); x.focus(); try { x.setSelectionRange(pos, pos); } catch (e) {} }, 400); });
     document.getElementById('logout').onclick = admLogout;
     document.getElementById('fixlinks').onclick = fixAllLinks;
+    document.getElementById('mdopen').onclick = moodOpen;
     document.getElementById('stopen').onclick = function () { A.stats = { days: 7, d: null }; renderStats(); };
     document.getElementById('epopen').onclick = function () { A.epOpen = true; A.epForm = (A.ep || []).map(function (x) { return { n: x.n, t: x.t, d: x.d, v: x.v, th: x.th }; }); if (!A.epForm.length) A.epForm.push({ n: 'EP.0', t: '', d: '', v: '', th: '' }); renderEpAdm(); document.getElementById('admscroll').scrollTop = 0; };
     document.getElementById('stkopen').onclick = function () { var k = A.stk || { on: false, id: 'xmas-bear' }; A.stkOpen = { on: k.on, id: k.id }; renderStk(); };
@@ -5245,6 +5290,138 @@
       .then(function (j) { A.igForm[i].id = j.id; toast('사진을 넣었어요. 저장을 눌러야 홈에 보여요'); })
       .catch(function (er) { toast(er.message); })
       .then(function () { ov.remove(); A.busy = false; renderIg(); });
+  }
+  // ---------- 관리자: 디자인 지수 ----------
+  // 기본 점수 = assets/mood.json [품번, [귀여움,거침,그래픽,원단,장식,핏], [종류], 메모, 2=사장님 확인, 사진]
+  // 고친 점수·코멘트 = 시트(kvput, 키 'mood:품번') + 이 기기 저장(dj_mood_v1)
+  var MK = ['귀여움', '거침', '그래픽', '원단', '장식', '핏', '심플', '화려함'], MT = ['레터링', '로고', '그림'];
+  var MS = { base: null, e: {}, dirty: {}, since: 0, st: '' };
+  try { var ms0 = JSON.parse(localStorage.getItem('dj_mood_v1') || '{}'); MS.e = ms0.e || {}; MS.dirty = ms0.dirty || {}; MS.since = ms0.since || 0; } catch (e) {}
+  function moodKeep() { try { localStorage.setItem('dj_mood_v1', JSON.stringify({ e: MS.e, dirty: MS.dirty, since: MS.since })); } catch (e) {} }
+  function moodOpen() {
+    A.mood = { k: 0, cat: '전체', f: 0, q: '', open: '', list: null };
+    renderMood(); document.getElementById('admscroll').scrollTop = 0;
+    if (!MS.base) fetch('assets/mood.json?t=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { MS.base = j; moodRe(); }).catch(function () { toast('점수를 불러오지 못했어요'); });
+    moodSync();
+  }
+  function moodRe() { if (A.mood) { A.mood.list = null; renderMood(); } }
+  function moodSync() {
+    if (MS.busy) { MS.again = true; return; }
+    MS.busy = true; MS.st = '맞추는 중'; moodSt();
+    var up = Object.keys(MS.dirty), sent = {}, ch = false;
+    post({ op: 'kvget', since: MS.since }).then(function (j) {
+      (j.items || []).forEach(function (it) {
+        if (it.s !== 'set' || String(it.k).indexOf('mood:') !== 0) return;
+        var c = it.k.slice(5), v; try { v = JSON.parse(it.v); } catch (e) { return; }
+        if (!v || !Array.isArray(v.s)) return;
+        if (!MS.e[c] || (v.t || 0) > (MS.e[c].t || 0)) { MS.e[c] = v; delete MS.dirty[c]; ch = true; }
+      });
+      MS.since = j.now || MS.since;
+      up = up.filter(function (c) { return MS.dirty[c]; });
+      if (!up.length) return;
+      return post({ op: 'kvput', items: up.map(function (c) { sent[c] = MS.e[c].t; return { s: 'set', k: 'mood:' + c, v: JSON.stringify(MS.e[c]), ts: MS.e[c].t }; }) })
+        .then(function () { up.forEach(function (c) { if (MS.e[c].t === sent[c]) delete MS.dirty[c]; }); });
+    }).then(function () { MS.st = '저장됨'; }, function () { MS.st = '시트 연결 안 됨 · 이 기기에만 저장'; }).then(function () {
+      MS.busy = false; moodKeep(); moodSt();
+      if (ch && A.mood && !A.mood.open) moodRe();
+      if (MS.again) { MS.again = false; moodSync(); }
+    });
+  }
+  function moodSt() { var el = document.getElementById('mdst'); if (el) el.textContent = MS.st; }
+  function moodRow(b) {
+    var e = MS.e[b[0]], s = (e ? e.s : b[1]), p = findA(b[0]);
+    var m = { c: b[0], s: s, tg: e ? e.g || [] : b[2], memo: b[3], ok: e ? !!e.ok : b[4] === 2, m: e ? e.m || '' : '', p: p, ed: !!e, ph: p && (p.main || p.img) || b[5] };
+    var n = s.map(function (v) { return v || 0; });
+    m.simple = Math.max(0, 5 - Math.round(Math.max(n[0], n[1], n[2], n[3] / 2, n[4] / 2)));
+    m.sum = n[0] + n[1] + n[2] + n[3] + n[4];
+    var mx = Math.max(n[0], n[1], n[2], n[3], n[4]);
+    m.top = m.simple >= 4 ? '심플' : MK.slice(0, 5).filter(function (k, i) { return n[i] === mx; }).slice(0, 2).join('·');
+    return m;
+  }
+  function moodVal(m, k) { return k < 6 ? m.s[k] : k === 6 ? m.simple : m.sum; }
+  function moodEdit(c, fn, quiet) {
+    var b = MS.base.filter(function (x) { return x[0] === c; })[0], m = moodRow(b), v = { s: m.s.slice(), g: m.tg.slice(), ok: m.ok, m: m.m };
+    fn(v); v.t = Math.max(Date.now(), ((MS.e[c] || {}).t || 0) + 1); MS.e[c] = v; MS.dirty[c] = 1; moodKeep();
+    MS.st = '저장 중'; moodSt(); clearTimeout(MS.t); MS.t = setTimeout(moodSync, 1200);
+    if (!quiet) renderMood();
+  }
+  function renderMood() {
+    var layer = document.getElementById('layer'), M = A.mood, y = admScroll();
+    var back = '<div style="padding:4px 20px 0"><button class="linkfix" id="mdback">← 상품 목록</button></div>';
+    if (!MS.base) { layer.innerHTML = admWrap(admHead('디자인 지수') + back + '<div class="loading"><img src="assets/bear-cap.png" alt=""><span>불러오는 중…</span></div>'); bindTop(); return; }
+    var all = MS.base.map(moodRow), by = {}; all.forEach(function (m) { by[m.c] = m; });
+    // 고치는 동안 줄이 옮겨 다니지 않게, 차례는 지수·분류를 바꿀 때만 다시 정함
+    if (!M.list) M.list = all.filter(function (m) {
+      if (M.cat !== '전체' && group(m) !== M.cat) return false;
+      if (M.f === 1 && m.ok) return false;
+      if (M.f === 2 && !m.ed) return false;
+      return !M.q || ((m.p ? admName(m.p) + ' ' + m.p.it : '') + ' ' + m.c + ' ' + m.memo).toLowerCase().indexOf(M.q.toLowerCase()) >= 0;
+    }).map(function (m) { var v = moodVal(m, M.k); return { c: m.c, v: v == null ? -1 : v, sum: m.sum }; })
+      .sort(function (a, b) { return b.v - a.v || b.sum - a.sum || (a.c < b.c ? -1 : 1); });
+    var okN = all.filter(function (m) { return m.ok; }).length;
+    var miss = A.items.filter(function (p) { return p.c.charAt(1) === 'H' && '789ABC'.indexOf(p.c.charAt(6)) >= 0 && !by[p.c]; }).length;
+    var html = '', gv = null;
+    M.list.forEach(function (x) {
+      if (x.v !== gv) {
+        gv = x.v; var cnt = M.list.filter(function (z) { return z.v === gv; }).length;
+        html += (html ? '</div>' : '') + '<div class="mdg">' + (gv < 0 ? '빈칸' : MK[M.k] + ' ' + gv + '점') + '<small>' + cnt + '개</small></div><div class="mdc">';
+      }
+      html += moodHtml(by[x.c], M);
+    });
+    if (html) html += '</div>'; else html = '<p class="meta" style="padding-top:20px">해당하는 상품이 없어요.</p>';
+    layer.innerHTML = admWrap(admHead('디자인 지수 · 26FW ' + all.length + '개') + back +
+      '<div class="mdseg">' + MK.map(function (k, i) { return '<button data-mk="' + i + '"' + (i === M.k ? ' class="on"' : '') + '>' + k + '</button>'; }).join('') + '</div>' +
+      '<div class="search" style="padding-top:10px"><input id="mdq" type="search" placeholder="품명·품번 검색" value="' + esc(M.q) + '" autocomplete="off"></div>' +
+      '<div class="mdsub">' + CATS.map(function (c) { return '<button data-mc="' + c + '"' + (c === M.cat ? ' class="on"' : '') + '>' + c + '</button>'; }).join('') + '</div>' +
+      '<div class="mdsub">' + ['모두', '확인 전 ' + (all.length - okN), '고친 것'].map(function (t, i) { return '<button data-mf="' + i + '"' + (i === M.f ? ' class="on"' : '') + '>' + t + '</button>'; }).join('') + '<span class="sp"></span><button id="mdcopy">결과 복사</button></div>' +
+      '<div class="mdmeta">확인 ' + okN + ' / ' + all.length + (miss ? ' · 아직 채점 안 한 FW 상품 ' + miss + '개' : '') + ' · <span id="mdst">' + esc(MS.st) + '</span></div>' +
+      '<div class="mdlist">' + html + '</div>');
+    document.getElementById('admscroll').scrollTop = y;
+    bindTop();
+    var q = document.getElementById('mdq');
+    q.addEventListener('input', function () { M.q = q.value.trim(); var pos = q.selectionStart; clearTimeout(M.t); M.t = setTimeout(function () { if (A.mood !== M) return; M.list = null; M.open = ''; renderMood(); var z = document.getElementById('mdq'); z.focus(); try { z.setSelectionRange(pos, pos); } catch (e) {} }, 400); });
+    document.getElementById('mdcopy').onclick = moodCopy;
+    var ta = document.getElementById('mdm');
+    if (ta) ta.addEventListener('input', function () { moodEdit(M.open, function (v) { v.m = ta.value; }, true); });
+    layer.querySelector('.adm').onclick = function (e) {
+      var b = e.target.closest('[data-mk],[data-mc],[data-mf],[data-mo],[data-ms],[data-mg],[data-mok]'); if (!b) return;
+      var d = b.dataset;
+      if (d.mk) { M.k = +d.mk; M.open = ''; M.list = null; renderMood(); }
+      else if (d.mc) { M.cat = d.mc; M.open = ''; M.list = null; renderMood(); }
+      else if (d.mf) { M.f = +d.mf; M.open = ''; M.list = null; renderMood(); }
+      else if (d.mo) { M.open = M.open === d.mo ? '' : d.mo; renderMood(); }
+      else if (d.ms) { var a = d.ms.split(','); moodEdit(M.open, function (v) { v.s[+a[0]] = a[1] === 'x' ? null : +a[1]; v.ok = true; }); }
+      else if (d.mg) moodEdit(M.open, function (v) { var i = v.g.indexOf(d.mg); if (i < 0) v.g.push(d.mg); else v.g.splice(i, 1); v.ok = true; });
+      else if (d.mok) { var on = d.mok === '1'; var c = M.open; if (on) M.open = ''; moodEdit(c, function (v) { v.ok = on; }); }
+    };
+    function bindTop() {
+      document.getElementById('logout').onclick = admLogout;
+      document.getElementById('mdback').onclick = function () { A.mood = null; renderAdmin(); document.getElementById('admscroll').scrollTop = 0; };
+    }
+  }
+  function moodHtml(m, M) {
+    var op = M.open === m.c;
+    var h = '<div class="mdr' + (op ? ' mdop' : '') + '"><div class="mdt" data-mo="' + m.c + '"><span class="th">' + imgTag(m.ph, op ? 400 : 200, '') + '</span><div class="mdb">' +
+      '<span class="n">' + (m.p ? badge(m.p.it) : '') + '<b>' + esc(m.p ? admName(m.p) : m.c) + '</b></span>' +
+      '<small>' + m.c + ' · <em>' + m.top + '</em>' + (m.tg.length ? ' · ' + esc(m.tg.join(', ')) : '') + (m.ok ? ' · 확인함' : '') + '</small>' +
+      '<span class="mdv">' + ['귀', '거', '그', '원', '장', '핏'].map(function (k, i) { return '<i' + (i === M.k ? ' class="k"' : '') + '>' + k + '<b>' + (m.s[i] == null ? '-' : m.s[i]) + '</b></i>'; }).join('') + '</span>' +
+      '<small>' + esc(m.memo) + (m.m && !op ? ' · <em>' + esc(m.m) + '</em>' : '') + '</small>' + (op ? '<small>심플 ' + m.simple + ' · 화려함 ' + m.sum + '</small>' : '') + '</div></div>';
+    if (op) h += '<div class="mde">' + MK.slice(0, 6).map(function (k, i) {
+      return '<div class="mdl"><span>' + k + '</span><div>' + (i === 5 ? ['x', 0, 1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5]).map(function (v) { return '<button data-ms="' + i + ',' + v + '"' + ((v === 'x' ? m.s[i] == null : m.s[i] === v) ? ' class="on"' : '') + '>' + (v === 'x' ? '빈칸' : v) + '</button>'; }).join('') + '</div></div>';
+    }).join('') + '<div class="mdl"><span>종류</span><div>' + MT.map(function (t) { return '<button data-mg="' + t + '"' + (m.tg.indexOf(t) >= 0 ? ' class="on"' : '') + '>' + t + '</button>'; }).join('') + '</div></div>' +
+      '<textarea id="mdm" placeholder="코멘트 (예: 부클 자수라 장식 3)">' + esc(m.m) + '</textarea>' +
+      '<div class="mdf"><button class="ok" data-mok="1">' + (m.ok ? '닫기' : '맞음') + '</button>' + (m.ok ? '<button data-mok="0">확인 취소</button>' : '') + '</div></div>';
+    return h + '</div>';
+  }
+  function moodCopy() {
+    var rows = MS.base.filter(function (b) { return MS.e[b[0]]; }).map(function (b) {
+      var m = moodRow(b), ch = MK.slice(0, 6).map(function (k, i) { return b[1][i] === m.s[i] ? '' : k + ' ' + (b[1][i] == null ? '-' : b[1][i]) + '→' + (m.s[i] == null ? '-' : m.s[i]); }).filter(Boolean);
+      if (b[2].slice().sort().join() !== m.tg.slice().sort().join()) ch.push('종류 ' + (m.tg.join('·') || '없음'));
+      return m.c + ' ' + (ch.join(', ') || (m.ok ? '맞음' : '확인 전')) + (m.m ? ' / ' + m.m.replace(/\s+/g, ' ') : '');
+    });
+    if (!rows.length) return toast('아직 고친 상품이 없어요');
+    var t = '디자인 지수 수정 ' + rows.length + '개\n' + rows.join('\n');
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast(rows.length + '개 복사했어요'); }, function () { toast('복사가 막혔어요'); });
   }
   function findA(c) { for (var i = 0; i < A.items.length; i++) if (A.items[i].c === c) return A.items[i]; return null; }
 
@@ -5847,7 +6024,7 @@
     if (d.sq) { st.sq = d.sq; saveRecent(d.sq); var sqi = document.getElementById('sq'); if (sqi) sqi.value = d.sq; renderSearchBody(); var sb = document.getElementById('sbody'); if (sb) sb.scrollTop = 0; return; }
     if (d.allnew) { st.acat = '전체'; renderContent(); var ab = document.getElementById('allbox'); if (ab) ab.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (d.hroll) { hroll(); return; }
-    if (d.admhome) { A.epOpen = false; A.stkOpen = null; A.stats = null; A.igOpen = false; A.edit = null; A.pq = ''; A.askMain = ''; if (location.hash !== '#/admin') location.hash = '#/admin'; else renderAdmin(); return; }
+    if (d.admhome) { A.mood = null; A.epOpen = false; A.stkOpen = null; A.stats = null; A.igOpen = false; A.edit = null; A.pq = ''; A.askMain = ''; if (location.hash !== '#/admin') location.hash = '#/admin'; else renderAdmin(); return; }
     if (d.p) {
       if (document.body.dataset.r === 'search' && st.sq) saveRecent(st.sq);
       location.hash = '#/p/' + d.p; return;
