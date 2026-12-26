@@ -2670,6 +2670,122 @@
   #pmenu .pmi em { font-style:normal; font-size:12px; color:var(--pink); font-weight:700; }
   #pmenu .pmpv { display:block; padding:8px 9px 4px; font-size:11px; color:#77777f; text-decoration:underline; }
   #pmenu .pmout { color:#8d8d96; font-size:12.5px; min-height:36px; border-top:1px solid rgba(255,255,255,.08); border-radius:0 !important; margin-top:4px; }
+  /* ===== v167 매장 자재 테마: 바닥 = 테라조 타일, 박스 = 콘크리트 판, 머리줄·메뉴 = 진한 금속색 =====
+     홈·검색·상품 상세·오시는 길에 적용. 코디해보기·룩북·천호 화면은 사진 보는 곳이라 어두운 그대로 */
+  html { background:#7d7a76; }
+  body::before { inset:0; background:url(assets/tex-terrazzo.jpg) 50% 0 / 860px auto repeat; filter:none; }
+  .grain { display:none; }
+  #app, .ov .sheet:not(.epv), .srch, .srch .fitin { --bg:#c8c4be; --ink:#17171a; --sub:#45434a; --mute:#4c4952; --line:rgba(20,18,24,.16); --soft:#b9b5af; --blue:#23559c; --pink:#b3213f; --p5:#6b3f80; --card:#c8c4be; --solid:#dedbd6; --stroke:rgba(20,18,24,.34); --on:#fff; --plate:none; color-scheme:light; color:var(--ink); }
+  #app .topwrap, #app .ticker, .ov .cta { --ink:#f2f2f3; --sub:#b6b6bd; --mute:#8d8d95; --line:rgba(255,255,255,.1); --pink:#E74E6D; --p5:#996CAC; --stroke:rgba(255,255,255,.2); --card:#19191c; color-scheme:dark; color:var(--ink); }
+  .box::before, .topwrap.hcard::before, .ov .sheet:not(.epv)::before, .ov .sheet:not(.epv)::after { display:none !important; }
+  #app .box, #app .stories, #app .foot, .ov .sheet:not(.epv), .srch .fitin { background:#c8c4be url(assets/tex-concrete.jpg) 0 0 / 800px auto !important; border:1px solid rgba(255,255,255,.34) !important; border-bottom-color:rgba(20,18,24,.28) !important; box-shadow:0 2px 6px rgba(16,14,18,.32) !important; }
+  #app .box:nth-of-type(2n) { background-position:-370px -210px !important; }
+  #app .topwrap.hcard { background:#19191c !important; border-color:rgba(255,255,255,.1) !important; }
+  #app .ticker { background:#121113 !important; }
+  .tabbar, .catbar { background:#19191c !important; -webkit-backdrop-filter:none; backdrop-filter:none; }
+
+  /* 기본 폭: 560까지는 꽉, PC 앱(약 630)도 꽉 채움 */
+  .app { max-width:760px; }
+  #app .stories { margin:10px 10px 0; padding:12px 10px 10px; border-radius:8px !important; }
+  #app .box { border-radius:8px !important; }
+  @media (min-width:560px) and (max-width:999px) { #app .grid { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+
+  /* 넓은 PC */
+  @media (min-width:1000px) {
+    .app { max-width:1240px; padding-bottom:110px; }
+    #app .topwrap.hcard { margin:0 16px; } #app .ticker, #app .stories { margin-left:16px; margin-right:16px; }
+    #app .stories { margin-top:16px; justify-content:center; gap:44px; }
+    #hometop, #hometop2 { display:grid; gap:16px; margin:16px 16px 0; align-items:stretch; }
+    #hometop { grid-template-columns:340px minmax(0,1fr); }
+    #hometop2 { grid-template-columns:repeat(2, minmax(0,1fr)); }
+    #hometop > .box, #hometop2 > .box { margin:0; min-width:0; }
+    #hometop > .box:only-child, #hometop2 > #stybox, #hometop2 > .box:only-child { grid-column:1 / -1; }
+    #hometop2:not(:has(#igbox)) > #evbox { grid-column:1 / -1; }
+    #app > .box, #content2 > .box { margin:16px 16px 0; }
+    #app .foot { margin:16px 16px 0; }
+    #hometop .row .card { flex-basis:calc((100% - 40px) / 4.5) !important; }
+    #stybox .svl.home .sv { flex-basis:calc((100% - 70px) / 7.5) !important; }
+    #igbox .row .igc { flex-basis:calc((100% - 30px) / 3.4) !important; }
+    #evbox .row.evrow .evc { flex-basis:calc((100% - 30px) / 3.4) !important; }
+    /* 인기: 왼쪽 1~3위 크게, 오른쪽 4위부터 */
+    #content { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); }
+    #content > * { grid-column:1 / -1; min-width:0; }
+    #content > .top3 { grid-column:1; align-content:start; padding-right:8px; gap:10px; }
+    #content > .rank { grid-column:2; margin-top:-8px; padding-left:16px; }
+    /* 전체 상품 */
+    #app .grid { grid-template-columns:repeat(5, minmax(0,1fr)); gap:26px 14px; }
+    /* 아래 메뉴: 가운데 떠 있는 바 */
+    .tabbar { left:50% !important; right:auto !important; width:560px; margin-left:-280px; bottom:14px !important; border:1px solid rgba(255,255,255,.14) !important; border-radius:8px; box-shadow:0 4px 14px rgba(16,14,18,.45); }
+    .totop { right:calc(50% - 330px); }
+    /* 상세: 왼쪽 사진, 오른쪽 설명 */
+    .ov .sheet.dsheet { max-width:1080px !important; }
+  }
+  @media (min-width:1200px) { #app .grid { grid-template-columns:repeat(6, minmax(0,1fr)); } }
+
+  /* 밝은 판 위 글자·선·버튼 */
+  :is(#app .box, #app .stories, .ov .sheet:not(.epv), .srch) :is(.dsp, .sec h2) { color:#17171a !important; text-shadow:none !important; }
+  :is(#app .box, .ov .sheet:not(.epv), .srch) :is(.ksub, .ksub em) { color:#45434a !important; }
+  #app .stories .sty > span:last-child { color:#17171a !important; font-weight:500; text-shadow:none !important; }
+  #app .stories.line .sty.l8 .ring { background:#E74E6D; } #app .stories.line .sty.l5 .ring { background:#996CAC; } #app .stories.line .sty.xfer .ring { background:linear-gradient(90deg, #E74E6D, #996CAC); }
+  #app .stories.line .sty.seen .ring { background:#97928b; }
+  :is(#app, .ov .sheet:not(.epv), .srch) .evall { color:#5a2f70 !important; font-weight:600; }
+  :is(#app .box, .ov .sheet:not(.epv), .srch) .stk { background:none !important; color:#5a2f70 !important; border-color:rgba(90,47,112,.6) !important; }
+  :is(#app .box, .ov .sheet:not(.epv), .srch) :is(.bd, .fbr .bd) { color:#45434a !important; border-color:rgba(20,18,24,.3) !important; }
+  #layer .ov .sheet .fov .bd { color:#fff !important; border-color:rgba(255,255,255,.5) !important; }
+  /* 날씨 */
+  #app #wxbox .wxtg strong { color:#17171a !important; } #app #wxbox :is(.wxlo, .wxtip) { color:#45434a !important; } #app #wxbox .wxgo1 { color:#981933 !important; }
+  /* 품목·구분 버튼 줄 */
+  :is(#app .box, .ov .sheet:not(.epv)) :is(.bcat, .evseg, .seg) { border:1px solid rgba(20,18,24,.4) !important; background:rgba(255,255,255,.28) !important; }
+  :is(#app .box, .ov .sheet:not(.epv)) :is(.bcat, .evseg, .seg) button { color:#33313a !important; border-color:rgba(20,18,24,.2) !important; background:none; }
+  :is(#app .box, .ov .sheet:not(.epv)) :is(.bcat, .evseg, .seg) button.on { background:#1b1b1e !important; color:#fff !important; }
+  :is(#app .box, .ov .sheet:not(.epv), .srch) :is(.pill, .sb) { background:rgba(255,255,255,.4); border-color:rgba(20,18,24,.4) !important; color:#17171a; }
+  :is(#app .box, .ov .sheet:not(.epv), .srch) :is(.pill.dark, .sb.on, .pill.on, .pill.blue) { background:#1b1b1e !important; border-color:#1b1b1e !important; color:#fff !important; }
+  #layer .ov .sheet .cta .pill { background:transparent !important; border-color:rgba(255,255,255,.3) !important; color:#f2f2f3 !important; } #layer .ov .sheet .cta .pill.dark { background:#f2f2f3 !important; border-color:#f2f2f3 !important; color:#111 !important; }
+  #layer .ov .sheet .cta { background:#19191c !important; border-radius:0 !important; }
+  /* 찜·문의 동그라미(사진 밖) */
+  :is(#app .box, .ov .sheet:not(.epv), .srch) :is(.wh.rh, .askp) { background:rgba(255,255,255,.4) !important; border-color:rgba(20,18,24,.34) !important; color:#33313a !important; }
+  :is(#app .box, .srch) .wh.rh.on, :is(#app .box, .srch) .wh.rh.on svg { color:#c62748 !important; }
+  :is(#app .box, .srch) .sw i, .ov .sheet .sw i { border-color:rgba(20,18,24,.45); }
+  :is(#app, .srch) .mv.up, :is(#app, .srch) .mv.new { color:#981933; } :is(#app, .srch) .mv.dn { color:#23508f; } .t3 .mv { color:#fff !important; }
+  :is(#app .box, .ov .sheet:not(.epv), .srch) :is(.evbox .empty, .evnone, .empty) { color:#45434a; } #app .evnone { border-color:rgba(20,18,24,.25) !important; background:none !important; }
+  :is(#app, .ov .sheet, .srch) .ph, :is(#app, .ov .sheet, .srch) :is(.th, .ei, .ip) { background:linear-gradient(100deg, #b3afa9 30%, #bdb9b3 50%, #b3afa9 70%) 0 0/200% 100%; }
+  /* 상세 */
+  #layer .ov .sheet .dstore b { color:#17171a; } #layer .ov .sheet .dstore small { color:#45434a; }
+  #layer .ov .sheet .x { background:#1b1b1e !important; color:#fff !important; border-radius:4px !important; }
+  #layer .ov .sheet .fk { background:rgba(255,255,255,.42); color:#17171a; } #layer .ov .sheet .fk.rk { background:#1b1b1e; color:#fff; } #layer .ov .sheet .fk.low { background:#ffd84d; color:#111; }
+  #layer .ov .sheet .bub { background:rgba(255,255,255,.42); } #layer .ov .sheet .bub small { color:#5a2f70; } #layer .ov .sheet .bub.de textarea { background:#dedbd6; }
+  #layer .ov .sheet .bal .tk, .ov .sheet .scl .bar i { background:rgba(20,18,24,.2); } #layer .ov .sheet .bal .cm { background:rgba(20,18,24,.5); } #layer .ov .sheet .bal .fl, .ov .sheet .sr .bal .fl { background:#6b3f80 !important; } #layer .ov .sheet .bal .dt { background:#fff; border-color:#6b3f80; box-shadow:none; } #layer .ov .sheet .bal .hit::after { background:rgba(20,18,24,.4); }
+  #layer .ov .sheet .scl .sr.lft .lo, .ov .sheet .scl .sr.rgt .hi { color:#17171a; }
+  #layer .ov .sheet .deb { color:rgba(20,18,24,.5); }
+  #layer .ov .sheet .holdrow { background:rgba(255,255,255,.42); border-color:rgba(179,33,63,.5); } #layer .ov .sheet .holdrow.rest { background:rgba(255,255,255,.42); }
+  #layer .ov .sheet .bub .intro { color:#17171a; } #layer .ov .sheet .bt2 b { color:#fff; } #layer .ov .sheet .fcnt { color:#fff; background:rgba(0,0,0,.6); }
+  /* 검색 */
+  .srch .sfield { background:rgba(255,255,255,.55) !important; border-color:rgba(20,18,24,.4) !important; color:#17171a; } .srch .sfield input { color:#17171a !important; } .srch .sfield input::placeholder { color:#55525a; }
+
+  @media (min-width:1000px) {
+    /* 날씨: 큰 기온표 */
+    #app #wxbox { display:flex; flex-direction:column; }
+    #app #wxbox .wxh { flex:1; display:flex !important; flex-direction:column; justify-content:space-between; align-items:flex-start !important; gap:18px !important; padding-bottom:8px; }
+    #app #wxbox .wxtop { flex-direction:column-reverse; align-items:flex-start; gap:22px; }
+    #app #wxbox .wxtop .wxtag { padding:16px 26px 14px 40px; } #app #wxbox .wxtag .wxt { font-size:84px !important; }
+    #app #wxbox .wxtg strong { font-size:18px; } #app #wxbox .wxtg .wxlo { font-size:13px; } #app #wxbox .wxtip { font-size:14px; }
+    /* 상세 두 칸 */
+    body[data-r="detail"] .tabbar { display:none; }
+    body[data-r="detail"] .ov { bottom:0; align-items:center; }
+    .ov .sheet.dsheet { height:auto !important; max-height:calc(100% - 64px) !important; border-radius:8px !important; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto auto auto; align-content:start; }
+    .dsheet .dstore { grid-column:2; grid-row:1; margin:14px 64px 0 6px; }
+    .dsheet .shotwrap { grid-column:1; grid-row:1 / span 3; align-self:start; position:sticky; top:0; padding:18px !important; }
+    .dsheet .body { grid-column:2; grid-row:2; padding:16px 20px 24px 6px; }
+    #layer .ov .sheet .cta { grid-column:2; grid-row:3; position:sticky; bottom:0 !important; background:#c8c4be url(assets/tex-concrete.jpg) -300px -500px / 800px auto !important; -webkit-backdrop-filter:none; backdrop-filter:none; padding:12px 20px 18px 6px !important; border:0 !important; }
+    #layer .ov .sheet .cta .pill, #layer .ov .sheet .cta .icb2 { background:#1b1b1e !important; border-color:#1b1b1e !important; color:#fff !important; } #layer .ov .sheet .cta .pill.dark { background:#fff !important; border-color:#1b1b1e !important; color:#111 !important; }
+    body[data-r="detail"].ntclosed .ov .sheet.dsheet { max-height:calc(100% - 120px) !important; } body[data-r="detail"].ntclosed #nbar { --nb:16px; }
+    .ov .sheet:not(.dsheet):not(.epv) { max-width:760px; }
+      /* 검색·찜: 넓게 */
+    .srch { background:#7d7a76 url(assets/tex-terrazzo.jpg) 50% 0 / 860px auto !important; }
+    .srch .fitin { max-width:1208px; } .srch .sbody { padding-bottom:110px; }
+    .srch .sbody .grid { grid-template-columns:repeat(5, minmax(0,1fr)); gap:26px 14px; }
+    .srch .sbody .itg { grid-template-columns:repeat(8, minmax(0,1fr)) !important; }
+  }
 </style>
 </head>
 <body>
