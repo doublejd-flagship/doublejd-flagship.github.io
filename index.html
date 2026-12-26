@@ -325,6 +325,15 @@
     .mdpn { left:0; top:auto; width:auto; max-height:70vh; border-left:0; border-top:1px solid var(--stroke); box-shadow:0 -4px 16px rgba(0,0,0,.12); padding:14px 14px calc(14px + env(safe-area-inset-bottom)); } .mdpn .big { width:120px; height:120px; float:left; margin:0 12px 8px 0; } .mdpn h3 { margin-top:2px; } .mde { clear:both; }
   }
 
+  /* v171 매장 성향 (점수 페이지 안) */
+  .shme { margin:12px 28px 0; padding:16px 18px; border:1px solid #17171a; border-radius:4px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:18px; align-items:center; } .shme h3 { margin:0 0 8px; font-size:17px; } .shme i, .shn i { font-style:normal; display:inline-block; padding:3px 8px; border-radius:3px; color:#fff; font-size:12px; font-weight:600; white-space:nowrap; } .shme p { margin:4px 0 0; font-size:13.5px; line-height:1.55; color:var(--sub); word-break:keep-all; } .shme p b { color:var(--ink); font-weight:600; margin-right:4px; }
+  .shrk { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:6px; } .shrk span { display:flex; flex-direction:column; align-items:center; gap:3px; padding:9px 2px; border:1px solid var(--line); border-radius:4px; text-align:center; } .shrk small { font-size:11.5px; color:var(--sub); letter-spacing:-.03em; word-break:keep-all; } .shrk b { font-size:19px; font-weight:700; } .shrk .s { border-color:var(--gc); } .shrk .s b { color:var(--gc); } .shrk em { grid-column:1 / -1; font-style:normal; font-size:12px; color:var(--mute); }
+  .shtp { margin:12px 28px 0; display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:8px; } .shtp button { white-space:normal !important; text-align:left; display:flex; flex-direction:column; gap:4px; padding:11px 13px; border:1px solid var(--stroke); border-radius:4px; background:#fff; word-break:keep-all; } .shtp button.on { border-color:var(--gc); box-shadow:inset 0 0 0 1px var(--gc); } .shtp b { color:var(--gc); font-size:15px; display:flex; justify-content:space-between; } .shtp em { font-style:normal; font-weight:500; font-size:13px; } .shtp small { font-size:12px; line-height:1.45; color:var(--sub); } .shtp span { font-size:12.5px; line-height:1.45; }
+  .shct { margin:14px 28px 16px; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; } .shct input { height:36px; width:190px; padding:0 12px; border:1px solid var(--stroke); border-radius:4px; background:#fff; color:var(--ink); font-size:14px; } .shct button { min-height:36px; padding:0 12px; border:1px solid var(--stroke); border-radius:4px; background:#fff; font-size:13px; } .shct p { margin:0; flex:1; min-width:240px; font-size:12.5px; line-height:1.5; color:var(--sub); word-break:keep-all; }
+  .shls { margin:0 28px 48px; border-top:1px solid #17171a; } .shr { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 272px; gap:20px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); } .shr.me { background:#f6f0f8; box-shadow:0 0 0 8px #f6f0f8; border-color:transparent; } .shn b { font-size:15px; margin-right:8px; } .shn p { margin:5px 0 0; font-size:12.5px; line-height:1.5; color:var(--sub); word-break:keep-all; }
+  .shx { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:8px; } .shx span { display:flex; flex-direction:column; gap:5px; align-items:center; } .shx small { font-size:11px; color:var(--sub); letter-spacing:-.04em; white-space:nowrap; } .shx u { position:relative; display:block; width:100%; height:12px; background:linear-gradient(90deg, transparent calc(50% - .5px), #9a9aa2 calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)) #f3f3f5; } .shx u i { position:absolute; top:2px; bottom:2px; background:var(--gc); opacity:.28; } .shx u i.s { opacity:1; }
+  .shp { display:grid; grid-template-columns:repeat(4, 62px); gap:8px; } .shp img { width:62px; height:62px; object-fit:cover; border-radius:3px; display:block; background:var(--soft); } .shp small { display:block; margin-top:3px; font-size:11px; color:var(--sub); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  @media (max-width:899px) { .shme { margin:10px 14px 0; grid-template-columns:1fr; padding:14px; } .shrk { grid-template-columns:repeat(3, minmax(0,1fr)); } .shtp { margin:10px 14px 0; } .shct { margin:12px 14px 14px; } .shct input { flex:1; } .shls { margin:0 14px 40px; } .shr { grid-template-columns:1fr; gap:10px; } .shx { grid-template-columns:repeat(4, minmax(0,1fr)); } .shr.me { box-shadow:0 0 0 6px #f6f0f8; } }
   /* 관리자 */
   .adm .row2 { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); }
   .adm .row2 .th { width:44px; height:54px; flex:none; border-radius:6px; overflow:hidden; background:var(--soft); }
@@ -5760,7 +5769,108 @@
   function moodCard(m, M) {
     return '<div class="mdp' + (!M.n && moodCk(m, M.k) ? ' ck' : '') + (M.open === m.c ? ' sel' : '') + '" data-mp="' + m.c + '" title="' + esc((m.p ? admName(m.p) + ' ' : '') + m.c) + '">' + imgTag(m.ph, 300, m.p ? admName(m.p) : m.c) + (M.n ? '<u>' + m.sum + '</u>' : '') + '</div>';
   }
+  // ---------- v171 매장 성향: 전산 타매장 재고현황에서 모은 매장별 판매(kv 'shopsale:n')를 디자인 지수로 분류. 관리자 비밀번호로만 읽고, 수량은 화면에 안 보임 ----------
+  //  기대치 = 같은 품목(상의·하의…) 안에서, 그 매장에 들어간 품번들이 전국 인기만큼 팔렸을 때. 실제가 기대치보다 어느 점수 쪽으로 기울었는지(d)와 그 확실함(z)을 봄
+  var SHOPN = ['캐릭터형', '빈티지형', '그래픽형', '소재형', '디테일형', '과감한 핏형'], SHOPC = ['#d63a5a', '#85589a', '#d63a5a', '#2a72bd', '#85589a', '#2a72bd'], SHOP = null, SHOP_Z = 2.5, SHOP_MIN = 40;
+  var SHOPD = ['곰·동물 캐릭터가 크게 들어간 옷', '워싱·데미지가 들어간 옷', '글자·로고·그림이 큰 옷', '니트·플리스·헤비 원단처럼 소재가 확실한 옷', '패치·부클·배색 같은 디테일이 많은 옷', '크거나 모양이 특이한 핏'];
+  function shopLoad() {
+    return post({ op: 'kvget', since: 0 }).then(function (j) {
+      var P = {}, at = 0;
+      (j.items || []).forEach(function (it) { if (it.s !== 'set' || String(it.k).indexOf('shopsale:') !== 0) return; try { var v = JSON.parse(it.v); (P[v.at] = P[v.at] || [])[v.i] = v; } catch (e) {} });
+      Object.keys(P).forEach(function (t) { var a = P[t], n = (a.filter(Boolean)[0] || {}).n; if (a.filter(Boolean).length === n && +t > at) at = +t; });
+      if (!at) return null;
+      var o = JSON.parse(P[at].map(function (v) { return v.p; }).join('')); o.at = at; return o;
+    });
+  }
+  function shopCalc(raw) {
+    var X = {}; MS.base.map(moodRow).forEach(function (m) { if (!moodHid(m)) X[m.c] = { m: m, g: group(m), x: m.s.concat(m.sum) }; });
+    var codes = Object.keys(raw.d).filter(function (c) { return X[c]; }), S = raw.shops.map(function (n) { return { n: n, by: {}, tot: 0 }; });
+    codes.forEach(function (c) { raw.d[c].forEach(function (r) { var o = S[r[0]], v = Math.max(0, r[1]); if (!o) return; o.by[c] = v; o.tot += v; }); });
+    S = S.filter(function (o) { return o.tot > 0; });
+    var rate = {}; codes.forEach(function (c) { var t = 0, z = 0; S.forEach(function (o) { if (o.by[c] != null) { t += o.by[c]; z += o.tot; } }); rate[c] = z ? t / z : 0; });
+    S.forEach(function (o) {
+      var cs = Object.keys(o.by), G = {}, R = 0; cs.forEach(function (c) { var g = X[c].g, q = G[g] = G[g] || { s: 0, r: 0, c: [] }; q.s += o.by[c]; q.r += rate[c]; q.c.push(c); R += rate[c]; });
+      o.d = []; o.z = []; o.top = [];
+      for (var k = 0; k < 7; k++) {
+        var df = 0, va = 0;
+        Object.keys(G).forEach(function (g) { var q = G[g]; if (!q.r || !q.s) return; var mu = 0, m2 = 0, sx = 0; q.c.forEach(function (c) { var w = rate[c] / q.r, x = X[c].x[k]; mu += w * x; m2 += w * x * x; sx += o.by[c] * x; }); df += sx - q.s * mu; va += q.s * Math.max(0, m2 - mu * mu); });
+        o.d[k] = df / o.tot; o.z[k] = va > 0 ? df / Math.sqrt(va * 1.5) : 0;   // 1.5 = 같은 손님이 여러 벌·한꺼번에 들어온 물량으로 흔들리는 몫
+      }
+      Object.keys(G).forEach(function (g) { var q = G[g]; q.e = o.tot * q.r / R; q.z = q.e ? (q.s - q.e) / Math.sqrt(q.e * 1.5) : 0; q.c.forEach(function (c) { var e = q.r ? q.s * rate[c] / q.r : 0; if (o.by[c] >= 3 && o.by[c] > e * 1.2) o.top.push([c, (o.by[c] - e) / Math.sqrt(e + 1)]); }); });
+      o.cat = Object.keys(G).filter(function (g) { return G[g].z >= SHOP_Z && G[g].s > G[g].e * 1.15; }).sort(function (a, b) { return G[b].z - G[a].z; }).slice(0, 2);
+      o.top = o.top.sort(function (a, b) { return b[1] - a[1]; }).slice(0, 4).map(function (t) { return t[0]; });
+      var up = MO.filter(function (k) { return o.z[k] >= SHOP_Z && o.d[k] >= .08; }).sort(function (a, b) { return o.z[b] - o.z[a]; });
+      o.up = up; o.dn = MO.filter(function (k) { return o.z[k] <= -SHOP_Z && o.d[k] <= -.08; }).sort(function (a, b) { return o.z[a] - o.z[b]; });
+      o.t = o.tot < SHOP_MIN ? 'n' : up.length ? String(up[0]) : o.z[6] <= -SHOP_Z ? 's' : 'e';
+    });
+    S.sort(function (a, b) { return b.tot - a.tot; });
+    return { at: raw.at, n: codes.length, S: S, X: X };
+  }
+  function shopTN(t) { return t === 's' ? '심플형' : t === 'e' ? '고른 판매형' : t === 'n' ? '자료 적음' : SHOPN[+t]; }
+  function shopTC(t) { return t === 's' ? '#2f7d4f' : t === 'e' ? '#55555d' : t === 'n' ? '#9a9aa2' : SHOPC[+t]; }
+  function shopTD(t) { return t === 's' ? '무늬가 적고 단순한 옷이 특히 잘 나감' : t === 'e' ? '전국 평균과 비슷하게 고르게 팔림' : t === 'n' ? '판매가 적어 판단하지 않음' : SHOPD[+t] + '이 특히 잘 나감'; }
+  function shopLine(o) {
+    var b = [];
+    if (o.t === 'n') return '판매가 더 쌓여야 알 수 있어요';
+    if (o.up.length) b.push(o.up.slice(0, 3).map(function (k) { return MK[k]; }).join('·') + ' 점수가 높은 옷에 강함');
+    if (o.dn.length) b.push(o.dn.slice(0, 2).map(function (k) { return MK[k]; }).join('·') + ' 쪽은 약함');
+    if (o.z[6] >= SHOP_Z) b.push('화려한 쪽'); else if (o.z[6] <= -SHOP_Z) b.push('심플한 쪽');
+    if (o.cat.length) b.push('많이 파는 품목 ' + o.cat.join('·'));
+    return b.join(' · ') || '뚜렷하게 기운 곳 없음';
+  }
+  // 우리 매장(천호점): 항목마다 전국 몇 번째인지 + 성향이 비슷한·반대인 매장
+  function shopMine() {
+    var S = SHOP.S.filter(function (o) { return o.t !== 'n'; }), me = SHOP.S.filter(function (o) { return /천호/.test(o.n); })[0];
+    if (!me) return '';
+    if (me.t === 'n') return '<div class="shme"><h3>우리 매장</h3><p>판매가 더 쌓여야 알 수 있어요</p></div>';
+    var sd = [0, 1, 2, 3, 4, 5].map(function (k) { return Math.sqrt(S.reduce(function (a, o) { return a + o.d[k] * o.d[k]; }, 0) / S.length) || 1; });
+    var V = function (o) { return o.d.slice(0, 6).map(function (v, k) { return v / sd[k]; }); }, L = function (v) { return Math.sqrt(v.reduce(function (a, x) { return a + x * x; }, 0)) || 1; }, mv = V(me);
+    var sim = S.filter(function (o) { return o !== me; }).map(function (o) { var v = V(o); return [o, v.reduce(function (a, x, k) { return a + x * mv[k]; }, 0) / L(v) / L(mv)]; }).sort(function (a, b) { return b[1] - a[1]; });
+    var nm = function (l) { return l.map(function (x) { return esc(shopNm(x[0].n)); }).join(', ') || '없음'; };
+    return '<div class="shme"><div><h3>우리 매장 특징 <i style="background:' + shopTC(me.t) + '">' + shopTN(me.t) + '</i></h3><p>' + shopLine(me) + '</p><p><b>성향이 비슷한 매장</b> ' + nm(sim.filter(function (x) { return x[1] >= .5; }).slice(0, 4)) + '</p><p><b>반대 성향 매장</b> ' + nm(sim.filter(function (x) { return x[1] <= -.5; }).slice(-3).reverse()) + '</p></div>' +
+      '<div class="shrk">' + MO.map(function (k) { var r = S.filter(function (o) { return o.d[k] > me.d[k]; }).length + 1, s = Math.abs(me.z[k]) >= SHOP_Z; return '<span' + (s ? ' class="s" style="--gc:' + SHOPC[k] + '"' : '') + '><small>' + MK[k] + '</small><b>' + r + '위</b><small>' + (s ? (me.d[k] > 0 ? '평균보다 강함' : '평균보다 약함') : '평균과 비슷') + '</small></span>'; }).join('') + '<em>전국 ' + S.length + '곳 중 순위. 1위 = 그 점수가 높은 옷이 가장 잘 팔리는 매장</em></div></div>';
+  }
+  function renderShops() {
+    var layer = document.getElementById('layer'), M = A.mood, old = layer.querySelector('.mdw'), y = old && old.classList.contains('shopw') ? old.scrollTop : 0;
+    var hd = '<div class="hd"><img src="assets/logo-white.png" alt="DOUBLEJD"><b>매장 성향</b><small>' + (SHOP && SHOP.S ? '매장 ' + SHOP.S.length + '곳 · 품번 ' + SHOP.n + '개 · ' + (function (d) { return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + hm2(d); })(new Date(SHOP.at)) : '') + '</small><span class="sp"></span>' + (SHOP && SHOP.S ? '<button data-sv="copy">결과 복사</button>' : '') + '<button data-sv="back">디자인 지수</button></div>', h = '';
+    if (M.shop === 1 || !MS.base) h = '<div class="mdhint">불러오는 중…</div>';
+    else if (!SHOP) h = '<div class="mdhint"><div class="ln"><p>' + (M.shop === 3 ? '시트에 연결하지 못했어요. 잠시 뒤 다시 열어 주세요.' : '아직 모은 자료가 없어요. 매장 PC 전산의 <b>타매장재고현황</b> 화면 위 <b>[매장 성향 모으기]</b>를 누르고, 끝나면 여기를 다시 열어 주세요.') + '</p></div></div>';
+    else {
+      var S = SHOP.S, T = {}; S.forEach(function (o) { (T[o.t] = T[o.t] || []).push(o); });
+      var ord = MO.map(String).concat(['s', 'e', 'n']).filter(function (t) { return T[t]; });
+      var L = S.filter(function (o) { return (!M.st || o.t === M.st) && (!M.sq || o.n.toLowerCase().indexOf(M.sq.toLowerCase()) >= 0); });
+      L = L.slice().sort(function (a, b) { return (/천호/.test(b.n) - /천호/.test(a.n)) || ((a.t === 'n') - (b.t === 'n')) || (b.tot - a.tot); });
+      h = shopMine() + '<div class="shtp">' + ord.map(function (t) { return '<button data-st="' + t + '" style="--gc:' + shopTC(t) + '"' + (M.st === t ? ' class="on"' : '') + '><b>' + shopTN(t) + '<em>' + T[t].length + '곳</em></b><small>' + shopTD(t) + '</small><span>' + T[t].slice(0, 6).map(function (o) { return esc(shopNm(o.n)); }).join(', ') + (T[t].length > 6 ? ' 외 ' + (T[t].length - 6) : '') + '</span></button>'; }).join('') + '</div>' +
+        '<div class="shct"><input id="shq" type="search" placeholder="매장 이름 검색" value="' + esc(M.sq || '') + '" autocomplete="off">' + (M.st ? '<button data-st="' + M.st + '">전체 매장 보기</button>' : '') + '<p>가운데 줄 = 전국 평균. 오른쪽으로 길면 그 점수가 높은 옷이 더 잘 팔리는 매장, 왼쪽이면 덜 팔리는 매장. 진한 막대만 확실한 차이예요.</p></div>' +
+        '<div class="shls">' + L.map(function (o) {
+          return '<div class="shr' + (/천호/.test(o.n) ? ' me' : '') + '"><div class="shn"><b>' + esc(shopNm(o.n)) + '</b><i style="background:' + shopTC(o.t) + '">' + shopTN(o.t) + '</i><p>' + shopLine(o) + '</p></div>' +
+            '<div class="shx">' + MO.concat([6]).map(function (k) { var w = Math.min(50, Math.abs(o.d[k]) / (k === 6 ? 2 : .6) * 50), s = Math.abs(o.z[k]) >= SHOP_Z && o.t !== 'n'; return '<span><small>' + (k === 6 ? '심플 ↔ 화려' : MK[k]) + '</small><u><i class="' + (s ? 's' : '') + '" style="width:' + w.toFixed(1) + '%;' + (o.d[k] >= 0 ? 'left:50%' : 'right:50%') + ';--gc:' + (k === 6 ? '#17171a' : SHOPC[k]) + '"></i></u></span>'; }).join('') + '</div>' +
+            '<div class="shp">' + (o.top.length && o.t !== 'n' ? o.top.map(function (c) { var m = SHOP.X[c].m; return '<span title="' + esc((m.p ? admName(m.p) + ' ' : '') + c) + '">' + imgTag(m.ph, 200, m.p ? admName(m.p) : c) + '<small>' + esc(m.p ? admName(m.p) : c) + '</small></span>'; }).join('') : '') + '</div></div>';
+        }).join('') + (L.length ? '' : '<p class="mdhint">찾는 매장이 없어요</p>') + '</div>';
+    }
+    layer.innerHTML = '<div class="mdw shopw">' + hd + h + '</div>';
+    var w = layer.querySelector('.mdw'); w.scrollTop = y;
+    w.onclick = function (e) {
+      var b = e.target.closest('[data-sv],[data-st]'); if (!b) return;
+      if (b.dataset.sv === 'back') { M.shop = 0; renderMood(); return; }
+      if (b.dataset.sv === 'copy') return shopCopy();
+      M.st = M.st === b.dataset.st ? '' : b.dataset.st; renderShops();
+    };
+    var q = document.getElementById('shq'); if (q) q.oninput = function () { M.sq = q.value.trim(); var pos = q.selectionStart; clearTimeout(M.t); M.t = setTimeout(function () { if (A.mood !== M || !M.shop) return; renderShops(); var z = document.getElementById('shq'); if (z) { z.focus(); try { z.setSelectionRange(pos, pos); } catch (er) {} } }, 300); };
+  }
+  function hm2(d) { return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  function shopNm(n) { return String(n).replace(/\s+/g, ' ').trim(); }
+  function shopCopy() {
+    var f = function (v) { return (v >= 0 ? '+' : '') + v.toFixed(2); };
+    var t = '매장 성향 (매장 ' + SHOP.S.length + ' · 품번 ' + SHOP.n + ')\n매장\t분류\t' + MO.map(function (k) { return MK[k]; }).join('\t') + '\t심플-화려\t특징\t잘 파는 상품\n' + SHOP.S.map(function (o) { return [shopNm(o.n), shopTN(o.t)].concat(MO.concat([6]).map(function (k) { return f(o.d[k]) + (Math.abs(o.z[k]) >= SHOP_Z ? '*' : ''); }), [shopLine(o), o.top.map(function (c) { var m = SHOP.X[c].m; return m.p ? admName(m.p) : c; }).join(', ')]).join('\t'); }).join('\n') + '\n(* = 확실한 차이)';
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('매장 ' + SHOP.S.length + '곳 결과를 복사했어요'); }, function () { toast('복사가 막혔어요'); });
+  }
+  function shopOpen() {
+    var M = A.mood; M.shop = 1; M.st = ''; M.sq = ''; renderShops();
+    shopLoad().then(function (r) { if (A.mood !== M || !M.shop) return; SHOP = r ? shopCalc(r) : null; M.shop = 2; renderShops(); }).catch(function () { if (A.mood === M && M.shop) { M.shop = 3; SHOP = null; renderShops(); } });
+  }
   function renderMood() {
+    if (A.mood.shop) return renderShops();
     var layer = document.getElementById('layer'), M = A.mood, old = layer.querySelector('.mdw'), y = old ? old.scrollTop : 0, k = M.k;
     var hd = '<div class="hd"><img src="assets/logo-white.png" alt="DOUBLEJD"><b>디자인 지수</b><small>26FW' + (MS.base ? ' ' + MS.base.filter(function (b) { return !moodHid(moodRow(b)); }).length + '개' : '') + '</small><span class="sp"></span><span id="mdst">' + esc(MS.st) + '</span><button class="ok" data-ma="save">저장·동기화</button></div>';
     if (!MS.base) { layer.innerHTML = '<div class="mdw">' + hd + '<div class="mdhint">불러오는 중…</div></div>'; return; }
@@ -5779,7 +5889,7 @@
     var html = hd + '<div class="mdbar"><div class="mdseg">' + MO.map(function (i) { return '<button data-mk="' + i + '" class="g' + MGR[i] + (i === k && !M.n ? ' on' : '') + '">' + MK[i] + '<small>' + MSB[i] + '</small><small class="sc">' + MSC[i] + '</small>' + '</button>'; }).join('') + '</div><div class="mdctl">' +
       g('mc', M.cat, CATS.map(function (c) { return [c, c]; })) + g('mf', M.f, [[0, '모두']].concat(M.n ? [] : [[1, '확인 전']], [[2, '고친 것']], hid ? [[3, '숨긴 것 ' + hid]] : [])) + g('mn', M.n, [[0, '항목별'], [1, '심플 지수']]) + g('mz', M.size, [[72, '작게'], [104, '보통'], [150, '크게']]) +
       '<input id="mdq" type="search" placeholder="품명·품번 검색" value="' + esc(M.q) + '" autocomplete="off"><span class="sp"></span>' +
-      '<button data-ma="undo"' + (M.undo.length ? '' : ' disabled') + '>되돌리기</button>' + (M.n ? '' : '<button class="ok" data-ma="all">나머지 다 맞음</button>') + '<button data-ma="copy">결과 복사</button><button data-ma="back">상품 목록</button></div></div>' +
+      '<button data-ma="undo"' + (M.undo.length ? '' : ' disabled') + '>되돌리기</button>' + (M.n ? '' : '<button class="ok" data-ma="all">나머지 다 맞음</button>') + '<button data-ma="copy">결과 복사</button><button data-ma="shop">매장 성향</button><button data-ma="back">상품 목록</button></div></div>' +
       '<div class="mdhint">' + (M.n ? '<div class="ln"><b>심플 지수</b><p>여섯 항목을 더한 전체 점수(6~30점). 낮을수록 심플하고, 아래로 갈수록 화려해요</p></div><div class="ln"><b>계산</b><p>자동이라 끌어 옮길 수 없어요. 사진을 누르면 항목 점수를 고칠 수 있어요</p></div>' : '<div class="ln"><b>항목 설명</b><p>' + MH[k][0] + '</p></div><div class="ln"><b>점수 기준</b><p>' + MH[k][1] + '</p></div>' + '<span>사진을 끌어서 맞는 점수 줄로 옮기세요(폰은 길게 눌러서). 누르면 크게 보고 코멘트를 남길 수 있어요. 확인 <b id="mdn"></b></span><br>') + (miss ? '<span>아직 채점 안 한 FW 상품 ' + miss + '개</span>' : '') + '</div>' +
       '<div class="mdbd" style="--ph:' + M.size + 'px">' + moodTiers(M.n ? 's' : k).map(function (t) {
         var L = T[t] || [], z = MZ[t - 1], big = M.n ? (z[1] === 30 ? z[0] + '~' : z.join('~')) : t;
@@ -5823,6 +5933,7 @@
     else if (d.ma === 'ok') moodEdit(M.open, function (v) { v.ok = !v.ok; if (!v.ok) v.k = []; });
     else if (d.ma === 'save') return moodSave();
     else if (d.ma === 'copy') return moodCopy();
+    else if (d.ma === 'shop') return shopOpen();
     else if (d.ma === 'back') { location.hash = '#/admin'; return; }
     else if (d.ma === 'undo') { var U = M.undo.pop(); if (!U) return; U.forEach(function (v) { moodPut(v.c, v); }); moodKeep(); }
     else if (d.ma === 'all') {
