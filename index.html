@@ -2866,6 +2866,50 @@
   /* 창 위쪽에도 같은 몰딩 */
   .ov .sheet:not(.epv), .fit2 .fsheet, .guide > div, #gacha .gabox, #chdl .chdlc { border-top:4px solid #a9abad !important; }
   @media (max-width:559px) { #app #newbox { --ledw:150px; } :is(#app, .fit2) .topwrap.hcard { background:repeating-linear-gradient(180deg, #0f0f11 0 3px, #232327 3px 4px, #1b1b1e 4px 9px) !important; } }
+  /* v170 쇼윈도: 스테인리스 기둥으로 나뉜 창. 켜진 창은 4:5로 넓어지고 양옆 LED가 들어옴 */
+  #show:empty { display:none; }
+  .shw { margin:10px 10px 0; background:#0e0f11; border-radius:4px; overflow:hidden; box-shadow:0 2px 6px rgba(16,14,18,.45); display:flex; flex-direction:column; border:6px solid transparent; background:linear-gradient(#0e0f11, #0e0f11) padding-box, var(--brush) border-box, var(--steeld) border-box; }
+  .shwh { padding:18px 16px 14px; color:#fff; display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .shwt { font-family:DJDisplay, 'Pretendard Variable', sans-serif; font-size:38px; line-height:1.02; letter-spacing:.005em; } .shwh h2 { margin:0; font-size:13px; font-weight:500; color:#c3c5ca; }
+  .shwd { flex-basis:100%; font-style:normal; font-size:12px; line-height:1.5; color:#ffd84d; }
+  .shws { position:relative; display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 6%; } .shws::-webkit-scrollbar { display:none; }
+  .shwp { position:relative; flex:none; width:100%; aspect-ratio:4/5; scroll-snap-align:center; overflow:hidden; background:#1b1c1f; cursor:pointer; border-radius:2px; }
+  .shwp > img { width:100%; height:100%; object-fit:cover; display:block; filter:brightness(.5) saturate(.7); transition:filter .5s; } .shwp > img.ph0 { object-fit:contain; }
+  .shwp.on > img { filter:none; }
+  .shwp > s { position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .5s .15s; background:linear-gradient(90deg, #a9c4ff 0 1px, var(--ledb) 1px 4px, rgba(47,107,255,.34) 4px, rgba(47,107,255,0) 34px), linear-gradient(270deg, #ffb0b6 0 1px, var(--ledr) 1px 4px, rgba(255,48,64,.3) 4px, rgba(255,48,64,0) 34px); }
+  .shwp.on > s { opacity:1; }
+  .shwp > u { position:absolute; left:14px; bottom:10px; text-decoration:none; font:400 30px/1 DJDisplay, sans-serif; color:#fff; opacity:.85; transition:opacity .3s; } .shwp.on > u { opacity:0; }
+  .shwo { position:absolute; width:36px; height:36px; margin:-18px 0 0 -18px; padding:0; border:0; background:none; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .3s .3s; } .shwp.on .shwo { opacity:1; pointer-events:auto; }
+  #app .shw .shwo::before { content:''; position:absolute; inset:11px; border-radius:50% !important; background:#fff; box-shadow:0 0 0 5px rgba(255,255,255,.28), 0 1px 4px rgba(0,0,0,.6); transition:transform .2s; } .shwo.hi::before, .shwo:hover::before { transform:scale(1.35); }
+  .shwi { padding:16px 16px 14px; color:#f2f2f3; } .shwi.in, #shwi.in { animation:shwin .4s ease-out; } @keyframes shwin { from { opacity:0; transform:translateY(6px); } }
+  .shwi h3 { margin:0 0 10px; font-size:18px; font-weight:700; line-height:1.35; letter-spacing:-.02em; word-break:keep-all; color:#fff; }
+  .shwl { display:flex; flex-direction:column; } .shwl button { display:flex; align-items:center; gap:12px; width:100%; padding:9px 0; border:0; border-top:1px solid rgba(255,255,255,.14); background:none; color:#fff; font:inherit; text-align:left; cursor:pointer; }
+  .shwl .th { width:52px; height:64px; flex:none; overflow:hidden; border-radius:3px; background:#26272b !important; } .shwl .th img { width:100%; height:100%; object-fit:cover; display:block; }
+  .shwl .tx { flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:4px; } .shwl small { font-size:11.5px; color:#a9abb1; } .shwl b { font-size:14px; font-weight:600; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .shwl .sw i { border-color:rgba(255,255,255,.5); } .shwl button > i { color:#a9abb1; display:flex; transition:transform .2s; } .shwl button > i svg { width:16px; height:16px; } .shwl button.hi > i { transform:translateX(3px); color:#fff; }
+  .shwf { display:flex; align-items:center; justify-content:space-between; margin-top:10px; font-size:13px; color:#a9abb1; } .shwf b { color:#fff; font-weight:600; }
+  .shwf button { width:40px; height:40px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.26); border-radius:4px; background:none; color:#fff; cursor:pointer; } .shwf button svg { width:18px; height:18px; }
+  .shw :focus-visible { outline:2px solid #fff; outline-offset:-3px; }
+  @media (min-width:560px) and (max-width:999px) { .shws { padding:0 22%; } .shwl { display:grid; grid-template-columns:1fr 1fr; column-gap:16px; } }
+  @media (min-width:1000px) {
+    .shw { margin:16px 16px 0; display:grid; grid-template-columns:minmax(0,1fr) 316px; grid-template-rows:auto minmax(0,1fr); --h:min(640px, calc(100vh - 210px)); height:calc(max(500px, var(--h)) + 12px); }
+    .shws { grid-row:1 / span 2; overflow:hidden; padding:0; gap:0; height:max(500px, var(--h)); }
+    .shwp { width:auto; height:100%; aspect-ratio:auto; flex:1 1 0; min-width:0; border-radius:0; border-right:6px solid; border-image:linear-gradient(90deg, #4c4e52, #c9cac9 45%, #77797c) 1; transition:flex-basis .7s cubic-bezier(.6,.05,.15,1); }
+    .shwp.on { flex:0 0 calc(max(500px, var(--h)) * .8 + 6px); cursor:pointer; } .shwp:not(.on):hover > img { filter:brightness(.8) saturate(.9); }
+    .shwh { display:block; padding:26px 24px 16px; } .shwt { font-size:58px; } .shwh h2 { margin-top:12px; font-size:14px; } .shwd { display:block; margin-top:8px; }
+    .shwi { display:flex; flex-direction:column; justify-content:space-between; padding:10px 24px 22px; min-height:0; } #shwi { min-height:0; overflow-y:auto; scrollbar-width:none; } .shwi h3 { font-size:20px; margin-bottom:14px; }
+    .shw.n1 { grid-template-columns:calc(max(500px, var(--h)) * .8 + 6px) minmax(0,1fr); }
+  }
+  @media (prefers-reduced-motion:reduce) { .shwp, .shwp * , #shwi.in { transition:none !important; animation:none !important; } }
+  /* 관리자 */
+  .shwno { margin:0; padding:12px; border-radius:6px; background:#ffd84d; color:#111; font-size:13px; line-height:1.6; }
+  .shwa { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:8px; } .shwa > * { position:relative; aspect-ratio:4/5; padding:0; border:2px solid var(--stroke); border-radius:4px; overflow:hidden; background:var(--soft); cursor:pointer; } .shwa > .on { border-color:var(--ledb); } .shwa img { width:100%; height:100%; object-fit:cover; display:block; } .shwa u { position:absolute; left:6px; bottom:4px; color:#fff; text-decoration:none; font-weight:700; text-shadow:0 1px 3px #000; }
+  .shwa .add { display:flex; flex-direction:column; align-items:center; justify-content:center; border-style:dashed; color:var(--ink); } .shwa .add b { font-size:22px; font-weight:400; } .shwa .add small { font-size:11px; white-space:nowrap; } @media (max-width:559px) { .shwa { grid-template-columns:repeat(3, minmax(0,1fr)); } }
+  .shwe { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; align-items:start; } @media (max-width:559px) { .shwe { grid-template-columns:1fr; } }
+  .shwe .pv { position:relative; aspect-ratio:4/5; border-radius:4px; overflow:hidden; cursor:crosshair; } .shwe .pv img { width:100%; height:100%; object-fit:cover; display:block; } #layer .shwe .pv i { position:absolute; width:24px; height:24px; margin:-12px 0 0 -12px; border-radius:50% !important; background:#fff; color:#111; font:700 12px/24px 'Pretendard Variable', sans-serif; text-align:center; pointer-events:none; } .shwe .pv i.on { background:var(--ledb); color:#fff; }
+  .shwe .ed { display:flex; flex-direction:column; gap:10px; min-width:0; } .shwe .ed > input { height:44px; font-size:14px; padding:0 12px; border:1px solid var(--stroke) !important; border-radius:4px; background:transparent !important; color:var(--ink); } .shwe .pl, .shwe .rs { display:flex; flex-direction:column; gap:6px; }
+  .shwe .pl > div, .shwe .rs button { display:flex; align-items:center; gap:10px; padding:7px; border:1px solid var(--line); border-radius:4px; background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; } .shwe .pl > .on { border-color:var(--ledb); } .shwe .pl img, .shwe .rs img { width:36px; height:44px; object-fit:cover; border-radius:3px; } .shwe .pl u { text-decoration:none; font-weight:700; } .shwe .pl span, .shwe .rs span { flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; } .shwe .pl b, .shwe .rs b { font-size:13.5px; font-weight:600; } .shwe .pl small, .shwe .rs small { font-size:11.5px; color:var(--mute); } .shwe .pl div > button { width:32px; height:32px; border:0; background:none; color:var(--mute); cursor:pointer; }
+  .shwe .mv { display:flex; flex-wrap:wrap; gap:6px; }
 </style>
 </head>
 <body>
@@ -3091,7 +3135,7 @@
       app.innerHTML =
         '<div class="topwrap hcard"><header class="top"><div class="trow"><a class="brand hb" href="#/" aria-label="더블제이디 현대백화점 천호점"><span class="av"><img src="assets/store-sign.jpg" alt=""></span><span class="bt"><span class="lgrow"><img src="assets/logo-white.png" alt="DOUBLEJD"><span class="fskw"><i class="fsk">플래그십(자칭)</i></span></span><b class="hstore">현대백화점 천호점</b>' + openLine() + '</span></a>' +
         '<div class="hact">' + callBtn() + wishBtn() + '<a class="icb" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a></div></div></header></div>' +
-        '<div class="ticker" id="ticker" aria-hidden="true"></div><div class="stories hs" id="stories"></div>' +
+        '<div class="ticker" id="ticker" aria-hidden="true"></div><div id="show"></div><div class="stories hs" id="stories"></div>' +
         '<div id="hometop"></div>' +
         '<div class="box" id="bestbox"><div id="content"></div></div><div id="hometop2"></div><div id="content2"></div>';
     }
@@ -3157,7 +3201,131 @@
           '<b>' + (x.t ? esc(x.t) : '&nbsp;') + '</b><small>' + (igDate(x.d) || '&nbsp;') + '</small>' + '</a>';
       }).join('') + '</div></div>';
   }
+  // ---------- v170 전시 칸(쇼윈도): 행거·마네킹 사진 + 연결한 상품. 자료는 앱스 스크립트 ?hp=look (gas/홈페이지전시_hplook.gs) ----------
+  //  SHOW = [{ id 사진(4:5), t 제목, p: [{ c 품번, x, y 사진 위 점(%) }] }]
+  var SHOW = null, SHOWI = 0, SHOWT = 0, SHOWSTOP = false, SHOW_MAX = 6;
+  try { SHOW = JSON.parse(localStorage.getItem('dj_show') || 'null'); } catch (e) {}
+  function isAdm() { try { return !!localStorage.getItem('dj_admin_key'); } catch (e) { return false; } }
+  function showLoad() {
+    if (window.__showL) return; window.__showL = 1;
+    fetch(API + (API.indexOf('?') >= 0 ? '&' : '?') + 'hp=look', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !Array.isArray(j.look)) return;
+      var a = JSON.stringify(j.look), same = a === JSON.stringify(SHOW); SHOW = j.look;
+      try { localStorage.setItem('dj_show', a); } catch (e) {}
+      if (!same) renderShow();
+    }).catch(function () {});
+  }
+  function showList() {
+    var L = (SHOW || []).filter(function (x) { return x && x.id; }).slice(0, SHOW_MAX);
+    if (L.length || !isAdm()) return L;
+    // 사진을 올리기 전: 관리자 기기에서만 상품 사진으로 미리보기
+    L = homeSets(false).slice(0, 5).map(function (k) { return { id: byCode[k[0]].img, t: '', p: [{ c: k[0] }, { c: k[1] }], demo: 1 }; });
+    return L;
+  }
+  function showItems(x) { return (x.p || []).filter(function (q) { return byCode[q.c]; }); }
+  function showInfo(L, i) {
+    var x = L[i], ps = showItems(x);
+    return '<h3>' + esc(x.t || ps.map(function (q) { return name(byCode[q.c]); }).slice(0, 2).join(' + ') || '천호점 진열') + '</h3>' +
+      (ps.length ? '<div class="shwl">' + ps.map(function (q, k) { var p = byCode[q.c]; return '<button data-p="' + esc(p.c) + '" data-shk="' + k + '"><span class="th">' + imgTag(p.img, 200, '') + '</span><span class="tx"><small>' + esc(p.it) + '</small><b>' + esc(name(p)) + '</b>' + swatches(p) + '</span><i>' + chev('r') + '</i></button>'; }).join('') + '</div>' : '');
+  }
+  function renderShow() {
+    var el = document.getElementById('show'); if (!el || !D) return;
+    clearInterval(SHOWT);
+    var L = showList(); if (!L.length) { el.innerHTML = ''; return; }
+    SHOWI = Math.min(SHOWI, L.length - 1);
+    el.innerHTML = '<section class="shw n' + L.length + '" aria-label="천호점 쇼윈도">' +
+      '<div class="shwh"><div class="shwt">SHOW<br>WINDOW</div><h2>지금 천호점에 걸린 옷</h2>' + (L[0].demo ? '<em class="shwd">관리자만 보이는 미리보기예요. 전시 사진을 올리면 손님에게도 보여요</em>' : '') + '</div>' +
+      '<div class="shws" id="shws">' + L.map(function (x, i) {
+        return '<div class="shwp' + (i === SHOWI ? ' on' : '') + '" data-shw="' + i + '" role="button" tabindex="0" aria-label="' + (i + 1) + '번째 전시 보기">' + imgTag(x.id, 1200, x.t || '천호점 전시') + '<s></s><u>' + (i + 1) + '</u>' +
+          showItems(x).map(function (q, k) { return q.x == null ? '' : '<button class="shwo" data-p="' + esc(q.c) + '" data-shk="' + k + '" style="left:' + (+q.x) + '%;top:' + (+q.y) + '%" aria-label="' + esc(name(byCode[q.c])) + '"></button>'; }).join('') + '</div>';
+      }).join('') + '</div>' +
+      '<div class="shwi"><div id="shwi">' + showInfo(L, SHOWI) + '</div>' + (L.length > 1 ? '<div class="shwf"><button data-shgo="-1" aria-label="이전 전시">' + chev('l') + '</button><span><b id="shwn">' + (SHOWI + 1) + '</b> / ' + L.length + '</span><button data-shgo="1" aria-label="다음 전시">' + chev('r') + '</button></div>' : '') + '</div></section>';
+    var sc = document.getElementById('shws'), wide = function () { return innerWidth >= 1000; }, lock = 0;
+    var go = function (i, scroll) {
+      i = (i + L.length) % L.length; if (i !== SHOWI) {
+        SHOWI = i;
+        [].forEach.call(sc.children, function (e, k) { e.classList.toggle('on', k === i); });
+        var inf = document.getElementById('shwi'); inf.innerHTML = showInfo(L, i); inf.classList.remove('in'); void inf.offsetWidth; inf.classList.add('in');
+        var n = document.getElementById('shwn'); if (n) n.textContent = i + 1;
+      }
+      if (scroll && !wide()) { lock = Date.now() + 500; var c = sc.children[i]; sc.scrollTo({ left: c.offsetLeft - (sc.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' }); }
+    };
+    if (SHOWI && !wide()) { var c0 = sc.children[SHOWI]; sc.scrollLeft = c0.offsetLeft - (sc.clientWidth - c0.offsetWidth) / 2; }
+    sc.addEventListener('scroll', function () {   // 폰: 옆으로 넘기면 가운데 사진의 상품으로 바뀜
+      if (wide() || Date.now() < lock) return;
+      var m = sc.scrollLeft + sc.clientWidth / 2, b = 0, d0 = 1e9;
+      [].forEach.call(sc.children, function (e, k) { var d = Math.abs(e.offsetLeft + e.offsetWidth / 2 - m); if (d < d0) { d0 = d; b = k; } });
+      go(b);
+    }, { passive: true });
+    var box = el.firstChild;
+    box.addEventListener('click', function (e) {
+      var g = e.target.closest('[data-shgo]'), w = e.target.closest('[data-shw]'); SHOWSTOP = true;
+      if (e.target.closest('[data-p]')) return;
+      if (g) go(SHOWI + +g.dataset.shgo, true); else if (w) { if (+w.dataset.shw !== SHOWI) go(+w.dataset.shw, true); else { var f = showItems(L[SHOWI])[0]; if (f) location.hash = '#/p/' + f.c; } }
+    });
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.dataset.shw) e.target.click(); });
+    var hi = function (e, on) { var t = e.target.closest('[data-shk]'); if (!t) return; [].forEach.call(box.querySelectorAll('.shwp.on [data-shk="' + t.dataset.shk + '"], #shwi [data-shk="' + t.dataset.shk + '"]'), function (x) { x.classList.toggle('hi', on); }); };
+    box.addEventListener('mouseover', function (e) { hi(e, true); }); box.addEventListener('mouseout', function (e) { hi(e, false); });
+    // PC: 7초마다 다음 창. 마우스를 올렸거나 한 번이라도 누르면 멈춤
+    if (L.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) SHOWT = setInterval(function () { if (!box.isConnected) { clearInterval(SHOWT); return; } if (SHOWSTOP || !wide() || document.hidden || box.matches(':hover') || box.contains(document.activeElement) || (location.hash && location.hash !== '#/')) return; go(SHOWI + 1); }, 7000);
+  }
+  // ---- 관리자: 쇼윈도 전시 ----
+  function shwShrink(file) {   // 4:5로 가운데를 잘라 1200×1500. 조명 색을 살리려고 자동 보정은 안 함
+    return createImageBitmap(file).then(function (b) {
+      var r = 4 / 5, w = b.width, h = b.height, sw = Math.min(w, h * r), sh = sw / r, W = Math.min(1200, Math.round(sw)), H = Math.round(W / r);
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var cx = cv.getContext('2d'); cx.imageSmoothingQuality = 'high'; cx.drawImage(b, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, W, H);
+      return cv.toDataURL('image/jpeg', 0.88).split(',')[1];
+    });
+  }
+  function shwOpen() {
+    var L = SHOW || [];
+    A.shw = { i: 0, k: -1, q: '', f: JSON.parse(JSON.stringify(L)) }; renderShwAdm(); document.getElementById('admscroll').scrollTop = 0;
+    post({ op: 'hplook', get: 1 }).then(function (j) { if (!Array.isArray(j.look)) throw 0; SHOW = j.look; if (A.shw && !A.shw.dirty) { A.shw.f = JSON.parse(JSON.stringify(SHOW)); renderShwAdm(); } }).catch(function () { if (A.shw) { A.shw.no = 1; renderShwAdm(); } });
+  }
+  function renderShwAdm() {
+    var layer = document.getElementById('layer'), S = A.shw, F = S.f, y = admScroll(), x = F[S.i];
+    var res = S.q ? A.items.filter(function (p) { return !p.hide && (admName(p) + ' ' + p.c + ' ' + p.it).toLowerCase().indexOf(S.q.toLowerCase()) >= 0 && !(x && x.p.some(function (q) { return q.c === p.c; })); }).sort(newOrder).slice(0, 8) : [];
+    layer.innerHTML = admWrap(admHead('쇼윈도 전시') + '<div class="body" style="padding-top:6px">' +
+      (S.no ? '<p class="shwno">앱스 스크립트에 전시 코드가 아직 없어서 저장이 안 돼요. 코드를 붙여넣고 새 버전으로 배포한 뒤 다시 열어 주세요.</p>' : '') +
+      '<p class="meta" style="margin:0;line-height:1.7">행거나 마네킹 사진을 올리면 홈 맨 위에 크게 걸려요. 최대 ' + SHOW_MAX + '장, 왼쪽부터 순서대로 보여요. 사진은 4:5로 잘려요.</p>' +
+      '<div class="shwa">' + F.map(function (f, i) { return '<button class="' + (i === S.i ? 'on' : '') + '" data-shi="' + i + '">' + imgTag(f.id, 200, '') + '<u>' + (i + 1) + '</u></button>'; }).join('') +
+      (F.length < SHOW_MAX ? '<label class="add"><b>+</b><small>사진 추가</small><input type="file" accept="image/*" id="shwadd" multiple style="display:none"></label>' : '') + '</div>' +
+      (x ? '<div class="shwe"><div class="pv" id="shwpv">' + imgTag(x.id, 900, '') + x.p.map(function (q, k) { return q.x == null ? '' : '<i class="' + (k === S.k ? 'on' : '') + '" style="left:' + q.x + '%;top:' + q.y + '%">' + (k + 1) + '</i>'; }).join('') + '</div>' +
+        '<div class="ed"><input id="shwtt" value="' + esc(x.t || '') + '" maxlength="30" placeholder="제목 (비우면 상품 이름)">' +
+        '<div class="pl">' + x.p.map(function (q, k) { var p = findA(q.c); return '<div class="' + (k === S.k ? 'on' : '') + '" data-shp="' + k + '"><u>' + (k + 1) + '</u>' + imgTag(p && (p.main || p.img), 120, '') + '<span><b>' + esc(p ? admName(p) : q.c) + '</b><small>' + (k === S.k ? '사진에서 옷 위치를 누르세요' : q.x == null ? '눌러서 사진에 점 찍기' : '점 찍음 · 눌러서 옮기기') + '</small></span><button data-shx="' + k + '" aria-label="빼기">✕</button></div>'; }).join('') + '</div>' +
+        (x.p.length < 5 ? '<input id="shwq" type="search" value="' + esc(S.q) + '" placeholder="걸린 상품 찾기: 품명·품번" autocomplete="off"><div class="rs">' + res.map(function (p) { return '<button data-shc="' + esc(p.c) + '">' + imgTag(p.main || p.img, 120, '') + '<span><b>' + esc(admName(p)) + '</b><small>' + esc(p.c) + '</small></span></button>'; }).join('') + (S.q && !res.length ? '<p class="meta">찾는 상품이 없어요</p>' : '') + '</div>' : '') +
+        '<div class="mv"><button class="pill sm" data-shm="-1"' + (S.i ? '' : ' disabled') + '>앞으로</button><button class="pill sm" data-shm="1"' + (S.i < F.length - 1 ? '' : ' disabled') + '>뒤로</button><label class="pill sm">사진 바꾸기<input type="file" accept="image/*" id="shwrep" style="display:none"></label><button class="pill sm" id="shwdel">이 전시 빼기</button></div></div></div>' : '') +
+      '<button class="pill dark" id="shwsave" style="min-height:52px;font-size:15px">' + (A.busy ? '처리 중…' : '저장') + '</button><button class="pill" id="shwback" style="min-height:44px">목록으로</button></div>');
+    document.getElementById('admscroll').scrollTop = y;
+    var re = function () { S.dirty = 1; renderShwAdm(); }, $ = function (i) { return document.getElementById(i); }, on = function (at, fn) { [].forEach.call(layer.querySelectorAll('[data-' + at + ']'), function (e) { e.onclick = function (ev) { ev.stopPropagation(); fn(e.dataset[at]); }; }); };
+    var up = function (files, rep) {
+      files = [].slice.call(files || [], 0, rep ? 1 : SHOW_MAX - F.length); if (!files.length || A.busy) return;
+      A.busy = true; var ov = epBusy('사진 올리는 중'), ch = Promise.resolve();
+      files.forEach(function (f) { ch = ch.then(function () { return shwShrink(f); }).then(function (d) { return post({ op: 'hpigimg', data: d }); }).then(function (j) { if (rep) { x.id = j.id; x.p.forEach(function (q) { delete q.x; delete q.y; }); } else { F.push({ id: j.id, t: '', p: [] }); S.i = F.length - 1; S.k = -1; } }); });
+      ch.catch(function (er) { toast(er.message || '사진을 올리지 못했어요'); }).then(function () { ov.remove(); A.busy = false; S.q = ''; re(); });
+    };
+    if ($('shwadd')) $('shwadd').onchange = function (e) { up(e.target.files); };
+    if ($('shwrep')) $('shwrep').onchange = function (e) { up(e.target.files, true); };
+    on('shi', function (v) { S.i = +v; S.k = -1; S.q = ''; renderShwAdm(); });
+    on('shp', function (v) { S.k = S.k === +v ? -1 : +v; renderShwAdm(); });
+    on('shx', function (v) { x.p.splice(+v, 1); S.k = -1; re(); });
+    on('shc', function (v) { x.p.push({ c: v }); S.k = x.p.length - 1; S.q = ''; re(); });
+    on('shm', function (v) { var j = S.i + +v; F[S.i] = F[j]; F[j] = x; S.i = j; re(); });
+    if ($('shwpv')) $('shwpv').onclick = function (e) { if (S.k < 0) { toast('오른쪽에서 상품을 먼저 고르세요'); return; } var b = this.getBoundingClientRect(), q = x.p[S.k]; q.x = Math.round((e.clientX - b.left) / b.width * 100); q.y = Math.round((e.clientY - b.top) / b.height * 100); S.k = -1; re(); };
+    if ($('shwtt')) $('shwtt').oninput = function () { x.t = this.value.trim(); S.dirty = 1; };
+    if ($('shwq')) $('shwq').oninput = function () { var v = this.value, pos = this.selectionStart; clearTimeout(S.t); S.t = setTimeout(function () { if (A.shw !== S) return; S.q = v.trim(); renderShwAdm(); var z = $('shwq'); if (z) { z.focus(); try { z.setSelectionRange(pos, pos); } catch (er) {} } }, 300); };
+    if ($('shwdel')) $('shwdel').onclick = function () { if (!confirm('이 전시를 뺄까요?')) return; F.splice(S.i, 1); S.i = Math.max(0, S.i - 1); S.k = -1; re(); };
+    $('logout').onclick = admLogout;
+    $('shwback').onclick = function () { if (S.dirty && !confirm('저장하지 않고 나갈까요?')) return; A.shw = null; renderAdmin(); };
+    $('shwsave').onclick = function () {
+      if (A.busy) return; A.busy = true; renderShwAdm();
+      post({ op: 'hplook', list: F }).then(function (j) { if (!Array.isArray(j.look)) throw new Error('앱스 스크립트에 전시 코드가 아직 없어요'); SHOW = j.look; try { localStorage.setItem('dj_show', JSON.stringify(SHOW)); } catch (e) {} S.dirty = 0; SHOWI = 0; renderShow(); toast('쇼윈도를 저장했어요'); A.shw = null; })
+        .catch(function (er) { toast(er.message); }).then(function () { A.busy = false; if (A.shw) renderShwAdm(); else renderAdmin(); });
+    };
+  }
+
   function renderTop() {
+    renderShow(); showLoad();
     var el = document.getElementById('hometop'); if (!el) return;
     var h = wxSection();
     var news = D.items.slice().sort(newOrder).slice(0, 16);
@@ -5108,7 +5276,7 @@
   }
   function admWrap(inner) { return '<div class="fit" style="overflow-y:auto;display:block" id="admscroll"><div class="app adm">' + inner + '</div></div>'; }
   function admScroll() { var el = document.getElementById('admscroll'); return el ? el.scrollTop : 0; }
-  function admLogout() { A.mood = null; A.epOpen = false; A.stkOpen = null; A.stats = null; A.igOpen = false; A.key = ''; A.items = null; A.edit = null; A.order = null; try { localStorage.removeItem('dj_admin_key'); } catch (e) {} admSw(true); renderAdmin(); }
+  function admLogout() { A.mood = null; A.epOpen = false; A.stkOpen = null; A.stats = null; A.igOpen = false; A.shw = null; A.key = ''; A.items = null; A.edit = null; A.order = null; try { localStorage.removeItem('dj_admin_key'); } catch (e) {} admSw(true); renderAdmin(); }
   function admName(p) { return p.rename || p.nm || p.it; }
   function renderAdmin() {
     var layer = document.getElementById('layer');
@@ -5132,6 +5300,7 @@
     if (location.hash === '#/admin/score') { if (A.mood) renderMood(); else moodOpen(); return; }   // 채점 페이지 주소: dbjd.ch/score
     if (A.edit) return renderEdit();
     if (A.igOpen) return renderIg();
+    if (A.shw) return renderShwAdm();
     if (A.epOpen) return renderEpAdm();
     if (A.stats) return renderStats();
     if (A.stkOpen) return renderStk();
@@ -5151,7 +5320,7 @@
       '<div class="search"><input id="aq" type="search" placeholder="품명·품번 검색" value="' + esc(A.q) + '" autocomplete="off"></div>' +
       '<div class="chips hs">' + CATS.map(function (c) { return '<button class="pill' + (c === A.cat ? ' on' : '') + '" data-acat="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
       '<div style="padding:10px 20px 0"><button class="pill sm" id="mdopen" style="width:100%">디자인 지수 리스트</button></div>' +
-      '<div style="padding:8px 20px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="pill sm" id="igopen">' + '인스타 게시물 ' + (A.ig || []).length + '개 관리' + '</button><button class="pill sm" id="epopen">천호 에피소드 ' + (A.ep || []).length + '개</button><button class="pill sm" id="stopen">손님 관심 통계</button><button class="pill sm" id="stkopen">연말 스티커' + (A.stk && A.stk.on ? ' ON' : '') + '</button><button class="linkfix" id="fixlinks">추천 조합 양쪽 맞추기</button></div>' +
+      '<div style="padding:8px 20px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="pill sm" id="shwopen">쇼윈도 전시</button><button class="pill sm" id="igopen">' + '인스타 게시물 ' + (A.ig || []).length + '개 관리' + '</button><button class="pill sm" id="epopen">천호 에피소드 ' + (A.ep || []).length + '개</button><button class="pill sm" id="stopen">손님 관심 통계</button><button class="pill sm" id="stkopen">연말 스티커' + (A.stk && A.stk.on ? ' ON' : '') + '</button><button class="linkfix" id="fixlinks">추천 조합 양쪽 맞추기</button></div>' +
       '<div style="padding:6px 20px 40px">' + A.order.map(findA).filter(Boolean).map(function (p) {
         var extra = [p.link && p.link.length ? '조합 ' + p.link.length : '', p.fit || p.size ? '정보' : '', p.ph && p.ph.length ? '사진 ' + p.ph.length : ''].filter(String).join(' · ');
         return '<div class="row2' + (p.hide ? ' off' : '') + '"><span class="th">' + imgTag(p.main || p.img, 120, '') + '</span>' +
@@ -5167,6 +5336,7 @@
     document.getElementById('stopen').onclick = function () { A.stats = { days: 7, d: null }; renderStats(); };
     document.getElementById('epopen').onclick = function () { A.epOpen = true; A.epForm = (A.ep || []).map(function (x) { return { n: x.n, t: x.t, d: x.d, v: x.v, th: x.th }; }); if (!A.epForm.length) A.epForm.push({ n: 'EP.0', t: '', d: '', v: '', th: '' }); renderEpAdm(); document.getElementById('admscroll').scrollTop = 0; };
     document.getElementById('stkopen').onclick = function () { var k = A.stk || { on: false, id: 'newyear' }; A.stkOpen = { on: k.on, id: /^(xmas-bear|tree-bear|holidays)$/.test(k.id) ? 'newyear' : k.id }; renderStk(); };
+    document.getElementById('shwopen').onclick = shwOpen;
     document.getElementById('igopen').onclick = function () { A.igOpen = true; A.igForm = (A.ig || []).map(function (x) { return { u: x.u, t: x.t, id: x.id }; }); if (!A.igForm.length) A.igForm.push({ u: '', t: '', id: '' }); A.igRow = 0; renderIg(); document.getElementById('admscroll').scrollTop = 0; };
   }
 
@@ -6322,7 +6492,7 @@
     if (d.sq) { st.sq = d.sq; saveRecent(d.sq); var sqi = document.getElementById('sq'); if (sqi) sqi.value = d.sq; renderSearchBody(); var sb = document.getElementById('sbody'); if (sb) sb.scrollTop = 0; return; }
     if (d.allnew) { st.acat = '전체'; renderContent(); var ab = document.getElementById('allbox'); if (ab) ab.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (d.hroll) { hroll(); return; }
-    if (d.admhome) { A.mood = null; A.epOpen = false; A.stkOpen = null; A.stats = null; A.igOpen = false; A.edit = null; A.pq = ''; A.askMain = ''; if (location.hash !== '#/admin') location.hash = '#/admin'; else renderAdmin(); return; }
+    if (d.admhome) { A.mood = null; A.epOpen = false; A.stkOpen = null; A.stats = null; A.igOpen = false; A.shw = null; A.edit = null; A.pq = ''; A.askMain = ''; if (location.hash !== '#/admin') location.hash = '#/admin'; else renderAdmin(); return; }
     if (d.p) {
       if (document.body.dataset.r === 'search' && st.sq) saveRecent(st.sq);
       location.hash = '#/p/' + d.p; return;
