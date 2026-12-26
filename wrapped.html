@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0b0d">
-<title>DOUBLEJD 현대백화점 천호점 · 테스트</title>
+<title>2026 결산 · DOUBLEJD 현대백화점 천호점</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   @font-face { font-family:'DJDisplay'; src:url(assets/anton.woff) format('woff'); font-display:swap; }
@@ -15,120 +15,91 @@
   a { color:inherit; text-decoration:none; }
   .dsp { font-family:'DJDisplay', 'Pretendard Variable', sans-serif; text-transform:uppercase; letter-spacing:.005em; line-height:.9; }
 
-  /* 세로: 첫 화면 → 아래로 */
-  #v { height:100%; overflow-y:auto; scroll-snap-type:y mandatory; overscroll-behavior:none; }
+  /* v166 2026 결산: 1 표지(천호역 천호 + 숫자 3개) · 2 연말 인기 TOP 3 + 기모 추천 */
+  #v { height:100%; overflow-y:auto; scroll-snap-type:y mandatory; overscroll-behavior:none; scrollbar-width:none; } #v::-webkit-scrollbar { display:none; }
   #v > section { height:100vh; height:100dvh; scroll-snap-align:start; position:relative; overflow:hidden; }
-
-  /* 1. 첫 화면: 트리 키링 꽉 */
-  .hero { background:#140d08 url(https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/a6a98eba-2f0a-425c-9dcc-8c00caf6f7b3.jpg) center 42% / cover no-repeat; }
-  .hero::before { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,6,10,.72) 0%, rgba(8,6,10,0) 26%, rgba(8,6,10,0) 62%, rgba(8,6,10,.85) 100%); }
-  .hero .top { position:absolute; left:0; right:0; top:0; padding:calc(env(safe-area-inset-top) + 22px) 60px 0 22px; }
-  .hero .top img { height:20px; display:block; }
-  .hero .top b { display:block; margin-top:10px; font-size:26px; font-weight:800; letter-spacing:-.03em; }
-  .hero .top small { display:inline-block; margin-top:8px; font-family:'DJDisplay', sans-serif; font-size:12px; letter-spacing:.08em; color:#111; background:#ffb800; padding:4px 7px 3px; border-radius:2px; transform:rotate(-3deg); }
-  .hero .bot { position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 26px); text-align:center; }
-  .hero .bot .dsp { font-size:58px; color:#fff; }
-  .hero .bot p { margin:10px 0 18px; font-size:14px; color:#e8e1ea; }
-  .down { display:inline-flex; flex-direction:column; align-items:center; gap:4px; border:0; background:none; color:#fff; font:inherit; font-size:12px; letter-spacing:.02em; cursor:pointer; }
+  .cls { position:absolute; top:calc(env(safe-area-inset-top) + 14px); right:12px; z-index:6; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border:0; background:none; color:#fff; cursor:pointer; }
+  .down { display:inline-flex; flex-direction:column; align-items:center; gap:2px; border:0; background:none; color:#fff; font:inherit; font-size:13px; white-space:nowrap; cursor:pointer; }
   .down svg { animation:dn 1.8s ease-in-out infinite; }
-  @keyframes dn { 0%, 100% { transform:translateY(0); opacity:.7; } 50% { transform:translateY(6px); opacity:1; } }
-
-  #v { scrollbar-width:none; } #v::-webkit-scrollbar { display:none; }
+  @keyframes dn { 0%, 100% { transform:translateY(0); opacity:.7; } 50% { transform:translateY(4px); opacity:1; } }
+  @media (prefers-reduced-motion: reduce) { .down svg { animation:none; } }
   /* 오른쪽 세로 페이지 표시(누르면 이동) */
-  .vd { position:fixed; right:10px; top:50%; transform:translateY(-50%); z-index:7; display:flex; flex-direction:column; gap:6px; }
+  .vd { position:fixed; right:4px; top:50%; transform:translateY(-50%); z-index:7; display:flex; flex-direction:column; gap:6px; }
   .vd button { width:14px; height:22px; padding:0; border:0; background:none; cursor:pointer; display:flex; align-items:center; justify-content:center; }
   .vd button::before { content:''; width:3px; height:14px; border-radius:1px; background:rgba(255,255,255,.35); transition:background .2s, height .2s; }
   .vd button.on::before { background:#fff; height:20px; }
-  .nx { position:absolute; left:50%; transform:translateX(-50%); bottom:calc(env(safe-area-inset-bottom) + 14px); z-index:4; }
 
-  /* 2 신상품: 눈 오는 밤 천호(캐릭터 아래) — 왼쪽 위 제목, 오른쪽 위 상품 */
-  .new { background:#140f2a; }
-  .new .img { position:absolute; inset:0; background:url(assets/wrap-snow.jpg) center bottom / cover no-repeat; }
-  .new .img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,15,42,.55) 0%, rgba(20,15,42,.2) 40%, rgba(20,15,42,0) 55%); }
-  .new > :not(.img):not(.cls):not(.nx) { position:relative; }
-  .nwrap { display:flex; gap:12px; align-items:flex-start; padding:calc(env(safe-area-inset-top) + 64px) 14px 0 18px; }
-  .nhd { flex:1 1 0; min-width:0; }
-  .eyebrow { font-family:'DJDisplay', sans-serif; font-size:13px; letter-spacing:.1em; color:#ffb4c6; }
-  .nhd .eyebrow { font-size:12px; }
-  .nhd h1 { margin:8px 0 0; font-size:21px; line-height:1.25; font-weight:800; letter-spacing:-.04em; text-shadow:0 2px 12px rgba(0,0,0,.45); }
-  .big { display:flex; align-items:flex-end; gap:6px; margin-top:6px; }
-  .big .dsp { font-size:60px; color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.35); }
-  .big span { font-size:16px; font-weight:800; margin-bottom:5px; }
-  .ngrid { flex:0 0 54%; max-width:320px; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:5px; }
-  @media (max-height:720px) { .ngrid { flex-basis:46%; max-width:220px; } .nwrap { padding-top:calc(env(safe-area-inset-top) + 58px); } }
-  .ngrid a { position:relative; aspect-ratio:1; overflow:hidden; border-radius:3px; background:#1a0e24; border:1px solid rgba(255,255,255,.12); }
-  .ngrid img { width:100%; height:100%; object-fit:cover; display:block; }
-  .ngrid em { position:absolute; left:3px; top:3px; font-style:normal; font-family:'DJDisplay', sans-serif; font-size:10px; letter-spacing:.05em; color:#efe1f6; background:rgba(28,14,38,.86); border:1px solid #996CAC; border-radius:2px; padding:2px 3px 1px; }
-  .ngrid b { position:absolute; left:0; right:0; bottom:0; padding:12px 5px 4px; font-size:11px; font-weight:600; background:linear-gradient(transparent, rgba(0,0,0,.75)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  /* 1 표지 */
+  .cover { display:flex; flex-direction:column; align-items:center; }
+  .cover .img { position:relative; flex:1 1 0; min-height:0; width:100%; background:url(assets/wrap-subway.jpg) center 85% / cover no-repeat; }
+  .cover .img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,11,13,.5) 0%, rgba(11,11,13,0) 24%, rgba(11,11,13,0) 82%, var(--bg) 100%); }
+  .cover .logo { position:absolute; z-index:2; left:22px; top:calc(env(safe-area-inset-top) + 24px); }
+  .cover .logo img { height:18px; display:block; }
+  .cover .tx { width:100%; max-width:560px; padding:6px 24px calc(env(safe-area-inset-bottom) + 14px); text-align:center; }
+  .cover h1 { margin:0; font-weight:400; font-size:68px; }
+  .cover p { margin:12px 0 0; font-size:14px; color:var(--sub); }
+  .nums { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); margin:20px 0 14px; padding:14px 0; border-top:1px solid #2b2b31; border-bottom:1px solid #2b2b31; }
+  .nums div + div { border-left:1px solid #2b2b31; }
+  .nums b { display:block; font-weight:400; font-size:34px; line-height:1; }
+  .nums span { display:block; margin-top:7px; font-size:12px; color:var(--sub); white-space:nowrap; }
+  @media (min-aspect-ratio:3/5) { .cover .img { width:56vh; -webkit-mask-image:linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image:linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); } }
+  @media (max-height:700px) { .cover .img { background-position:center 74%; } .cover .logo { top:calc(env(safe-area-inset-top) + 18px); } .cover h1 { font-size:54px; } .cover p { margin-top:8px; font-size:13px; } .nums { margin:14px 0 8px; padding:11px 0; } .nums b { font-size:28px; } }
 
-  /* 3 인기순위: 위 천호역 천호 */
-  .hot { background:#120d26; display:flex; flex-direction:column; }
-  .hot .img { position:absolute; left:0; right:0; top:0; height:58%; background:url(assets/wrap-subway.jpg) center 58% / cover no-repeat; }
-  .hot .img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,13,38,.7) 0%, rgba(18,13,38,.15) 34%, rgba(18,13,38,0) 55%, #120d26 100%); }
-  .hot .hhd { position:relative; padding:calc(env(safe-area-inset-top) + 26px) 60px 0 22px; }
-  .hot .hhd h1 { margin:10px 0 0; font-size:30px; line-height:1.18; font-weight:800; letter-spacing:-.04em; text-shadow:0 2px 12px rgba(0,0,0,.4); }
-  .seg { display:inline-flex; margin-top:12px; border:1px solid rgba(255,255,255,.3); border-radius:3px; overflow:hidden; background:rgba(10,8,20,.35); }
-  .seg button { height:28px; padding:0 11px; border:0; background:none; color:#ddd; font:inherit; font-size:12px; font-weight:600; cursor:pointer; }
-  .seg button + button { border-left:1px solid rgba(255,255,255,.2); }
-  .seg button.on { background:#fff; color:#111; }
-  .rank { position:relative; margin-top:auto; padding:0 22px calc(env(safe-area-inset-bottom) + 40px); display:flex; flex-direction:column; gap:8px; }
-  .rank a { display:grid; grid-template-columns:44px 56px minmax(0,1fr); align-items:center; gap:12px; }
-  .rank .n { font-family:'DJDisplay', sans-serif; font-size:40px; line-height:1; color:#fff; text-align:center; }
-  .rank a:first-child .n { color:#ffb800; font-size:52px; }
-  .rank .th { width:56px; height:56px; border-radius:3px; overflow:hidden; background:#1e1838; }
-  .rank .th img { width:100%; height:100%; object-fit:cover; display:block; }
-  .rank .t b { display:block; font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .rank .t small { display:block; margin-top:2px; font-size:12px; color:#b9b3d3; }
-  .rank .t small i { font-style:normal; margin-left:6px; font-weight:700; } .up { color:#ff8fa6; } .dn { color:#8fb6ff; }
-  .rank a.more { display:block; margin-top:6px; text-align:right; font-size:12.5px; color:#ff8fa6; }
-
-  .cls { position:absolute; top:calc(env(safe-area-inset-top) + 14px); right:12px; z-index:6; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border:0; background:none; color:#fff; cursor:pointer; filter:drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
-  .ld { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; color:var(--sub); font-size:13px; pointer-events:none; }
-  @media (min-width:700px) { #v > section { max-width:none; } .rank, .hhd, .nhd { max-width:720px; } }
-  /* 넓은 PC 화면: 세로 그림을 통째로 가운데에(머리 안 잘리게), 왼쪽 제목 · 오른쪽 상품 */
+  /* 2 인기 + 기모 */
+  .pick { padding:calc(env(safe-area-inset-top) + 20px) 22px calc(env(safe-area-inset-bottom) + 14px); }
+  .in { height:100%; max-width:640px; margin:0 auto; display:flex; flex-direction:column; }
+  .hd { display:flex; align-items:baseline; gap:8px; margin:0 0 10px; }
+  .hd h2 { margin:0; font-size:19px; font-weight:700; letter-spacing:-.03em; white-space:nowrap; }
+  .hd small { font-size:12px; color:var(--sub); white-space:nowrap; }
+  .hd button { margin-left:auto; padding:4px 0; border:0; background:none; color:#ff8fa6; font:inherit; font-size:13px; white-space:nowrap; cursor:pointer; }
+  .a1 .hd { padding-right:40px; min-height:28px; }
+  #rank { border-top:1px solid #2b2b31; }
+  #rank a { display:grid; grid-template-columns:26px 46px minmax(0,1fr) auto; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid #2b2b31; }
+  #rank .n { font-family:'DJDisplay', sans-serif; font-size:24px; line-height:1; text-align:center; }
+  #rank a:first-child .n { color:var(--pink); }
+  #rank img { width:46px; height:46px; border-radius:3px; object-fit:cover; display:block; background:#1a1a1e; }
+  #rank b { font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #rank small { font-size:12px; color:var(--sub); white-space:nowrap; }
+  .a2 { flex:1 1 0; min-height:0; margin-top:20px; display:flex; flex-direction:column; }
+  #warm { flex:1 1 0; min-height:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); grid-template-rows:repeat(2, minmax(0,1fr)); gap:12px 8px; }
+  #warm a { min-height:0; display:flex; flex-direction:column; }
+  #warm span { flex:1 1 0; min-height:0; border-radius:3px; overflow:hidden; background:#1a1a1e; }
+  #warm img { width:100%; height:100%; object-fit:cover; display:block; }
+  #warm b { margin-top:6px; font-size:12px; font-weight:500; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .home { flex:none; margin-top:14px; height:44px; border:1px solid #3a3a42; border-radius:4px; background:none; color:#fff; font:inherit; font-size:14px; font-weight:600; white-space:nowrap; cursor:pointer; }
+  @media (max-height:700px) { #rank a { padding:4px 0; } #rank img { width:38px; height:38px; } .a2 { margin-top:14px; } .home { height:40px; margin-top:10px; } #warm { gap:8px; } }
+  .ld { position:absolute; left:0; right:0; top:46%; text-align:center; color:var(--sub); font-size:13px; pointer-events:none; }
+  /* 넓은 PC: 왼쪽 인기, 오른쪽 기모 */
   @media (min-width:900px) and (min-aspect-ratio:1/1) {
-    .new .img { left:50%; right:auto; width:58vh; transform:translateX(-50%); -webkit-mask-image:linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image:linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
-    .nwrap { justify-content:space-between; max-width:1240px; margin:0 auto; padding-left:32px; padding-right:32px; }
-    .nhd { flex:0 1 auto; } .nhd h1 { font-size:30px; } .big .dsp { font-size:84px; }
-    .ngrid { flex:0 0 26%; max-width:320px; }
+    .in { max-width:1120px; display:grid; grid-template-columns:320px minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; column-gap:48px; align-content:center; max-height:860px; padding-top:44px; }
+    .a1 .hd { padding-right:0; } .a2 { margin-top:0; grid-row:1 / span 2; grid-column:2; } .home { width:100%; }
+    #rank a { grid-template-columns:30px 64px minmax(0,1fr) auto; padding:10px 0; } #rank img { width:64px; height:64px; } .hd h2 { font-size:22px; }
   }
-  @media (max-height:700px) { .big .dsp { font-size:48px; } .nhd h1 { font-size:19px; } .hot .hhd h1 { font-size:26px; } .rank a { grid-template-columns:40px 48px minmax(0,1fr); } .rank .th { width:48px; height:48px; } .rank .n { font-size:34px; } }
 </style>
 </head>
 <body>
 <main id="v">
-  <section class="hero" aria-label="첫 화면"><button class="cls" data-close aria-label="닫고 홈페이지로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="top"><img src="logo-white.png" alt="DOUBLEJD"><b>현대백화점 천호점</b><small>WINTER 2026</small></div>
-    <div class="bot">
-      <div class="dsp">THIS WEEK<br>AT CHEONHO</div>
-      <p>이번 주 천호점에 무슨 일이 있었을까?</p>
-      <button class="down" id="go" aria-label="아래로">보러 가기<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <section class="cover" aria-label="2026 결산"><button class="cls" data-close aria-label="닫고 홈페이지로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="logo"><img src="logo-white.png" alt="DOUBLEJD"></div>
+    <div class="img" role="img" aria-label="천호역에서 팔 벌린 천호"></div>
+    <div class="tx">
+      <h1 class="dsp">2026 Recap</h1>
+      <p>더블제이디 현대백화점 천호점의 한 해</p>
+      <!-- 261226 기준: 상품 목록의 2026년(H) 품번 수 · 그중 팬츠 수 · 도감 천호 수 -->
+      <div class="nums"><div><b class="dsp">296</b><span>올해의 디자인</span></div><div><b class="dsp">64</b><span>그중 팬츠</span></div><div><b class="dsp">95</b><span>천호의 모습</span></div></div>
+      <button class="down" data-to="1">연말 인기 · 기모 추천<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
   </section>
-  <section class="new" aria-label="신상품"><button class="cls" data-close aria-label="닫고 홈페이지로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="img" aria-hidden="true"></div>
-    <div class="nwrap">
-      <div class="nhd">
-        <div class="eyebrow" id="ndrop">FRESH DROP</div>
-        <h1>이번 주<br>천호점에<br>새로 들어온 옷</h1>
-        <div class="big"><div class="dsp" id="ncount">0</div><span>벌</span></div>
-      </div>
-      <div class="ngrid" id="ngrid"></div>
+  <section class="pick" aria-label="연말 인기와 기모 추천"><button class="cls" data-close aria-label="닫고 홈페이지로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="in">
+      <div class="a1"><div class="hd"><h2>연말 인기 TOP 3</h2><small id="rat">천호점</small></div><div id="rank"></div></div>
+      <div class="a2"><div class="hd"><h2>지금 입기 좋은 기모</h2><button data-q="기모">전체 보기 ›</button></div><div id="warm"></div></div>
+      <button class="home" data-close>홈페이지 보기</button>
     </div>
-    <button class="down nx" data-to="2" aria-label="인기순위로">인기순위<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-  </section>
-  <section class="hot" aria-label="인기순위"><button class="cls" data-close aria-label="닫고 홈페이지로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="img" aria-hidden="true"></div>
-    <div class="hhd">
-      <div class="eyebrow" id="hweek">HOT IN CHEONHO</div>
-      <h1>이번 주 천호점<br>가장 많이 찾은 옷</h1>
-      <div class="seg" role="group" aria-label="순위 기준"><button class="on" data-b="ro">천호점</button><button data-b="ra">전국</button></div>
-    </div>
-    <div class="rank" id="rank"></div>
+    <div class="ld" id="ld">불러오는 중…</div>
   </section>
 </main>
-<nav class="vd" aria-label="페이지"><button class="on" data-to="0" aria-label="1 첫 화면"></button><button data-to="1" aria-label="2 신상품"></button><button data-to="2" aria-label="3 인기순위"></button></nav>
-<div class="ld" id="ld">불러오는 중…</div>
+<nav class="vd" aria-label="페이지"><button class="on" data-to="0" aria-label="1 2026 결산"></button><button data-to="1" aria-label="2 인기·기모 추천"></button></nav>
 <script>
 (function () {
   var API = 'https://script.google.com/macros/s/AKfycbwH2g-V2rRrxohamc6uhoH8fLHupxrtYLxBXwxEGZSoKaIvhSaUkoDzfL0l_wnnRK6S/exec';
@@ -139,48 +110,39 @@
   function name(p) { return p.nm || p.it || p.c; }
   function skey(c) { var y = c.charCodeAt(1) - 70 + 2024, m = '123456789ABC'.indexOf(c.charAt(6)) + 1; return y * 100 + Math.max(0, m); }
   function newOrder(a, b) { return (b.seq || 0) - (a.seq || 0) || skey(b.c) - skey(a.c); }
-  function isNew(p) { if (!/^\d{4}-\d{2}-\d{2}$/.test(p.seen)) return false; var a = p.seen.split('-'), d = new Date(+a[0], +a[1] - 1, +a[2]), t = new Date(); t.setHours(0, 0, 0, 0); return (t - d) / 86400000 < 14; }
-  function md(s) { var a = String(s || '').split('-'); return a.length === 3 ? (+a[1]) + '.' + a[2] : ''; }
-  var D = null, B = 'ro', EMB = window.parent !== window;   // 홈페이지 첫 화면 팝업(iframe) 안이면 부모에게 알림
+  var D = null, EMB = window.parent !== window;   // 홈페이지 첫 화면 팝업(iframe) 안이면 부모에게 알림
   function home(code) { if (EMB) { window.parent.postMessage({ mag: code ? 'go' : 'close', code: code || '' }, location.origin); } else location.href = 'index.html#/' + (code ? 'p/' + code : ''); }
   document.addEventListener('click', function (e) { var c = e.target.closest('[data-close]'); if (c) { e.preventDefault(); home(); return; }
     var a = e.target.closest('a[href^="index.html#/"]'); if (a && EMB) { e.preventDefault(); var m = a.getAttribute('href').match(/#\/p\/(\w+)/); home(m ? m[1] : ''); } });
-  var v = document.getElementById('v'), h = document.getElementById('h');
-  document.getElementById('go').onclick = function () { goV(1); };
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-q]'); if (!b) return; if (EMB) window.parent.postMessage({ mag: 'q', q: b.dataset.q }, location.origin); else location.href = 'index.html#/'; });
+  var v = document.getElementById('v');
   function tween(el, prop, to) {   // 부드럽게 넘기기(브라우저 smooth가 안 먹는 곳 대비, 끝은 반드시 맞춤)
     var from = el[prop], t0 = 0, snap = el.style.scrollSnapType; el.style.scrollSnapType = 'none';
     var fin = function () { el[prop] = to; el.style.scrollSnapType = snap; };
     var step = function (t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 380), e = 1 - Math.pow(1 - k, 3); el[prop] = from + (to - from) * e; if (k < 1) requestAnimationFrame(step); else fin(); };
     requestAnimationFrame(step); setTimeout(function () { if (el[prop] !== to) fin(); }, 600);
   }
-  var pgK = 0, goV = function (k) { k = Math.max(0, Math.min(2, k)); tween(v, 'scrollTop', k * v.clientHeight); };
+  var pgK = 0, goV = function (k) { k = Math.max(0, Math.min(1, k)); tween(v, 'scrollTop', k * v.clientHeight); };
   var vdPaint = function () { var k = Math.round(v.scrollTop / Math.max(1, v.clientHeight)); pgK = k; [].forEach.call(document.querySelectorAll('.vd button'), function (b, i) { b.classList.toggle('on', i === k); }); };
   v.addEventListener('scroll', vdPaint, { passive: true });
   document.addEventListener('click', function (e) { var t = e.target.closest('[data-to]'); if (t) goV(+t.dataset.to); });
   document.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); goV(pgK + 1); } else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); goV(pgK - 1); } });
-  [].forEach.call(document.querySelectorAll('.seg button'), function (b) { b.onclick = function () { B = b.dataset.b; [].forEach.call(document.querySelectorAll('.seg button'), function (x) { x.classList.toggle('on', x === b); }); paintRank(); }; });
 
-  function paintNew() {
-    var items = D.items.filter(function (p) { return isNew(p) && group(p) !== 'ACC'; }).sort(newOrder);
-    if (!items.length) items = D.items.slice().sort(newOrder).slice(0, 9);
-    var last = items.reduce(function (m, p) { return p.seen > m ? p.seen : m; }, '');
-    document.getElementById('ncount').textContent = items.length;
-    document.getElementById('ndrop').textContent = 'FRESH DROP' + (last ? ' · ' + md(last) : '');
-    document.getElementById('ngrid').innerHTML = items.slice(0, 6).map(function (p) { return '<a href="index.html#/p/' + esc(p.c) + '"><img src="' + img(p.img, 360) + '" alt="" loading="lazy"><em>DROP ' + md(p.seen) + '</em><b>' + esc(name(p)) + '</b></a>'; }).join('');
+  function link(p) { return '<a href="index.html#/p/' + esc(p.c) + '">'; }
+  function paintRank() {   // 천호점 순위(수량은 안 보임). 이번 주가 비었으면 지난 순위
+    var by = function (k) { return D.items.filter(function (p) { return p[k] > 0 && group(p) !== 'ACC'; }).sort(function (a, b) { return a[k] - b[k]; }).slice(0, 3); };
+    var pop = by('ro'), at = String((D.rankAt || {}).own || '').match(/-(\d{2})-(\d{2})$/); if (!pop.length) { pop = by('po'); at = null; }
+    document.getElementById('rat').textContent = '천호점' + (at ? ' · ' + (+at[1]) + '.' + at[2] + ' 기준' : '');
+    document.querySelector('.a1').style.display = pop.length ? '' : 'none';
+    document.getElementById('rank').innerHTML = pop.map(function (p, i) { return link(p) + '<span class="n">' + (i + 1) + '</span><img src="' + img(p.img, 200) + '" alt=""><b>' + esc(name(p)) + '</b><small>' + esc(p.it || group(p)) + '</small></a>'; }).join('');
   }
-  function paintRank() {
-    var pk = B === 'ro' ? 'po' : 'pa', K = B;
-    var pop = D.items.filter(function (p) { return p[K] > 0 && group(p) !== 'ACC'; });
-    if (!pop.length) { K = pk; pk = ''; pop = D.items.filter(function (p) { return p[K] > 0 && group(p) !== 'ACC'; }); }   // 이번 주 순위가 비었으면 지난 순위로
-    pop = pop.sort(function (a, b) { return a[K] - b[K]; }).slice(0, 5);
-    var at = String((D.rankAt || {})[B === 'ro' ? 'own' : 'all'] || '').match(/-(\d{2})-(\d{2})$/);
-    document.getElementById('hweek').textContent = 'HOT IN CHEONHO' + (at ? ' · WEEK ~' + (+at[1]) + '.' + at[2] : '');
-    document.getElementById('rank').innerHTML = pop.map(function (p, i) {
-      var prev = pk ? (p[pk] || 0) : -1, d = prev - p[K], mv = prev < 0 ? '' : !prev ? '<i class="up">NEW</i>' : d > 0 ? '<i class="up">▲' + d + '</i>' : d < 0 ? '<i class="dn">▼' + (-d) + '</i>' : '';
-      return '<a href="index.html#/p/' + esc(p.c) + '"><span class="n">' + (i + 1) + '</span><span class="th"><img src="' + img(p.img, 200) + '" alt="" loading="lazy"></span><span class="t"><b>' + esc(name(p)) + '</b><small>' + esc(p.it || group(p)) + mv + '</small></span></a>';
-    }).join('') + '<a class="more" href="index.html#/">홈페이지에서 전체 순위 보기 ›</a>';
+  function paintWarm() {   // 기모(이름·두께감) 중 천호점 → 전국 순위 → 새로 나온 순, 모자라면 아우터로 채움
+    var o = function (a, b) { return (a.ro || 999) - (b.ro || 999) || (a.ra || 999) - (b.ra || 999) || newOrder(a, b); };
+    var w = function (p) { return /기모/.test((p.nm || '') + (p.thick || '')); }, ok = D.items.filter(function (p) { return p.img; });
+    var l = ok.filter(w).sort(o); if (l.length < 6) l = l.concat(ok.filter(function (p) { return !w(p) && group(p) === '아우터'; }).sort(o));
+    document.getElementById('warm').innerHTML = l.slice(0, 6).map(function (p) { return link(p) + '<span><img src="' + img(p.img, 400) + '" alt=""></span><b>' + esc(name(p)) + '</b></a>'; }).join('');
   }
-  function start(d) { D = d; D.items = (D.items || []).filter(function (p) { return /^J[A-Z]{3}\d{2}[0-9A-Z]\d{2}$/.test(p.c); }); document.getElementById('ld').remove(); paintNew(); paintRank(); }
+  function start(d) { D = d; D.items = (D.items || []).filter(function (p) { return /^J[A-Z]{3}\d{2}[0-9A-Z]\d{2}$/.test(p.c); }); document.getElementById('ld').remove(); paintRank(); paintWarm(); }
   var c = null; try { c = JSON.parse(localStorage.getItem('dj_cache_v1') || 'null'); } catch (e) {}
   if (c && c.d && c.d.ok) start(c.d);
   else fetch(API + '?hp=1', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { if (d && d.ok) { try { localStorage.setItem('dj_cache_v1', JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} start(d); } }).catch(function () { document.getElementById('ld').textContent = '상품을 불러오지 못했어요'; });

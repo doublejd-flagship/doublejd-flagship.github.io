@@ -1988,14 +1988,9 @@
   .wxbox .wxtx strong small { font-size:12px; font-weight:500; color:#8f8f97; }
   .wxbox .wxtx .wxtip { display:block !important; white-space:normal !important; font-size:13px; color:#cfcfd6; line-height:1.35; }
   .wxbox .wxtx .wxlo { font-size:11.5px; color:#8f8f97; }
-  .wxtree { flex:none; width:64px; height:64px; margin:-12px -4px -8px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-  .wxtree img { width:100%; height:100%; display:block; filter:drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
-  .wxtree.back { animation:wxback .6s cubic-bezier(.3,1.6,.5,1); }
-  @keyframes wxback { 0% { transform:scale(.2) translateY(20px); opacity:0; } 100% { transform:none; opacity:1; } }
-  .wxrun { position:fixed; z-index:60; pointer-events:none; will-change:transform; filter:drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
   .wxgo1 { color:#d4d4da !important; background:rgba(255,255,255,.05) !important; border:1px solid rgba(255,255,255,.14) !important; font-weight:500 !important; }
   .wxgo1:active { background:rgba(255,255,255,.12) !important; }
-  @media (max-width:520px) { .wxbox .wxh { flex-wrap:wrap; gap:6px 10px !important; } .wxtree { width:58px; height:58px; margin:-10px -6px -6px; } .wxgo1 { order:5; margin-left:auto; margin-top:4px; } }
+  @media (max-width:520px) { .wxbox .wxh { flex-wrap:wrap; gap:6px 10px !important; } .wxgo1 { order:5; margin-left:auto; margin-top:4px; } }
   /* v88 섹션 머리: 대제목 아래 버튼·본문 간격 줄이기 */
   .sec { gap:4px !important; padding-bottom:6px; }
   .secr .evall { padding-top:2px; padding-bottom:2px; }
@@ -2036,16 +2031,12 @@
   /* v101 날씨 카드: 트리 천호를 문구와 버튼 사이 가운데에 크게 — 날씨 박스 가운데를 지나 아래 FRESH DROP 박스 위 여백까지 */
   #wxbox { overflow:visible !important; z-index:5; }
   #wxbox .wxh { position:relative !important; align-items:center; }
-  #wxbox .wxtree { position:relative; flex:none; align-self:flex-start; width:120px; height:150px; margin:-46px 0 -78px; z-index:3; }
-  #wxbox .wxtree img { width:150px; height:150px; margin-left:-15px; object-fit:contain; }
   #wxbox .wxgo1 { order:0 !important; margin-left:0 !important; margin-top:0 !important; }
   @media (max-width:520px) {
     #wxbox .wxh { display:grid !important; grid-template-columns:auto minmax(0, 1fr) 104px; column-gap:10px; row-gap:8px; padding-right:16px !important; }
     #wxbox .wxt { grid-column:1; grid-row:1; }
     #wxbox .wxtx { grid-column:2; grid-row:1; }
     #wxbox .wxgo1 { grid-column:2; grid-row:2; justify-self:start; }
-    #wxbox .wxtree { position:absolute !important; right:6px; bottom:-52px; width:112px; height:150px; margin:0; }
-    #wxbox .wxtree img { width:150px; height:150px; margin-left:-19px; }
   }
   .look.again { animation:none !important; }
   /* v109 날씨 카드: 문구·버튼은 왼쪽에 모으고, 기온은 오른쪽에 크게 (트리 왼쪽) */
@@ -2053,11 +2044,9 @@
   #wxbox .wxtx { grid-column:1; grid-row:1; }
   #wxbox .wxgo1 { grid-column:1; grid-row:2; justify-self:start; order:0 !important; margin:0 !important; }
   #wxbox .wxt { grid-column:2; grid-row:1 / span 2; align-self:center; font-size:60px !important; line-height:.9; letter-spacing:-.02em; margin:0; }
-  #wxbox .wxtree { grid-column:3; grid-row:1 / span 2; align-self:end; margin:-6px 0 -86px !important; }
   @media (max-width:520px) {
-    #wxbox .wxh { grid-template-columns:minmax(0, 1fr) auto; padding-right:104px !important; column-gap:10px; }
+    #wxbox .wxh { grid-template-columns:minmax(0, 1fr) auto; column-gap:10px; }
     #wxbox .wxt { font-size:50px !important; align-self:start; margin-top:2px; }
-    #wxbox .wxtree { grid-column:auto; grid-row:auto; margin:0 !important; }
   }
 
   /* v111 날씨 카드: 왼쪽에 종이 태그(현재기온 + 한줄 날씨 + 천호동·최저/최고) 한 덩어리, 아래에 추천 문장 + 작은 보러가기, 오른쪽 트리 */
@@ -2072,8 +2061,7 @@
   #wxbox .wxrow { grid-column:1; grid-row:2; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; min-width:0; }
   #wxbox .wxrow .wxtip { display:inline !important; font-size:13.5px; line-height:1.4; color:#d8d8de; white-space:normal !important; }
   #wxbox .wxrow .wxgo1 { grid-column:auto !important; grid-row:auto !important; margin:0 !important; padding:5px 11px !important; font-size:12px !important; white-space:nowrap; border-radius:999px !important; flex:none; }
-  #wxbox .wxtree { grid-column:2 !important; grid-row:1 / span 2 !important; align-self:end !important; margin:-40px 0 -56px !important; }
-  @media (max-width:520px) { #wxbox .wxh { grid-template-columns:minmax(0,1fr) !important; } #wxbox .wxtree { grid-column:auto !important; grid-row:auto !important; margin:0 !important; }
+  @media (max-width:520px) { #wxbox .wxh { grid-template-columns:minmax(0,1fr) !important; }
     #wxbox .wxtag { gap:10px; padding:9px 14px 9px 24px; } #wxbox .wxtag .wxt { font-size:40px !important; } #wxbox .wxrow .wxtip { font-size:13px; } }
   /* v112 태그엔 현재기온만, 날씨 한줄·최저최고는 태그 옆 */
   #wxbox .wxtop { grid-column:1; grid-row:1; display:flex; align-items:center; gap:14px; min-width:0; }
@@ -2107,7 +2095,6 @@
   .toast { z-index:10050 !important; }
   #chdl .chdlb .pill { flex:1; }
   #wxbox .wxrow .wxgo1 { border-radius:6px !important; }
-  .wxrun.tap { pointer-events:auto !important; cursor:pointer; }
   /* v116 보러가기: 핑크 글자 링크처럼(누르는 범위는 버튼 크기 그대로), 날씨 글자 대신 아이콘 */
   #wxbox .wxrow .wxgo1 { background:none !important; border-color:transparent !important; color:#ff8fa6 !important; font-weight:600 !important; padding:7px 10px !important; margin:-7px -10px -7px 0 !important; min-height:32px; }
   #wxbox .wxrow .wxgo1:active { background:rgba(255,143,166,.12) !important; }
@@ -2882,9 +2869,10 @@
     if (m >= close) return { on: false, t: '영업 종료 · ' + next };
     return { on: true, t: '영업 중 · ' + hm(close) + '까지' };
   }
-  var STK_PRESET = [['xmas-bear', '산타 곰돌이'], ['tree-bear', '트리 곰돌이'], ['holidays', 'HAPPY HOLIDAYS'], ['newyear', 'HAPPY 2027']];
+  var STK_PRESET = [['newyear', 'HAPPY 2027']];
   function stkSrc(id) { return /^d:/.test(id) ? img(id.slice(2), 240) : 'assets/stk/' + id + '.png'; }
-  function stkTag() { var k = D && D.stk; return k && k.on && k.id ? '<img class="hstk' + (/bear/.test(k.id) || /^d:/.test(k.id) ? ' big' : '') + '" src="' + esc(stkSrc(k.id)) + '" alt="">' : ''; }
+  function stkTag() { var k = D && D.stk; if (k && /^(xmas-bear|tree-bear|holidays)$/.test(k.id)) k = { on: k.on, id: 'newyear' };   // v166 크리스마스 스티커가 켜져 있으면 새해 것으로
+     return k && k.on && k.id ? '<img class="hstk' + (/bear/.test(k.id) || /^d:/.test(k.id) ? ' big' : '') + '" src="' + esc(stkSrc(k.id)) + '" alt="">' : ''; }
   function openLine() { var o = openInfo(); return '<span class="open' + (o.on ? ' on' : '') + '"><i></i><span class="ot">' + (o.on || o.t.indexOf(' · ') < 0 ? o.t : '<span class="otp">' + o.t.split(' · ')[0] + ' · </span>' + o.t.split(' · ').slice(1).join(' · ')) + (o.on ? '<span class="b1"> · B1</span>' : '') + '</span><span class="lsw' + (typeof NT !== 'undefined' && NT.dark ? '' : ' on') + '" role="switch" tabindex="0" aria-label="백화점 몰래 전등 켜기"><span class="lever"></span></span></span>'; }
 
   // ---------- 색상 점 · 재고 사이즈 ----------
@@ -2936,6 +2924,8 @@
       names.map(function (n) { return '<button class="sb' + (st.sub === n ? ' on' : '') + '" data-sub="' + esc(n) + '" style="--c:' + badgeColor(n) + '"><i></i>' + esc(n) + '</button>'; }).join('') + '</div>';
   }
   // 맨 위: 신상품 → 천호점 소식(인스타) → 천호점 추천 코디 → 천호점 행사 안내 (검색·필터와 상관없이 전체 기준)
+  function cold() { var m = new Date().getMonth(); return m === 11 || m < 2; }   // 12~2월
+  function isWarm(p) { return !!p && /기모/.test((p.nm || '') + (p.thick || '')); }
   function homeSets(reshuffle) {
     if (!D.homeAll) {
       var seen = {}, pairs = [];
@@ -2946,6 +2936,7 @@
     if (!D.homeSets || reshuffle) {
       var p = D.homeAll.slice();
       for (var i = p.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), tmp = p[i]; p[i] = p[j]; p[j] = tmp; }
+      if (cold()) { var w = [], o = []; p.forEach(function (k) { (isWarm(byCode[k[0]]) || isWarm(byCode[k[1]]) ? w : o).push(k); }); p = w.concat(o); }   // v166 추울 땐 기모 코디 먼저
       D.homeSets = p.slice(0, 20);
     }
     return D.homeSets;
@@ -3461,7 +3452,7 @@
     { id: 'box', u: CH_HF + '155218_e0c44db6-ed6b-4bde-8f01-0a80a010bd44.gif', run: CH_HF + '155223_9b933fe3-531d-40b8-8ef9-37e2d7a1def0.gif', ms: 1920, k: 'box', w: 1.5, flip: false, sp: 170, sz: [92, 114] },
     { id: 'ufo', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_091524_daed119f-fc32-472c-8b24-f1c3c7aa112f.gif', walk: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_091522_09473ee2-262c-4ad4-8fe4-407edc4d823b.gif', fly: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_091525_e4c432e8-4e19-45ec-a0ef-594583ec8569.gif', ms: 2080, sp: 70, k: 'abduct', w: 1.5, flip: true, sz: [120, 150] },
     { id: 'bubble', u: CH_HF + '155347_b9b22e49-f6ab-4726-b56b-9e7fee4db182.gif', pop: CH_HF + '155346_5e41d317-eadc-4ceb-bab7-a611a6e7eeb4.gif', popMs: 1540, walk: CH_HF + '144347_8502c4c1-1b74-4ccb-bb4f-4b0609e4093c.gif', k: 'bubble', w: 1.5, flip: false, sz: [100, 124] },
-    { id: 'snowman', u: CH_HF + '143149_b5354341-81f6-475c-b154-594e4c332306.gif', spin: CH_HF + '143252_6a0a303e-95c9-4bc5-9144-a28a5a6f7c4b.gif', spinMs: 2080, k: 'walkspin', w: 0, xmas: 2, snow: 6, flip: true, sp: 70, sz: [100, 124] },
+    { id: 'snowman', u: CH_HF + '143149_b5354341-81f6-475c-b154-594e4c332306.gif', spin: CH_HF + '143252_6a0a303e-95c9-4bc5-9144-a28a5a6f7c4b.gif', spinMs: 2080, k: 'walkspin', w: 0, snow: 6, flip: true, sp: 70, sz: [100, 124] },
     { id: 'ljump', jh: 1.1, big: true, u: CH_HF + '172757_ecabfe88-005e-403a-9b7d-d427262e433b.gif', k: 'ljump', w: 1.5, flip: true, cyc: 1200, air: [.3, .75], step: [150, 200], sz: [100, 124] },
     { id: 'cowboy', u: CH_HF + '155518_e9fb0488-b378-4f0c-a021-5d29ee6cd402.gif', k: 'walk', w: 1.5, flip: true, sp: 95, bob: 4, sz: [100, 124] },
     { id: 'police', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_070513_e9abcc9d-6f77-452d-b3ee-285d1fc808c6.gif', k: 'walk', w: 1.5, flip: true, sp: 125, sz: [100, 124] },
@@ -3513,9 +3504,9 @@
     { id: 'chair', glide: true, u: CH_HF + '143148_125b56e9-1f05-4aa0-adbe-38e0dc35af12.gif', k: 'walk', w: 1.5, flip: false, sp: 85, sz: [100, 124] },
     { id: 'rappel', u: CH_HF + '155936_3294ed97-3f62-43a1-9e0d-014d6b88d7bc.gif', k: 'rappel', w: 1.5, flip: false, sz: [96, 120] },
     { id: 'cloak', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_062352_ca499719-c990-4a02-a841-990e97ab6030.gif', k: 'spot', w: 1.5, flip: false, ms: 2880, sz: [110, 138], burst: ['#d9ccff', '#a9c8ff', '#ffffff', '#f0e6ff'] },
-    { id: 'sled', u: CH_HF + '155937_5c7f6b87-0b15-4d94-8966-3f5becedfcb8.gif', k: 'glide', w: 0, snow: 8, xmas: 1, flip: true, sp: 170, sz: [110, 140] },
-    { id: 'santa', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075617_04bbde08-184f-43e6-935d-938be6d82e57.gif', k: 'walk', gifts: 1100, w: 0, xmas: 3, flip: true, sp: 105, sz: [116, 146] },
-    { id: 'snowball', u: CH_HF + '160100_23942bca-c0d3-4f0d-a192-575beb446a60.gif', k: 'pop', w: 0, xmas: 2, snow: 6, flip: false, sz: [96, 118], ms: 1320, throwAt: .42 },
+    { id: 'sled', u: CH_HF + '155937_5c7f6b87-0b15-4d94-8966-3f5becedfcb8.gif', k: 'glide', w: 0, snow: 8, flip: true, sp: 170, sz: [110, 140] },
+    { id: 'santa', u: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_075617_04bbde08-184f-43e6-935d-938be6d82e57.gif', k: 'walk', gifts: 1100, w: 0, off: 1, flip: true, sp: 105, sz: [116, 146] },
+    { id: 'snowball', u: CH_HF + '160100_23942bca-c0d3-4f0d-a192-575beb446a60.gif', k: 'pop', w: 0, snow: 6, flip: false, sz: [96, 118], ms: 1320, throwAt: .42 },
   ];
   // 기발함 순위(1이 가장 특이) → 등급 S·A·B·C. 특이할수록 처음엔 드물게, 천호를 많이 만날수록(등장·부르기 누적) 자주
   var CH_RANK = ['magic', 'brachio', 'moon', 'elev', 'ufo', 'mirror', 'coaster', 'icewiz', 'heli', 'cloak', 'box', 'crash', 'rat', 'elf', 'prince', 'wuxia', 'eagle', 'hotair', 'robot', 'ninja', 'bubble', 'hide', 'bee', 'matador', 'hiker', 'gum', 'mole', 'snowman', 'chef', 'pajama', 'caveman', 'santa', 'tarzan', 'skydive', 'space', 'mermaid', 'rocket', 'vac2', 'boomer', 'minecart', 'fisher', 'cowboy', 'jockey', 'leaf', 'tank', 'hanger', 'dandel', 'umbrella', 'curling', 'cart', 'chair', 'vacuum', 'photo', 'rock', 'redhood', 'bug', 'kendo', 'police', 'pirate', 'clown', 'stilts', 'hero', 'sled', 'fairy', 'mail', 'army', 'glass', 'witch', 'tramp', 'balloon', 'plane', 'skate', 'shopping', 'run', 'wave', 'tango', 'moto', 'hopscotch', 'tiny', 'climb', 'ballet', 'ljump', 'guard', 'runner', 'airport', 'jeans', 'mj', 'cloud', 'lazy', 'ghost', 'hiphop', 'outfield', 'rappel', 'snowball'];
@@ -3596,7 +3587,7 @@
         if (t === 'S' || t === 'SS') for (var k = 0; k < 8; k++) tone(2093 + Math.random() * 1200, .55 + k * .06, .25, .018, 'sine'); }
     };
   })();
-  function gaPool(t) { return CH_MOVES.filter(function (m) { return chTier(m.id) === t; }); }
+  function gaPool(t) { return CH_MOVES.filter(function (m) { return !m.off && chTier(m.id) === t; }); }
   function gaRoll() {   // 확정: 10번 안에 희귀 이상, 30번 안에 전설 이상
     var p1 = lsN('dj_gp1'), p2 = lsN('dj_gp2'), list = GACHA_P;
     if (p2 >= 29) list = list.filter(function (x) { return x[0] === 'S' || x[0] === 'SS'; });
@@ -3747,7 +3738,7 @@
   }
   function chWeather() { var c = WX && WX.code; if (c == null) return ''; if ((c >= 71 && c <= 77) || c === 85 || c === 86) return 'snow'; if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95) return 'rain'; return ''; }
   function chPick() {
-    var wx = chWeather(), tot = 0, nd = new Date(), xm = (nd.getMonth() === 10 && nd.getDate() >= 20) || nd.getMonth() === 11, ws = CH_MOVES.map(function (m) { var w = m.w; if (xm && m.xmas) w = Math.max(w, m.xmas); if (wx && m[wx]) w = Math.max(w, 1) * m[wx]; w *= chRare(m.id); if (m.need && !m.need()) w = 0; if (m.id === window.__flyLast) w *= .3; tot += w; return w; });
+    var wx = chWeather(), tot = 0, ws = CH_MOVES.map(function (m) { var w = m.w; if (wx && m[wx]) w = Math.max(w, 1) * m[wx]; w *= chRare(m.id); if (m.need && !m.need()) w = 0; if (m.id === window.__flyLast) w *= .3; tot += w; return w; });
     var r = Math.random() * tot; for (var i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) return CH_MOVES[i]; } return CH_MOVES[0];
   }
   var CH_TIME = {"balloon":[29933397,29934124],"plane":[29933397,29934244],"rocket":[29933397,29934283],"umbrella":[29933397,29935203],"skate":[29933397,29934283],"shopping":[29933397,29934244],"run":[29933397,29934244],"hanger":[29933397,29935146],"wave":[29933413,29934244],"tramp":[29933687,29935277],"army":[29933687,29934283],"tango":[29933687,29934244],"hero":[29933687,29934244],"space":[29933687,29934283],"wuxia":[29933687,29934283],"tarzan":[29933724,29935146],"moto":[29933724,29934244],"hopscotch":[29933724,29935146],"glass":[29933724,29935146],"skydive":[29933724,29934244],"mermaid":[29933724,29934244],"tiny":[29933724,29934283],"mirror":[29933724,29934283],"clown":[29933777,29935146],"climb":[29933777,29934338],"magic":[29933777,29935146],"elev":[29933777,29935146],"ninja":[29933791,29935203],"pirate":[29933791,29934338],"chef":[29933791,29934244],"ballet":[29933791,29934244],"pajama":[29933791,29934244],"mail":[29933791,29934244],"hide":[29933791,29934244],"mole":[29933791,29934244],"icewiz":[29933964,29935146],"gum":[29933791,29935249],"box":[29933798,29934244],"ufo":[29933798,29935277],"bubble":[29933798,29934244],"snowman":[29933798,29934155],"ljump":[29933840,29934338],"cowboy":[29933798,29934244],"police":[29933798,29935146],"cart":[29933798,29934244],"bee":[29933798,29934244],"robot":[29933942,29934283],"guard":[29933942,29933983],"leaf":[29933942,29935236],"runner":[29933942,29935146],"airport":[29933942,29933983],"heli":[29933942,29935249],"elf":[29934128,29934338],"jeans":[29934128,29935146],"vacuum":[29934128,29934283],"mj":[29934128,29935203],"photo":[29934128,29934155],"tree":[29934128,29934283],"rat":[29934128,29934338],"curling":[29934128,29935146],"boomer":[29934155,29934155],"cloud":[29934128,29934155],"bug":[29934338,29934338],"rock":[29934338,29934338],"redhood":[29934338,29935146],"kendo":[29934338,29935203],"fairy":[29934999,29935011],"witch":[29934338,29934338],"lazy":[29934338,29935236],"coaster":[29934338,29935109],"fisher":[29934338,29934338],"eagle":[29934338,29934338],"ghost":[29934338,29934338],"minecart":[29934338,29934338],"stilts":[29934338,29935146],"jockey":[29934338,29934338],"prince":[29934338,29934338],"hotair":[29934338,29935146],"dandel":[29934338,29935146],"hiphop":[29934338,29935146],"tank":[29934338,29934338],"vac2":[29934338,29935146],"arrest":[29933942,29935109],"moon":[29933942,29935147],"matador":[29933942,29934338],"caveman":[29933942,29934244],"brachio":[29933942,29935146],"outfield":[29933942,29934244],"crash":[29933942,29935203],"hiker":[29933942,29934244],"chair":[29933942,29934155],"rappel":[29933942,29934244],"cloak":[29933942,29935109],"sled":[29933397,29934244],"santa":[29933699,29935203],"snowball":[29933699,29934244]};   // [제작, 수정] 분 단위 epoch (tools/chtime.py)
@@ -3867,9 +3858,8 @@
   function flyby(forced) {
     var next = function () { clearTimeout(window.__flyT); var f = chWeather() === 'rain' || chWeather() === 'snow' ? .6 : 1; window.__flyT = setTimeout(flyby, (45000 + Math.random() * 105000) * f); };
     if (window.__flyOn) { if (!forced) next(); return false; }
-    if (window.__wxSeq && !window.__chForce) { if (!forced) next(); return false; }   // v142 트리 천호가 일어나 돌아와 앉을 때까지 부르기·랜덤 등장 모두 멈춤
     var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!forced && (rm || window.__wxSeq || document.hidden || (typeof NT !== 'undefined' && NT.dark) || document.body.dataset.r !== 'home' || document.querySelector('.ov'))) { next(); return false; }
+    if (!forced && (rm || document.hidden || (typeof NT !== 'undefined' && NT.dark) || document.body.dataset.r !== 'home' || document.querySelector('.ov'))) { next(); return false; }
     clearTimeout(window.__flyT); window.__flyOn = true;
     var mv = chPick(); if (window.__chForce) { mv = CH_MOVES.filter(function (m) { return m.id === window.__chForce; })[0] || mv; window.__chForce = null; } var inDex = document.body.dataset.r !== 'home'; if (mv.alt && inDex) mv = Object.assign({}, mv, mv.alt, { need: null }); if (mv.need && !mv.need()) { if (mv.alt) mv = Object.assign({}, mv, mv.alt, { need: null }); else mv = chPick(); } window.__flyLast = mv.id; chSeen(forced ? 2 : 1); chCnt(mv.id);
     var W = innerWidth, H = innerHeight, small = W < 600, R2 = Math.random, ltr = mv.ltr || R2() < .5;
@@ -4486,14 +4476,15 @@
   function epSrc(v) { return /^(assets\/|https:\/\/)/.test(v) ? v : 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(v) + '&export=download'; }
   function epThumb(x) { return !x.th ? 'assets/bear-cap.png' : /^(assets\/|https:\/\/)/.test(x.th) ? x.th : img(x.th, 400); }
   var WALLS = [   // 배경화면: u 원본(저장), s 미리보기, k phone|pc, g bear(천호)|mood(무드)
-    { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/26f74f39-33e1-45c6-ba93-8d9e86ca8bf0.jpg', s: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/8fe694e8-da13-45f4-9490-0e89bfe93626.jpg', t: '트리 키링', k: 'phone', g: 'bear', dl: [['일반', '1080×1928', '0.6MB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/a6a98eba-2f0a-425c-9dcc-8c00caf6f7b3.jpg'], ['고화질', '2160×3856', '1.3MB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/26f74f39-33e1-45c6-ba93-8d9e86ca8bf0.jpg']] },   // v126 해상도별(JPG) — 원본 PNG 19MB는 빼고
-    { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/210ff09f-d7fa-49ec-8716-c6750545ea31.jpg', s: 'assets/wall/bear_xmas_s.jpg', dl: [['일반', '1080×1928', '322KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/564ba6a9-9f8a-4b70-b0d5-9ea2321540c4.jpg'], ['고화질', '2160×3856', '720KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/210ff09f-d7fa-49ec-8716-c6750545ea31.jpg']], t: '눈 오는 밤', k: 'phone', g: 'bear' },
     { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/790c6cee-91fc-4e3e-b859-60a42d2aa60f.jpg', s: 'assets/wall/bear_platform_s.jpg', dl: [['일반', '1080×1928', '334KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/0599ec16-cc0e-47ca-8844-837def71f762.jpg'], ['고화질', '2160×3856', '777KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/790c6cee-91fc-4e3e-b859-60a42d2aa60f.jpg']], t: '천호역', k: 'phone', g: 'bear' },
     { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/c16cf52d-dd4c-4e57-a109-751953faefb7.jpg', s: 'assets/wall/bear_duo_s.jpg', dl: [['일반', '1928×1080', '317KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/dcf6e8e9-f4c3-4a4d-a007-84e13f4644e8.jpg'], ['고화질', '3856×2160', '742KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/c16cf52d-dd4c-4e57-a109-751953faefb7.jpg']], t: '천호와 덥제', k: 'pc', g: 'bear' },
     { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/4cef886d-38a2-4f6d-b7ab-3f0dd0102435.jpg', s: 'assets/wall/mood_platform_s.jpg', dl: [['일반', '1080×1928', '311KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/983f0019-f1d4-4696-b23b-64fadc3dffe1.jpg'], ['고화질', '2160×3856', '745KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/4cef886d-38a2-4f6d-b7ab-3f0dd0102435.jpg']], t: '승강장', k: 'phone', g: 'mood' },
     { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/e8f01b30-22f8-41fd-af19-faf7f06ac3e3.jpg', s: 'assets/wall/mood_tunnel_s.jpg', dl: [['일반', '1080×1928', '441KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/0c46f859-3356-45e2-bf11-e9074d923226.jpg'], ['고화질', '2160×3856', '1.2MB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/e8f01b30-22f8-41fd-af19-faf7f06ac3e3.jpg']], t: '네온 통로', k: 'phone', g: 'mood' },
     { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/0cebc739-f4cc-4b43-853e-d8f3f921f5c9.jpg', s: 'assets/wall/mood_train_s.jpg', dl: [['일반', '1080×1928', '404KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/01f60955-932b-4c8b-b5b0-f1e5a8f2b40b.jpg'], ['고화질', '2160×3856', '1.0MB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/0cebc739-f4cc-4b43-853e-d8f3f921f5c9.jpg']], t: '막차', k: 'phone', g: 'mood' },
-    { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/5f634c1d-baf5-4b43-be4d-5a895f0b5938.jpg', s: 'assets/wall/mood_graffiti_s.jpg', dl: [['일반', '1080×1928', '418KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/2a5c8477-6e3f-4930-9623-a9e5a3b569b7.jpg'], ['고화질', '2160×3856', '953KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/5f634c1d-baf5-4b43-be4d-5a895f0b5938.jpg']], t: '그래피티 승강장', k: 'phone', g: 'mood' }];
+    { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/5f634c1d-baf5-4b43-be4d-5a895f0b5938.jpg', s: 'assets/wall/mood_graffiti_s.jpg', dl: [['일반', '1080×1928', '418KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/2a5c8477-6e3f-4930-9623-a9e5a3b569b7.jpg'], ['고화질', '2160×3856', '953KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/5f634c1d-baf5-4b43-be4d-5a895f0b5938.jpg']], t: '그래피티 승강장', k: 'phone', g: 'mood' },
+    { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/26f74f39-33e1-45c6-ba93-8d9e86ca8bf0.jpg', s: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/8fe694e8-da13-45f4-9490-0e89bfe93626.jpg', t: '트리 키링', k: 'phone', g: 'xmas', dl: [['일반', '1080×1928', '0.6MB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/a6a98eba-2f0a-425c-9dcc-8c00caf6f7b3.jpg'], ['고화질', '2160×3856', '1.3MB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/26f74f39-33e1-45c6-ba93-8d9e86ca8bf0.jpg']] },   // v126 해상도별(JPG) — 원본 PNG 19MB는 빼고
+    { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/210ff09f-d7fa-49ec-8716-c6750545ea31.jpg', s: 'assets/wall/bear_xmas_s.jpg', dl: [['일반', '1080×1928', '322KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/564ba6a9-9f8a-4b70-b0d5-9ea2321540c4.jpg'], ['고화질', '2160×3856', '720KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/210ff09f-d7fa-49ec-8716-c6750545ea31.jpg']], t: '눈 오는 밤', k: 'phone', g: 'xmas' },
+  ];
   // v81 관리자 도감: 수정 상태(chstat.json)·필터·정렬
   var CHST = {}, CHST_LOADED = false;
   try { CHST = JSON.parse(localStorage.getItem('dj_chst') || '{}') || {}; } catch (e) {}
@@ -4542,7 +4533,7 @@
     } else if (tab === 'dex') {
       var adm = chIsAdm(), F = dexF(), rk = function (id) { var r = CH_RANK.indexOf(id); return r < 0 ? 999 : r; };
       if (!adm) { F.st = 'all'; if (F.sort === 'mod') F.sort = 'rare'; }
-      var seen = chDex(), mv2 = CH_MOVES.slice().sort(function (a, b) { return rk(b.id) - rk(a.id); }),
+      var seen = chDex(), mv2 = CH_MOVES.filter(function (m) { return !m.off || seen.indexOf(m.id) >= 0; }).sort(function (a, b) { return rk(b.id) - rk(a.id); }),
         got = mv2.filter(function (m) { return seen.indexOf(m.id) >= 0; }).length, star = { X: '★★★★★★', SS: '★★★★★', S: '★★★★', A: '★★★', B: '★★', C: '★' };
       body = chBff() + dexFBar(F, mv2, adm) + '<div class="dexh dexh1"><b>천호 도감</b></div>' +
         '<div class="dexh"><b>' + got + ' <i>/ ' + mv2.length + '</i></b><small>홈 화면에 놀러 온 천호가 하나씩 채워져요 · 만난 천호는 눌러서 불러오기</small></div><div class="dexbar"><i style="width:' + Math.round(got / mv2.length * 100) + '%"></i></div>' +
@@ -4569,7 +4560,8 @@
         grp = function (g) { var ph = WALLS.filter(function (w) { return w.g === g && w.k === 'phone'; }), pc = WALLS.filter(function (w) { return w.g === g && w.k === 'pc'; });
           return '<div class="wallmix">' + ph.concat(pc).map(card).join('') + '</div>'; };
       body = '<div class="dexh"><b>천호 배경화면</b><small>눌러서 원본 저장 · 세로는 폰, 가로는 PC</small></div>' + grp('bear') +
-        '<div class="dexsep"><span>무드</span></div><div class="dexh"><b>무드 배경화면</b><small>천호가 없는 분위기 배경</small></div>' + grp('mood');
+        '<div class="dexsep"><span>무드</span></div><div class="dexh"><b>무드 배경화면</b><small>천호가 없는 분위기 배경</small></div>' + grp('mood') +
+        '<div class="dexsep"><span>2026 크리스마스</span></div><div class="dexh"><b>2026 크리스마스</b><small>기념으로 남겨 둔 배경</small></div>' + grp('xmas');
     }
     layer.innerHTML = '<div class="epv" role="dialog" aria-modal="true" aria-label="천호">' +
       '<div class="ephd"><span class="av"><img src="' + esc(eps[0] ? epThumb(eps[0]) : CH_GLASS) + '" alt=""></span><b>천호</b><small>천호점 캐릭터</small>' + nvChip() + '<button class="x" data-epclose="1" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
@@ -4729,6 +4721,7 @@
     var has = function (p, list) { return list.indexOf(p.it) >= 0; }, th = function (p, list) { return list.indexOf(p.thick) >= 0; };
     var its;
     if (t <= 4) { msg = '많이 추워요 · 기모·패딩으로 따뜻하게 입어요'; its = ['기모', '패딩']; }
+    else if (t <= 11 && cold()) { msg = '쌀쌀해요 · 기모 후드·맨투맨이면 든든해요'; its = ['기모', '패딩']; }
     else if (t <= 11) { msg = '쌀쌀해요 · 후드·니트로 레이어드하기 좋아요'; its = ['후드', '니트']; }
     else if (t <= 19) { msg = '선선해요 · 맨투맨·셔츠 하나면 딱이에요'; its = ['맨투맨', '셔츠']; }
     else if (t <= 25) { msg = '따뜻해요 · 가벼운 긴팔·셔츠로 산뜻하게 입어요'; its = ['긴팔', '셔츠']; }
@@ -4744,64 +4737,12 @@
     return '';
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-wxq]'); if (!b) return; e.preventDefault(); st.sq = b.dataset.wxq; saveRecent(st.sq); var q = document.getElementById('sq'); if (q) q.value = st.sq; location.hash = '#/search'; });   // v88 날씨 → 품목 검색
-  var WXT = { idle: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_064727_b7b4c5c3-acab-4931-b96a-5f90b6d9c66b.gif', wig: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_070635_de74f692-df9e-4c67-acec-b9d31666929e.gif', pop: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_072712_626853f8-1d60-4d2e-bb9c-a691f70b4b5f.gif', turn: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_082128_7232d596-cb63-47c5-930d-5a7543744028.gif', run: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_082345_8049d4b0-6292-4144-b008-abbfcbfd1c89.gif', sneakA: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_080828_903825e7-29b6-40c2-a458-18e894fba93c.gif', sneakB: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_080829_eb179bab-d708-46ff-a8da-f385d0da9640.gif', sit: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_072947_8242d7c5-1f04-4875-9413-dad00de4d9e4.gif' };   // v105: 팔 하나씩 뾱뾱·나올 때부터 뾰로통(눈썹 없음), 흥 하고 돌아서 쿵쿵, 도둑 발끝
-  var WXT_STILL = WXT.idle;
-  var WXB = {}, WX_OUT = false, WX_SNEAK = 'a';   // v110 돌아오기 걸음 A안(옆걸음 끌기)으로 확정   // WX_OUT: 트리 천호가 자리를 비운 동안(화면이 다시 그려져도 빈자리 유지)   // v103: 트리 천호 GIF는 처음 한 번만 받아 두고(blob), 재생할 때마다 새 주소로 붙여 처음부터 끊김 없이
-  var WX_ONCE = { wig: 1, pop: 1, turn: 1, sit: 1 };   // v105: 한 번만 재생할 장면은 GIF 반복 표시를 빼서 마지막 프레임에 멈추게(처음 트리로 되감겨 번쩍 보이던 것 방지)
-  function wxOnce(buf) { var a = new Uint8Array(buf); for (var i = 0; i < a.length - 19; i++) { if (a[i] === 0x21 && a[i + 1] === 0xFF && a[i + 2] === 0x0B && a[i + 3] === 0x4E && a[i + 4] === 0x45 && a[i + 5] === 0x54) { var o = new Uint8Array(a.length - 19); o.set(a.subarray(0, i)); o.set(a.subarray(i + 19), i); return o; } } return a; }
-  function wxLoad(k) { if (!WXB[k]) WXB[k] = fetch(WXT[k]).then(function (r) { return r.ok ? r.arrayBuffer() : null; }).then(function (buf) { return buf ? new Blob([WX_ONCE[k] ? wxOnce(buf) : buf], { type: 'image/gif' }) : null; }).catch(function () { return null; }); return WXB[k]; }
-  function wxPlay(img, k) { img._k = k; return wxLoad(k).then(function (bl) { return new Promise(function (res) { var u = bl ? URL.createObjectURL(bl) : WXT[k], old = img._u, done = 0; img._u = bl ? u : null;
-    var gh = null;   // v107: 겹쳐 넘기기 제거 — 복제 이미지가 GIF 첫 프레임(맨 트리)부터 다시 재생돼 얼굴 위에 트리가 비쳤음
-    var fin = function () { if (done) return; done = 1; if (gh) { gh.style.transition = 'opacity .18s'; requestAnimationFrame(function () { gh.style.opacity = 0; }); setTimeout(function () { gh.remove(); }, 260); } if (old) setTimeout(function () { URL.revokeObjectURL(old); }, 800); res(); }; img.onload = fin; img.onerror = fin; img.src = u; setTimeout(fin, 2500); }); }); }
-  var WXC = {};   // v113: 돌아오기 GIF 프레임별 무게중심 x — GIF 속에서 몸이 앞으로 갔다 뒤로 되돌아오는(우드득) 움직임을 코드 이동으로 상쇄
-  function wxCent(k) { if (WXC[k] || typeof ImageDecoder === 'undefined') return; WXC[k] = 1; wxLoad(k).then(function (bl) { if (!bl) return bl; return bl.arrayBuffer().then(function (buf) { var d = new ImageDecoder({ data: buf, type: 'image/gif' }); return d.tracks.ready.then(function () { var n = d.tracks.selectedTrack.frameCount, out = [], c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true });
-    var step = function (i) { if (i >= n) { WXC[k] = out; return; } return d.decode({ frameIndex: i }).then(function (r) { var f = r.image, w = c.width = f.displayWidth, h = c.height = f.displayHeight; g.clearRect(0, 0, w, h); g.drawImage(f, 0, 0); var px = g.getImageData(0, 0, w, h).data, sx = 0, m = 0; for (var y = 0; y < h; y += 2) for (var x = 0; x < w; x += 2) if (px[(y * w + x) * 4 + 3] > 128) { sx += x; m++; } out.push({ cx: m ? sx / m / w : .5, t: (f.duration || 110000) / 1000 }); f.close(); return step(i + 1); }); };
-    return step(0); }); }); }).catch(function () { WXC[k] = 0; }); }
-  function wxPreload() { ['idle', 'wig', 'pop', 'turn', 'run', WX_SNEAK === 'a' ? 'sneakA' : 'sneakB', 'sit'].forEach(function (k) { if (WXT[k]) wxLoad(k); }); wxCent('sneakA'); }
-  window.addEventListener('load', function () { setTimeout(wxPreload, 1200); });
-  document.addEventListener('click', function (e) {   // 1·2번째 누름 꿈틀꿈틀, 3번째 누름에 깡총깡총 → 팔다리·얼굴 뾱(비니) → 휙 돌아서 → 우다다 도망 → 잠시 뒤 발만 빼꼼 살금살금 돌아와 앉기
-    var b = e.target.closest && e.target.closest('.wxtree'); if (!b) return; e.preventDefault(); if (b.dataset.busy) { if (!b.dataset.seq) b.dataset.q = Math.min(2, +(b.dataset.q || 0) + 1); return; } var im = b.querySelector('img'); wxPreload();
-    var n = +(b.dataset.n || 0) + 1; b.dataset.n = n; b.dataset.busy = 1;   // 꿈틀하는 중에 누른 것도 세어 둠
-    if (n < 3) { wxPlay(im, 'wig').then(function () { setTimeout(function () { wxPlay(im, 'idle').then(function () { delete b.dataset.busy; if (+b.dataset.q > 0) { b.dataset.q = +b.dataset.q - 1; setTimeout(function () { b.click(); }, 60); } }); }, 950); }); return; }
-    b.dataset.n = 0; b.dataset.seq = 1; delete b.dataset.q; WX_OUT = true; window.__wxSeq = true;
-    var r = im.getBoundingClientRect(), dir = -1, x = 0, fl = false, run = document.createElement('img'); run.alt = ''; run.className = 'wxrun'; run.addEventListener('click', function (ev) { ev.stopPropagation(); var k2 = run._k || 'run'; chSaveAsk({ id: 'tree', u: WXT[k2] || WXT.idle, t: '트리 천호', q: '트리 천호를 저장할까요?' }); });   // v115 움직이는 중에 누르면 저장 물어보기
-    run.style.cssText += ';width:' + r.width + 'px;height:' + r.height + 'px;left:' + r.left + 'px;top:' + r.top + 'px;opacity:0';
-    var put = function () { run.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)' + (fl ? ' scaleX(-1)' : ''); };
-    var move = function (from, to, ms, ease) { return new Promise(function (res) { var t0 = performance.now(); (function st(now) { var k = Math.min(1, (now - t0) / ms), q = ease ? k * k * .3 + k * .7 : k; x = from + (to - from) * q; put(); if (k < 1) requestAnimationFrame(st); else res(); })(t0); }); };
-    var sneak = function (from) { return new Promise(function (res) {   // v108 돌아오기: GIF 한 번(1.76초)에 한 걸음씩 맞춰 이동. A안 옆걸음(한 발 딛고 다른 발 스윽 끌기) / B안 도둑 발끝
-      var cyc = 1760, n2 = Math.max(3, Math.min(6, Math.round(Math.abs(from) / 60))), ms = cyc * n2, t0 = performance.now(), flipR = from < 0, A = WX_SNEAK === 'a';
-      (function st(now) { var k = Math.min(1, (now - t0) / ms), f = k * n2, i = Math.floor(f), q = f - i, p;
-        if (A) p = q < .4 ? .6 * (1 - Math.cos(q / .4 * Math.PI)) / 2 : .6 + .4 * (q - .4) / .6;   // 딛는 순간 빠르게, 끄는 동안 천천히
-        else p = q < .7 ? (1 - Math.cos(q / .7 * Math.PI)) / 2 : 1;                                 // 발끝으로 한 발짝, 잠깐 멈칫
-        x = from * (1 - Math.min(1, (i + p) / n2)); var y = A ? 0 : -Math.sin(Math.min(1, q / .7) * Math.PI) * 4;
-        var cf = A && Array.isArray(WXC.sneakA) && WXC.sneakA.length ? WXC.sneakA : null, dx = 0;
-        if (cf && k < 1) { var tt = (now - t0) % cf.reduce(function (a2, b2) { return a2 + b2.t; }, 0), fi = 0; while (fi < cf.length - 1 && tt >= cf[fi].t) { tt -= cf[fi].t; fi++; } dx = (cf[fi].cx - cf[0].cx) * (parseFloat(run.style.width) || 150); }
-        var xs = x - (flipR ? -dx : dx);
-        run.style.transform = 'translate3d(' + xs.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)' + (flipR ? ' scaleX(-1)' : '');
-        if (k < 1) requestAnimationFrame(st); else { x = 0; fl = false; put(); res(); } })(t0); }); };
-    var wait = function (ms) { return new Promise(function (res) { setTimeout(res, ms); }); };
-    document.body.appendChild(run); fl = dir < 0; put();
-    fl = false; put();   // v104: 깡총 없이 제자리에서 벌떡 일어나 팔다리·얼굴 뾱
-    wxPlay(run, 'pop').then(function () { run.style.opacity = 1; requestAnimationFrame(function () { var c = document.querySelector('.wxtree'); if (c) c.style.visibility = 'hidden'; }); return wait(1740); })
-      .then(function () { var d2 = Math.random() < .5 ? -1 : 1; run._d = d2; fl = d2 < 0; put(); return wxPlay(run, 'turn').then(function () { return wait(900); }); })   // 흥! 삐쳐서 돌아섬
-      .then(function () { var d2 = run._d, x0 = x, dist = (d2 > 0 ? innerWidth - (r.left + x0) : r.left + x0 + r.width) + r.width; return wxPlay(run, 'run').then(function () { run.classList.add('tap'); return move(x0, x0 + d2 * dist, Math.max(2200, dist / .11), false); }); })   // 발망치 쿵쿵, 씩씩거리며 천천히
-      .then(function () { run.style.opacity = 0; run.classList.remove('tap'); wxBonus(); return wait(9000); })   // v111 보너스 말풍선은 씩씩 천호가 화면 밖으로 나간 뒤
-      .then(function () { var cur = document.querySelector('.wxtree'); if (cur) { b = cur; im = cur.querySelector('img'); b.style.visibility = 'hidden'; } var r2 = im.getBoundingClientRect(), side = run._d, from = side > 0 ? innerWidth + 10 - r2.left : -(r2.left + r2.width + 10);
-        run.style.left = r2.left + 'px'; run.style.top = r2.top + 'px'; fl = false; x = from; put();
-        return wxPlay(run, WX_SNEAK === 'a' ? 'sneakA' : 'sneakB').then(function () { run.style.opacity = 1; run.classList.add('tap'); return sneak(from); }); })   // 살금살금 돌아오기
-      .then(function () { return wxPlay(run, 'sit'); }).then(function () { return wait(1080); })
-      .then(function () { var cur = document.querySelector('.wxtree'); if (cur) { b = cur; im = cur.querySelector('img'); } return wxPlay(im, 'idle'); }).then(function () { WX_OUT = false; window.__wxSeq = false; b.style.visibility = ''; run.remove(); delete b.dataset.busy; delete b.dataset.seq; })
-      .catch(function () { WX_OUT = false; window.__wxSeq = false; var c = document.querySelector('.wxtree'); if (c) { c.style.visibility = ''; delete c.dataset.busy; delete c.dataset.seq; } run.remove(); });
-  });
-  function wxBonus() {   // v110 트리 천호를 처음 움직이게 하면 1회 한정: 부르기 버튼에 '숨어있는 천호 발견!' + 친밀도 보너스
-    try { if (localStorage.getItem('dj_wxbonus')) return; localStorage.setItem('dj_wxbonus', '1'); } catch (e) { return; }
-    var add = 5; setTimeout(function () { chSeen(add); setTimeout(function () { var bb = document.getElementById('chbond'); if (!bb) return; var tp = bb.querySelector('.cbtip'); if (tp) tp.innerHTML = '<b>숨어있는 천호 발견! 🎄 · +' + add + '</b>날씨 카드 트리 속에 천호가 숨어 있었어요.<br>친밀도 보너스를 받았어요'; bb.classList.add('tip', 'found'); clearTimeout(bb._t); bb._t = setTimeout(function () { bb.classList.remove('tip', 'found'); }, 5200); }, 700); }, 300);
-  }
+  var WXT_STILL = 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_064727_b7b4c5c3-acab-4931-b96a-5f90b6d9c66b.gif';   // v166 트리 천호는 뺌(관리자 반응 기록 그림으로만)
   function wxSection() {   // v87: 얇은 카드 — 다른 섹션처럼 영어 대제목 + 한국어 소제목, 상품 줄 없음
     var w = wxPick(); if (!w) return '';
     var m = w.msg.split(' · ');
     var band = WX.temp <= 4 ? 'cold' : WX.temp <= 11 ? 'cool' : WX.temp <= 19 ? 'mild' : WX.temp <= 25 ? 'warm' : 'hot', c0 = WX.code, ic = c0 === 0 ? '☀️' : c0 === 1 ? '🌤️' : c0 <= 3 ? '⛅' : c0 <= 48 ? '🌫️' : (c0 >= 71 && c0 <= 77) || c0 === 85 || c0 === 86 ? '❄️' : c0 >= 95 ? '⛈️' : '🌧️';
-    return '<div class="box wxbox wx-' + band + '" id="wxbox">' + secHead('', 'TODAY\'S FIT', '오늘 날씨') + '<div class="wxh"><div class="wxtop"><div class="wxtag"><b class="wxt" data-ic="' + ic + '">' + WX.temp + '°</b></div><span class="wxtg"><strong><i class="wxic">' + ic + '</i>' + m[0] + '</strong><span class="wxlo">최저 ' + WX.lo + '° / 최고 ' + WX.hi + '°</span></span></div>' + '<div class="wxrow">' + (m[1] ? '<span class="wxtip">' + m[1] + '</span>' : '') + (w.its.length ? '<button class="wxgo1" data-wxq="' + esc(w.its.join('·')) + '">보러가기 ›</button>' : '') + '' + '</div>' + '<button class="wxtree" type="button" aria-label="트리 천호"' + (WX_OUT ? ' style="visibility:hidden" data-busy="1" data-seq="1"' : '') + '><img src="' + WXT_STILL + '" alt=""></button></div></div>';
+    return '<div class="box wxbox wx-' + band + '" id="wxbox">' + secHead('', 'TODAY\'S FIT', '오늘 날씨') + '<div class="wxh"><div class="wxtop"><div class="wxtag"><b class="wxt" data-ic="' + ic + '">' + WX.temp + '°</b></div><span class="wxtg"><strong><i class="wxic">' + ic + '</i>' + m[0] + '</strong><span class="wxlo">최저 ' + WX.lo + '° / 최고 ' + WX.hi + '°</span></span></div>' + '<div class="wxrow">' + (m[1] ? '<span class="wxtip">' + m[1] + '</span>' : '') + (w.its.length ? '<button class="wxgo1" data-wxq="' + esc(w.its.join('·')) + '">보러가기 ›</button>' : '') + '' + '</div>' + '</div></div>';
   }
 
 
@@ -5029,7 +4970,7 @@
     document.getElementById('mdopen').onclick = function () { location.hash = '#/admin/score'; };
     document.getElementById('stopen').onclick = function () { A.stats = { days: 7, d: null }; renderStats(); };
     document.getElementById('epopen').onclick = function () { A.epOpen = true; A.epForm = (A.ep || []).map(function (x) { return { n: x.n, t: x.t, d: x.d, v: x.v, th: x.th }; }); if (!A.epForm.length) A.epForm.push({ n: 'EP.0', t: '', d: '', v: '', th: '' }); renderEpAdm(); document.getElementById('admscroll').scrollTop = 0; };
-    document.getElementById('stkopen').onclick = function () { var k = A.stk || { on: false, id: 'xmas-bear' }; A.stkOpen = { on: k.on, id: k.id }; renderStk(); };
+    document.getElementById('stkopen').onclick = function () { var k = A.stk || { on: false, id: 'newyear' }; A.stkOpen = { on: k.on, id: /^(xmas-bear|tree-bear|holidays)$/.test(k.id) ? 'newyear' : k.id }; renderStk(); };
     document.getElementById('igopen').onclick = function () { A.igOpen = true; A.igForm = (A.ig || []).map(function (x) { return { u: x.u, t: x.t, id: x.id }; }); if (!A.igForm.length) A.igForm.push({ u: '', t: '', id: '' }); A.igRow = 0; renderIg(); document.getElementById('admscroll').scrollTop = 0; };
   }
 
@@ -6312,12 +6253,12 @@
     if (!force) { var h0 = location.hash || ''; if ((h0 && h0 !== '#/' && h0 !== '#') || /[?&]nomag/.test(location.search) || sessionStorage.getItem('dj_mag') || /[?&]code=/.test(location.search)) return; }
     try { sessionStorage.setItem('dj_mag', '1'); } catch (e) {}
     if (document.getElementById('mag')) return;
-    var m = document.createElement('div'); m.id = 'mag'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '이번 주 천호점');
-    m.innerHTML = '<iframe src="wrapped.html?v=165" title="이번 주 천호점"></iframe>'; document.body.appendChild(m); document.body.style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden';   // 뒤 페이지 스크롤바까지 덮음
+    var m = document.createElement('div'); m.id = 'mag'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '2026 결산');
+    m.innerHTML = '<iframe src="wrapped.html?v=166" title="2026 결산"></iframe>'; document.body.appendChild(m); document.body.style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden';   // 뒤 페이지 스크롤바까지 덮음
     requestAnimationFrame(function () { m.classList.add('on'); });
   }
   function magClose() { var m = document.getElementById('mag'); if (!m) return; m.classList.remove('on'); document.body.style.overflow = ''; document.documentElement.style.overflow = ''; setTimeout(function () { m.remove(); }, 260); }
-  window.addEventListener('message', function (e) { if (e.origin !== location.origin || !e.data || !e.data.mag) return; if (e.data.mag === 'go' && e.data.code) location.hash = '#/p/' + e.data.code; magClose(); });
+  window.addEventListener('message', function (e) { if (e.origin !== location.origin || !e.data || !e.data.mag) return; if (e.data.mag === 'go' && e.data.code) location.hash = '#/p/' + e.data.code; if (e.data.mag === 'q' && e.data.q) { st.sq = String(e.data.q); var q = document.getElementById('sq'); if (q) q.value = st.sq; location.hash = '#/search'; } magClose(); });
   window.__magOpen = magOpen;
   // 새 자료가 오면 보고 있는 화면은 그대로 두고 목록만 바꿈
   function refresh(data) {
