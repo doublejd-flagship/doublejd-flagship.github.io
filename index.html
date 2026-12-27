@@ -3748,7 +3748,7 @@ body[data-r="home"] .tabbar #chbond.intab .cbn {width:58px !important; min-width
       raf = 0; if (!alive || !box.isConnected) return;
       if (!drag && Math.abs(vel) > .05) { tOff += vel; vel *= .94; clamp(); tFoc = tOff + W / 2; }
       off += (tOff - off) * (REDUCE ? 1 : .2); foc += (tFoc - foc) * (REDUCE ? 1 : .22);
-      var i = Math.max(0, Math.min(n - 1, Math.round((foc / sp) - .5))), gap = pw / 2 + 56, sig = mob ? 26 : 40;
+      var i = Math.max(0, Math.min(n - 1, Math.round((foc / sp) - .5))), gap = pw / 2 + 74, sig = mob ? 26 : 40;
       cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
       cx.fillStyle = '#c4c8cd'; cx.fillRect(0, H * .13 - 6, W, 7); cx.fillStyle = '#eef0f2'; cx.fillRect(0, H * .13 - 6, W, 2); cx.fillStyle = '#8b9097'; cx.fillRect(0, H * .13, W, 1);
       var px = Math.max(pw / 2 + 10, Math.min(W - pw / 2 - 10, foc - off)), k, x, fx = foc - off;
