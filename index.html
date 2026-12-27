@@ -2726,10 +2726,18 @@ body[data-r="detail"].ntclosed #nbar {--nb:16px;}
   #app.hm .bseg button {border-radius:0 !important; min-height:40px; padding:0 16px;}
   .rack {margin:clamp(80px, 9vw, 140px) 0 0;}
   .rack .hh, .rack .bcat {margin-left:var(--ed) !important; margin-right:var(--ed) !important;}
-  .rkb {position:relative; height:clamp(430px, 43vw, 760px); overflow:hidden; touch-action:pan-y; cursor:pointer; user-select:none; -webkit-user-select:none; outline-offset:-3px;}
+  .rkb {position:relative; height:clamp(520px, 47vw, 820px); margin-top:18px; overflow:hidden; touch-action:pan-y; cursor:grab; background:linear-gradient(#fff 74%, #f4f5f7 92%, #eceef1); user-select:none; -webkit-user-select:none; outline-offset:-3px;}
   .rkb canvas {position:absolute; inset:0; width:100%; height:100%;}
-  .rkp {position:absolute; left:0; top:calc(13% + 30px); width:clamp(196px, 21vw, 360px); padding:0; border:0; background:none; color:#0a0a0a; text-align:left; font:inherit; cursor:pointer; will-change:transform;}
-  .rkp img {display:block; width:100%; aspect-ratio:3/4; object-fit:cover; background:#eceef0; pointer-events:none;}
+  .rkb.drag, .rkb.drag * {cursor:grabbing !important;}
+  .rkp {position:absolute; left:0; width:clamp(206px, 20vw, 340px); color:#0a0a0a; text-align:left; text-decoration:none; will-change:transform; transform-origin:50% 0; -webkit-user-drag:none;}
+  .rkh {display:block; width:100%; height:auto; margin:-3.2% 0 -5%; position:relative; z-index:2; pointer-events:none;}
+  .rkp img {display:block; width:100%; aspect-ratio:3/4; object-fit:cover; background:#eceef0; pointer-events:none; box-shadow:0 10px 30px rgba(20,24,32,.16);}
+  #app.hm :is(.rkb, .rkp, .rkp img, .rka) {border-radius:0 !important;}
+  .rkn {display:flex; align-items:center; justify-content:center; gap:clamp(10px, 2vw, 30px); padding:18px var(--ed) 0;}
+  .rkn .rks {padding:0;}
+  .rka {flex:none; width:56px; height:56px; display:grid; place-items:center; padding:0; border:0; border-radius:0 !important; background:#0a0a0a; color:#fff; cursor:pointer; touch-action:manipulation; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none;}
+  .rka:hover {background:var(--ac);}
+  .rka:disabled {opacity:.25; cursor:default;}
   .rkp span {display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0 0;}
   .rkp b {font-size:15px; font-weight:600; letter-spacing:-.02em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .rkp small {flex:none; display:flex; align-items:center; gap:6px; font-size:13px; color:#3d3d42;}
@@ -2739,7 +2747,11 @@ body[data-r="detail"].ntclosed #nbar {--nb:16px;}
   .rks i {width:20px; height:20px; display:block; transition:transform .15s;}
   .rks button.on i {transform:scale(1.35); box-shadow:0 0 0 2px #fff, 0 0 0 3.5px #0a0a0a;}
   @media (max-width:759px) {
-.rkb {height:440px;}
+.rkb {height:500px;}
+.rkp {width:178px;}
+.rkn {gap:6px;}
+.rka {width:52px; height:60px;}
+.rkn .rks {gap:0;}
 .rks button {width:34px;}
 }
   .spd {position:fixed; inset:0; z-index:16; background:#fff; display:flex; flex-direction:column;}
@@ -3710,7 +3722,7 @@ body[data-r="home"] .tabbar #chbond.intab .cbn {width:58px !important; min-width
     return [['#/spread', '모두 펼치기'], ['#/fit', '코디해보기'], ['#/look/0', '추천 코디'], ['#/store', '매장'], ['#/room', '작은 천호점'], ['#/ep/dex', '천호'], ['#/visit', '오시는 길'], [IG_HOME, '인스타그램']].map(function (x) { return '<a href="' + x[0] + '"' + (x[0].charAt(0) === '#' ? '' : ' target="_blank" rel="noopener"') + '>' + x[1] + '</a>'; }).join('') + '<button data-ask="1">문의</button>';
   }
 
-  // ---------- 색깔 행거: 매장 옷을 색 순서로 한 줄에 건 행거. 헤치면 그 자리의 옷이 나옴 ----------
+  // ---------- 색깔 행거: 매장 옷을 색 순서로 한 줄에 건 행거. 끌거나 화살표로 한 벌씩 넘김 ----------
   var RACK = null, RACKG = '전체';
   var RACK_ORD = 'RE WI PK OR YE MU GN KH BG SB BL NV PU BR CA BE CR IV WH LG MG GY CH BK'.split(' ');
   function rackList() {
@@ -3720,63 +3732,98 @@ body[data-r="home"] .tabbar #chbond.intab .cbn {width:58px !important; min-width
     return L.sort(function (a, b) { return a.o - b.o || (a.p.c < b.p.c ? -1 : 1); });
   }
   function rackHtml() { return D && rackList().length > 11 ? '<section class="rack" id="rack">' + hmHead('색깔 행거') + '<div class="bcat" role="group" aria-label="행거에 걸 옷">' + ['전체', '아우터', '상의', '하의'].map(function (c) { return '<button class="' + (c === RACKG ? 'on' : '') + '" data-rackg="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
-      '<div class="rkb" id="rkb" tabindex="0" role="group" aria-label="색깔 행거, 왼쪽 오른쪽 화살표로 넘기기"><canvas id="rkc" aria-hidden="true"></canvas><button class="rkp" id="rkp"></button></div><div class="rks" id="rks"></div></section>' : ''; }
+      '<div class="rkb" id="rkb" tabindex="0" role="group" aria-label="색깔 행거, 끌거나 왼쪽 오른쪽 화살표로 한 벌씩 넘기기"><canvas id="rkc" aria-hidden="true"></canvas><a class="rkp" id="rkp" draggable="false"></a></div><div class="rkn" id="rkn"><button class="rka l" data-rkd="-1" aria-label="이전 옷"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="rks" id="rks"></div><button class="rka r" data-rkd="1" aria-label="다음 옷"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></section>' : ''; }
+  // 옷 그림: assets/rack/cloth.webp(회색 음영, 12칸), hard.webp(옷걸이·끈). 칸 470x940, 1단위=500px. 색은 여기서 입힘
+  var RKI = null, RKW = 470, RKH = 940, RKU = 500;
+  function rackImg(cb) { if (RKI) { if (RKI.ok) cb(); else RKI.q.push(cb); return; } var left = 2, load = function (f) { var im = new Image(); im.onload = function () { if (!--left) { RKI.ok = 1; RKI.q.forEach(function (x) { x(); }); } }; im.src = 'assets/rack/' + f + '.webp?v=1'; return im; }; RKI = { q: [cb], ok: 0 }; RKI.c = load('cloth'); RKI.h = load('hard'); }
+  var RKC = { BK: '#2b2b2f', CH: '#55565c', NV: '#29365f', WH: '#f7f7f6', BR: '#734a2d' };
   function rackStart() {
     if (RACK) { RACK.stop(); RACK = null; }
     var box = document.getElementById('rkb'); if (!box) return;
     var cv = document.getElementById('rkc'), pic = document.getElementById('rkp'), cx = cv.getContext('2d'), L = rackList(), n = L.length;
-    var W = 0, H = 0, sp = 9, T = 0, off = 0, tOff = 0, foc = 0, tFoc = 0, cur = -1, raf = 0, vis = false, vel = 0, drag = null, moved = 0, dpr = 1, mob = false, pw = 0, alive = true;
+    var W = 0, H = 0, dpr = 1, mob = false, pw = 0, sp = 58, u = 260, ry = 40, stepPx = 80, gap = 0, alive = true, raf = 0, vis = false, last = 0;
+    var f = Math.floor(n * .3), tf = f, ang = 0, av = 0, cur = -1, shown = -1, drag = null, hov = -1, tint = new Map(), sil = {};
     var seed = L.map(function (x, i) { var s = Math.sin(i * 91.7) * 43758.5; return s - Math.floor(s); });
-    var size = function () { W = box.clientWidth; H = box.clientHeight; mob = W < 760; dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; sp = Math.max(mob ? 11 : 13, W * .94 / n); T = n * sp; pw = pic.offsetWidth; clamp(); kick(); };
-    var clamp = function () { if (mob || T > W) { var a = mob ? -W / 2 + 4 : 0, b = mob ? T - W / 2 - 4 : T - W; tOff = Math.max(a, Math.min(b, tOff)); } else tOff = (T - W) / 2; };
-    var shade = function (hex, k) { var v = parseInt(hex.slice(1), 16), f = function (s) { var c = (v >> s) & 255; return Math.round(k < 0 ? c * (1 + k) : c + (255 - c) * k); }; return 'rgb(' + f(16) + ',' + f(8) + ',' + f(0) + ')'; };
-    var draw = function (x, i) {   // 옆에서 본 옷 한 벌: 목 → 어깨선 → 소매 → 밑단. 하의는 허리띠와 다리 두 짝
-      var it = L[i], hx = COLOR_HEX[it.c.c] || '#888888', sd = seed[i], bot = it.g === '하의', out = it.g === '아우터', hood = /후드/.test(it.p.it + it.p.nm), top = H * .13, w = Math.max(22, Math.min(44, sp * 2.7)) * (out ? 1.14 : 1), len = H * (bot ? .72 : out ? .64 : .56) * (.96 + sd * .08), y = top + (bot ? 24 : 21), b = y + len, lite = /WH|IV|CR|LG/.test(it.c.c), l = x - w * .42, r = x + w * .58, wb = (sd - .5) * w * .16;
-      cx.strokeStyle = '#8b9097'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(x, y + 3); cx.lineTo(x, top + 4); cx.arc(x + 3.5, top + 1, 4.5, Math.PI * .8, Math.PI * 1.9); cx.stroke();
-      var g = cx.createLinearGradient(l, 0, r, 0); g.addColorStop(0, shade(hx, .2)); g.addColorStop(.2, hx); g.addColorStop(.38 + sd * .1, shade(hx, -.16)); g.addColorStop(.6, shade(hx, .04)); g.addColorStop(1, shade(hx, lite ? -.16 : -.36));
-      var edge = lite ? 'rgba(0,0,0,.17)' : 'rgba(0,0,0,.3)', rib = shade(hx, lite ? -.1 : -.24);
-      cx.fillStyle = g; cx.strokeStyle = edge; cx.lineWidth = .8; cx.beginPath();
-      if (bot) { cx.moveTo(l + 2, y); cx.lineTo(r - 2, y + 5); cx.bezierCurveTo(r + 1, y + len * .3, r - 2 + wb, y + len * .7, r + wb, b - 5); cx.lineTo(l + wb, b + 2); cx.bezierCurveTo(l - 3 + wb, y + len * .7, l, y + len * .3, l + 2, y); cx.fill(); cx.stroke();
-        cx.fillStyle = rib; cx.beginPath(); cx.moveTo(l + 2, y); cx.lineTo(r - 2, y + 5); cx.lineTo(r - 1, y + 15); cx.lineTo(l + 1, y + 10); cx.fill(); cx.beginPath(); cx.moveTo(x + 2, y + len * .26); cx.quadraticCurveTo(x + wb, y + len * .7, x + 2 + wb, b - 1); cx.stroke(); return; }
-      cx.moveTo(x - 3, y); cx.lineTo(x + 4, y); cx.lineTo(r - 3, y + w * .62); cx.quadraticCurveTo(r + 1, y + w * .8, r, y + w * 1.2); cx.bezierCurveTo(r + 3, y + len * .5, r - 2 + wb, y + len * .75, r - 2 + wb, b - 7); cx.lineTo(l + 1 + wb, b); cx.bezierCurveTo(l - 2 + wb, y + len * .7, l + 2, y + len * .4, l, y + w * .8); cx.quadraticCurveTo(l, y + w * .5, x - 3, y); cx.closePath(); cx.fill(); cx.stroke();
-      cx.fillStyle = rib; cx.beginPath(); cx.moveTo(r - 2 + wb, b - 7); cx.lineTo(l + 1 + wb, b); cx.lineTo(l + 1 + wb, b - 11); cx.lineTo(r - 2 + wb, b - 18); cx.fill();
-      var sl = y + len * (.8 + sd * .1), s0 = x + w * .06, s1 = r - 1; cx.fillStyle = shade(hx, lite ? -.05 : -.1); cx.beginPath(); cx.moveTo(x + w * .22, y + w * .56); cx.quadraticCurveTo(s0 - 2, y + len * .4, s0 + wb, sl); cx.lineTo(s1 + wb - 3, sl - 3); cx.quadraticCurveTo(s1 + 3, y + len * .4, s1 - 1, y + w * .78); cx.closePath(); cx.fill(); cx.stroke();
-      cx.fillStyle = rib; cx.beginPath(); cx.moveTo(s0 + wb, sl); cx.lineTo(s1 + wb - 3, sl - 3); cx.lineTo(s1 + wb - 4, sl + 8); cx.lineTo(s0 + 2 + wb, sl + 11); cx.fill();
-      if (hood) { cx.fillStyle = shade(hx, lite ? -.08 : -.18); cx.beginPath(); cx.moveTo(x - 3, y - 1); cx.bezierCurveTo(x + w * .55, y - 2, x + w * .62, y + w * .5, x + w * .4, y + w * .95); cx.quadraticCurveTo(x + w * .02, y + w * .8, x - 3, y - 1); cx.fill(); cx.stroke(); }
+    var kind = L.map(function (x, i) { var t = x.p.it + ' ' + x.p.nm, v = seed[i] > .5; return x.g === '하의' ? (/데님|청|진/.test(t) ? (v ? 6 : 11) : (v ? 5 : 10)) : x.g === '아우터' ? (/패딩|다운|푸퍼/.test(t) ? 3 : (v ? 2 : 9)) : /후드|후디/.test(t) ? (v ? 1 : 8) : /니트|가디건|스웨터/.test(t) ? 4 : (v ? 0 : 7); });
+    var ez = function (t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+    var mk = function (w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+    var cloth = function (k, col) {   // 색 입힌 옷 한 벌 (최근 것 48벌만 기억)
+      var id = k + col, c = tint.get(id); if (c) { tint.delete(id); tint.set(id, c); return c; }
+      var s = Math.min(1, u * dpr / RKU), w = Math.round(RKW * s), h = Math.round(RKH * s); c = mk(w, h); var g = c.getContext('2d');
+      g.drawImage(RKI.c, k * RKW, 0, RKW, RKH, 0, 0, w, h); g.globalCompositeOperation = 'multiply'; g.fillStyle = RKC[col] || COLOR_HEX[col]; g.fillRect(0, 0, w, h);
+      g.globalCompositeOperation = 'destination-in'; g.drawImage(RKI.c, k * RKW, 0, RKW, RKH, 0, 0, w, h); g.globalCompositeOperation = 'source-over'; g.drawImage(RKI.h, k * RKW, 0, RKW, RKH, 0, 0, w, h);
+      tint.set(id, c); if (tint.size > 48) tint.delete(tint.keys().next().value); return c;
     };
-    var tick = function () {
-      raf = 0; if (!alive || !box.isConnected) return;
-      if (!drag && Math.abs(vel) > .05) { tOff += vel; vel *= .94; clamp(); tFoc = tOff + W / 2; }
-      off += (tOff - off) * (REDUCE ? 1 : .2); foc += (tFoc - foc) * (REDUCE ? 1 : .22);
-      var i = Math.max(0, Math.min(n - 1, Math.round((foc / sp) - .5))), gap = pw / 2 + 74, sig = mob ? 26 : 40;
+    var shade = function (k) {   // 옆 옷에 지는 부드러운 그림자
+      if (sil[k]) return sil[k]; var c = mk(94, 188), g = c.getContext('2d'); g.globalAlpha = .12;
+      for (var a = 0; a < 12; a++) g.drawImage(RKI.c, k * RKW, 0, RKW, RKH, Math.cos(a * .524) * 5, Math.sin(a * .524) * 5, 94, 188);
+      g.globalAlpha = 1; g.globalCompositeOperation = 'source-in'; g.fillStyle = '#0b0d14'; g.fillRect(0, 0, 94, 188); return (sil[k] = c);
+    };
+    var at = function (i) { var d = i - f; return W / 2 + d * sp + (d < 0 ? -1 : 1) * ez(Math.abs(d)) * (gap - sp); };
+    var size = function () {
+      W = box.clientWidth; H = box.clientHeight; if (!W) return; mob = W < 760; dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; pw = pic.offsetWidth;
+      ry = Math.round(H * .05) + 10; u = (H * (mob ? .86 : .9) - ry) / 1.8; sp = Math.round(u * (mob ? .125 : .155)); stepPx = mob ? 56 : 84; gap = pw / 2 + u * .27 + (mob ? 2 : 14); tint.clear(); pic.style.top = ry + 'px'; kick();
+    };
+    var pipe = function (x, y, w, h, up) { var g = up ? cx.createLinearGradient(x, 0, x + w, 0) : cx.createLinearGradient(0, y, 0, y + h); [[0, '#8f959c'], [.18, '#f6f8fa'], [.36, '#dfe3e7'], [.62, '#9aa1a9'], [.84, '#6d747c'], [1, '#aab0b7']].forEach(function (s) { g.addColorStop(s[0], s[1]); }); cx.fillStyle = g; cx.fillRect(x, y, w, h); };
+    var frame = function (now) {
+      raf = 0; if (!alive || !box.isConnected) return; if (!W || !RKI || !RKI.ok) return;
+      var dt = Math.min(40, now - (last || now - 16)) / 16.7, of = f; last = now;
+      f += (tf - f) * (REDUCE ? 1 : 1 - Math.pow(drag ? .7 : .86, dt)); if (Math.abs(tf - f) < .002) f = tf;
+      if (!REDUCE) { var push = Math.max(-.11, Math.min(.11, (f - of) / dt * .55)); av += ((push - ang) * .06 - av * .11) * dt; ang += av * dt; }
       cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
-      cx.fillStyle = '#c4c8cd'; cx.fillRect(0, H * .13 - 6, W, 7); cx.fillStyle = '#eef0f2'; cx.fillRect(0, H * .13 - 6, W, 2); cx.fillStyle = '#8b9097'; cx.fillRect(0, H * .13, W, 1);
-      var px = Math.max(pw / 2 + 10, Math.min(W - pw / 2 - 10, foc - off)), k, x, fx = foc - off;
-      for (k = 0; k < n; k++) { x = (k + .5) * sp - off; if (k === i) continue; x = px + (x - fx) + (k < i ? -1 : 1) * gap * (1 - Math.exp(-(Math.abs(x - fx) + sp) / sig * 2.2)); if (x > -30 && x < W + 30) draw(x, k); }
-      cx.strokeStyle = '#8b9097'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(px, H * .13 + 30); cx.lineTo(px, H * .13 + 5); cx.arc(px + 4, H * .13 + 1, 5, Math.PI * .8, Math.PI * 1.9); cx.stroke();
-      pic.style.transform = 'translateX(' + (px - pw / 2).toFixed(1) + 'px)';
-      if (i !== cur) { cur = i; var it = L[i]; pic.dataset.p = it.p.c; pic.setAttribute('aria-label', name(it.p) + ' ' + (it.c.n || '') + ' 상품 보기'); pic.innerHTML = imgTag(it.p.img, 500, '').replace(' loading="lazy"', '') + '<span><b>' + esc(name(it.p)) + '</b><small><i style="background:' + COLOR_HEX[it.c.c] + '"></i>' + esc(it.c.n || it.c.c) + '</small></span>';
-        [].forEach.call(document.querySelectorAll('#rks button'), function (b) { b.classList.toggle('on', b.dataset.rkc === it.c.c); }); }
-      if (vis && (Math.abs(tOff - off) > .2 || Math.abs(tFoc - foc) > .2 || Math.abs(vel) > .05)) kick();
+      var a = Math.max(0, Math.floor(f - W / sp / 2 - 2)), b = Math.min(n - 1, Math.ceil(f + W / sp / 2 + 2)), fl = H * .955, th = Math.max(7, u * .034), i, x;
+      // 바닥 그림자, 기둥, 봉
+      for (i = a; i <= b; i++) { x = at(i); var gs = cx.createRadialGradient(0, 0, 0, 0, 0, 1); gs.addColorStop(0, 'rgba(20,24,32,.10)'); gs.addColorStop(1, 'rgba(20,24,32,0)'); cx.save(); cx.translate(x, fl + 3); cx.scale(u * .42, u * .06); cx.fillStyle = gs; cx.fillRect(-1, -1, 2, 2); cx.restore(); }
+      var x0 = at(0) - u * .62, x1 = at(n - 1) + u * .62, posts = [x0, x1]; for (i = 24; i < n - 12; i += 24) posts.push(at(i - .5));
+      cx.save(); cx.beginPath(); cx.rect(x0, 0, x1 - x0 + th, H); cx.clip(); pipe(x0, fl - th * 1.9, x1 - x0, th * .8); cx.restore();
+      posts.forEach(function (p) { if (p < -60 || p > W + 60) return; pipe(p - th / 2, ry, th, fl - ry - th * .6, true); pipe(p - th * 2.6, fl - th * .9, th * 5.2, th * .7); cx.fillStyle = '#2a2c30'; [-1, 1].forEach(function (s) { cx.beginPath(); cx.arc(p + s * th * 2.1, fl + th * .35, th * .55, 0, 7); cx.fill(); }); });
+      pipe(Math.max(-20, x0 - th), ry - th * .1, Math.min(W + 20, x1 + th) - Math.max(-20, x0 - th), th);
+      // 옷: 오른쪽부터 걸어야 왼쪽 옷이 앞에 옴
+      for (i = b; i >= a; i--) {
+        var d = Math.abs(i - f), al = ez((d - .3) / .45); if (al <= 0) continue; x = at(i); if (x < -u * .6 || x > W + u * .6) continue;
+        var k = kind[i], sc = .97 + seed[i] * .05, s = u / RKU * sc, r = ang * (.7 + seed[i] * .7) + (seed[i] - .5) * .018 + (i === hov ? -.035 : 0);
+        cx.save(); cx.translate(x, ry + th * .35); cx.rotate(r); cx.globalAlpha = al * .34; cx.globalCompositeOperation = 'source-atop'; cx.drawImage(shade(k), -RKW / 2 * s + u * .055, -38 * s + u * .03, RKW * s, RKH * s);
+        cx.globalAlpha = al; cx.globalCompositeOperation = 'source-over'; cx.drawImage(cloth(k, L[i].c.c), -RKW / 2 * s, -38 * s, RKW * s, RKH * s); cx.restore();
+      }
+      // 가운데 옷 사진
+      var c = Math.max(0, Math.min(n - 1, Math.round(f))), q = c - f, far = Math.abs(tf - f) > 1.6;
+      pic.style.transform = 'translateX(' + (W / 2 - pw / 2 + q * sp * 2).toFixed(1) + 'px) rotate(' + (ang * .4).toFixed(4) + 'rad)'; pic.style.opacity = far ? 0 : Math.max(0, 1 - ez((Math.abs(q) - .12) / .36)).toFixed(3);
+      if (c !== cur) { cur = c; var it = L[c]; pic.href = '#/p/' + it.p.c; pic.dataset.p = it.p.c; pic.setAttribute('aria-label', name(it.p) + ' ' + (it.c.n || '') + ' 상품 보기');
+        [].forEach.call(document.querySelectorAll('#rks button'), function (b2) { b2.classList.toggle('on', b2.dataset.rkc === it.c.c); }); document.querySelector('.rka.l').disabled = c < 1; document.querySelector('.rka.r').disabled = c > n - 2; }
+      if (!far && shown !== cur) { shown = cur; it = L[cur]; pic.innerHTML = RKCLIP + imgTag(it.p.img, 700, '').replace(' loading="lazy"', '').replace('<img', '<img draggable="false"') + '<span><b>' + esc(name(it.p)) + '</b><small><i style="background:' + COLOR_HEX[it.c.c] + '"></i>' + esc(it.c.n || it.c.c) + '</small></span>';
+        [1, -1].forEach(function (s2) { var nx = L[cur + s2]; if (nx) { var t = document.createElement('div'); t.innerHTML = imgTag(nx.p.img, 700, '').replace(' loading="lazy"', ''); } }); }
+      if (vis && (f !== tf || drag || Math.abs(ang) > .0008 || Math.abs(av) > .0004)) kick(); else last = 0;
     };
-    var kick = function () { if (!raf && alive) raf = requestAnimationFrame(tick); };
-    var go = function (i) { i = Math.max(0, Math.min(n - 1, i)); vel = 0; tFoc = (i + .5) * sp; tOff = tFoc - W / 2; clamp(); kick(); };
-    box.addEventListener('pointermove', function (e) {
-      var r = box.getBoundingClientRect(), x = e.clientX - r.left;
-      if (drag) { var dx = e.clientX - drag.x; moved += Math.abs(dx); drag.x = e.clientX; vel = -dx * 1.1; tOff -= dx * 1.1; clamp(); tFoc = tOff + W / 2; kick(); return; }
-      if (e.pointerType !== 'mouse') return;
-      if (T > W) tOff = (T - W) * Math.max(0, Math.min(1, (x - W * .08) / (W * .84))); clamp(); tFoc = tOff + x; kick();
-    });
-    box.addEventListener('pointerdown', function (e) { moved = 0; if (e.pointerType === 'mouse') return; drag = { x: e.clientX }; vel = 0; });
-    var up = function () { drag = null; kick(); }; box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up); box.addEventListener('pointerleave', up);
-    box.addEventListener('click', function (e) { if (moved > 8) { e.preventDefault(); e.stopPropagation(); moved = 0; return; } if (!e.target.closest('#rkp') && L[cur]) location.hash = '#/p/' + L[cur].p.c; }, true);
-    box.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); go(cur + d); } });
+    var kick = function () { if (!raf && alive) raf = requestAnimationFrame(frame); };
+    var go = function (i) { tf = Math.max(0, Math.min(n - 1, Math.round(i))); kick(); };
+    var hit = function (e) { var r = box.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, i, m; if (y < ry || e.target.closest('.rkp, .rka')) return -1;
+      for (i = Math.max(0, Math.floor(f - W / sp / 2 - 2)); i < n; i++) { m = at(i); if (m - u * .4 > x) break; if (Math.abs(i - f) > .5 && x > m - u * (kind[i] === 5 || kind[i] === 6 || kind[i] > 9 ? .25 : .34) && x < m + u * (L[i].g === '하의' ? .27 : .35) && y < ry + u * (L[i].g === '하의' ? 1.75 : 1.4)) return i; } return -1; };
+    box.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    box.addEventListener('pointerdown', function (e) { if (e.button || e.target.closest('.rka')) return; drag = { x: e.clientX, x0: e.clientX, f: tf, t: e.timeStamp, v: 0, id: e.pointerId, on: 0 }; });
+    var mv = function (e) {
+      if (!drag) { if (e.pointerType === 'mouse' && box.contains(e.target)) { var h = hit(e); if (h !== hov) { hov = h; box.style.cursor = h >= 0 ? 'pointer' : ''; kick(); } } return; }
+      if (e.pointerId !== drag.id) return; var tot = e.clientX - drag.x0; if (!drag.on && Math.abs(tot) < 7) return; if (!drag.on) { drag.on = 1; hov = -1; box.classList.add('drag'); try { box.setPointerCapture(e.pointerId); } catch (z) {} }
+      var ms = Math.max(1, e.timeStamp - drag.t); drag.v = drag.v * .6 + (e.clientX - drag.x) / ms * .4; drag.x = e.clientX; drag.t = e.timeStamp;
+      tf = Math.max(-.35, Math.min(n - .65, drag.f - tot / stepPx)); kick();
+    };
+    var up = function (e) { if (!drag || e.pointerId !== drag.id) return; var g = drag; drag = null; box.classList.remove('drag'); if (!g.on) return;
+      var fling = e.type === 'pointercancel' || e.timeStamp - g.t > 90 ? 0 : Math.max(-3, Math.min(3, -g.v * 2.2)), t = Math.round(tf + fling); if (t === Math.round(g.f) && Math.abs(e.clientX - g.x0) > 24) t += e.clientX < g.x0 ? 1 : -1; box._skip = 1; setTimeout(function () { box._skip = 0; }, 60); go(t); };
+    box.addEventListener('pointermove', mv); box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up); box.addEventListener('pointerleave', function () { if (hov >= 0) { hov = -1; kick(); } });
+    box.addEventListener('click', function (e) { if (box._skip) { box._skip = 0; e.preventDefault(); e.stopPropagation(); return; } if (e.target.closest('.rkp, .rka')) return; var h = hit(e); if (h >= 0) go(h); }, true);
+    var hold = 0, stop = function () { clearTimeout(hold); hold = 0; };   // 화살표: 한 번에 한 벌, 꾹 누르면 천천히 이어서
+    [].forEach.call(document.getElementById('rkn').querySelectorAll('.rka'), function (b) { var d = +b.dataset.rkd, rep = function () { go(Math.round(tf) + d); hold = setTimeout(rep, 340); };
+      b.addEventListener('pointerdown', function (e) { if (e.button) return; e.stopPropagation(); stop(); go(Math.round(tf) + d); hold = setTimeout(rep, 520); b._p = 1; }); ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (t) { b.addEventListener(t, stop); });
+      b.addEventListener('click', function () { if (b._p) { b._p = 0; return; } go(Math.round(tf) + d); }); b.addEventListener('contextmenu', function (e) { e.preventDefault(); }); });
+    box.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); if (!e.repeat || Math.abs(tf - f) < .4) go(Math.round(tf) + d); } });
+    var wh = 0, wt = 0; box.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); if (e.timeStamp - wt > 200) wh = 0; wt = e.timeStamp; wh += e.deltaX; if (Math.abs(wh) > 90) { go(Math.round(tf) + (wh > 0 ? 1 : -1)); wh = 0; } }, { passive: false });
     var seen = {}; document.getElementById('rks').innerHTML = L.map(function (x) { if (seen[x.c.c]) return ''; seen[x.c.c] = 1; return '<button data-rkc="' + x.c.c + '" aria-label="' + esc(x.c.n || x.c.c) + '" title="' + esc(x.c.n || x.c.c) + '"><i style="background:' + COLOR_HEX[x.c.c] + '"></i></button>'; }).join('');
-    document.getElementById('rks').onclick = function (e) { var b = e.target.closest('[data-rkc]'); if (b) go(L.findIndex(function (x) { return x.c.c === b.dataset.rkc; }) + 1); };
-    var io = new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) kick(); }); io.observe(box);
-    var ro = new ResizeObserver(size); ro.observe(box); size(); go(Math.floor(n * .3)); off = tOff; foc = tFoc - 60;
-    RACK = { stop: function () { alive = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); }, go: go };
+    document.getElementById('rks').onclick = function (e) { var b = e.target.closest('[data-rkc]'); if (!b) return; var i = L.findIndex(function (x) { return x.c.c === b.dataset.rkc; }); if (Math.abs(i - f) > 14) f = i + (f < i ? -14 : 14); go(i); };   // 멀면 가까운 데서부터 미끄러져 옴
+    var io = new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) rackImg(kick); }, { rootMargin: '300px' }); io.observe(box);
+    var ro = new ResizeObserver(size); ro.observe(box); size();
+    window.__rk = function () { return Math.round(tf); };
+    RACK = { stop: function () { alive = false; stop(); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); }, go: go };
   }
+  var RKCLIP = '<svg class="rkh" viewBox="0 0 200 60" aria-hidden="true"><defs><linearGradient id="rkm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f959c"/><stop offset=".25" stop-color="#f4f6f8"/><stop offset=".6" stop-color="#9aa1a9"/><stop offset="1" stop-color="#6d747c"/></linearGradient></defs><path d="M100 41V24c0-5 7-5 7-12a7.5 7.5 0 0 0-15 0" fill="none" stroke="#7b828a" stroke-width="3.2" stroke-linecap="round"/><path d="M100 41V24c0-5 7-5 7-12a7.5 7.5 0 0 0-15 0" fill="none" stroke="#e9ecef" stroke-width="1" stroke-linecap="round"/><rect x="22" y="39" width="156" height="5" rx="2.5" fill="url(#rkm)"/><path d="M36 34h16l3 24H33z M148 34h16l3 24h-22z" fill="url(#rkm)" stroke="#5d646c" stroke-width=".7"/></svg>';
   function rackDraw() { var el = document.getElementById('rackbox'); if (!el || !D) return; el.innerHTML = rackHtml(); rackStart(); }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-rackg]'); if (b) { RACKG = b.dataset.rackg; rackDraw(); } });
 
