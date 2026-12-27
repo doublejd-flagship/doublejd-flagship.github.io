@@ -27,13 +27,15 @@ const texPatch = () => canvas(512, 256, (g, w, h) => {
   for (let i = 0; i < 64; i++) { const x = r() * w, y = r() * h, s = 22 + r() * 34, c = P[i % 6]; for (const ox of [-w, 0, w]) { g.fillStyle = c; g.beginPath(); for (let k = 0; k < 7; k++) { const a = k / 7 * 6.283, d = s * (.75 + ((i * 7 + k * 13) % 10) / 22); g.lineTo(x + ox + Math.cos(a) * d, y + Math.sin(a) * d); } g.closePath(); g.fill(); g.setLineDash([5, 4]); g.lineWidth = 1.6; g.strokeStyle = 'rgba(70,40,90,.35)'; g.stroke(); } }
 });
 
-// ---- 옷 모양: 옷걸이에 걸린 앞모습을 얇게 부풀린 것 ----
-function garment(kind) {
-  const s = new T.Shape();
-  if (kind === 'top') { s.moveTo(-.09, 0); s.quadraticCurveTo(0, .05, .09, 0); s.lineTo(.27, -.07); s.quadraticCurveTo(.36, -.12, .39, -.3); s.lineTo(.44, -.74); s.lineTo(.33, -.77); s.lineTo(.27, -.4); s.lineTo(.28, -.82); s.quadraticCurveTo(0, -.87, -.28, -.82); s.lineTo(-.27, -.4); s.lineTo(-.33, -.77); s.lineTo(-.44, -.74); s.lineTo(-.39, -.3); s.quadraticCurveTo(-.36, -.12, -.27, -.07); s.closePath(); }
-  else { s.moveTo(-.2, 0); s.lineTo(.2, 0); s.quadraticCurveTo(.33, -.45, .29, -1.02); s.lineTo(.06, -1.02); s.lineTo(0, -.42); s.lineTo(-.06, -1.02); s.lineTo(-.29, -1.02); s.quadraticCurveTo(-.33, -.45, -.2, 0); }
-  const g = new T.ExtrudeGeometry(s, { depth: .045, bevelEnabled: true, bevelThickness: .028, bevelSize: .022, bevelSegments: 2, curveSegments: 5 }); g.translate(0, 0, -.022); g.computeVertexNormals(); return g;
+// ---- 옷·마네킹 모양: wear.bin(거리함수로 빚은 옷의 겉면. 점 위치 int16/8192, 법선 int8, 그늘 uint8, 면 uint16) ----
+const WI = {"crew":[0,1811,10944],"hood":[40000,2080,12504],"jack":[85808,2011,12132],"puff":[130184,2321,13872],"knit":[181140,1846,11160],"pant":[221920,1747,10476],"jean":[260344,1817,10896],"w_hood":[300308,2984,18000],"w_crew":[366148,2798,16932],"w_jack":[427992,3100,18864],"w_puff":[496720,3598,21696],"w_wide":[576092,2675,16068],"w_jean":[634980,2542,15240],"w_hat":[690880,1304,7824],"w_shoe":[719568,1604,9600],"w_body":[754808,1669,9996]};
+const WB = await fetch(new URL('./wear.bin?v=1', import.meta.url)).then((r) => { if (!r.ok) throw new Error('wear'); return r.arrayBuffer(); });
+function wear(k, sx = 1, sy = sx, sz = sx, dy = 0) {
+  const [o, n, t] = WI[k], p = new Int16Array(WB, o, n * 3), b = new Int8Array(WB.slice(o + n * 6, o + n * 10)), a = new Uint8Array(b.buffer), P = new Float32Array(n * 3), N = new Float32Array(n * 3), Q = new Float32Array(n * 3), U = new Float32Array(n * 2);
+  for (let i = 0; i < n; i++) { const x = p[i * 3] / 8192, y = p[i * 3 + 1] / 8192, z = p[i * 3 + 2] / 8192, g = Math.pow(a[i * 4 + 3] / 255, .8); P.set([x * sx, (y + dy) * sy, z * sz], i * 3); const m = new T.Vector3(b[i * 4] / sx, b[i * 4 + 1] / sy, b[i * 4 + 2] / sz).normalize(); N.set([m.x, m.y, m.z], i * 3); Q.set([g, g, g], i * 3); U.set([x + .5, -y], i * 2); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(N, 3)); g.setAttribute('color', new T.BufferAttribute(Q, 3)); g.setAttribute('uv', new T.BufferAttribute(U, 2)); g.setIndex(new T.BufferAttribute(new Uint16Array(WB.slice(o + n * 10, o + n * 10 + t * 2)), 1)); return g;
 }
+const TOPS = ['crew', 'hood', 'knit', 'jack', 'puff', 'crew'], PANTS = ['pant', 'jean'];
 
 export function open(el, opt) {
   const W = () => el.clientWidth, H = () => el.clientHeight;
@@ -72,13 +74,14 @@ export function open(el, opt) {
   box(2.75, 2.12, .14, steel, -2.1, 1.08, WALL + .52); flat(add(new T.PlaneGeometry(2.62, 1.97), new T.MeshBasicMaterial({ map: gw, color: '#f0f0f0' }), -2.1, 1.09, WALL + .6)).receiveShadow = false; block(-2.1, WALL + .3, 2.9, 1);
 
   // ---- 옷 ----
-  const gt = garment('top'), gp = garment('pants'), hook = new T.TorusGeometry(.045, .008, 5, 10, 4.4), hanger = new T.BoxGeometry(.44, .035, .03);
-  const plain = new T.MeshStandardMaterial({ roughness: .92 }), pats = { gs: [texStripe('#a6d64a', '#3b4aa0')], ps: [texStripe('#e277b4', '#6c5cb4')], bp: [texPlaid('#1f6fd0', '#0d1430')], yp: [texPlaid('#e3b52c', '#1b1a18')] };
-  Object.keys(pats).forEach((k) => { pats[k] = std({ map: pats[k][0], roughness: .92 }); });
-  const inst = { top: [], pants: [] }, hooks = [], hangs = [], q = new T.Quaternion(), e3 = new T.Euler(), one = new T.Vector3(1, 1, 1);
+  const GM = {}; TOPS.forEach((k) => { GM[k] = GM[k] || wear(k, .74, .74, .32, .12); }); PANTS.forEach((k) => { GM[k] = wear(k, .74, .74, .42, .04); });
+  const hook = new T.TorusGeometry(.045, .008, 5, 10, 4.4), hanger = new T.BoxGeometry(.44, .035, .03);
+  const plain = new T.MeshStandardMaterial({ roughness: .92, vertexColors: true }), pats = { gs: [texStripe('#a6d64a', '#3b4aa0')], ps: [texStripe('#e277b4', '#6c5cb4')], bp: [texPlaid('#1f6fd0', '#0d1430')], yp: [texPlaid('#e3b52c', '#1b1a18')] };
+  Object.keys(pats).forEach((k) => { pats[k] = std({ map: rep(pats[k][0], 1, 1), roughness: .92, vertexColors: true }); });
+  const inst = {}, rk = rnd(41), hooks = [], hangs = [], q = new T.Quaternion(), e3 = new T.Euler(), one = new T.Vector3(1, 1, 1);
   const place = (kind, col, x, y, z, ry, sc = 1) => {
     const m = new T.Matrix4().compose(new T.Vector3(x, y, z), q.setFromEuler(e3.set(0, ry, 0)).clone(), new T.Vector3(sc, sc, sc));
-    if (pats[col]) { const o = add(gt, pats[col]); o.applyMatrix4(m); } else inst[kind].push([m, col]);
+    const L = kind === 'top' ? TOPS : kind === 'pants' ? PANTS : [kind], k = pats[col] ? (col[1] === 'p' ? 'jack' : 'knit') : L[rk() * L.length | 0]; if (pats[col]) { const o = add(GM[k], pats[col]); o.applyMatrix4(m); } else (inst[k] = inst[k] || []).push([m, col]);
     const up = new T.Matrix4().makeTranslation(0, .1, 0); hooks.push(m.clone().multiply(up)); hangs.push(m.clone().multiply(new T.Matrix4().makeTranslation(0, .03, 0)));
   };
   const rr = rnd(99);
@@ -95,25 +98,23 @@ export function open(el, opt) {
   rack(4.9, -1.1, 2.3, Math.PI / 2 + .06, ['t#2f3a46', 't#1f2023', 't#a9aaac', 't#17181a', 't#f0efec', 't#b4152b', 't#1c2748', 't#3a2a22', 't#26262a', 't#9b9da1']);
   rack(-4.55, -.95, 2.3, Math.PI / 2 - .05, ['t#e8e6e2', 't#6b4128', 't#b6cbdc', 'p#77797d', 't#4a2c1e', 'p#5d5f63', 't#d0d2d4', 'p#2b2c30', 't#1d1e21', 'p#8c8e92']);
   // 벽에 건 니트
-  [['#23409a', -.25, 1], ['#17181b', .15], ['#1f1f22', .33], ['#2b7fe0', .51], ['#c4c5c7', .69], ['#d3d4d5', .87], ['#1c1c1f', 1.05], ['#f0cf27', 1.23], ['#b98a54', 1.72, 1]].forEach(([c, x, f]) => place('top', c, x, 2.12, WALL + (f ? .5 : .42), f ? 0 : 1.35));
-  [['#9dbdea', 2.95], ['#a8a9ab', 3.15], ['#1b1b1e', 3.35], ['#164a38', 3.55], ['#1e2a55', 3.75], ['#e2365f', 4.42, 1]].forEach(([c, x, f]) => place('top', c, x, 2.12, WALL + (f ? .5 : .42), f ? 0 : 1.35));
+  [['#23409a', -.25, 1], ['#17181b', .15], ['#1f1f22', .33], ['#2b7fe0', .51], ['#c4c5c7', .69], ['#d3d4d5', .87], ['#1c1c1f', 1.05], ['#f0cf27', 1.23], ['#b98a54', 1.72, 1]].forEach(([c, x, f]) => place(['knit', 'crew'][x * 100 & 1], c, x, 2.12, WALL + (f ? .5 : .42), f ? 0 : 1.35));
+  [['#9dbdea', 2.95], ['#a8a9ab', 3.15], ['#1b1b1e', 3.35], ['#164a38', 3.55], ['#1e2a55', 3.75], ['#e2365f', 4.42, 1]].forEach(([c, x, f]) => place(['knit', 'crew'][x * 100 & 1], c, x, 2.12, WALL + (f ? .5 : .42), f ? 0 : 1.35));
 
   // ---- 진열대와 마네킹 ----
   const tread = texTread(), top2 = std({ map: tread, roughness: .4, metalness: .45 });
   function stage(x, z, w, d) { box(w, .16, d, [steel, steel, top2, steel, steel, steel], x, .2, z); flat(box(w - .3, .12, d - .3, blueL, x, .07, z)); under(x, z, w + 1.7, d + 1.6); block(x, z, w + .1, d + .1); }
-  const lathe = (pts) => new T.LatheGeometry(pts.map((p) => new T.Vector2(p[0], p[1])), 28);
-  const torsoG = lathe([[.001, 0], [.2, 0], [.215, .05], [.235, .2], [.24, .42], [.21, .55], [.12, .62], [.07, .65], [.001, .65]]);
-  const legG = lathe([[.001, 0], [.085, 0], [.11, .06], [.165, .35], [.17, .55], [.14, .84], [.001, .86]]);
-  function decal(p, r, a, y, h, tex, back) { const m = flat(add(new T.CylinderGeometry(r, r, h, 20, 1, true, -a / 2 + (back ? Math.PI : 0), a), std({ map: tex, transparent: true, side: T.DoubleSide }), 0, y, 0, p)); m.scale.z = .95; m.scale.x = 1.36; return m; }
+  const WM = {}, wm = (k) => WM[k] || (WM[k] = wear(k));
+  function decal(p, w, h, y, tex, back) {   // 그림을 옷 겉면 그대로에 입힘: 앞(뒤)을 보는 면만 골라 같은 모양 위에 얹음
+    const G = wm(p.userData.top), P = G.attributes.position, N = G.attributes.normal, I = G.index.array, s = back ? -1 : 1, J = [], U = new Float32Array(P.count * 2), c = tex.image.getContext('2d'); c.clearRect(0, 0, tex.image.width, 2); c.clearRect(0, tex.image.height - 2, tex.image.width, 2); c.clearRect(0, 0, 2, tex.image.height); c.clearRect(tex.image.width - 2, 0, 2, tex.image.height);
+    for (let i = 0; i < P.count; i++) { U[i * 2] = s * P.getX(i) / w + .5; U[i * 2 + 1] = (P.getY(i) - y) / h + .5; }
+    for (let i = 0; i < I.length; i += 3) if ([0, 1, 2].every((k) => N.getZ(I[i + k]) * s > .12 && Math.abs(P.getX(I[i + k])) < .22) && [0, 1, 2].some((k) => { const u = U[I[i + k] * 2], v = U[I[i + k] * 2 + 1]; return u > -.1 && u < 1.1 && v > -.1 && v < 1.1; })) J.push(I[i], I[i + 1], I[i + 2]);
+    const g = new T.BufferGeometry(); ['position', 'normal', 'color'].forEach((k) => g.setAttribute(k, G.attributes[k])); g.setAttribute('uv', new T.BufferAttribute(U, 2)); g.setIndex(J); const m = std({ map: tex, transparent: true, vertexColors: true, roughness: .9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); return flat(add(g, m, 0, 0, 0, p));
+  }
   function mannequin(x, z, ry, o) {
-    const g = new T.Group(); g.position.set(x, .28, z); g.rotation.y = ry; S.add(g);
-    [-1, 1].forEach((s) => { const l = add(legG, std({ color: o.pants, roughness: .95 }), s * .135, .06, 0, g); l.scale.z = .95; const f = add(new T.SphereGeometry(.075, 14, 10), std({ color: o.shoe || '#8fb4d6' }), s * .13, .045, .06, g); f.scale.set(.85, .62, 1.7); });
-    const col = std({ color: o.top, roughness: o.shiny ? .42 : .95 }), t = add(torsoG, col, 0, .84, 0, g); t.scale.set(1.36, 1, .95);
-    [-1, 1].forEach((s) => { const a = add(new T.CapsuleGeometry(.094, .46, 6, 14), col, s * .362, 1.13, .01, g); a.rotation.z = s * .17; const c = add(new T.CylinderGeometry(.062, .066, .06, 14), std({ color: o.cuff || o.top }), s * .42, .845, .01, g); c.rotation.z = s * .17; add(new T.SphereGeometry(.045, 10, 8), white, s * .43, .79, .02, g); });
-    add(new T.CylinderGeometry(.05, .062, .16, 14), white, 0, 1.53, 0, g); const hd = add(new T.SphereGeometry(.115, 24, 18), white, 0, 1.7, .01, g); hd.scale.set(.88, 1.2, 1);
-    if (o.hem) { const h = add(new T.CylinderGeometry(.226, .22, .05, 24), std({ color: o.hem }), 0, .83, 0, g); h.scale.set(1.36, 1, .95); }
-    if (o.hat) { const hm = std({ color: o.hat, roughness: 1 }), h = add(new T.SphereGeometry(.13, 22, 12, 0, 6.283, 0, 1.75), hm, 0, 1.735, 0, g); h.scale.set(.93, 1.12, 1.02); const b = add(new T.TorusGeometry(.115, .024, 8, 26), hm, 0, 1.735, .004, g); b.rotation.x = Math.PI / 2; b.scale.set(.96, 1.05, 1.5); if (o.ear) [-1, 1].forEach((s) => { const e = add(new T.ConeGeometry(.05, .085, 12), hm, s * .085, 1.865, 0, g); e.rotation.z = -s * .5; }); if (o.cap) { const v = add(new T.CylinderGeometry(.095, .095, .014, 20), hm, 0, 1.735, o.cap * .11, g); v.scale.z = 1.1; } }
-    if (o.hood) { const h = add(new T.TorusGeometry(.115, .062, 10, 22), std({ color: o.hood }), 0, 1.47, -.035, g); h.rotation.x = Math.PI / 2 - .35; }
+    const g = new T.Group(); g.position.set(x, .28, z); g.rotation.y = ry; S.add(g); g.userData.top = 'w_' + o.t; const c = (col, r = .95) => std({ color: col, roughness: r, vertexColors: true });
+    add(wm('w_body'), c('#f3f3f1', .5), 0, 0, 0, g); add(wm('w_shoe'), c(o.shoe || '#e9e8e4', .8), 0, 0, 0, g); add(wm('w_' + (o.p || 'wide')), c(o.pants), 0, 0, 0, g); add(wm('w_' + o.t), c(o.top, o.shiny ? .5 : .95), 0, 0, 0, g);
+    if (o.hat) { const h = c(o.hat, 1); add(wm('w_hat'), h, 0, 0, 0, g); if (o.ear) [-1, 1].forEach((s) => { const e = add(new T.ConeGeometry(.04, .075, 12), std({ color: o.hat, roughness: 1 }), s * .062, 1.905, .005, g); e.rotation.z = -s * .45; }); if (o.cap) { const v = add(new T.CylinderGeometry(.088, .088, .012, 20), std({ color: o.hat, roughness: 1 }), 0, 1.752, o.cap * .1, g); v.scale.z = 1.05; } }
     return g;
   }
   const bearFace = (bg, line) => canvas(256, 256, (g) => { if (bg) { const l = g.createRadialGradient(128, 135, 60, 128, 135, 124); l.addColorStop(0, 'rgba(255,225,225,1)'); l.addColorStop(.62, 'rgba(255,215,215,.75)'); l.addColorStop(1, 'rgba(255,200,200,0)'); g.fillStyle = l; g.fillRect(0, 0, 256, 256); g.fillStyle = bg; [[82, 76, 30], [174, 76, 30]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }); g.beginPath(); g.ellipse(128, 138, 76, 66, 0, 0, 7); g.fill(); } g.strokeStyle = g.fillStyle = line; g.lineWidth = 11; g.lineCap = 'round'; g.beginPath(); g.moveTo(66, 104); g.lineTo(190, 156); g.moveTo(190, 104); g.lineTo(66, 156); g.stroke(); g.beginPath(); g.ellipse(128, 172, 11, 9, 0, 0, 7); g.fill(); });
@@ -121,12 +122,12 @@ export function open(el, opt) {
   const flower = canvas(256, 256, (g) => { g.fillStyle = '#17181a'; for (let k = 0; k < 5; k++) { const a = -1.57 + k * 1.257; g.beginPath(); g.ellipse(128 + Math.cos(a) * 46, 112 + Math.sin(a) * 46, 40, 27, a, 0, 7); g.fill(); } g.strokeStyle = '#d8d9dc'; g.lineWidth = 7; g.beginPath(); g.moveTo(54, 78); g.lineTo(204, 146); g.moveTo(202, 78); g.lineTo(54, 146); g.stroke(); });
   const inner = canvas(64, 64, (g) => { g.fillStyle = '#1b1c1f'; g.fillRect(8, 0, 48, 64); });
   stage(-4.1, 2.75, 2.5, 1.55);
-  const mA = mannequin(-4.65, 2.75, .28, { top: '#2b2622', pants: '#6c6a67', shoe: '#5b5a58', hat: '#121315', hood: '#232427' }); decal(mA, .246, 1.05, 1.13, .56, inner);
-  const sc = std({ map: texScarf(), roughness: 1 }), s1 = add(new T.TorusGeometry(.105, .062, 12, 24), sc, 0, 1.48, .03, mA); s1.rotation.x = Math.PI / 2 - .2; [-1, 1].forEach((s) => { const k = box(.1, .5, .045, sc, s * .085, 1.21 - (s > 0 ? .04 : 0), .262, mA); k.rotation.z = s * .05; });
-  const mB = mannequin(-3.55, 2.8, .12, { top: '#c5101f', pants: '#48566a', hat: '#f1ece4', ear: 1, hem: '#f4f3f1' }); decal(mB, .249, 1.75, 1.12, .44, bearFace('#a50a18', '#ff7a1a'));
+  const mA = mannequin(-4.65, 2.75, .28, { t: 'jack', top: '#2b2622', pants: '#6c6a67', shoe: '#5b5a58', hat: '#121315', hood: '#232427' }); decal(mA, .13, .44, 1.17, inner);
+  const sc = std({ map: texScarf(), roughness: 1 }), s1 = add(new T.TorusGeometry(.088, .046, 12, 24), sc, 0, 1.525, .012, mA); s1.rotation.x = Math.PI / 2 - .2; [-1, 1].forEach((s) => { const k = box(.085, .46, .035, sc, s * .075, 1.27 - (s > 0 ? .04 : 0), .185, mA); k.rotation.z = s * .05; });
+  const mB = mannequin(-3.55, 2.8, .12, { t: 'crew', p: 'jean', top: '#c5101f', pants: '#48566a', hat: '#f1ece4', ear: 1, hem: '#f4f3f1' }); decal(mB, .37, .37, 1.17, bearFace('#a50a18', '#ff7a1a'));
   stage(4.35, 2.75, 2.5, 1.5);
-  const mC = mannequin(3.85, 2.75, .2 + Math.PI, { top: '#a3a4aa', pants: '#1e2127', shoe: '#dcdcda', hat: '#9cc6cc', hood: '#17181a', cap: 1, shiny: 1, hem: '#a6d64a' }); decal(mC, .25, 1.6, 1.15, .4, flower, true);
-  const mD = mannequin(4.9, 2.72, -.22, { top: '#3f4954', pants: '#c4c1b7', shoe: '#f2f1ee', hat: '#22344c', hood: '#17181a', shiny: 1, cuff: '#25282c' }); decal(mD, .247, 1.15, 1.12, .58, openKnit);
+  const mC = mannequin(3.85, 2.75, .2 + Math.PI, { t: 'puff', top: '#a3a4aa', pants: '#1e2127', shoe: '#dcdcda', hat: '#9cc6cc', hood: '#17181a', cap: 1, shiny: 1, hem: '#a6d64a' }); decal(mC, .36, .36, 1.18, flower, true);
+  const mD = mannequin(4.9, 2.72, -.22, { t: 'puff', top: '#3f4954', pants: '#c4c1b7', shoe: '#f2f1ee', hat: '#22344c', hood: '#17181a', shiny: 1, cuff: '#25282c' }); decal(mD, .27, .52, 1.15, openKnit);
 
   // 모자 선반
   { const x = -4.95, z = WALL + .35; box(2.2, 2.3, .08, conc, x, 1.15, z - .3); [-1, 1].forEach((s) => { box(.07, 2.35, .5, steel, x + s * 1.06, 1.17, z); flat(box(.04, 2.2, .04, s < 0 ? redL : blueL, x + s * 1.16, 1.15, z - .22)); }); [.5, 1.15, 1.8].forEach((y) => box(2.1, .05, .5, steel, x, y, z));
@@ -140,7 +141,7 @@ export function open(el, opt) {
   box(1.25, .42, .62, std({ color: '#55565b', roughness: .6 }), 1.3, .21, -1.75); block(1.3, -1.75, 1.3, .7);
 
   // 인스턴스로 한 번에
-  [['top', gt], ['pants', gp]].forEach(([k, g]) => { const L = inst[k], m = new T.InstancedMesh(g, plain, L.length); L.forEach(([mx, c], i) => { m.setMatrixAt(i, mx); m.setColorAt(i, C(c)); }); m.castShadow = m.receiveShadow = true; S.add(m); });
+  Object.keys(inst).forEach((k) => { const L = inst[k], m = new T.InstancedMesh(GM[k], plain, L.length); L.forEach(([mx, c], i) => { m.setMatrixAt(i, mx); m.setColorAt(i, C(c)); }); m.castShadow = m.receiveShadow = true; S.add(m); });
   { const a = new T.InstancedMesh(hook, steel, hooks.length), b = new T.InstancedMesh(hanger, dark, hangs.length); hooks.forEach((m, i) => a.setMatrixAt(i, m)); hangs.forEach((m, i) => b.setMatrixAt(i, m)); S.add(a, b); }
 
   // ---- 천호 ----
