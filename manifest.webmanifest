@@ -1,7 +1,7 @@
 {
-  "name": "DBJD 천호",
-  "short_name": "DBJD 천호",
-  "description": "더블제이디 천호점 신상품·인기 순위·코디",
+  "name": "더블제이디 천호",
+  "short_name": "더블제이디 천호",
+  "description": "현대백화점 천호점 더블제이디 매장의 신상품, 인기 순위, 추천 코디, 3D 매장 구경",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
