@@ -3474,29 +3474,52 @@ body[data-look="d"] #app.hm .hbp {font-size:12px; padding:0 12px; gap:12px;}
   body[data-look="d"][data-r="home"]:not(.shopon) #wdk {display:block;}
   #wdk .op {display:flex; align-items:center; gap:10px; height:52px; padding:0 20px 0 14px; border:0; background:#0a0a0a; color:#fff; font-weight:700; font-size:15px; line-height:1; font-family:inherit; white-space:nowrap; cursor:pointer;}
   #wdk .op svg {margin-top:-14px; height:46px; width:25px; transform:rotate(-8deg);}
-  #wdk .pn {display:none; background:#0a0a0a; color:#fff; padding:10px 12px;}
+  #wdk .pn {display:none; background:#0a0a0a; color:#fff; padding:10px 14px 8px; max-width:calc(100vw - 24px); box-sizing:border-box;}
   #wdk.on .op {display:none;}
   #wdk.on .pn {display:block;}
-  #wdk p {margin:0 0 8px; font-size:12.5px; text-align:center; white-space:nowrap;}
-  #wdk .pn > div {display:flex; align-items:flex-end; justify-content:center; gap:4px;}
-  #wdk [data-wc] {width:38px; height:50px; padding:0; border:0; background:none; cursor:pointer; display:grid; place-items:center; transition:transform .18s;}
-  #wdk [data-wc].on {transform:translateY(-9px);}
-  #wdk [data-wc] svg {filter:drop-shadow(0 0 1px rgba(255,255,255,.9));}
-  #wdk [data-wc].on::after {content:''; position:absolute; bottom:-6px; left:12px; right:12px; height:3px; background:#fff;}
-  #wdk [data-wc] {position:relative;}
-  #wdk :is(.ok, .er) {height:40px; margin-left:8px; padding:0 16px; border:0; background:#fff; color:#0a0a0a; font-weight:700; font-size:14px; line-height:1; font-family:inherit; white-space:nowrap; cursor:pointer; align-self:center;}
-  #wdk .er {background:#333; color:#fff;}
+  #wdk .tp {display:flex; align-items:center; gap:8px; height:34px;}
+  #wdk p {margin:0 auto 0 0; min-width:0; font-size:13px; line-height:1.35;}
+  #wdk :is(.ok, .er, .sd) {flex:none; height:32px; padding:0 14px; border:0; background:#fff; color:#0a0a0a; font-weight:700; font-size:13px; line-height:1; font-family:inherit; white-space:nowrap; cursor:pointer;}
+  #wdk :is(.er, .sd) {background:#2a2a2c; color:#fff; font-weight:500;}
   #wdk .er.on {background:#e8132b;}
-  @media (max-width:479px) {
-#wdk .pn {padding:10px 6px;}
-#wdk .pn > div {gap:0;}
+  #wdk :is(.tl, .cl, .sp) {display:flex; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none;}
+  #wdk :is(.tl, .cl, .sp)::-webkit-scrollbar {display:none;}
+  #wdk .tl {justify-content:space-between; gap:2px; margin-top:6px;}
+  #wdk [data-wt] {flex:none; display:flex; flex-direction:column; align-items:center; gap:5px; min-width:84px; padding:7px 6px 8px; border:0; background:none; color:#b9bdc3; font-size:12px; line-height:1; font-family:inherit; white-space:nowrap; cursor:pointer;}
+  #wdk [data-wt].on {background:#2a2a2c; color:#fff;}
+  #wdk [data-wt] svg {transition:transform .18s;}
+  #wdk [data-wt].on svg {transform:translateY(-2px) rotate(-6deg);}
+  #wdk .sp {display:none; justify-content:center; gap:6px; padding:6px 0 0;}
+  #wdk.st .sp {display:flex;}
+  #wdk [data-ws] {flex:none; width:44px; height:42px; padding:0; border:0; background:#e2cba0; display:grid; place-items:center; cursor:pointer; opacity:.5;}
+  #wdk [data-ws].on {opacity:1;}
+  #wdk [data-ws] path {fill:#0a0a0a;}
+  #wdk .cl {padding-top:12px;}
+  #wdk [data-wc] {position:relative; flex:none; width:27px; height:46px; padding:0; border:0; background:none; cursor:pointer; display:grid; place-items:center; transition:transform .18s;}
+  #wdk [data-wc].on {transform:translateY(-8px);}
+  #wdk [data-wc] svg {filter:drop-shadow(0 0 1px rgba(255,255,255,.9));}
+  #wdk [data-wc].on::after {content:''; position:absolute; bottom:-5px; left:5px; right:5px; height:3px; background:#fff;}
+  @media (max-width:999px) {
+#wdk.on {left:0; right:0; bottom:0; transform:none;}
+#wdk .pn {max-width:none; padding:8px 0 calc(8px + env(safe-area-inset-bottom));}
+#wdk .tp {padding:0 12px;}
+#wdk p {font-size:12.5px;}
+#wdk .tl {justify-content:flex-start; padding:0 8px;}
+#wdk [data-wt] {min-width:76px;}
+#wdk .cl {padding:12px 10px 0;}
 #wdk [data-wc] {width:34px;}
-#wdk [data-wc].on::after {left:9px; right:9px;}
-#wdk p {font-size:12px;}
-#wdk .ok {padding:0 12px; margin-left:4px;}
-#wdk .er {position:absolute; right:0; bottom:100%;}
+#wdk .sp {padding:6px 12px 0;}
 }
   #wdk, #wdk * {border-radius:0 !important;}
+  @media (max-width:479px) {
+#wdk :is(.ok, .er, .sd) {padding:0 10px;}
+#wdk .er {position:absolute; right:0; bottom:100%;}
+}
+  #wcr {display:none; position:fixed; left:0; top:0; z-index:30; pointer-events:none; box-sizing:border-box; border:1.5px solid currentColor; border-radius:50%; box-shadow:0 0 0 1px rgba(255,255,255,.75);}
+  #wcr.t4 {border-radius:0; border-width:0 0 3px; box-shadow:none; rotate:-43deg;}
+  #wcr.t6 {border-radius:0;}
+  #wcr.t8 {border:0; box-shadow:none; opacity:.4;}
+  #wcr svg {width:100%; height:100%; display:block; fill:currentColor;}
   @media (prefers-reduced-motion:reduce) {
 .msk, .msk * {animation:none !important;}
 }
@@ -3910,9 +3933,21 @@ body[data-look="d"] #app.hm .hbp {font-size:12px; padding:0 12px; gap:12px;}
       ['pointerup', 'pointercancel'].forEach(function (t) { s.addEventListener(t, function () { if (d && d.m) { s._m = 1; setTimeout(function () { s._m = 0; }, 50); s.style.setProperty('--a', (Math.random() * 16 - 8).toFixed(1) + 'deg'); } d = null; s.classList.remove('up'); }); }); s.addEventListener('click', function (e) { if (s._m) { e.stopPropagation(); e.preventDefault(); } }, true); });
   }
   // ---------- v181 그래피티 벽: 홈 배경에만 칠해지고, 모두가 칠한 것이 계속 쌓임(지우기 없음). 저장은 앱스 스크립트 ?hp=wall ----------
-  //  한 획 = "색,ax,ay,씨앗,dx,dy,dx,dy…" · ax/ay 벽 안 자리(0~10000) · 뒤는 그 자리에서 이어 그린 점(기준 화면 px). 화면 크기가 달라도 모양은 그대로, 자리만 비율로 옮김
-  var WCOL = [['#e8132b', '빨강'], ['#ffc400', '노랑'], ['#1b9ae4', '파랑'], ['#ff4fa0', '핑크'], ['#19a558', '초록'], ['#7b8087', '회색'], ['#b9c0c7', '은색'], ['#0b0b0c', '검정']];
-  var WLRE = /^[0-7],\d{1,5},\d{1,5},\d{1,6}(,-?\d{1,4}){2,160}$/, WL = null, WLQ = [], WLSEND = 0;
+  //  한 획 = "도구×100+색,ax,ay,씨앗,dx,dy,dx,dy…" (스텐실은 뒤 두 숫자 = 모양,기울기 · 같은 자리에 머문 점 0,0 = 진해지고 흘러내림) · ax/ay 벽 안 자리(0~10000) · 뒤는 그 자리에서 이어 그린 점(기준 화면 px). 화면 크기가 달라도 모양은 그대로, 자리만 비율로 옮김
+  var WCOL = [['#e8132b', '신호 빨강'], ['#ffc400', '노랑'], ['#1b9ae4', '파랑'], ['#ff4fa0', '핑크'], ['#19a558', '초록'], ['#7b8087', '회색'], ['#b9c0c7', '크롬 은색'], ['#0b0b0c', '검정'],
+    ['#ff6414', '오렌지'], ['#ff9a1f', '망고'], ['#ffec3d', '레몬'], ['#b6e62e', '라임'], ['#3fe04f', '형광 초록'], ['#86e3c6', '민트'], ['#00a59b', '청록'], ['#86d3f7', '하늘'], ['#1647cf', '코발트'], ['#141f57', '남색'],
+    ['#6c2cc4', '보라'], ['#b89cec', '라일락'], ['#b3107c', '자주'], ['#ffb9d3', '연핑크'], ['#7c1029', '버건디'], ['#b9472b', '벽돌'], ['#6a3d20', '갈색'], ['#e2cba0', '모래'], ['#707c2b', '올리브'], ['#0d5a39', '숲초록'],
+    ['#3d4147', '아스팔트'], ['#ffffff', '흰색'], ['#c8a03c', '금색'], ['#ba6a3c', '구리'], ['#ff2bb4', '형광 핑크'], ['#ff4a26', '형광 다홍']];
+  var WMET = { 6: 1, 30: 1, 31: 1 }, WCORD = [7, 28, 5, 6, 29, 22, 0, 33, 23, 8, 9, 1, 10, 11, 12, 4, 27, 26, 13, 14, 15, 2, 16, 17, 18, 19, 20, 32, 3, 21, 25, 24, 31, 30];
+  // 도구: n 이름, d 설명, r 굵기(기준 화면 px), s 찍는 간격, k 노즐 자국(0 보통 · 1 또렷 · 2 부드러움)
+  var WT = [{ n: '스탠다드 캡', d: '기본 노즐이에요. 누르고 있으면 진해지고 흘러내려요', r: 30, s: .3, k: 0 }, { n: '스키니 캡', d: '가늘고 또렷한 선. 태그와 외곽선에 좋아요', r: 8.5, s: .24, k: 1 }, { n: '팻 캡', d: '넓고 부드럽게 퍼져요. 굵은 태그와 면 채우기용', r: 62, s: .22, k: 2 }, { n: '캘리그라피 캡', d: '납작하게 뿜어서 방향에 따라 굵기가 달라져요', r: 32, s: .1, k: 1 },
+    { n: '사각 마커', d: '비스듬한 펜촉으로 글씨 쓰듯 그려요', r: 19, s: .12 }, { n: '몹 마커', d: '잉크가 뚝뚝 흐르는 둥근 스펀지 마커', r: 19, s: .2 }, { n: '롤러', d: '바탕을 한 번에 칠해요. 오래 밀면 페인트가 말라요', r: 48, s: .16 }, { n: '소화기', d: '페인트를 넣은 소화기. 크게 튀고 많이 흘러요', r: 118, s: .34, k: 2 }, { n: '스텐실', d: '모양을 고르고 벽을 누르면 찍혀요', r: 92, s: 1 }];
+  var WTORD = [1, 0, 2, 3, 4, 5, 6, 7, 8];
+  // 스텐실 모양(100×100). 천호 얼굴의 눈은 얼굴을 가로지르는 큰 X 하나
+  var WST = [['천호', 'M22 6c9 0 15 5 17 11a44 44 0 0 1 22 0C63 11 69 6 78 6c11 0 18 8 18 18 0 8-5 14-11 16 3 6 5 13 5 20 0 21-17 35-40 35S10 81 10 60c0-7 2-14 5-20C9 38 4 32 4 24 4 14 11 6 22 6zM31 37l-7 8 17 14-17 14 7 8 19-16 19 16 7-8-17-14 17-14-7-8-19 16z'], ['별', 'M50 3l13 31 34 3-26 22 8 33-29-18-29 18 8-33L3 37l34-3z'], ['왕관', 'M6 78L2 26l25 20L50 10l23 36 25-20-4 52zM8 84h84v11H8z'], ['번개', 'M60 2L16 56h26L32 98l50-60H54z'], ['X', 'M18 4l32 30L82 4l15 15-31 31 31 31-15 15-32-30-32 30L3 81l31-31L3 19z'], ['화살표', 'M4 62C10 30 34 16 62 20V4l35 30-35 31V46C42 42 28 50 24 72l12-1-24 26L1 63z']];
+  var WLRE = /^\d{1,3},\d{1,5},\d{1,5},\d{1,6}(,-?\d{1,4}){2,160}$/, WL = null, WLQ = [], WLSEND = 0;
+  function wlOk(s) { if (!WLRE.test(s)) return false; var c = parseInt(s, 10); return c % 100 < WCOL.length && c < WT.length * 100; }
+  function wlOld(s) { return /^[0-7],/.test(s); }      // 예전 앱스 스크립트도 받는 획
   function wlGet(k, d) { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } }
   function wlSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var WLD = wlGet('dj_wall', null); if (!WLD || !Array.isArray(WLD.w)) WLD = { v: 0, n: 0, w: [] }; WLQ = wlGet('dj_wallq', []); if (!Array.isArray(WLQ)) WLQ = [];
@@ -3924,29 +3959,69 @@ body[data-look="d"] #app.hm .hbp {font-size:12px; padding:0 12px; gap:12px;}
     p(5, 620, 4700, [[-90, -70], [90, -76], [-84, 6], [86, 0], [-70, 84], [60, 76]]); p(3, 9420, 6500, [[0, 92], [-92, 6], [-66, -72], [0, -34], [66, -74], [94, 4], [4, 92]]); p(1, 560, 7300, [[-90, 60], [-90, -50], [-40, 14], [0, -72], [42, 14], [92, -52], [90, 60], [-90, 62]]);
     p(2, 9350, 8900, arc(80, 30, 0, 12.4, 34).map(function (q, i) { return [q[0], q[1] - 70 + i * 4.4]; })); return o;
   })();
-  var WTIP = {}, WGR = null;
-  function wlTip(c) {   // 노즐 자국 4가지: 가운데는 꽉 차고 가장자리는 알갱이로 흩어짐
-    if (WTIP[c]) return WTIP[c]; var N = 88, h = WCOL[c][0], C = [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); });
-    if (!WGR) { WGR = []; var f = RND(4242); for (var v = 0; v < 4; v++) { var A = new Uint8ClampedArray(N * N); for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) { var d = Math.hypot(x - N / 2 + .5, y - N / 2 + .5) / (N / 2), p = d < .4 ? 1 : Math.pow(Math.max(0, 1 - (d - .4) / .6), 2.3), q = f(); A[y * N + x] = d < .4 ? 215 + q * 40 : q < p ? 150 + 105 * p : 70 * p * p; } WGR.push(A); } }
-    return WTIP[c] = WGR.map(function (A) { var k = document.createElement('canvas'); k.width = k.height = N; var g = k.getContext('2d'), m = g.createImageData(N, N); for (var i = 0; i < A.length; i++) { var w = c === 6 ? ((i * 2654435761 >>> 0) % 97) / 97 * 60 - 26 : 0; m.data[i * 4] = C[0] + w; m.data[i * 4 + 1] = C[1] + w; m.data[i * 4 + 2] = C[2] + w; m.data[i * 4 + 3] = A[i]; } g.putImageData(m, 0, 0); return k; });
+  var WTIP = {}, WGR = {};
+  function wlTip(c, t) {   // 노즐 자국 4가지: 가운데는 꽉 차고 가장자리는 알갱이로 흩어짐. t 0 보통 · 1 또렷(스키니) · 2 부드러움(팻)
+    var key = c + '_' + t; if (WTIP[key]) return WTIP[key]; var N = 88, h = WCOL[c][0], C = [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }), e = [.4, .66, .16][t], pw = [2.3, 1.7, 1.75][t];
+    if (!WGR[t]) { WGR[t] = []; var f = RND(4242 + t); for (var v = 0; v < 4; v++) { var A = new Uint8ClampedArray(N * N); for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) { var d = Math.hypot(x - N / 2 + .5, y - N / 2 + .5) / (N / 2), p = d < e ? 1 : Math.pow(Math.max(0, 1 - (d - e) / (1 - e)), pw), q = f(); A[y * N + x] = d < e ? 215 + q * 40 : q < p ? 150 + 105 * p : 70 * p * p; } WGR[t].push(A); } }
+    return WTIP[key] = WGR[t].map(function (A) { var k = document.createElement('canvas'); k.width = k.height = N; var g = k.getContext('2d'), m = g.createImageData(N, N); for (var i = 0; i < A.length; i++) { var w = WMET[c] ? ((i * 2654435761 >>> 0) % 97) / 97 * 60 - 26 : 0; m.data[i * 4] = C[0] + w; m.data[i * 4 + 1] = C[1] + w; m.data[i * 4 + 2] = C[2] + w; m.data[i * 4 + 3] = A[i]; } g.putImageData(m, 0, 0); return k; });
   }
-  function wlDab(g, c, x, y, r, rn, i) {   // 스프레이 한 번: 가운데 진하고 가장자리에 튄 점. 은색은 반짝이는 가루가 섞임
-    g.globalAlpha = .62; g.drawImage(wlTip(c)[i & 3], x - r, y - r, r * 2, r * 2);
-    for (var k = i % 2 ? 0 : 2; k > 0; k--) { var a = rn() * 6.283, d = r * (.6 + Math.pow(rn(), 2) * 1.1); g.globalAlpha = .35 + rn() * .5; g.fillStyle = WCOL[c][0]; g.beginPath(); g.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, Math.pow(rn(), 3) * r * .07 + .5, 0, 7); g.fill(); }
-    if (c === 6) for (k = 0; k < 5; k++) { a = rn() * 6.283; d = r * .7 * Math.sqrt(rn()); g.globalAlpha = .5 + rn() * .4; g.fillStyle = rn() < .62 ? '#fff' : '#7f8790'; g.fillRect(x + Math.cos(a) * d, y + Math.sin(a) * d, 1.3, 1.3); }
+  function wlDot(g, x, y, r) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  function wlDab(g, o, x, y, r, rn, i, an) {   // 도구가 벽에 한 번 닿은 자국. o = { c 색, t 도구, sh 모양, ro 기울기, s 씨앗 }, an = 가는 방향
+    var c = o.c, t = o.t, col = WCOL[c][0], k, a, d, n;
+    if (t === 8) { wlStamp(g, o, x, y, r, rn); return; }
+    g.fillStyle = col;
+    if (t === 4) { g.save(); g.globalAlpha = .9; g.translate(x, y); g.rotate(-.75); g.fillRect(-r, -r * .24, r * 2, r * .48); g.restore(); return; }
+    if (t === 5) { g.globalAlpha = 1; wlDot(g, x, y, r * (.95 + Math.sin(i * .21 + o.s) * .05)); if (i % 9 === 4) wlDot(g, x + (rn() - .5) * r * 2.1, y + (rn() - .5) * r * 2.1, r * .12 * rn() + .5); return; }
+    if (t === 6) {   // 롤러: 털 줄마다 농도가 다르고, 밀수록 페인트가 줄어 결이 보임
+      if (an == null) return; n = 26; var dry = Math.min(.62, i * .0042), st = r * WT[6].s + 1.4; g.save(); g.translate(x, y); g.rotate(an);
+      for (k = 0; k < n; k++) { var z = Math.sin((o.s % 97 + k * 12.9898) * 78.233) * 43758.5453; z -= Math.floor(z); a = z * .55 + .45 * Math.abs(Math.sin(k * 1.7 + i * .06 + o.s)); if (a < dry * 1.15) { if (rn() > .3) continue; } g.globalAlpha = Math.max(.35, 1 - dry * .5); g.fillRect(-st / 2, -r + k * r * 2 / n, st, r * 2 / n + .6); }
+      if (i % 3 === 0) { g.globalAlpha = .7; wlDot(g, 0, (rn() < .5 ? -1 : 1) * r * (1 + rn() * .04), 1 + rn() * 1.8); } g.restore(); g.globalAlpha = 1; return;
+    }
+    if (t === 7) {   // 소화기: 안개 + 큰 물방울
+      g.globalAlpha = .3; g.drawImage(wlTip(c, 2)[i & 3], x - r * .72, y - r * .72, r * 1.44, r * 1.44); g.fillStyle = col;
+      for (k = 0; k < 22; k++) { a = rn() * 6.283; d = r * (.15 + Math.pow(rn(), .8) * .95); g.globalAlpha = .55 + rn() * .45; wlDot(g, x + Math.cos(a) * d, y + Math.sin(a) * d * .9, Math.pow(rn(), 5) * r * .075 + .7); } g.globalAlpha = 1; return;
+    }
+    g.globalAlpha = [.62, .8, .34, .7][t];
+    if (t === 3) { g.save(); g.translate(x, y); g.rotate(-.785); g.drawImage(wlTip(c, 1)[i & 3], -r, -r * .2, r * 2, r * .4); g.restore(); }
+    else g.drawImage(wlTip(c, WT[t].k)[i & 3], x - r, y - r, r * 2, r * 2);
+    for (k = t === 1 || t === 3 ? (i % 6 ? 0 : 1) : i % 2 ? 0 : 2; k > 0; k--) { a = rn() * 6.283; d = r * (.6 + Math.pow(rn(), 2) * (t === 1 ? 1.8 : 1.1)); g.globalAlpha = .35 + rn() * .5; g.fillStyle = col; wlDot(g, x + Math.cos(a) * d, y + Math.sin(a) * d, Math.pow(rn(), 3) * r * (t === 2 ? .045 : .07) + .5); }
+    if (WMET[c]) for (k = 0; k < (t === 1 ? 2 : 5); k++) { a = rn() * 6.283; d = r * .7 * Math.sqrt(rn()); g.globalAlpha = .5 + rn() * .4; g.fillStyle = rn() < .62 ? '#fff' : c === 6 ? '#7f8790' : '#6d4a14'; g.fillRect(x + Math.cos(a) * d * (t === 3 ? .3 : 1), y + Math.sin(a) * d * (t === 3 ? .3 : 1), 1.3, 1.3); }
     g.globalAlpha = 1;
+  }
+  function wlStamp(g, o, x, y, r, rn) {   // 스텐실: 구멍 모양대로 또렷하고, 농도는 뿌린 듯 고르지 않음
+    var N = Math.max(40, Math.ceil(r * 2 * 1.5)), k = document.createElement('canvas'), q, i; k.width = k.height = N; q = k.getContext('2d'); q.save(); q.scale(N / 100, N / 100); q.fill(new Path2D(WST[o.sh][1]), 'evenodd'); q.restore(); q.globalCompositeOperation = 'source-in'; q.fillStyle = WCOL[o.c][0]; q.globalAlpha = .93; q.fillRect(0, 0, N, N);
+    q.globalCompositeOperation = 'destination-out'; for (i = 0; i < 420; i++) { q.globalAlpha = .15 + rn() * .55; var a = rn() * 6.283, d = N * .5 * Math.pow(rn(), .45) * 1.2; q.fillStyle = '#000'; wlDot(q, N / 2 + Math.cos(a) * d, N / 2 + Math.sin(a) * d, N * .006 * (.4 + rn())); }
+    g.save(); g.translate(x, y); g.rotate(o.ro / 57.3); g.globalAlpha = 1; g.drawImage(k, -r, -r, r * 2, r * 2); g.fillStyle = WCOL[o.c][0]; for (i = 0; i < 26; i++) { g.globalAlpha = .2 + rn() * .4; a = rn() * 6.283; d = r * (1.02 + Math.pow(rn(), 2) * .5); wlDot(g, Math.cos(a) * d, Math.sin(a) * d, .5 + rn() * 1.1); } g.restore(); g.globalAlpha = 1;
   }
   function wlDrip(g, c, x, y, w, l) { g.globalAlpha = .95; g.strokeStyle = g.fillStyle = WCOL[c][0]; g.lineCap = 'round'; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + l); g.stroke(); g.beginPath(); g.arc(x, y + l, w * .82, 0, 7); g.fill(); g.globalAlpha = 1; }
   function wlRnd(s) { var f = RND((+s * 7919 + 13) % 2147483646 + 1); f(); return f; }
   function wallStop() { if (WL) WL.stop(); }
   function wallOn() {
     var box = document.getElementById('hct'), cv = document.getElementById('wlc'); if (!cv) return; wallStop();
-    var g = cv.getContext('2d'), W = 0, H = 0, D1 = 1, F = 1, R = 30, seen = {}, list = [], todo = [], raf = 0, can = 7, on = false, era = false, ptr = {}, cur = null, idle = 0, drips = [], msk = [], grp = null, dead = false;
+    var g = cv.getContext('2d'), W = 0, H = 0, D1 = 1, F = 1, seen = {}, list = [], todo = [], raf = 0, can = 7, tool = 0, shp = 0, snd = wlGet('dj_wsnd', 0), hold = 0, tip = 1, on = false, era = false, ptr = {}, cur = null, idle = 0, drips = [], msk = [], grp = null, dead = false;
     var dock = document.getElementById('wdk'); if (!dock) { dock = document.createElement('div'); dock.id = 'wdk'; document.body.appendChild(dock); }
-    var icon = function (c) { return '<svg viewBox="0 0 24 44" width="20" height="37" aria-hidden="true"><path d="M9 2h6v5H9z" fill="#1a1a1c"/><path d="M5 13c0-4 3-6 7-6s7 2 7 6z" fill="#d5dade"/><path d="M4 13h16v28a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="' + c + '" stroke="#0b0b0c" stroke-width="1.4"/><path d="M7.4 17v22" stroke="#fff" stroke-opacity=".55" stroke-width="' + (c === WCOL[6][0] ? 3.4 : 1.8) + '"/></svg>'; };
-    dock.className = ''; dock.innerHTML = '<button class="op" data-wop="1">' + icon(WCOL[0][0]) + '<span>벽에 스프레이 뿌리기</span></button><div class="pn"><p>' + (matchMedia('(pointer:coarse)').matches ? '빈 벽에 그려 보세요. 두 손가락으로 밀면 화면이 움직여요' : '빈 벽에 끌어서 그려 보세요. 모두가 그린 그림이 계속 쌓여요') + '</p><div role="group" aria-label="스프레이 색">' + WCOL.map(function (c, i) { return '<button data-wc="' + i + '" aria-label="' + c[1] + '" title="' + c[1] + '">' + icon(c[0]) + '</button>'; }).join('') + (isAdm() ? '<button class="er" data-wer="1">관리자 지우기</button>' : '') + '<button class="ok" data-wok="1">완료</button></div></div>';
-    var pick = function (i) { can = i; era = false; mark(); }, mark = function () { [].forEach.call(dock.querySelectorAll('[data-wc]'), function (b) { b.classList.toggle('on', !era && +b.dataset.wc === can); }); var e = dock.querySelector('.er'); if (e) e.classList.toggle('on', era); };
-    dock.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.wop) open(); else if (b.dataset.wok) close(); else if (b.dataset.wer) { era = true; mark(); toast('지울 그림을 누르세요'); } else pick(+b.dataset.wc); wake(); };
+    var icon = function (c, i) { return '<svg viewBox="0 0 24 44" width="20" height="37" aria-hidden="true"><path d="M9 2h6v5H9z" fill="#1a1a1c"/><path d="M5 13c0-4 3-6 7-6s7 2 7 6z" fill="#d5dade"/><path d="M4 13h16v28a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="' + c + '" stroke="#0b0b0c" stroke-width="1.4"/><path d="M7.4 17v22" stroke="' + (i === 29 ? '#aeb4bb' : '#fff') + '" stroke-opacity=".55" stroke-width="' + (WMET[i] ? 3.4 : 1.8) + '"/></svg>'; };
+    var cap = function (body, hole) { return '<path d="M10 14h16v11l3 7H7l3-7z" fill="' + body + '"/><path d="M15 32h6v3h-6z" fill="#8d949c"/><path d="M10 14c0-4 3-6 8-6s8 2 8 6z" fill="#fff" fill-opacity=".85"/>' + hole; };
+    var TI = [cap('#f2f3f5', '<circle cx="18" cy="20" r="3.4" fill="#0b0b0c"/>'), cap('#8f979f', '<circle cx="18" cy="20" r="1.6" fill="#0b0b0c"/><circle cx="18" cy="20" r="3.6" fill="none" stroke="#0b0b0c"/>'), cap('#ff4fa0', '<circle cx="18" cy="20" r="5.4" fill="#0b0b0c"/><circle cx="18" cy="20" r="2.2" fill="#ff4fa0"/>'), cap('#f2f3f5', '<path d="M13.4 24.4l9.2-9.2" stroke="#0b0b0c" stroke-width="2.6"/>'),
+      '<path d="M12 16h12v19H12z" fill="#ffc400"/><path d="M13.5 10h9v6h-9z" fill="#d5dade"/><path d="M15 10V5l6-3v8z" fill="#fff"/>', '<path d="M9 17h18v18H9z" fill="#1b9ae4"/><path d="M12 12h12v5H12z" fill="#d5dade"/><path d="M12.500 12a5.500 6.500 0 0 1 11 0z" fill="#fff"/><path d="M27 8v5" stroke="#1b9ae4" stroke-width="2.600" stroke-linecap="round"/>',
+      '<path d="M5 5h22v9H5z" fill="#e8132b"/><path d="M27 9.500h4V20H18v5" fill="none" stroke="#d5dade" stroke-width="2"/><path d="M15.600 24h4.800v11h-4.800z" fill="#f2f3f5"/>', '<path d="M10 15c0-3 3-5 7-5s7 2 7 5v20H10z" fill="#e8132b"/><path d="M15 6h4v4h-4zM11 4.500h9" stroke="#d5dade" stroke-width="2" fill="#d5dade"/><path d="M19 7.500c8-1 10 5 9 15" fill="none" stroke="#d5dade" stroke-width="2"/><path d="M26.200 22h4.600l1 6h-6.600z" fill="#f2f3f5"/>', '<path d="M4 5h28v28H4z" fill="#e2cba0"/><path d="M18 9l3 7 7.600.6-5.800 5 1.800 7.400-6.600-4-6.600 4 1.800-7.400-5.800-5L15 16z" fill="#0b0b0c"/>'];
+    var tico = function (i) { return '<svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">' + TI[i] + '</svg>'; };
+    dock.className = ''; dock.innerHTML = '<button class="op" data-wop="1">' + icon(WCOL[0][0]) + '<span>벽에 스프레이 뿌리기</span></button><div class="pn"><div class="tp"><p></p><button class="sd" data-wsd="1" aria-pressed="false"></button>' + (isAdm() ? '<button class="er" data-wer="1">관리자 지우기</button>' : '') + '<button class="ok" data-wok="1">완료</button></div>' +
+      '<div class="tl" role="group" aria-label="도구">' + WTORD.map(function (i) { return '<button data-wt="' + i + '">' + tico(i) + '<span>' + WT[i].n + '</span></button>'; }).join('') + '</div><div class="sp" role="group" aria-label="스텐실 모양">' + WST.map(function (x, i) { return '<button data-ws="' + i + '" aria-label="' + x[0] + '" title="' + x[0] + '"><svg viewBox="-6 -6 112 112" width="30" height="30" aria-hidden="true"><path fill-rule="evenodd" d="' + x[1] + '"/></svg></button>'; }).join('') + '</div>' +
+      '<div class="cl" role="group" aria-label="스프레이 색">' + WCORD.map(function (i) { return '<button data-wc="' + i + '" aria-label="' + WCOL[i][1] + '" title="' + WCOL[i][1] + '">' + icon(WCOL[i][0], i) + '</button>'; }).join('') + '</div></div>';
+    var ring = document.getElementById('wcr'); if (!ring) { ring = document.createElement('div'); ring.id = 'wcr'; document.body.appendChild(ring); }
+    var mark = function () {
+      var q = function (a, f) { [].forEach.call(dock.querySelectorAll('[data-' + a + ']'), function (b) { var v = f(+b.getAttribute('data-' + a)); b.classList.toggle('on', v); b.setAttribute('aria-pressed', v); }); };
+      q('wc', function (i) { return !era && i === can; }); q('wt', function (i) { return !era && i === tool; }); q('ws', function (i) { return i === shp; }); var e = dock.querySelector('.er'), d = dock.querySelector('.sd'); if (e) e.classList.toggle('on', era); d.textContent = snd ? '소리 켜짐' : '소리 꺼짐'; d.setAttribute('aria-pressed', !!snd);
+      dock.querySelector('p').textContent = era ? '지울 그림을 누르세요' : tip ? (matchMedia('(pointer:coarse)').matches ? '빈 벽에 그려 보세요. 두 손가락으로 밀면 화면이 움직여요' : '빈 벽에 끌어서 그려 보세요. 모두가 그린 그림이 계속 쌓여요') : WT[tool].d; dock.classList.toggle('st', tool === 8);
+      var rr = WT[tool].r * F * 2; ring.className = 't' + tool; ring.style.width = ring.style.height = rr + 'px'; ring.style.color = can === 29 ? '#9aa1a9' : WCOL[can][0]; ring.innerHTML = tool === 8 ? '<svg viewBox="0 0 100 100"><path fill-rule="evenodd" d="' + WST[shp][1] + '"/></svg>' : '';
+    };
+    dock.onclick = function (e) { var b = e.target.closest('button'), d = b && b.dataset; if (!b) return; if (d.wop) open(); else if (d.wok) close(); else if (d.wer) { era = true; mark(); } else if (d.wsd) { snd = snd ? 0 : 1; wlSet('dj_wsnd', snd); mark(); if (snd) rattle(); } else { era = false; tip = 0; if (d.wt != null) tool = +d.wt; else if (d.ws != null) shp = +d.ws; else { can = +d.wc; rattle(); } mark(); } wake(); };
+    // 소리(기본 꺼짐): 캔 흔드는 구슬 소리와 뿌리는 소리
+    var AC = null, HS = null, ac = function () { if (!snd) return null; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { AC = null; } return AC; };
+    var noise = function (a, sec) { var b = a.createBuffer(1, a.sampleRate * sec, a.sampleRate), d = b.getChannelData(0), i; for (i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; var n = a.createBufferSource(); n.buffer = b; return n; };
+    var rattle = function () { var a = ac(); if (!a || tool > 3 && tool !== 8) return; for (var i = 0; i < 5; i++) { var n = noise(a, .03), f = a.createBiquadFilter(), v = a.createGain(), t = a.currentTime + i * .085 + Math.random() * .02; f.type = 'bandpass'; f.frequency.value = 2600 + Math.random() * 1400; f.Q.value = 9; v.gain.setValueAtTime(.5, t); v.gain.exponentialRampToValueAtTime(.001, t + .03); n.connect(f); f.connect(v); v.connect(a.destination); n.start(t); } };
+    var hiss = function (go) { if (HS) { var h = HS; HS = null; try { h.v.gain.setTargetAtTime(0, AC.currentTime, .03); h.n.stop(AC.currentTime + .2); } catch (e) {} } if (!go) return; var a = ac(); if (!a || tool > 3 && tool < 7) return; var n = noise(a, 1), f = a.createBiquadFilter(), v = a.createGain(); n.loop = true; f.type = 'highpass'; f.frequency.value = [2600, 4200, 1500, 3000][tool] || (tool === 7 ? 700 : 2600); v.gain.value = 0; v.gain.setTargetAtTime(tool === 7 ? .11 : .06, a.currentTime, .02); n.connect(f); f.connect(v); v.connect(a.destination); n.start(); HS = { n: n, v: v }; };
     var wake = function () { clearTimeout(idle); if (on) idle = setTimeout(close, 25000); };
     // 마스킹 테이프: 뿌리는 동안 사진마다 비닐과 테이프를 붙이고, 튄 스프레이는 그 위에 묻음. 끝나면 떼어 냄
     var tapeUp = function () {
@@ -3956,43 +4031,56 @@ body[data-look="d"] #app.hm .hbp {font-size:12px; padding:0 12px; gap:12px;}
       });
     };
     var tapeOff = function () { var L = msk; msk = []; L.forEach(function (x, i) { x.m.style.setProperty('--d', (i % 6) * 55 + 'ms'); x.m.classList.add('off'); setTimeout(function () { x.m.remove(); }, REDUCE ? 0 : 1100); }); };
-    var open = function () { if (on || dead) return; on = true; dock.className = 'on'; document.body.classList.add('wlon'); mark(); tapeUp(); wake(); };
-    var close = function () { if (!on) return; end(); on = era = false; clearTimeout(idle); dock.className = ''; document.body.classList.remove('wlon'); tapeOff(); flush(); };
+    var open = function () { if (on || dead) return; on = true; tip = 1; dock.className = 'on'; document.body.classList.add('wlon'); mark(); tapeUp(); wake(); };
+    var close = function () { if (!on) return; end(); on = era = false; ring.style.display = 'none'; clearTimeout(idle); dock.className = ''; document.body.classList.remove('wlon'); tapeOff(); flush(); };
     // 그리기
-    var put = function (x, y, r, rn, i, c) {   // 벽과, 겹치는 마스킹 위에 같이 찍음
-      wlDab(g, c, x, y, r, rn, i); if (!msk.length) return; var b = cv.getBoundingClientRect(), X = x + b.left, Y = y + b.top;
-      msk.forEach(function (k) { var q = k.rc; if (!q || X < q.left - r - 8 || X > q.right + r + 8 || Y < q.top - r - 8 || Y > q.bottom + r + 8) return; k.g = k.g || k.c.getContext('2d'); wlDab(k.g, c, X - q.left + 8, Y - q.top + 8, r, rn, i); });
+    var put = function (x, y, r, rn, i, c, an) {   // 벽과, 겹치는 마스킹 위에 같이 찍음
+      wlDab(g, c, x, y, r, rn, i, an); if (!msk.length) return; var b = cv.getBoundingClientRect(), X = x + b.left, Y = y + b.top;
+      msk.forEach(function (k) { var q = k.rc; if (!q || X < q.left - r - 8 || X > q.right + r + 8 || Y < q.top - r - 8 || Y > q.bottom + r + 8) return; k.g = k.g || k.c.getContext('2d'); wlDab(k.g, c, X - q.left + 8, Y - q.top + 8, r, rn, i, an); });
     };
-    var parse = function (s) { var a = s.split(',').map(Number), L = [], x = 0, y = 0, i; for (i = 4; i + 1 < a.length; i += 2) { x += a[i]; y += a[i + 1]; L.push([a[1] / 1e4 * W + x * F, a[2] / 1e4 * H + y * F]); } return { c: a[0], s: a[3], L: L }; };
+    var parse = function (s) { var a = s.split(',').map(Number), L = [], x = 0, y = 0, i; for (i = 4; i + 1 < a.length; i += 2) { x += a[i]; y += a[i + 1]; L.push([a[1] / 1e4 * W + x * F, a[2] / 1e4 * H + y * F]); } var t = Math.floor(a[0] / 100), o = { c: a[0] % 100, t: t, s: a[3], L: L }; if (t === 8) { o.sh = Math.abs(a[6] | 0) % WST.length; o.ro = a[7] | 0; L.length = 1; } return o; };
+    var seg = function (o, p, q, r, rn, m, f) { var d = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.max(1, Math.ceil(d / (r * WT[o.t].s))), an = d > .5 ? Math.atan2(q[1] - p[1], q[0] - p[0]) : null, k; if (an != null && o.t === 6) { if (o.an != null) { var z = an - o.an; while (z > 3.1416) z -= 6.2832; while (z < -3.1416) z += 6.2832; an = o.an + (Math.abs(z) > 1.7 ? z : z * .45); } o.an = an; } for (k = 1; k <= n; k++) f(p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n, r, rn, ++m, o, an); return m; };
     var full = function (s) {
-      var o = parse(s), r = R * F, rn = wlRnd(o.s), L = o.L, i, k, n, m = 0, p; if (!L.length) return; wlDab(g, o.c, L[0][0], L[0][1], r, rn, 0);
-      for (i = 1; i < L.length; i++) { p = L[i - 1]; n = Math.max(1, Math.ceil(Math.hypot(L[i][0] - p[0], L[i][1] - p[1]) / (r * .3))); for (k = 1; k <= n; k++) wlDab(g, o.c, p[0] + (L[i][0] - p[0]) * k / n, p[1] + (L[i][1] - p[1]) * k / n, r, rn, ++m); }
+      var o = parse(s), r = WT[o.t].r * F, rn = wlRnd(o.s), L = o.L, i, m = 0; if (!L.length) return; wlDab(g, o, L[0][0], L[0][1], r, rn, 0);
+      for (i = 1; i < L.length; i++) m = seg(o, L[i - 1], L[i], r, rn, m, function (x, y, r, rn, i, o, an) { wlDab(g, o, x, y, r, rn, i, an); });
       dripOf(o).forEach(function (d) { wlDrip(g, o.c, d.x, d.y, d.w, d.l); });
     };
-    var dripOf = function (o) { var rn = wlRnd(o.s + 5), D2 = [], n = o.L.length > 2 ? Math.floor(rn() * 3) : rn() < .3 ? 1 : 0; while (n-- > 0) { var p = o.L[Math.floor(rn() * o.L.length)]; D2.push({ x: p[0] + (rn() - .5) * R * F * .6, y: p[1] + R * F * .3, w: (2 + rn() * 2.6) * Math.max(.6, F), l: (26 + rn() * 90) * F }); } return D2; };
+    var dripOf = function (o) {   // 흘러내림: 도구마다 양이 다르고, 한 자리에 오래 뿌리면 더 흐름
+      var rn = wlRnd(o.s + 5), D2 = [], t = o.t, r = WT[t].r * F, b = o.L.length > 2, n = t === 0 ? (b ? Math.floor(rn() * 3) : rn() < .3 ? 1 : 0) : t === 1 ? (rn() < .3 ? 1 : 0) : t === 2 ? Math.floor(rn() * 3.6) : t === 3 ? Math.floor(rn() * 1.7) : t === 5 ? (b ? 2 + Math.floor(rn() * 4) : 1) : t === 7 ? 6 + Math.floor(rn() * 7) : t === 8 ? (rn() < .55 ? 1 : 0) : 0, z = 0, k, w = t === 1 ? .55 : t === 5 ? 1.5 : 1, ln = t === 5 ? 1.7 : t === 7 ? 2 : t === 1 ? .7 : 1;
+      var one = function (p, sp, m) { D2.push({ x: p[0] + (rn() - .5) * r * sp, y: p[1] + r * .3, w: (2 + rn() * 2.6) * Math.max(.6, F) * w, l: (26 + rn() * 90) * F * ln * m }); };
+      while (n-- > 0) one(o.L[Math.floor(rn() * o.L.length)], t === 7 ? 1.5 : .6, 1);
+      if (t < 4) for (k = 1; k < o.L.length; k++) { var p = o.L[k], q = o.L[k - 1]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) < .01) { if (++z % 5 === 0) one(p, .8, 1 + z * .12); } else z = 0; }
+      return D2;
+    };
     var tick = function () {
       raf = 0; if (dead) return; var t = performance.now(); while (todo.length && performance.now() - t < 9) full(todo.shift());
       drips = drips.filter(function (d) { var v = Math.min(d.l - d.k, Math.max(.35, (d.l - d.k) * .035)); d.k += v; wlDrip(g, d.c, d.x, d.y, d.w, d.k); return d.l - d.k > .5; });
       if (todo.length || drips.length) kick();
     }, kick = function () { if (!raf && !dead) raf = requestAnimationFrame(tick); };
     var redraw = function () { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(D1, 0, 0, D1, 0, 0); drips = []; todo = list.slice(); kick(); };
-    var add = function (L) { L.forEach(function (s) { if (seen[s] || !WLRE.test(s)) return; seen[s] = 1; list.push(s); if (W) todo.push(s); }); kick(); };
+    var add = function (L) { L.forEach(function (s) { if (seen[s] || !wlOk(s)) return; seen[s] = 1; list.push(s); if (W) todo.push(s); }); kick(); };
     var size = function () {
-      var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h || (w === W && Math.abs(h - H) < 30)) return; W = w; H = h; F = Math.max(.42, Math.min(1.15, W / 1500)); D1 = Math.min(devicePixelRatio || 1, 2, Math.sqrt(11e6 / (W * H))); cv.width = W * D1; cv.height = H * D1; redraw();
+      var w = cv.clientWidth, h = cv.clientHeight; if (!w || !h || (w === W && Math.abs(h - H) < 30)) return; W = w; H = h; F = Math.max(.42, Math.min(1.15, W / 1500)); D1 = Math.min(devicePixelRatio || 1, 2, Math.sqrt(11e6 / (W * H))); cv.width = W * D1; cv.height = H * D1; redraw(); mark();
     };
     // 손·마우스
     var xy = function (e) { var b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
     var begin = function (e) { var p = xy(e), t = Date.now(); msk.forEach(function (k) { k.rc = k.a.getBoundingClientRect(); });
       if (!grp || t - grp.t > 6000 || Math.hypot(grp.x - p[0], grp.y - p[1]) > 700 * F) grp = { x: p[0], y: p[1] };
-      cur = { id: e.pointerId, c: can, s: Math.floor(Math.random() * 999999), L: [p], q: p, m: 0 }; cur.rn = wlRnd(cur.s); put(p[0], p[1], R * F, cur.rn, 0, can); };
-    var move = function (p) { var r = R * F, q = cur.q, d = Math.hypot(p[0] - q[0], p[1] - q[1]), n = Math.ceil(d / (r * .3)), k; if (d < 1.5) return; for (k = 1; k <= n; k++) put(q[0] + (p[0] - q[0]) * k / n, q[1] + (p[1] - q[1]) * k / n, r, cur.rn, ++cur.m, cur.c); cur.q = p; var l = cur.L[cur.L.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) > 11 * F) cur.L.push(p); if (cur.L.length >= 78) { var id = cur.id; keep(); cur = { id: id, c: can, s: Math.floor(Math.random() * 999999), L: [p], q: p, m: 0 }; cur.rn = wlRnd(cur.s); } };
-    var keep = function () {   // 그린 획을 저장할 글자로
-      var o = cur; cur = null; if (!o) return; if (o.q !== o.L[o.L.length - 1]) o.L.push(o.q); var a = [o.c, Math.max(0, Math.min(10000, Math.round(grp.x / W * 1e4))), Math.max(0, Math.min(10000, Math.round(grp.y / H * 1e4))), o.s], ox = a[1] / 1e4 * W, oy = a[2] / 1e4 * H, x = 0, y = 0;
-      o.L.forEach(function (p) { var nx = Math.round((p[0] - ox) / F), ny = Math.round((p[1] - oy) / F); a.push(nx - x, ny - y); x = nx; y = ny; }); grp.t = Date.now();
-      var s = a.join(','); if (!WLRE.test(s)) return; seen[s] = 1; list.push(s); WLQ.push(s); if (WLQ.length > 400) WLQ.shift(); wlSet('dj_wallq', WLQ); dripOf(parse(s)).forEach(function (d) { d.c = o.c; d.k = 0; drips.push(d); }); kick(); clearTimeout(WLSEND); WLSEND = setTimeout(flush, 1500);
+      cur = fresh(e.pointerId, p); hiss(true); clearInterval(hold);
+      if (cur.t === 8) { cur.sh = shp; cur.ro = Math.round(Math.random() * 16 - 8); } put(p[0], p[1], WT[tool].r * F, cur.rn, 0, cur); if (cur.t === 8) { keep(); setTimeout(hiss, 160); return; }
+      if (cur.t < 4) hold = setInterval(function () { if (!cur || Date.now() - cur.mt < 130 || cur.z > 30 || cur.L.length > 74) return; if (cur.q !== cur.L[cur.L.length - 1]) cur.L.push(cur.q); cur.L.push(cur.q); cur.z++; put(cur.q[0], cur.q[1], WT[cur.t].r * F, cur.rn, ++cur.m, cur); }, 80); };
+    var fresh = function (id, p) { var o = { id: id, c: can, t: tool, s: Math.floor(Math.random() * 999999), L: [p], q: p, m: 0, z: 0, mt: Date.now() }; o.rn = wlRnd(o.s); return o; };
+    var move = function (p) {
+      var q = cur.q; if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 1.5) return; cur.mt = Date.now(); cur.m = seg(cur, q, p, WT[cur.t].r * F, cur.rn, cur.m, put); cur.q = p;
+      var l = cur.L[cur.L.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) > (cur.t === 1 || cur.t === 4 ? 8 : 11) * F) cur.L.push(p); if (cur.L.length >= 78) { var o = cur, n = fresh(o.id, p); n.c = o.c; n.t = o.t; n.an = o.an; keep(); cur = n; }
     };
-    var end = function () { if (cur) keep(); };
-    var erase = function (p) { var hit = list.filter(function (s) { return WSEED.indexOf(s) < 0 && parse(s).L.some(function (q) { return Math.hypot(q[0] - p[0], q[1] - p[1]) < R * F * 1.1; }); }); if (!hit.length) return;
+    var keep = function () {   // 그린 획을 저장할 글자로
+      var o = cur; cur = null; if (!o) return; if (o.q !== o.L[o.L.length - 1]) o.L.push(o.q); var a = [o.t * 100 + o.c, Math.max(0, Math.min(10000, Math.round(grp.x / W * 1e4))), Math.max(0, Math.min(10000, Math.round(grp.y / H * 1e4))), o.s], ox = a[1] / 1e4 * W, oy = a[2] / 1e4 * H, x = 0, y = 0;
+      o.L.forEach(function (p) { var nx = Math.round((p[0] - ox) / F), ny = Math.round((p[1] - oy) / F); a.push(nx - x, ny - y); x = nx; y = ny; }); if (o.t === 8) a.push(o.sh, o.ro); grp.t = Date.now();
+      var s = a.join(','); if (!wlOk(s)) return; seen[s] = 1; list.push(s); WLQ.push(s); if (WLQ.length > 400) WLQ.shift(); wlSet('dj_wallq', WLQ); dripOf(parse(s)).forEach(function (d) { d.c = o.c; d.k = 0; drips.push(d); }); kick(); clearTimeout(WLSEND); WLSEND = setTimeout(flush, 1500);
+    };
+    var end = function () { clearInterval(hold); if (cur) keep(); hiss(false); };
+    var erase = function (p) { var hit = list.filter(function (s) { return WSEED.indexOf(s) < 0 && parse(s).L.some(function (q) { return Math.hypot(q[0] - p[0], q[1] - p[1]) < Math.max(16, WT[parse(s).t].r * F * 1.05); }); }); if (!hit.length) return;
       list = list.filter(function (s) { return hit.indexOf(s) < 0; }); hit.forEach(function (s) { delete seen[s]; }); WLQ = WLQ.filter(function (s) { return hit.indexOf(s) < 0; }); wlSet('dj_wallq', WLQ); WLD.w = WLD.w.filter(function (s) { return hit.indexOf(s) < 0; }); wlSet('dj_wall', WLD); redraw();
       post({ op: 'hplook', wdel: hit }).then(function (j) { if (j.wv) { WLD.v = j.wv; WLD.n = j.n; wlSet('dj_wall', WLD); } toast(j.wv ? '그림 ' + hit.length + '획을 지웠어요' : '이 기기에서만 지웠어요. 앱스 스크립트를 새 버전으로 바꿔 주세요'); }).catch(function (er) { toast(er.message); }); };
     var down = function (e) {
@@ -4004,6 +4092,8 @@ body[data-look="d"] #app.hm .hbp {font-size:12px; padding:0 12px; gap:12px;}
       if (K.length > 1) { window.scrollBy(0, (l[1] - e.clientY) / K.length); return; }
       if (cur && cur.id === e.pointerId) (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(function (v) { if (cur) move(xy(v)); });
     }, up = function (e) { delete ptr[e.pointerId]; if (cur && cur.id === e.pointerId) { end(); wake(); } };
+    var hov = function (e) { if (!on || e.pointerType !== 'mouse') return; var hide = era || !!e.target.closest('.hnav, .foot'); ring.style.display = hide ? 'none' : 'block'; ring.style.transform = 'translate(' + (e.clientX - ring.offsetWidth / 2) + 'px,' + (e.clientY - ring.offsetHeight / 2) + 'px)'; }, hof = function () { ring.style.display = 'none'; };
+    box.addEventListener('pointermove', hov); box.addEventListener('pointerleave', hof);
     var click = function (e) { if (on && e.target.closest('a, button')) { e.preventDefault(); e.stopPropagation(); } }, nod = function (e) { e.preventDefault(); };
     box.addEventListener('pointerdown', down); box.addEventListener('pointermove', mv); ['pointerup', 'pointercancel'].forEach(function (t) { box.addEventListener(t, up); }); box.addEventListener('click', click, true); box.addEventListener('dragstart', nod);
     var esc1 = function (e) { if (e.key === 'Escape') close(); }, away = function () { close(); }, vis = function () { if (document.hidden) { end(); flush(); } else sync(); };
@@ -4011,14 +4101,16 @@ body[data-look="d"] #app.hm .hbp {font-size:12px; padding:0 12px; gap:12px;}
     // 서버: 새로 칠한 것을 보내면, 그사이 다른 사람이 칠한 것이 같이 돌아옴
     var busy = false, U = function (q) { return API + (API.indexOf('?') >= 0 ? '&' : '?') + 'hp=wall&v=' + WLD.v + '&n=' + WLD.n + (q || ''); };
     var take = function (j) { if (!j || !j.wall) return false; if (j.all) { WLD.w = []; var o = {}; (j.w || []).concat(WLQ, WSEED).forEach(function (s) { o[s] = 1; }); var L = list.filter(function (s) { return o[s]; }); if (L.length !== list.length) { list = L; seen = {}; L.forEach(function (s) { seen[s] = 1; }); redraw(); } }
-      WLD.v = j.v; WLD.n = j.n; WLD.w = WLD.w.concat(j.w || []); wlSet('dj_wall', WLD); add(j.w || []); return true; };
-    var sync = function () { if (busy || dead) return; if (WLQ.length) return flush(); busy = true; fetch(U(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(take).catch(function () {}).then(function () { busy = false; }); };
+      WLD.f = j.fmt || 1; WLD.v = j.v; WLD.n = j.n; WLD.w = WLD.w.concat(j.w || []); wlSet('dj_wall', WLD); add(j.w || []); return true; };
+    var ready = function () { return WLD.f >= 2 ? WLQ : WLQ.filter(wlOld); };      // 앱스 스크립트가 예전 것이면 새 도구·새 색 획은 이 기기에만 두었다가 바뀐 뒤 보냄
+    var sync = function () { if (busy || dead) return; if (ready().length) return flush(); busy = true; fetch(U(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(take).catch(function () { return false; }).then(function (k) { busy = false; if (k && ready().length) flush(); }); };
     var flush = function () {
-      if (busy || !WLQ.length) return; var B = [], n = 0; WLQ.some(function (s) { if (B.length && n + s.length > 1700) return true; B.push(s); n += s.length + 1; }); busy = true;
-      fetch(U('&add=' + B.join(';')), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { if (!take(j)) return false; if (j.wait) return false; WLQ = WLQ.filter(function (s) { return B.indexOf(s) < 0; }); wlSet('dj_wallq', WLQ); return WLQ.length > 0; }).catch(function () { return false; }).then(function (more) { busy = false; if (more) flush(); });
+      var Q = ready(); if (busy || !Q.length) return; var B = [], n = 0; Q.some(function (s) { if (B.length && n + s.length > 1700) return true; B.push(s); n += s.length + 1; }); busy = true;
+      fetch(U('&add=' + B.join(';')), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { if (!take(j)) return false; if (j.wait) return false; WLQ = WLQ.filter(function (s) { return B.indexOf(s) < 0; }); wlSet('dj_wallq', WLQ); return ready().length > 0; }).catch(function () { return false; }).then(function (more) { busy = false; if (more) flush(); });
     };
     add(WSEED); add(WLD.w); add(WLQ); size(); sync(); var ro = new ResizeObserver(size); ro.observe(cv);
-    WL = { stop: function () { close(); dead = true; ro.disconnect(); cancelAnimationFrame(raf); box.removeEventListener('pointerdown', down); removeEventListener('keydown', esc1); removeEventListener('hashchange', away); document.removeEventListener('visibilitychange', vis); WL = null; } };
+    window.__wt = function (t, c, h) { tool = t; can = c; shp = h || 0; mark(); };
+    WL = { stop: function () { close(); dead = true; ro.disconnect(); cancelAnimationFrame(raf); box.removeEventListener('pointerdown', down); box.removeEventListener('pointermove', hov); box.removeEventListener('pointerleave', hof); ring.remove(); removeEventListener('keydown', esc1); removeEventListener('hashchange', away); document.removeEventListener('visibilitychange', vis); WL = null; } };
     window.__wl = function () { return { n: list.length, q: WLQ.length, on: on, todo: todo.length, msk: msk.length, px: function (x, y) { return [].slice.call(g.getImageData(x * D1, y * D1, 1, 1).data); }, last: list[list.length - 1] }; };
   }
   // ---- 상품 페이지(#/shop): 홈에서 뺀 칸(신상품·마네킹·행거·인기·전체 상품…)을 모아 둠 ----
