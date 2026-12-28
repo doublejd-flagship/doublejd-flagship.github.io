@@ -3404,6 +3404,38 @@ body[data-look="d"] .cho {position:absolute; right:0; bottom:-6px; width:clamp(1
   .cuts .f {grid-area:f;}
   .cuts .g {grid-area:g;}
   body[data-look="d"] #app.hm .hct::before {z-index:2; height:120px; background:linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.42) 50%, transparent);}
+  .edt, .hbp {display:none !important;}
+  .edt a {position:relative; display:block; overflow:hidden; background:#e6e7ea;}
+  .edt img {width:100%; height:100%; object-fit:cover; display:block; transition:transform .9s cubic-bezier(.2,.7,.2,1);}
+  #app.hm :is(.edt a, .edt img) {border-radius:0 !important;}
+  @media (min-width:1000px) {
+body[data-look="d"] #app.hm {--ed:max(8vw, calc((100vw - 1320px) / 2));}
+body[data-look="d"] .cuts {display:none;}
+body[data-look="d"] #app.hm .hct {height:auto; min-height:0; overflow:visible; padding-top:calc(90px + var(--lh));}
+body[data-look="d"] #app.hm .hct::before {display:none;}
+body[data-look="d"]:not(.nvs) #app.hm > .hnav.topwrap.hcard {color:#0a0a0a;}
+body[data-look="d"] #app.hm .hbp {display:flex !important; justify-content:flex-start; gap:22px; height:54px; padding:0 var(--ed); background:none; color:#3d3d42; font-size:14px;}
+body[data-look="d"] #app.hm .hbp a {color:#0a0a0a;}
+body[data-look="d"] #show > .hbar {display:none;}
+body[data-look="d"] .edt {display:grid !important; grid-template-columns:1fr 2.05fr 1fr; gap:clamp(14px, 1.5vw, 28px); padding:0 var(--ed); align-items:start;}
+.edt > div {display:flex; flex-direction:column; gap:clamp(14px, 1.5vw, 28px); min-width:0;}
+.ec0 {margin-top:clamp(70px, 7vw, 130px);}
+.ec2 {margin-top:clamp(150px, 15vw, 290px);}
+@media (hover:hover) {
+.edt a:hover img {transform:scale(1.025);}
+}
+body[data-look="d"] #app.hm .hang {margin-left:var(--ed); margin-right:var(--ed);}
+body[data-look="d"] #app.hm .hang.n1 figcaption {padding-left:0;}
+body[data-look="d"] #app.hm .hgrid {grid-template-columns:repeat(4, minmax(0,1fr));}
+body[data-look="d"] #app.hm .hrail .hc {flex-basis:clamp(200px, 19vw, 300px);}
+body[data-look="d"] #app.hm .rband {margin-left:var(--ed); margin-right:var(--ed);}
+body[data-look="d"] #app.hm .rband img {height:clamp(340px, 38vw, 600px);}
+body[data-look="d"] #app.hm #hometop2 .rband {margin-left:var(--ed); margin-right:var(--ed);}
+body[data-look="d"] #app.hm .hh h2 {font-size:clamp(34px, 3.8vw, 60px);}
+.ec1 a:first-child img {object-position:50% 88%;}
+body[data-look="d"] #app.hm .mnt h2 {font-size:clamp(36px, 3.9vw, 62px); white-space:nowrap;}
+body[data-look="d"] #app.hm #hometop2:has(#igbox) > #evbox {margin-left:clamp(24px, 3vw, 56px);}
+}
 </style>
 </head>
 <body>
@@ -3699,13 +3731,18 @@ body[data-look="d"] .cho {position:absolute; right:0; bottom:-6px; width:clamp(1
   var RND = function (s) { return function () { return (s = (s * 16807) % 2147483647) / 2147483647; }; };
   function lookHero(bar) {
     if (LOOK === 'a') return '<section class="hro hwl" id="hwl"><canvas id="hwc" role="img" aria-label="더블제이디 천호점 그래피티 벽. 끌면 스프레이가 뿌려져요"></canvas><div class="cans" role="group" aria-label="스프레이 색">' + [['art', '그림', ''], ['#e8132b', '빨강', '#e8132b'], ['#ffc400', '노랑', '#ffc400'], ['#1b9ae4', '파랑', '#1b9ae4'], ['#0b0b0c', '검정', '#0b0b0c']].map(function (x, i) { return '<button data-can="' + x[0] + '" aria-label="' + x[1] + ' 스프레이"' + (i === 1 ? ' class="on"' : '') + ' style="--c:' + (x[2] || '#fff') + '"><svg viewBox="0 0 24 44" width="24" height="44" aria-hidden="true"><path d="M9 2h6v5H9z" fill="#1a1a1c"/><path d="M5 13c0-4 3-6 7-6s7 2 7 6z" fill="#c9ced4"/><path d="M4 13h16v28a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="var(--c)" stroke="#0b0b0c" stroke-width="1.4"/>' + (x[2] ? '<path d="M7 17v22" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>' : '<path d="M5 20h14v7H5z" fill="#e8132b"/><path d="M5 27h14v6H5z" fill="#ffc400"/><path d="M5 33h14v7H5z" fill="#1b9ae4"/>') + '</svg></button>'; }).join('') + '<button class="cl" data-can="clear">벽 지우기</button></div></section>' + bar;
-    if (LOOK === 'd') return '<section class="hro hct" id="hct"><div class="cuts">' + cutList().map(function (x, i) { return '<a href="#/store" class="' + 'abcdefg'[i] + '" data-shf="' + esc(x.id) + '" style="--i:' + i + (CUTP[x.id] ? ';--p:' + CUTP[x.id] : '') + '" aria-label="' + esc((x.t || '매장 사진') + ', 매장 페이지로') + '">' + showImg(Object.assign({}, x, { sz: i ? '(max-width:759px) 50vw, 25vw' : '(max-width:759px) 100vw, 40vw' }), 1200, '', '').replace(' loading="lazy"', '') + '</a>'; }).join('') + '</div></section>' + bar;
+    if (LOOK === 'd') return '<section class="hro hct" id="hct">' + bar.replace('hbar', 'hbar hbp') + edtHtml() + '<div class="cuts">' + cutList().map(function (x, i) { return '<a href="#/store" class="' + 'abcdefg'[i] + '" data-shf="' + esc(x.id) + '" style="--i:' + i + (CUTP[x.id] ? ';--p:' + CUTP[x.id] : '') + '" aria-label="' + esc((x.t || '매장 사진') + ', 매장 페이지로') + '">' + showImg(Object.assign({}, x, { sz: i ? '(max-width:759px) 50vw, 25vw' : '(max-width:759px) 100vw, 40vw' }), 1200, '', '') + '</a>'; }).join('') + '</div></section>' + bar;
     if (LOOK === 'b') return '<section class="hro hcs" id="hcs">' + manHtml(true) + '</section>' + bar + '<div class="tape" aria-hidden="true"><p>' + new Array(7).join('<span>더블제이디 천호</span><i></i><span>현대백화점 지하 1층</span><i></i>') + '</p></div>';
     var K = [['p', '천호역 3·4번 출구', 7, 20, -7], ['y', '지하 1층 영스트리트', 70, 15, 5], ['w', openInfo().t.split(' · ')[0], 77, 48, -4], ['k', '새 옷 구경하기', 5, 52, 4, 'newbox']];
     return '<section class="hro hch" id="hch"><div class="big" aria-hidden="true">천호</div><button class="cho" id="cho" aria-label="천호를 눌러 보세요"><img src="assets/street/chunho.webp" alt="더블제이디 천호점 캐릭터 천호" draggable="false"></button><div class="stks">' + K.map(function (x) { return '<span class="dst ' + x[0] + '" style="--l:' + x[2] + '%;--t:' + x[3] + '%;--a:' + x[4] + 'deg">' + (x[5] ? '<button data-go="' + x[5] + '">' + esc(x[1]) + '</button>' : esc(x[1])) + '</span>'; }).join('') + '<img class="dst im" style="--l:19%;--t:33%;--a:-9deg" src="assets/street/cap.webp" alt="" draggable="false"></div></section>' + bar;
   }
   // 첫 화면 컷: 가로 사진 a·b·c·e·f, 세로 사진 d(PC·폰)·g(폰). 고른 사진이 모자라면 기본 사진으로 채움
   var CUTP = { 'assets/store/front.webp': '40% 22%', 'assets/store/knit.webp': '40% 40%' };
+  // PC 첫 화면: 화보처럼 가운데 세로 사진을 크게, 양옆은 좁은 사진이 엇갈려 아래로 이어짐
+  function edtList() { var A = showAll().filter(function (x) { return !/graffiti/.test(x.id); }), L = A.filter(function (x) { return (+x.r || .8) >= 1; }), P = A.filter(function (x) { return (+x.r || .8) < 1; }); return [[P[1], L[2], L[5]], [P[0], L[0]], [P[2], L[1], L[3]]].map(function (c) { return c.filter(Boolean); }); }
+  function edtHtml() { return '<div class="edt">' + edtList().map(function (c, i) { return '<div class="ec' + i + '">' + c.map(function (x, k) { var m = i === 1, r = m ? Math.max(.84, +x.r || .8) : (+x.r || .8) < 1 ? .75 : k === 1 ? 1 : 1.25; return '<a href="#/store" data-shf="' + esc(x.id) + '" style="aspect-ratio:' + r + '" aria-label="' + esc((x.t || '매장 사진') + ', 매장 페이지로') + '">' + showImg(Object.assign({}, x, { sz: m ? '50vw' : '26vw' }), 1200, '', '') + '</a>'; }).join('') + '</div>'; }).join('') + '</div>'; }
+  function wide() { return document.documentElement.clientWidth >= 1000; }
+  if (LOOK === 'd') addEventListener('scroll', function () { if (REDUCE || !wide() || scrollY > innerHeight * 2.4) return; var a = document.querySelector('.ec0'), b = document.querySelector('.ec2'); if (a) { a.style.transform = 'translateY(' + (scrollY * -.05).toFixed(1) + 'px)'; b.style.transform = 'translateY(' + (scrollY * -.12).toFixed(1) + 'px)'; } }, { passive: true });
   function cutList() { var A = showAll().filter(function (x) { return !/graffiti/.test(x.id); }), L = A.filter(function (x) { return (+x.r || .8) >= 1; }), P = A.filter(function (x) { return (+x.r || .8) < 1; }); return [L[0], L[1], L[2], P[0], L[3], L[4], P[1]]; }
   function lookStart() { if (LOOK === 'a') wallStart(); if (LOOK === 'b') manStart(true); if (LOOK === 'c') bearStart(); }
 
@@ -3854,7 +3891,7 @@ body[data-look="d"] .cho {position:absolute; right:0; bottom:-6px; width:clamp(1
     var L = showList(), H = L[0], M = (+H.r || .8) >= 1.2 && L.filter(function (x) { return (+x.r || .8) < 1.2; })[0], o = openInfo(), nt = storeNotice();
     var W = (+H.r || .8) < 1.2 ? L.filter(function (x) { return (+x.r || .8) < 1.2; }).slice(0, 3) : [H], used = W.concat(M || []);
     var hb = '<div class="hbar"><a href="#/store">현대백화점 천호점 지하 1층</a><span class="' + (o.on ? 'on' : '') + '">' + esc(o.t.replace(' · ', ' ')) + '</span>' + (nt ? '<span class="nt">' + esc(nt) + '</span>' : '') + '</div>';
-    if (LOOK !== '0') used = LOOK === 'd' ? cutList() : [];
+    if (LOOK !== '0') used = LOOK === 'd' ? (wide() ? [].concat.apply([], edtList()) : cutList()) : [];
     if (LOOK !== '0') { var cs = LOOK === 'd' ? cutList().map(function (x) { return x.id; }).join() : ''; if (!el.querySelector('.hro') || el.dataset.cs !== cs) { el.dataset.cs = cs; el.innerHTML = lookHero(hb); navFit(); lookStart(); } } else el.innerHTML = '<section class="hro n' + W.length + (M ? ' alt' : '') + '"><div class="hsl">' + W.map(function (x) { return '<figure class="pc">' + showPic(x, 0, true) + '</figure>'; }).join('') + (M ? '<figure class="mo">' + showPic(M, 0, true) + '</figure>' : '') + '</div></section>' +
       hb;
     var U = {}; used.forEach(function (x) { U[x.id] = 1; }); var G = showRows((LOOK === 'd' ? showAll() : L).filter(function (x) { return !U[x.id]; }).slice(0, LOOK === '0' ? 6 : 7));
@@ -3867,11 +3904,13 @@ body[data-look="d"] .cho {position:absolute; right:0; bottom:-6px; width:clamp(1
     var b = document.querySelector('#app.hm .hlg'), h = document.querySelector('#show .hro'); if (!b || !h) return;
     var W = document.documentElement.clientWidth, H = h.offsetHeight, m = W < 760, ed = m ? 16 : Math.max(24, Math.min(72, W * .03)), w = W - ed * 2, hh = w * 1153 / 9398, bar = m ? 56 : 68, sw = m ? 156 : 186;
     NAV = { b: b, H: H, bar: bar, w: w, y0: H - hh - (m ? 22 : ed * .8), y1: (bar - sw * 1153 / 9398) / 2, x0: ed, x1: (W - sw) / 2, k: sw / w };
-    b.style.width = w + 'px'; h.style.setProperty('--lh', Math.round(hh + (m ? 22 : ed * .8)) + 'px'); navTick();
+    var ds = LOOK === 'd' && wide() && document.querySelector('.edt');
+    if (ds) { ed = parseFloat(getComputedStyle(ds).paddingLeft); w = W - ed * 2; hh = w * 1153 / 9398; NAV = { b: b, bar: bar, w: w, y0: bar + 22, y1: (bar - sw * 1153 / 9398) / 2, x0: ed, x1: (W - sw) / 2, k: sw / w }; NAV.R = NAV.y0 + hh - NAV.y1; NAV.H = NAV.R + bar; }
+    b.style.width = w + 'px'; h.style.setProperty('--lh', Math.round(ds ? hh : hh + (m ? 22 : ed * .8)) + 'px'); navTick();
   }
   function navTick() {
     var n = NAV; if (!n || !n.b.isConnected) return;
-    var s = Math.max(0, window.scrollY), p = Math.min(1, s / (n.y0 - n.y1)), e = 1 - Math.pow(1 - p, 1.6);
+    var s = Math.max(0, window.scrollY), p = Math.min(1, s / (n.R || n.y0 - n.y1)), e = 1 - Math.pow(1 - p, n.R ? 2.6 : 1.6);
     n.b.style.transform = 'translate(' + (n.x0 + (n.x1 - n.x0) * e).toFixed(1) + 'px,' + (n.y0 + (n.y1 - n.y0) * p).toFixed(1) + 'px) scale(' + (1 + (n.k - 1) * e).toFixed(4) + ')';
     document.body.classList.toggle('nvs', s > n.H - n.bar); document.body.classList.toggle('nvd', s > n.H * .45);
   }
