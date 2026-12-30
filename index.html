@@ -4016,6 +4016,21 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   @media (max-width:759px) { .rband img, .stp .rband img {box-sizing:border-box; height:auto; padding:0 10px 18px; object-fit:contain;} #layer .igg > .hc:last-child:nth-child(odd) {display:none !important;} }
   @media (min-width:560px) and (max-width:999px) { .pdp .pdi {background:#f3f3f1;} .pdp .pf {box-sizing:border-box; height:500px; aspect-ratio:auto; padding:18px; background:none;} .pdp .pf img {object-fit:contain;} }
   @media (max-width:759px) { .stp .rband {margin-top:40px; margin-bottom:40px;} .stp .rband + .hang {margin-top:0;} }
+  /* ---------- v193 첫 화면 ---------- */
+  .wpk {position:absolute; z-index:2; right:var(--ed); bottom:0; width:clamp(250px, 23vw, 350px); padding-top:64px; overflow:hidden; pointer-events:none;}
+  .wpk button {position:relative; display:block; width:100%; padding:0; border:0; background:none; color:#0a0a0a; font-family:inherit; cursor:pointer; pointer-events:auto; translate:0 calc(100% + 80px); transition:translate .55s cubic-bezier(.3,1.35,.5,1);}
+  .wpk.up button {translate:0 0;} body.wlon .wpk button {translate:0 calc(100% + 80px); transition-timing-function:ease-in; pointer-events:none;}
+  .wpk img {display:block; width:100%; height:auto; margin-bottom:-2px; transform-origin:50% 100%;}
+  .wpk b {position:absolute; left:50%; bottom:calc(100% + 12px); transform:translateX(-50%); padding:10px 16px; background:#fff; font-size:15px; font-weight:600; line-height:1.3; letter-spacing:-.03em; white-space:nowrap; box-shadow:0 1px 2px rgba(20,18,16,.28);}
+  .wpk b::after {content:""; position:absolute; left:50%; bottom:-9px; margin-left:-7px; border:solid transparent; border-width:10px 8px 0; border-top-color:#fff;}
+  @media (hover:hover) { .wpk button:hover b {background:#0a0a0a; color:#fff;} .wpk button:hover b::after {border-top-color:#0a0a0a;} .wpk button:hover img {rotate:-2.5deg;} } .wpk img {transition:rotate .3s cubic-bezier(.3,1.6,.5,1);}
+  #app.hm .wpk :is(img, button) {border-radius:0 !important;}
+  #wdk .op {transition:translate .3s, opacity .3s;} body.wlout:not(.wlon) #wdk .op {translate:0 90px; opacity:0; pointer-events:none;}
+  .drs .dra > img.sw {animation:drsw .45s cubic-bezier(.3,1.5,.5,1);} @keyframes drsw { from {transform:translateY(26px) rotate(7deg); opacity:0;} }
+  .drs a:focus-visible, .wpk button:focus-visible {outline:3px solid #0a0a0a; outline-offset:-6px;}
+  .pht .phm {grid-column:1 / -1; justify-self:start; padding:13px 20px; font-size:14.5px; font-weight:600; line-height:1.3;}
+  @media (max-width:999px) { body[data-look="d"] #app.hm .hct {padding-bottom:230px;} .wpk {right:20px; width:min(52vw, 260px);} .pht {gap:36px 26px;} .pht .c {margin-top:44px;} }
+  @media (prefers-reduced-motion:reduce) { .wpk button {transition:none;} }
 </style>
 </head>
 <body>
@@ -4319,8 +4334,18 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   // 첫 화면: 화보처럼 가운데 세로 사진을 크게, 양옆은 좁은 사진이 엇갈려 아래로 이어짐. 폰은 한 줄에 한두 장씩 엇갈림
   function edtList() { var A = showAll().filter(function (x) { return !/graffiti/.test(x.id); }), L = A.filter(function (x) { return (+x.r || .8) >= 1; }), P = A.filter(function (x) { return (+x.r || .8) < 1; }); return [[P[1], L[2], P[3], L[5]], [P[0], L[0], L[4]], [P[2], L[1], L[3]]].map(function (c) { return c.filter(Boolean); }); }
   function edtA(x, r, sz, cls) { return '<a href="#/store"' + (cls ? ' class="' + cls + '"' : '') + ' data-shf="' + esc(x.id) + '" aria-label="' + esc((x.t || '매장 사진') + ', 매장 페이지로') + '"><span style="aspect-ratio:' + r + '">' + showImg(Object.assign({}, x, { sz: sz }), 1200, '', '') + '</span><em>' + esc(x.t || '매장 사진') + '</em></a>'; }
-  function edtHtml() { var E = edtList(), T = [[E[1][0], 'a'], [E[0][0], 'b'], [E[2][0], 'c'], [E[1][1], 'a r'], [E[2][1], 'b'], [E[0][1], 'c'], [E[1][2], 'a'], [E[0][2], 'b'], [E[2][2], 'c'], [E[0][3], 'a r']];
-    return '<div class="edt">' + E.map(function (c, i) { return '<div class="ec' + i + '">' + c.map(function (x, k) { var m = i === 1; return edtA(x, m ? Math.max(.84, +x.r || .8) : (+x.r || .8) < 1 ? .75 : k === 1 ? 1 : 1.25, m ? '50vw' : '26vw'); }).join('') + '</div>'; }).join('') + '</div><div class="pht">' + T.filter(function (t) { return t[0]; }).map(function (t) { var a = t[1].charAt(0) === 'a', r = +t[0].r || .8; return edtA(t[0], a ? Math.max(.84, r) : r < 1 ? .75 : 1, a ? '90vw' : '45vw', t[1]); }).join('') + '</div>'; }
+  function edtHtml() { var E = edtList(), T = [[E[1][0], 'a'], [E[0][0], 'b'], [E[2][0], 'c'], [E[1][1], 'a r'], [E[2][1], 'b'], [E[0][1], 'c'], [E[1][2], 'a']];
+    return '<div class="edt">' + E.map(function (c, i) { return '<div class="ec' + i + '">' + c.map(function (x, k) { var m = i === 1; return edtA(x, m ? Math.max(.84, +x.r || .8) : (+x.r || .8) < 1 ? .75 : k === 1 ? 1 : 1.25, m ? '50vw' : '26vw'); }).join('') + '</div>'; }).join('') + '</div><div class="pht">' + T.filter(function (t) { return t[0]; }).map(function (t) { var a = t[1].charAt(0) === 'a', r = +t[0].r || .8; return edtA(t[0], a ? Math.max(.84, r) : r < 1 ? .75 : 1, a ? '90vw' : '45vw', t[1]); }).join('') + '<a class="phm" href="#/store">매장 사진 모두 보기</a></div>' +
+      '<div class="wpk"><button type="button" id="wpk"><b>여기도 칠해 줄래요?</b><img src="assets/street/peek.webp" alt="" width="451" height="330"></button></div>'; }
+  // 벽 맨 아래: 천호가 빼꼼 올라와 스프레이를 권함. 벽이 화면에서 벗어나면 아래 스프레이 버튼도 치움
+  function wallEdge() { var h = document.getElementById('hct'), k = document.querySelector('.wpk'); if (!h || !k) return; var b = h.getBoundingClientRect().bottom; if (!b) return; k.classList.toggle('up', b < innerHeight + 130 && b > 0); document.body.classList.toggle('wlout', b < innerHeight + 24); }
+  if (LOOK === 'd') { addEventListener('scroll', wallEdge, { passive: true }); addEventListener('resize', wallEdge); document.addEventListener('click', function (e) { if (e.target.closest('#wpk')) { var o = document.querySelector('#wdk .op'); if (o) o.click(); } }); }
+  // 코디 칸: 화면에 보이는 동안 위아래가 번갈아 바뀜
+  var DRT = 0;
+  function doorPlay() { clearInterval(DRT); if (REDUCE || LOOK !== 'd') return; var S = homeSets(false).slice(0, 8), n = 0; if (S.length < 2) return;
+    DRT = setInterval(function () { var a = document.querySelector('.drs .s-fit'); if (!a || document.hidden || !a.offsetWidth) return; var r = a.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
+      var k = ++n % 2, c = S[Math.floor((n + 1) / 2 + (k ? 0 : .5)) % S.length][k ? 0 : 1], o = a.querySelectorAll('.dra img')[k ? 0 : 1], t = document.createElement('div'); if (!o || !byCode[c]) return; t.innerHTML = imgTag(byCode[c].img, 400, ''); var i = t.firstChild; i.removeAttribute('loading');
+      i.onload = function () { if (o.parentNode) { i.classList.add('sw'); o.replaceWith(i); } }; }, 2600); }
   function wide() { return document.documentElement.clientWidth >= 1000; }
   if (LOOK === 'd') addEventListener('scroll', function () { if (REDUCE || !wide() || document.body.classList.contains('wlon') || scrollY > innerHeight * 2.4) return; var a = document.querySelector('.ec0'), b = document.querySelector('.ec2'); if (a) { a.style.transform = 'translateY(' + (scrollY * -.05).toFixed(1) + 'px)'; b.style.transform = 'translateY(' + (scrollY * -.12).toFixed(1) + 'px)'; } }, { passive: true });
   function edtFlat() { return [].concat.apply([], edtList()); }
@@ -4914,11 +4939,12 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     return G.slice(0, 5);
   }
   function doorHtml() {
+    var G = newDays(), ND = G.length ? G[0][0].seen : '', EP = epList().filter(function (x) { return x.at && Date.now() - new Date(x.at + 'T00:00:00+09:00') < 21 * 864e5; }).pop();
     var N = D.items.filter(function (p) { return p.img; }).sort(newOrder), t = N.filter(isTop), b = N.filter(isBot), S = homeSets(false)[0], P = function (p) { return p ? imgTag(p.img, 400, '') : ''; }, d = function (k, u, s, a) { return '<a class="s-' + k + '" href="' + u + '"><b>' + SEC[k].t + '</b><small>' + s + '</small><span class="dra" aria-hidden="true">' + a + '</span></a>'; };
-    return '<nav class="drs" aria-label="천호점 둘러보기">' + d('shop', '#/shop/new', '새로 들어온 옷부터 보기', P(t[1]) + P(t[2]) + P(t[0])) + d('fit', '#/fit', '상의와 하의를 맞춰 보기', S ? P(byCode[S[0]]) + P(byCode[S[1]]) : P(t[0]) + P(b[0])) + d('store', '#/room', '천호와 3D 매장 걷기', '<img loading="lazy" src="assets/store/room3d.webp" alt="">') + d('ep', '#/ep/dex', '천호점에만 있는 곰', '<img loading="lazy" src="assets/street/chunho.webp" alt="">') + '</nav>';
+    return '<nav class="drs" aria-label="천호점 둘러보기">' + d('shop', '#/shop/new', ND ? (+ND.slice(5, 7)) + '월 ' + (+ND.slice(8)) + '일에 새 옷이 들어왔어요' : '새로 들어온 옷부터 보기', P(t[1]) + P(t[2]) + P(t[0])) + d('fit', '#/fit', '상의와 하의를 맞춰 보기', S ? P(byCode[S[0]]) + P(byCode[S[1]]) : P(t[0]) + P(b[0])) + d('store', '#/room', '천호와 3D 매장 걷기', '<img loading="lazy" src="assets/store/room3d.webp" alt="">') + d('ep', EP ? '#/ep' : '#/ep/dex', EP ? '새 영상 ' + esc(EP.n + ' ' + EP.t) : '천호점에만 있는 곰', '<img loading="lazy" src="assets/street/chunho.webp" alt="">') + '</nav>';
   }
   function renderTop() {
-    var dr = document.getElementById('hmdoor'); if (dr && LOOK === 'd') dr.innerHTML = doorHtml();
+    var dr = document.getElementById('hmdoor'); if (dr && LOOK === 'd') { dr.innerHTML = doorHtml(); doorPlay(); wallEdge(); }
     renderShow(); showLoad();
     var el = document.getElementById('hometop'); if (!el) return;
     var h = '', sk = stkTag();
@@ -8443,6 +8469,11 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     data.items = (data.items || []).filter(function (p) { return /^J[A-Z]{3}\d{2}[0-9A-Z]\d{2}$/.test(p.c); });
     // 261213 품절 확인(원래 사이즈·품절 임박)은 전산 부담으로 끔 → 품절 사이즈·입고 알림·품절 임박 표시 안 함. 다시 켜려면 STOCK_SOLD = true
     if (!STOCK_SOLD) data.items.forEach(function (p) { p.so = []; p.low = 0; });
+    // v193 이번 순위가 통째로 비어 오면 직전 순위로 채움 (등락·기간 표시는 뺌)
+    [['ro', 'po', 'own', 'prevOwn'], ['ra', 'pa', 'all', 'prevAll']].forEach(function (k) {
+      if (data.items.some(function (p) { return p[k[0]] > 0; }) || !data.items.some(function (p) { return p[k[1]] > 0; })) return;
+      data.items.forEach(function (p) { p[k[0]] = p[k[1]] || 0; }); if (data.rankAt) data.rankAt[k[2]] = data.rankAt[k[3]] = '';
+    });
     byCode = {};
     data.items.forEach(function (p) { byCode[p.c] = p; });
     return data;
