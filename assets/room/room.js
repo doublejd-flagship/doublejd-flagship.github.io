@@ -176,9 +176,9 @@ export function open(el, opt) {
 
   // ---- 카메라 · 손짓 ----
   const V = { yaw: .5, pit: .5, d: 1, tx: 0, tz: .15, ty: .7 }, G = Object.assign({}, V);
-  const fit = () => { const a = W() / H(), hf = Math.tan(cam.fov * Math.PI / 360); return Math.max(5.9 / hf / Math.min(a, 2) * (a < 1 ? 1.13 : 1), 6.1 / hf); };
+  const fit = () => { const a = W() / H(), hf = Math.tan(cam.fov * Math.PI / 360); return Math.max(5.9 / hf / Math.min(a, 2) * (a < 1 ? 1.13 : 1), 6.7 / hf); };
   function size() { const w = W(), h = H(); if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = 3; }
-  const home = () => { G.yaw = .5; G.pit = .5; G.d = 1; G.tx = W() < H() ? 0 : .5; G.tz = W() < H() ? .15 : .5; G.ty = W() < H() ? -.7 : .1; }; 
+  const home = () => { G.yaw = .5; G.pit = .5; G.d = 1; G.tx = W() < H() ? 0 : .5; G.tz = W() < H() ? .15 : .5; G.ty = W() < H() ? -.7 : .3; }; 
   const pins = opt.spots.map((s) => { const b = document.createElement('button'); b.className = 'rpin'; b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = s.t; b.onclick = () => { opt.onPin && opt.onPin(s); pick(s); }; el.appendChild(b); return { s, b, v: new T.Vector3(...s.at) }; });
   function pick(s) { focus(s); go(s.go[0], s.go[1], () => { cheer = 1; opt.onSpot(s); }, [s.at[0], s.at[2]]); }
   function focus(s) { G.tx = s.at[0] * .8; G.tz = s.at[2] * .7 + .3; G.d = W() < 760 ? .5 : .6; G.ty = .95; G.pit = .4; G.yaw = s.yaw == null ? .25 : s.yaw; }

@@ -3740,6 +3740,152 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
   @media (min-width:1000px) { .stop .slg {display:flex;} }
   @media (max-width:759px) { .msk.lg i {--t:9px;} body[data-look="d"] #app.hm .hbp {font-size:14px;} }
   @media (prefers-reduced-motion:reduce) { #app.hm .sym {animation:none;} }
+  /* ---------- v189 메뉴 4개(옷·코디·매장·천호)와 페이지 머리 ---------- */
+  .s-shop {--sc:#ffcf26;} .s-fit {--sc:#ff9ccb;} .s-store {--sc:#8fcbff;} .s-ep {--sc:#e6dcff;}
+  .pgh, .secb, .ft, .sct {border-radius:0 !important;}
+  .pgh {position:relative; overflow:hidden; background:var(--sc); color:#0a0a0a;}
+  .pgi {position:relative; padding:clamp(30px, 3.4vw, 52px) var(--ed) clamp(24px, 2.4vw, 36px);}
+  .pgh h1 {margin:0; font-family:var(--hd); font-weight:400; font-size:clamp(34px, 4.4vw, 64px); line-height:1.08; letter-spacing:-.02em;}
+  .pgh p {margin:12px 0 0; font-size:clamp(14px, 1.15vw, 16px); line-height:1.55; word-break:keep-all;}
+  .pga {position:absolute; right:0; top:0; bottom:0; width:min(46%, 860px); background:url(assets/street/art.webp) 50% 46% / cover; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 0V100H16.1L16.1 98.8L16.4 96.6L12.8 94.1L9.5 92.6L6.7 90.3L13.2 88.3L10.1 85.8L12.9 83.7L12.0 81.7L11.8 79.2L13.9 76.6L10.7 74.1L12.8 71.4L9.0 69.3L12.4 66.7L15.7 64.7L19.8 62.1L14.2 60.4L16.6 58.9L13.9 57.4L7.1 55.9L12.6 54.3L11.6 52.1L15.9 50.8L10.3 48.2L16.2 46.8L9.6 45.5L13.7 43.6L12.4 41.5L15.8 40.3L12.6 38.8L13.2 36.7L17.1 34.2L13.0 32.6L8.4 30.5L22.6 28.7L14.2 27.5L13.2 25.2L13.2 23.6L17.5 21.9L12.8 20.5L16.9 18.8L20.7 17.5L18.2 15.3L15.8 13.8L15.6 11.6L15.5 9.8L20.4 8.6L18.6 6.5L14.2 5.3L12.0 3.8L11.4 1.8L16.3 0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 0V100H16.1L16.1 98.8L16.4 96.6L12.8 94.1L9.5 92.6L6.7 90.3L13.2 88.3L10.1 85.8L12.9 83.7L12.0 81.7L11.8 79.2L13.9 76.6L10.7 74.1L12.8 71.4L9.0 69.3L12.4 66.7L15.7 64.7L19.8 62.1L14.2 60.4L16.6 58.9L13.9 57.4L7.1 55.9L12.6 54.3L11.6 52.1L15.9 50.8L10.3 48.2L16.2 46.8L9.6 45.5L13.7 43.6L12.4 41.5L15.8 40.3L12.6 38.8L13.2 36.7L17.1 34.2L13.0 32.6L8.4 30.5L22.6 28.7L14.2 27.5L13.2 25.2L13.2 23.6L17.5 21.9L12.8 20.5L16.9 18.8L20.7 17.5L18.2 15.3L15.8 13.8L15.6 11.6L15.5 9.8L20.4 8.6L18.6 6.5L14.2 5.3L12.0 3.8L11.4 1.8L16.3 0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;}
+  .s-store .pga {background-image:url(assets/store/graffiti.webp); background-position:50% 30%;}
+  .sct > div {position:relative; display:flex; gap:0; padding:0 var(--ed); overflow-x:auto; scrollbar-width:none;}
+  .sct > div::-webkit-scrollbar {display:none;}
+  .sct a {flex:none; display:flex; align-items:center; height:48px; padding:0 20px; font-size:15px; font-weight:600; letter-spacing:-.03em; color:#0a0a0a; text-decoration:none; white-space:nowrap;}
+  .pgh .sct a {background:color-mix(in srgb, var(--sc) 88%, #0a0a0a);}
+  .sct a:hover {text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:2px;}
+  .sct a.on, .pgh .sct a.on {background:#fff; text-decoration:none;}
+  .secb {position:relative; z-index:4; flex:none; background:var(--sc);}
+  .secb .sct a {height:44px;}
+  .room .secb .sct a.on {background:#e6dcff;}
+  @media (max-width:759px) {
+.pgi {padding:26px var(--ed) 22px;}
+.pgh p {max-width:15em;}
+.pga {width:40%;}
+.sct a {height:44px; padding:0 14px; font-size:14px;}
+.sct > div {padding:0 calc(var(--ed) - 14px);} .pgh .sct > div {padding:0 var(--ed);}
+}
+  /* PC 메뉴 펼침 */
+  .gi {position:relative; display:block;}
+  .gi > a {position:relative; display:block; padding:14px 2px; font-size:16px; font-weight:700; letter-spacing:-.03em; color:#0a0a0a !important; text-decoration:none; white-space:nowrap;}
+  .gi > a::after {content:''; position:absolute; left:-5px; right:-5px; bottom:4px; height:9px; background:var(--ac); -webkit-mask:var(--stk) 0 0 / 100% 100% no-repeat; mask:var(--stk) 0 0 / 100% 100% no-repeat; clip-path:inset(0 100% 0 0); transition:clip-path .28s cubic-bezier(.3,.7,.2,1);}
+  .gi > a:is(.on, :hover, :focus-visible)::after {clip-path:inset(0 -2px 0 0);}
+  .gp {position:absolute; left:50%; top:100%; translate:-50% 0; z-index:20; display:block; min-width:132px; padding:8px 0; background:#0a0a0a; visibility:hidden; opacity:0; transition:opacity .15s, visibility .15s;}
+  .gi:is(:hover, :focus-within) .gp {visibility:visible; opacity:1;}
+  #app.hm .gp a, .stop .gp a {display:block; padding:10px 18px; font-size:14px; font-weight:500; letter-spacing:-.02em; color:#fff !important; text-align:center; text-decoration:none; white-space:nowrap;}
+  .gp a:hover, #app.hm .gp a:hover {background:#fff; color:#0a0a0a !important;}
+  @media (min-width:1000px) { #app.hm .nvl, .snv {gap:clamp(26px, 3vw, 44px); overflow:visible;} .stop {z-index:9;} .stop, #app.hm .hnav {overflow:visible !important;} }
+  /* 옷 */
+  body.shopon #app.hm {padding-top:68px !important;}
+  body[data-look="d"].shopon #app.hm > :is(#hometop, #manbox, #sc1, #rackbox, #bestbox, #sc2, #hometop2, #hmwx, #sc3), body.shopon:not([data-shp="all"]) #allbox {display:none !important;}
+  body[data-look="d"][data-shp="new"] #app.hm > #hometop, body[data-look="d"][data-shp="best"] #app.hm > #bestbox, body[data-look="d"][data-shp="color"] #app.hm > #rackbox, body[data-look="d"][data-shp="man"] #app.hm > #manbox, body[data-look="d"][data-shp="all"] #app.hm > #hmwx {display:block !important;}
+  body.shopon #app.hm :is(#newbox, #rack) .hh h2, body.shopon #app.hm #bestbox .hh h2 {display:none;}
+  body.shopon #app.hm #newbox .hh {display:none;}
+  body.shopon #app.hm #hometop > .hsec:first-child, body.shopon #app.hm #newbox, body.shopon #app.hm #allbox {margin:0 !important; padding:clamp(24px, 2.6vw, 40px) var(--ed) 0 !important;}
+  body.shopon #app.hm #newbox .hrail {display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:clamp(28px, 3vw, 44px) clamp(8px, .9vw, 16px); margin:0; padding:0; overflow:visible;}
+  body.shopon #app.hm #newbox .hrail .hc {flex:none; width:auto;}
+  body.shopon #app.hm #newbox .hrail .hc:first-child {grid-column:span 2; grid-row:span 2;}
+  body.shopon #app.hm #newbox .hrail .hc:first-child .hcp {height:auto; flex:1;}
+  body.shopon #app.hm #newbox > :is(.rar, .hra, button) {display:none;}
+  body[data-look="d"].shopon #app.hm #bestbox {margin:0 !important; background:#fff !important; padding-top:clamp(24px, 2.6vw, 40px) !important; padding-bottom:0 !important;}
+  body[data-look="d"].shopon #app.hm #bestbox::before, body[data-look="d"].shopon #app.hm #bestbox::after {display:none !important;}
+  body[data-look="d"].shopon #app.hm #bestbox .hh {margin:0 0 6px !important; justify-content:flex-start;}
+  body[data-look="d"].shopon #app.hm .rack {margin:0 !important; padding-top:20px;}
+  body[data-look="d"].shopon #app.hm .rack .hh {justify-content:flex-start;}
+  body[data-look="d"].shopon #app.hm :is(.rack, .mnb)::before, body[data-look="d"].shopon #app.hm :is(.rack, .mnb)::after {display:none;}
+  body[data-look="d"].shopon #app.hm :is(.mnb, #manbox) {margin:0 !important;}
+  body.shopon #app.hm #hmh1[hidden] {display:none;}
+  .alh {display:flex; align-items:center; gap:18px; margin-bottom:clamp(18px, 1.8vw, 28px);}
+  .alh .bcat {margin:0 !important;} .alh .aln {margin-left:auto; font-size:14px; color:#5a5f69;} .alh .hgo {flex:none;}
+  @media (max-width:759px) {
+body.shopon #app.hm {padding-top:56px !important;}
+body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr)); gap:28px 8px;}
+.alh {flex-wrap:wrap; gap:4px 12px;} .alh .bcat {flex:0 0 100%;} .alh .aln {margin:0;} .alh .hgo {margin-left:auto;}
+}
+  /* 코디: 작은 메뉴 줄만큼 자리 */
+  .fxr, .lk2 {grid-template-rows:56px 44px minmax(0,1fr) auto !important;}
+  .spd .secb {width:100%;}
+  .room .secb {position:absolute; left:0; right:0; top:56px;}
+  .rsh {top:128px;}
+  @media (min-width:1000px) {
+.fxr, .lk2 {grid-template-rows:68px 44px minmax(0,1fr) auto !important; --pw:min(calc((100vw - 2 * var(--ed)) * .37), calc((100vh - 112px) * .8));}
+.fxr .fxs, .lk2 .fxs {grid-row:3 / 5;}
+.fxc {grid-row:4;}
+:is(.fxr, .lk2) > .secb {margin:0 calc(-1 * var(--ed));}
+.room .secb {top:68px;}
+}
+  .lkp {top:auto; bottom:0;}
+  .lk2 .lkp {position:absolute; top:56px; bottom:auto; z-index:7;}
+  @media (min-width:1000px) { .lk2 .lkp {top:109px;} }
+  @media (max-width:999px) { .lk2 .lkp {top:97px;} }
+  /* 매장 */
+  .stp .pgh + .hang {margin-top:clamp(24px, 2.6vw, 40px) !important;}
+  .vsl {display:grid; gap:clamp(24px, 3vw, 48px); margin:clamp(24px, 2.6vw, 40px) var(--ed) 0;}
+  .vsl .vmp {margin:0 !important; align-self:start;}
+  .vsl .vgo {margin:0 !important; padding:0 !important; display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .vsl .vgo .btn {width:auto; margin:0;}
+  .vsl dl {margin:26px 0 0; display:grid; grid-template-columns:5.2em 1fr;}
+  .vsl :is(dt, dd) {margin:0; padding:15px 0; border-top:1px solid #dcdde0; font-size:14px; line-height:1.7; word-break:keep-all;}
+  .vsl dt {font-weight:700;} .vsl dd {color:#3d3d42;}
+  .vsl .pnote {margin:14px 0 0 !important; padding:0 !important;}
+  @media (min-width:1000px) { .vsl {grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);} }
+  .igg {display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:clamp(24px, 2.4vw, 36px) clamp(8px, .9vw, 16px);}
+  .igg .hc {text-decoration:none; color:#0a0a0a;}
+  .nws .pgs {margin-top:clamp(28px, 3vw, 48px) !important;}
+  @media (max-width:759px) { .igg {grid-template-columns:repeat(2, minmax(0,1fr));} }
+  /* 천호 */
+  .epg .eptabs {background:#e6dcff; border:0 !important; padding-top:0;}
+  .epg .eptabs a {padding:15px 20px 17px !important; background:color-mix(in srgb, #e6dcff 88%, #0a0a0a) !important;}
+  .epg .eptabs a.on {background:#fff !important;}
+  .epg .eptabs a::after {display:none;}
+  .epg .eptabs a:hover b {text-decoration:underline; text-underline-offset:6px;}
+  .cib {position:relative; z-index:3; pointer-events:none;}
+  @media (max-width:759px) { .epg .eptabs a {padding:12px 10px 14px !important;} .cib {position:absolute;} .epg .epb.ep {padding-top:14px;} }
+  /* 찾기 */
+  .ctg {display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:clamp(22px, 2.2vw, 32px) clamp(8px, .9vw, 14px); margin-top:14px;}
+  .ctg button {display:block; padding:0; border:0; background:none; color:#0a0a0a; font-family:inherit; text-align:left; cursor:pointer;}
+  .ctg span {display:block; aspect-ratio:1; overflow:hidden; background:#eceef0;}
+  .ctg img {width:100%; height:100%; object-fit:cover; display:block; border-radius:0 !important; transition:scale .3s;}
+  .ctg button:hover img {scale:1.05;}
+  .ctg b {display:inline-block; margin:10px 7px 0 0; font-size:15px; font-weight:600; letter-spacing:-.03em;} .ctg small {font-size:13px; color:#5a5f69;}
+  @media (max-width:759px) { .ctg {grid-template-columns:repeat(3, minmax(0,1fr));} .ctg b {font-size:14px;} }
+  .sqf input {font-size:clamp(28px, 3vw, 44px) !important;}
+  /* 맨 아래 */
+  .ft {margin-top:clamp(72px, 7vw, 112px); padding:clamp(36px, 4vw, 60px) var(--ed) 28px; background:#0a0a0a; color:#fff;}
+  body[data-look="d"]:not(.shopon) #app.hm .ft {margin-top:0; padding-bottom:104px;}
+  .stp:has(> .ft) {padding-bottom:0; display:flex; flex-direction:column;} .stp:has(> .ft) > * {flex:none;} .stp > .ft {margin-top:auto;} .stp:has(> .ft) > :nth-last-child(2) {margin-bottom:clamp(72px, 7vw, 112px) !important;}
+  .fti {display:flex; flex-wrap:wrap; justify-content:space-between; gap:34px 60px;}
+  .ft img {display:block; width:220px; height:auto; border-radius:0 !important;}
+  .ft p {margin:18px 0 0; font-size:14px; line-height:1.75; color:#c9cacd;}
+  .ft a {color:#fff !important; text-decoration:none;} .ft a:hover {text-decoration:underline; text-underline-offset:4px;}
+  .ftc {display:flex; flex-wrap:wrap; gap:0 20px;} .ftc a {display:inline-flex; align-items:center; min-height:44px; font-weight:600;}
+  .ftn {display:grid; grid-template-columns:repeat(4, auto); gap:0 clamp(28px, 4.4vw, 72px);}
+  .ftn div {display:flex; flex-direction:column;} .ftn b {margin-bottom:8px; font-family:var(--hd); font-weight:400; font-size:20px;}
+  .ftn a {font-size:14px; line-height:34px; white-space:nowrap;}
+  .ft .ftz {margin-top:30px; font-size:12.5px; color:#9a9ca1;}
+  body.shopon #app.hm #content2 .floor {height:88px !important; border-radius:0 !important; margin:0; background:#0a0a0a;}
+  body[data-look="d"]:not(.shopon) #app.hm .floor {display:none;}
+  @media (max-width:759px) { .ftn {grid-template-columns:repeat(4, 1fr); width:100%; gap:0 8px;} .ftn a {font-size:13px; line-height:38px; letter-spacing:-.04em;} .ftn b {font-size:18px;} .ft {padding-bottom:calc(var(--tabbarH, 62px) + 34px);} }
+  /* 폰 아래 탭 */
+  body[data-r="news"] .tabbar {display:block;}
+  body[data-r="news"] .totop {display:none !important;}
+  @media (min-width:1000px) { body[data-r="news"] .tabbar {display:none !important;} }
+  .pgh, .secb, .sct, .sct a, .sct > div, .pga {border-radius:0 !important;}
+  .epg .eptabs {background:#e6dcff !important;}
+  #layer .epg .epb {padding-top:clamp(24px, 2.6vw, 40px) !important;} #layer .epg .epb > :first-child {margin-top:0 !important;}
+  .sch .pgs {margin-top:clamp(28px, 3vw, 44px) !important;} .sch .ph2t {margin-top:0 !important;}
+  .nws .pgs > .hh {margin-top:0 !important;}
+  #app.hm .wnv :is(a, button) {font-size:17px;}
+  body.shopon #app.hm #bestbox #content {position:relative;}
+  @media (min-width:760px) { body[data-look="d"].shopon #app.hm #bestbox .hh {position:absolute; right:0; top:0; margin:0 !important; z-index:2;} }
+  @media (min-width:1000px) { #layer :is(.fxr, .lk2, .spd, .room) {--ed:max(4.4vw, calc((100vw - var(--pg)) / 2));} }
+  #app.hm .hnav .nvl {position:relative; z-index:3;}
+  #app.hm #content2 .ft {border-radius:0 !important;}
+  #wshp .sth {padding-bottom:0;} #wshp .pgs {margin-top:clamp(28px, 3vw, 44px);}
+  #app.hm .nvl > .gi, .snv > .gi {opacity:1 !important;}
+  @media (max-width:999px) { body[data-look="d"]:is([data-r="store"], [data-r="visit"], [data-r="news"], [data-r="ep"], [data-r="wish"], [data-r="search"]) #tabbar {display:block !important; transform:none !important; visibility:visible !important;} }
+  nav.sct, body .sct {margin:0 !important;}
+  body :is(#shd, .secb, .sct, .sct a, .sct > div, .pgh, #manbox) {border-radius:0 !important;}
 </style>
 </head>
 <body>
@@ -3958,7 +4104,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
     if (!document.getElementById('content')) {
       app.innerHTML =
         '<div class="topwrap hcard hnav"><nav class="nvl" aria-label="메뉴">' + gnav() + '</nav><a class="icb nvs1" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a><div class="hact"><a class="icb nvs2" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a>' + wishBtn() + '</div>' +
-        '<img class="sym" id="sym" src="assets/street/cap.webp" alt="" width="480" height="357"><a class="brand hb hlg" href="#/" aria-label="더블제이디 현대백화점 천호점"><img class="w" src="assets/logo-dc-w.svg" alt=""><img class="k" src="assets/logo-dc-k.svg" alt=""><canvas class="pc" aria-hidden="true"></canvas></a></div><h1 class="vh" id="hmh1">더블제이디 천호</h1><div id="show"></div>' +
+        '<img class="sym" id="sym" src="assets/street/cap.webp" alt="" width="480" height="357"><a class="brand hb hlg" href="#/" aria-label="더블제이디 현대백화점 천호점"><img class="w" src="assets/logo-dc-w.svg" alt=""><img class="k" src="assets/logo-dc-k.svg" alt=""><canvas class="pc" aria-hidden="true"></canvas></a></div><h1 class="vh" id="hmh1">더블제이디 천호</h1><div id="shd"></div><div id="show"></div>' +
         '<div id="hometop"></div><div id="manbox"></div><div id="sc1"></div><div id="rackbox"></div>' +
         '<div id="bestbox"><div id="content"></div></div><div id="sc2"></div><div id="hometop2"></div><div id="hmwx"></div><div id="sc3"></div><div id="content2"></div>'; app.classList.add('hm');
     }
@@ -4035,7 +4181,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
   var RND = function (s) { return function () { return (s = (s * 16807) % 2147483647) / 2147483647; }; };
   function lookHero(bar) {
     if (LOOK === 'a') return '<section class="hro hwl" id="hwl"><canvas id="hwc" role="img" aria-label="더블제이디 천호점 그래피티 벽. 끌면 스프레이가 뿌려져요"></canvas><div class="cans" role="group" aria-label="스프레이 색">' + [['art', '그림', ''], ['#e8132b', '빨강', '#e8132b'], ['#ffc400', '노랑', '#ffc400'], ['#1b9ae4', '파랑', '#1b9ae4'], ['#0b0b0c', '검정', '#0b0b0c']].map(function (x, i) { return '<button data-can="' + x[0] + '" aria-label="' + x[1] + ' 스프레이"' + (i === 1 ? ' class="on"' : '') + ' style="--c:' + (x[2] || '#fff') + '"><svg viewBox="0 0 24 44" width="24" height="44" aria-hidden="true"><path d="M9 2h6v5H9z" fill="#1a1a1c"/><path d="M5 13c0-4 3-6 7-6s7 2 7 6z" fill="#c9ced4"/><path d="M4 13h16v28a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" fill="var(--c)" stroke="#0b0b0c" stroke-width="1.4"/>' + (x[2] ? '<path d="M7 17v22" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>' : '<path d="M5 20h14v7H5z" fill="#e8132b"/><path d="M5 27h14v6H5z" fill="#ffc400"/><path d="M5 33h14v7H5z" fill="#1b9ae4"/>') + '</svg></button>'; }).join('') + '<button class="cl" data-can="clear">벽 지우기</button></div></section>' + bar;
-    if (LOOK === 'd') return '<section class="hro hct" id="hct"><canvas id="wlc" role="img" aria-label="손님들이 스프레이로 칠한 그래피티 벽"></canvas><canvas id="wbf" aria-hidden="true"></canvas><i class="wtx" aria-hidden="true"></i>' + bar.replace('hbar', 'hbar hbp') + '<nav class="wnv" aria-label="상품"><button data-go="newbox">신상품</button><button data-go="bestbox">인기</button><button data-go="allbox">전체 상품</button><a href="#/store">매장</a></nav>' + edtHtml() + '</section>';
+    if (LOOK === 'd') return '<section class="hro hct" id="hct"><canvas id="wlc" role="img" aria-label="손님들이 스프레이로 칠한 그래피티 벽"></canvas><canvas id="wbf" aria-hidden="true"></canvas><i class="wtx" aria-hidden="true"></i>' + bar.replace('hbar', 'hbar hbp') + '<nav class="wnv" aria-label="메뉴">' + Object.keys(SEC).map(function (k) { return '<a href="' + SEC[k].k[0][0] + '">' + SEC[k].t + '</a>'; }).join('') + '</nav>' + edtHtml() + '</section>';
     if (LOOK === 'b') return '<section class="hro hcs" id="hcs">' + manHtml(true) + '</section>' + bar + '<div class="tape" aria-hidden="true"><p>' + new Array(7).join('<span>더블제이디 천호</span><i></i><span>현대백화점 지하 1층</span><i></i>') + '</p></div>';
     var K = [['p', '천호역 3·4번 출구', 7, 20, -7], ['y', '지하 1층 영스트리트', 70, 15, 5], ['w', openInfo().t.split(' · ')[0], 77, 48, -4], ['k', '새 옷 구경하기', 5, 52, 4, 'newbox']];
     return '<section class="hro hch" id="hch"><div class="big" aria-hidden="true">천호</div><button class="cho" id="cho" aria-label="천호를 눌러 보세요"><img src="assets/street/chunho.webp" alt="더블제이디 천호점 캐릭터 천호" draggable="false"></button><div class="stks">' + K.map(function (x) { return '<span class="dst ' + x[0] + '" style="--l:' + x[2] + '%;--t:' + x[3] + '%;--a:' + x[4] + 'deg">' + (x[5] ? '<button data-go="' + x[5] + '">' + esc(x[1]) + '</button>' : esc(x[1])) + '</span>'; }).join('') + '<img class="dst im" style="--l:19%;--t:33%;--a:-9deg" src="assets/street/cap.webp" alt="" draggable="false"></div></section>' + bar;
@@ -4353,7 +4499,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
     };
     var end = function () { clearInterval(hold); if (cur) keep(); hiss(false); };
     var down = function (e) {
-      if (dead || e.button || e.target.closest('.hnav, .foot')) return; if (!on) { if (e.pointerType !== 'mouse' || e.target.closest('a, button')) return; open(); }
+      if (dead || e.button || e.target.closest('.hnav, .foot, .ft')) return; if (!on) { if (e.pointerType !== 'mouse' || e.target.closest('a, button')) return; open(); }
       e.preventDefault(); wake(); ptr[e.pointerId] = [e.clientX, e.clientY];
       if (Object.keys(ptr).length > 1) { end(); return; } try { box.setPointerCapture(e.pointerId); } catch (z) {} begin(e);
     }, mv = function (e) {
@@ -4361,7 +4507,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
       if (K.length > 1) { window.scrollBy(0, (l[1] - e.clientY) / K.length); return; }
       if (cur && cur.id === e.pointerId) (e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e]).forEach(function (v) { if (cur) move(xy(v)); });
     }, up = function (e) { delete ptr[e.pointerId]; if (cur && cur.id === e.pointerId) { end(); wake(); } };
-    var hov = function (e) { if (!on || e.pointerType !== 'mouse') return; var hide = !!e.target.closest('.hnav, .foot'); ring.style.display = hide ? 'none' : 'block'; ring.style.transform = 'translate(' + (e.clientX - ring.offsetWidth / 2) + 'px,' + (e.clientY - ring.offsetHeight / 2) + 'px)'; }, hof = function () { ring.style.display = 'none'; };
+    var hov = function (e) { if (!on || e.pointerType !== 'mouse') return; var hide = !!e.target.closest('.hnav, .foot, .ft'); ring.style.display = hide ? 'none' : 'block'; ring.style.transform = 'translate(' + (e.clientX - ring.offsetWidth / 2) + 'px,' + (e.clientY - ring.offsetHeight / 2) + 'px)'; }, hof = function () { ring.style.display = 'none'; };
     box.addEventListener('pointermove', hov); box.addEventListener('pointerleave', hof);
     var click = function (e) { if (on && e.target.closest('a, button')) { e.preventDefault(); e.stopPropagation(); } }, nod = function (e) { e.preventDefault(); };
     box.addEventListener('pointerdown', down); box.addEventListener('pointermove', mv); ['pointerup', 'pointercancel'].forEach(function (t) { box.addEventListener(t, up); }); box.addEventListener('click', click, true); box.addEventListener('dragstart', nod);
@@ -4385,11 +4531,14 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
   // ---- 상품 페이지(#/shop): 홈에서 뺀 칸(신상품·마네킹·행거·인기·전체 상품…)을 모아 둠 ----
   var SHPH = '';
   function shopSw() {
-    var h = location.hash || '#/', sh = LOOK === 'd' && /^#\/shop/.test(h), was = document.body.classList.contains('shopon'); if (LOOK !== 'd') return;
-    var t1 = document.getElementById('hmh1'); if (t1) t1.textContent = sh ? '더블제이디 천호 상품' : '더블제이디 천호 · 현대백화점 천호점';
-    gnavSync(); if (sh !== was) { document.body.classList.toggle('shopon', sh); if (sh) { rackDraw(); manDraw(); } navFit(); }
+    if (LOOK !== 'd') return;
+    var h = location.hash || '#/', m = /^#\/(shop|man)(?:\/(\w+))?/.exec(h), sh = !!m, B = document.body, was = B.classList.contains('shopon'), k = !m ? '' : m[1] === 'man' ? 'man' : { new: 'new', best: 'best', color: 'color' }[m[2]] || 'all', old = B.dataset.shp || '';
+    var t1 = document.getElementById('hmh1'); if (t1) { t1.hidden = sh && k !== 'man'; t1.textContent = k === 'man' ? '마네킹에 입혀 보기' : '더블제이디 천호, 현대백화점 천호점'; }
+    B.dataset.shp = k; gnavSync(); markTab(); var hd = document.getElementById('shd'); if (hd) hd.innerHTML = !sh ? '' : k === 'man' ? secBar('fit') : secHead('shop');
+    if (sh !== was) { B.classList.toggle('shopon', sh); navFit(); }
+    if (k !== old) { if (k === 'color') rackDraw(); if (k === 'man') manDraw(); }
     if (sh === was && h === SHPH) return; var first = !SHPH && !sh; SHPH = h; if (first) return;
-    var t = sh && document.getElementById({ best: 'bestbox', all: 'allbox' }[h.split('/')[2]] || ''); requestAnimationFrame(function () { window.scrollTo(0, t ? t.getBoundingClientRect().top + scrollY - 96 : 0); });
+    window.scrollTo(0, 0);
   }
   // ---------- v174 매장 사진 홈: 맨 위 한 화면을 사진으로 꽉 채우고 큰 로고, 나머지 사진은 상품 줄 사이에 ----------
   //  SHOW = [{ id 사진, r 가로÷세로, t 제목, p: [{ c 품번, x, y 사진 위 점(%) }] }]. 자료는 앱스 스크립트 ?hp=look (gas/홈페이지.gs)
@@ -4504,20 +4653,31 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
   function showAll() { var L = showList(), o = {}; L.forEach(function (x) { o[x.id] = 1; }); return L.concat(SHOW_DEF.filter(function (x) { return !o[x.id]; })); }
 
   // ---- 매장 페이지 (#/store) ----
-  var GNAV = [['#/shop/new', '신상품'], ['#/shop/best', '인기'], ['#/shop/all', '전체 상품'], ['#/store', '매장'], ['#/fit', '코디해보기'], ['#/ep', '천호'], ['#/visit', '오시는 길']];
-  function gnavOn() { var h = location.hash || ''; if (h === '#/shop') h = '#/shop/new'; if (/^#\/room/.test(h)) h = '#/store'; if (/^#\/look/.test(h)) h = '#/fit'; return h; }
-  function gnav() { var h = gnavOn(); return GNAV.map(function (x) { return '<a href="' + x[0] + '"' + (h.indexOf(x[0]) === 0 ? ' class="on" aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join(''); }
-  function gnavSync() { var h = gnavOn(); [].forEach.call(document.querySelectorAll('#app .nvl a'), function (a) { var o = h.indexOf(a.getAttribute('href')) === 0; a.classList.toggle('on', o); if (o) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
+  //  큰 메뉴 4개와 그 아래 페이지. [주소, 작은 메뉴 이름, 페이지 제목, 한 줄 설명]
+  var SEC = {
+    shop: { t: '옷', k: [['#/shop', '전체', '매장에 걸린 옷', '지금 천호점에서 입어볼 수 있는 옷이에요.'], ['#/shop/new', '신상품', '새로 들어온 옷', '가장 최근에 걸린 옷부터 보여드려요.'], ['#/shop/best', '인기', '이번 주 인기', '최근 1주 동안 많이 찾으신 순서예요.'], ['#/shop/color', '색깔로 찾기', '색깔 행거', '색 띠를 끌면 그 색 옷 앞으로 가요.']] },
+    fit: { t: '코디', k: [['#/fit', '골라 입기'], ['#/look/0', '추천 코디'], ['#/man', '마네킹']] },
+    store: { t: '매장', k: [['#/store', '매장 사진', '매장 둘러보기', '사진 속 흰 점을 누르면 어떤 옷인지 알려드려요.'], ['#/room', '작은 천호점'], ['#/visit', '오시는 길', '오시는 길', '천호역에서 지하로 바로, 백화점 지하 1층 아이스토어 앞이에요.'], ['#/news', '소식', '천호점 소식', '인스타그램 새 글과 백화점 행사를 모았어요.']] },
+    ep: { t: '천호', k: [['#/ep/dex', '컬렉션'], ['#/ep', '에피소드'], ['#/ep/wall', '배경화면']] }
+  };
+  function secOf(h) { h = h || location.hash || ''; var m = /^#\/(\w+)/.exec(h); m = m ? m[1] : ''; return { shop: 'shop', spread: 'shop', p: 'shop', fit: 'fit', look: 'fit', man: 'fit', store: 'store', room: 'store', visit: 'store', news: 'store', ep: 'ep' }[m] || ''; }
+  function subOf(k) { var h = location.hash || '', b = 0, n = 0; if (/^#\/(spread|p\/)/.test(h)) return -1; SEC[k].k.forEach(function (x, i) { var u = x[0].replace(/\/0$/, ''); if ((h === u || h.indexOf(u + '/') === 0) && u.length > n) { b = i; n = u.length; } }); return b; }
+  function gnav() { var c = secOf(); return Object.keys(SEC).map(function (k) { var x = SEC[k]; return '<span class="gi"><a href="' + x.k[0][0] + '" data-sec="' + k + '"' + (c === k ? ' class="on" aria-current="true"' : '') + '>' + x.t + '</a><span class="gp">' + x.k.map(function (y) { return '<a href="' + y[0] + '">' + y[1] + '</a>'; }).join('') + '</span></span>'; }).join(''); }
+  function gnavSync() { var c = secOf(); [].forEach.call(document.querySelectorAll('#app .nvl [data-sec]'), function (a) { var o = a.dataset.sec === c; a.classList.toggle('on', o); if (o) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.gp a'); if (a) a.blur(); });
+  function secTabs(k) { var n = subOf(k); return '<nav class="sct" aria-label="' + SEC[k].t + ' 메뉴"><div>' + SEC[k].k.map(function (x, i) { return '<a href="' + x[0] + '"' + (i === n ? ' class="on" aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '</div></nav>'; }
+  function secBar(k) { return '<div class="secb s-' + k + '">' + secTabs(k) + '</div>'; }   // 화면을 꽉 쓰는 페이지: 작은 메뉴만
+  function secHead(k, extra) { var x = SEC[k].k[Math.max(0, subOf(k))]; return '<header class="pgh s-' + k + '"><i class="pga" aria-hidden="true"></i><div class="pgi"><h1>' + x[2] + '</h1><p>' + x[3] + (extra || '') + '</p></div>' + secTabs(k) + '</header>'; }
+  function footHtml() {
+    return '<footer class="ft"><div class="fti"><div class="fta"><img src="assets/logo-dc-w.svg" alt="더블제이디 천호" width="220" height="27"><p>현대백화점 천호점 지하 1층 영스트리트<br>월~목 10:30~20:00, 금~일 10:30~20:30</p><p class="ftc"><a href="tel:' + STORE.tel.replace(/-/g, '') + '">' + STORE.tel + '</a><a href="' + smsLink('[더블제이디 천호점 문의]\n') + '">문자 문의</a><a href="' + IG_HOME + '" target="_blank" rel="noopener">인스타그램</a></p></div>' +
+      '<nav class="ftn" aria-label="전체 메뉴">' + Object.keys(SEC).map(function (k) { return '<div><b>' + SEC[k].t + '</b>' + SEC[k].k.map(function (y) { return '<a href="' + y[0] + '">' + y[1] + '</a>'; }).join('') + '</div>'; }).join('') + '</nav></div><p class="ftz">매장 재고는 수시로 바뀌어요. 방문 전에 매장에 물어봐 주세요.' + (D && atText(D.at) ? ' ' + atText(D.at) + ' 기준' : '') + '</p></footer>';
+  }
   function pageTop(t, back) { return '<div class="stop"><a class="icb bk" href="' + (back || '#/') + '" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><b>' + t + '</b><a class="slg" href="#/" aria-label="더블제이디 천호 홈으로"><img class="sy" src="assets/street/cap.webp" alt="" width="54" height="40"><img src="assets/logo-dc-k.svg" alt="" width="186" height="23"></a><nav class="snv" aria-label="메뉴">' + gnav() + '</nav><a class="icb" href="#/search" aria-label="상품 찾기">' + ICON_SEARCH + '</a>' + wishBtn() + '</div>'; }
   function roomBand() { return '<a class="rband" href="#/room"><img loading="lazy" src="assets/store/room.webp" alt="3D로 만든 작은 천호점"><span><b>작은 천호점</b><small>천호와 함께 3D 매장을 돌아다녀 보세요</small><em>들어가기</em></span></a>'; }
   function renderStore() {
     var layer = document.getElementById('layer'), L = showAll().map(function (x) { return x; }), G = showRows(L.slice(1)), o = openInfo(), q = encodeURIComponent('더블제이디 현대백화점 천호점');
-    layer.innerHTML = '<div class="stp" id="stp">' + pageTop('매장') +
-      '<header class="sth"><h1>더블제이디 천호</h1><p>현대백화점 천호점 지하 1층 영스트리트에 있어요. 사진 속 흰 점에 마우스를 올리거나 손으로 누르면 어떤 옷인지 알려드려요.</p></header>' +
-      '<div class="hang n1">' + '<figure style="flex:1">' + showPic(L[0]) + showCap(L[0]) + '</figure></div>' + G.slice(0, 2).map(showRow).join('') + roomBand() + G.slice(2).map(showRow).join('') +
-      '<section class="sti"><div><h2>영업시간</h2><p>월~목 10:30~20:00<br>금~일 10:30~20:30</p><p class="' + (o.on ? 'on' : '') + '">' + esc(o.t.replace(' · ', ' ')) + '</p></div>' +
-      '<div><h2>오시는 길</h2><p>5·8호선 천호역 3·4번 출구에서 백화점 지하로 바로 이어져요. 지하 1층 아이스토어 앞이에요.</p><p><a href="#/visit">약도와 주차 안내</a><a href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener">네이버 지도</a></p></div>' +
-      '<div><h2>문의</h2><p>재고와 사이즈는 전화나 문자로 물어보세요.</p><p><a href="tel:' + STORE.tel.replace(/-/g, '') + '">' + STORE.tel + '</a><a href="' + smsLink('[더블제이디 천호점 문의]\n') + '">문자 보내기</a></p></div></section></div>';
+    layer.innerHTML = '<div class="stp" id="stp">' + pageTop('매장 사진', '#/') + secHead('store') +
+      '<div class="hang n1">' + '<figure style="flex:1">' + showPic(L[0]) + showCap(L[0]) + '</figure></div>' + G.slice(0, 2).map(showRow).join('') + roomBand() + G.slice(2).map(showRow).join('') + footHtml() + '</div>';
     document.body.style.overflow = 'hidden';
     var to = st.shf && [].filter.call(layer.querySelectorAll('[data-shf]'), function (e) { return e.dataset.shf === st.shf; })[0], sp = document.getElementById('stp'); st.shf = '';
     if (to) sp.scrollTop = Math.max(0, to.getBoundingClientRect().top - 72); else if (st.stY) sp.scrollTop = st.stY; st.stY = 0;
@@ -4535,11 +4695,11 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
   addEventListener('hashchange', function () { if (location.hash !== '#/room') roomStop(); });
   function renderRoom() {
     var layer = document.getElementById('layer'); roomStop(); document.body.style.overflow = 'hidden';
-    layer.innerHTML = '<div class="room"><div class="rcv" id="rcv"></div>' + pageTop('작은 천호점', '#/store') + '<p class="rhint" id="rhint">매장을 꾸미는 중이에요</p><div class="rsh" id="rsh" hidden></div><div class="rnav" id="rnav" hidden><button class="rgo" id="rgo">천호랑 한 바퀴</button><button class="rall" id="rall">전체 보기</button><div class="rsp" role="group" aria-label="매장 자리">' + SPOTS.map(function (x) { return '<button data-spot="' + x.id + '">' + x.t + '</button>'; }).join('') + '</div></div></div>';
+    layer.innerHTML = '<div class="room"><div class="rcv" id="rcv"></div>' + pageTop('작은 천호점', '#/store') + secBar('store') + '<p class="rhint" id="rhint">매장을 꾸미는 중이에요</p><div class="rsh" id="rsh" hidden></div><div class="rnav" id="rnav" hidden><button class="rgo" id="rgo">천호랑 한 바퀴</button><button class="rall" id="rall">전체 보기</button><div class="rsp" role="group" aria-label="매장 자리">' + SPOTS.map(function (x) { return '<button data-spot="' + x.id + '">' + x.t + '</button>'; }).join('') + '</div></div></div>';
     var hint = document.getElementById('rhint'), sh = document.getElementById('rsh'), all = document.getElementById('rall'), nav = document.getElementById('rnav'), tgo = document.getElementById('rgo'), tour = -1, tt = 0, close = function () { sh.hidden = true; sh.innerHTML = ''; tipHide(); mark(''); };
     var mark = function (id) { [].forEach.call(nav.querySelectorAll('[data-spot]'), function (b) { var o = b.dataset.spot === id; b.classList.toggle('on', o); if (o) { var r = b.parentNode; r.scrollTo({ left: b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: REDUCE ? 'auto' : 'smooth' }); } }); };
     var halt = function () { clearTimeout(tt); tour = -1; tgo.textContent = '천호랑 한 바퀴'; }, next = function () { if (!ROOM || !nav.isConnected) return; if (++tour >= SPOTS.length) { halt(); close(); ROOM.home(); return; } close(); mark(SPOTS[tour].id); ROOM.pick(SPOTS[tour].id); };
-    import('./assets/room/room.js?v=187').then(function (m) {
+    import('./assets/room/room.js?v=189').then(function (m) {
       var cv = document.getElementById('rcv'); if (!cv || location.hash !== '#/room') return;
       ROOM = m.open(cv, { spots: SPOTS, onWalk: function () { halt(); close(); }, onHand: halt, onPin: function (s) { halt(); close(); mark(s.id); }, wall: wallShot, onSpot: function (s) {
         if (tour >= 0) { clearTimeout(tt); tt = setTimeout(next, 3800); } mark(s.id);
@@ -4667,11 +4827,9 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
       h += '<p class="per">' + (own ? '천호점' : '전국') + ' 최근 1주 판매 순위' + (period ? ', ' + esc(period) + '까지' : '') + '</p>';
     } else h += emptyX({ t: '이번 주 순위를 모으고 있어요', s: '곧 천호점 인기 상품이 여기에 올라와요.' });
     document.getElementById('content').innerHTML = h;
-    var acat = st.acat || '전체', all = D.items.filter(function (p) { return acat === '전체' || group(p) === acat; }).sort(newOrder), N = st.allmore ? 999 : innerWidth >= 1000 ? 12 : 8;
-    h = '<section class="hsec" id="allbox">' + hmHead('매장에 있는 옷 ' + all.length + '벌', '<a class="hgo" href="#/spread">바닥에 펼쳐 보기</a>') + catRow('allcat', acat);
-    h += (all.length ? '<div class="hgrid">' + all.slice(0, N).map(hmCard).join('') + '</div>' + (all.length > N ? '<div class="hmore"><button data-allmore="1">' + all.length + '벌 모두 보기</button></div>' : '') : emptyX({ t: '이 품목은 지금 매장에 없어요', s: '다른 품목을 골라 보시거나 매장에 물어봐 주세요.', acts: ['<button class="pill sm" data-allcat="전체">전체 보기</button>', '<button class="pill sm" data-ask="1">' + ICON_SMS + '매장에 물어보기</button>'] })) + '</section><div class="foot">';
-    h += '<nav class="fmenu" aria-label="전체 메뉴">' + menuLinks() + '</nav><div class="fmeta"><p>현대백화점 천호점 지하 1층 영스트리트<br>월~목 10:30~20:00, 금~일 10:30~20:30<br><a href="tel:' + STORE.tel.replace(/-/g, '') + '">' + STORE.tel + '</a></p><p class="note">매장 재고는 수시로 바뀌어요. 방문 전 매장에 문의해 주세요.' + (atText(D.at) ? '<br>' + atText(D.at) + ' 기준' : '') + '</p></div><img class="flogo" src="assets/logo-dc-k.svg" alt="DOUBLEJD">';
-    h += floorHtml() + '</div>';
+    var acat = st.acat || '전체', all = D.items.filter(function (p) { return acat === '전체' || group(p) === acat; }).sort(newOrder), N = st.allmore || LOOK === 'd' ? 999 : innerWidth >= 1000 ? 12 : 8;
+    h = '<section class="hsec" id="allbox">' + '<div class="alh">' + catRow('allcat', acat) + '<span class="aln">' + all.length + '벌</span><a class="hgo" href="#/spread">바닥에 펼쳐 보기</a></div>';
+    h += (all.length ? '<div class="hgrid">' + all.slice(0, N).map(hmCard).join('') + '</div>' + (all.length > N ? '<div class="hmore"><button data-allmore="1">' + all.length + '벌 모두 보기</button></div>' : '') : emptyX({ t: '이 품목은 지금 매장에 없어요', s: '다른 품목을 골라 보시거나 매장에 물어봐 주세요.', acts: ['<button class="pill sm" data-allcat="전체">전체 보기</button>', '<button class="pill sm" data-ask="1">' + ICON_SMS + '매장에 물어보기</button>'] })) + '</section>' + footHtml() + floorHtml();
     document.getElementById('content2').innerHTML = h;
     floorWatch();
   }
@@ -4722,9 +4880,6 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
   var X_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   function card(p) { return hmCard(p); }
   function rail(L, big) { return '<div class="hrail hs' + (big ? ' big' : '') + '">' + L.map(hmCard).join('') + '</div>'; }
-  function menuLinks() {   // 맨 아래 큰 메뉴
-    return [['#/spread', '모두 펼치기'], ['#/fit', '코디해보기'], ['#/look/0', '추천 코디'], ['#/store', '매장'], ['#/room', '작은 천호점'], ['#/ep/dex', '천호'], ['#/visit', '오시는 길'], [IG_HOME, '인스타그램']].map(function (x) { return '<a href="' + x[0] + '"' + (x[0].charAt(0) === '#' ? '' : ' target="_blank" rel="noopener"') + '>' + x[1] + '</a>'; }).join('') + '<button data-ask="1">문의</button>';
-  }
 
   // ---------- 색깔 행거: 매장 옷을 색 순서로 한 줄에 건 행거. 끌거나 화살표로 한 벌씩 넘김 ----------
   var RACK = null, RACKG = '전체';
@@ -4839,7 +4994,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
   var SPD = { x: 0, y: 0, g: '전체' }, SPDR = 0;
   function renderSpread() {
     var layer = document.getElementById('layer'); cancelAnimationFrame(SPDR); document.body.style.overflow = 'hidden';
-    layer.innerHTML = '<div class="spd">' + pageTop('모두 펼치기') + '<div class="spv" id="spv" tabindex="0" role="group" aria-label="펼쳐 놓은 옷, 끌어서 둘러보기"><div class="spw" id="spw"></div></div><div class="spb"><div class="bcat" role="group" aria-label="품목">' + CATS.map(function (c) { return '<button class="' + (c === SPD.g ? 'on' : '') + '" data-spg="' + c + '">' + c + '</button>'; }).join('') + '</div></div></div>';
+    layer.innerHTML = '<div class="spd">' + pageTop('바닥에 펼쳐 보기', '#/shop') + secBar('shop') + '<div class="spv" id="spv" tabindex="0" role="group" aria-label="펼쳐 놓은 옷, 끌어서 둘러보기"><div class="spw" id="spw"></div></div><div class="spb"><div class="bcat" role="group" aria-label="품목">' + CATS.map(function (c) { return '<button class="' + (c === SPD.g ? 'on' : '') + '" data-spg="' + c + '">' + c + '</button>'; }).join('') + '</div></div></div>';
     var v = document.getElementById('spv'), w = document.getElementById('spw'), L = D.items.filter(function (p) { return p.img && (SPD.g === '전체' || group(p) === SPD.g); }).sort(newOrder), n = L.length;
     if (!n) { w.innerHTML = empty('이 품목은 지금 매장에 없어요.'); return; }
     var pool = {}, vx = 0, vy = 0, drag = null, moved = 0, W, H, cw, ch, z = REDUCE ? 1 : .52, step = Math.max(1, Math.round(Math.sqrt(n) * 1.3)); while (n > 2 && (function g(a, b) { return b ? g(b, a % b) : a; })(step, n) !== 1) step++;
@@ -4866,18 +5021,25 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
   // ---------- 오시는 길 ----------
   function renderVisit() {
     var q = encodeURIComponent('현대백화점 천호점'), tel = STORE.tel.replace(/-/g, '');
-    document.getElementById('layer').innerHTML = '<div class="stp vis" id="visp">' + pageTop('오시는 길') +
-      '<header class="sth"><h1>천호역에서<br>지하로 바로</h1><p>현대백화점 천호점 지하 1층 영스트리트, 아이스토어 앞이에요.</p></header>' +
-      '<a class="vmp" href="assets/b1-map-v3.png" target="_blank" rel="noopener"><img src="assets/b1-map-v3.png" alt="지하 1층 약도, 더블제이디 위치 표시"></a>' +
-      '<section class="sti"><div><h2>지하철</h2><p>5·8호선 천호역 3·4번 출구에서 백화점 지하 2층으로 바로 연결돼요. 에스컬레이터로 한 층 올라오시면 지하 1층이에요.</p></div>' +
-      '<div><h2>버스</h2><p>천호역2번출구·현대백화점, 천호역3번출구·현대백화점 정류장</p><p>간선 340, 지선 3318, 3321, 3324, 3411<br>주변 정류장 130, 341, 342, 3214, 3316, 4318 등</p></div>' +
-      '<div><h2>주차</h2><p>서울 강동구 천호대로 1005<br>최초 30분 무료, 3만원 이상 구매 1시간, 5만원 이상 2시간, 10만원 이상 3시간</p><p>주차관리실 02-2225-8713</p></div></section>' +
-      '<div class="vgo"><a class="btn k" href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=' + q + '" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="tel:' + tel + '">전화 문의</a><a class="btn" href="' + smsLink('[더블제이디 천호점 문의]\n') + '">문자 문의</a></div>' +
-      '<section class="pgs"><div class="hh"><h2>백화점 행사</h2><a class="hgo" href="' + EV_PAGE + '" target="_blank" rel="noopener">모두 보기</a></div><div id="vev">' + evBody() + '</div></section>' +
-      '<p class="pnote">주차와 교통 정보는 현대백화점 안내 기준이에요. <a href="https://www.ehyundai.com/newPortal/DP/WC/WC000000_V.do?branchCd=B00126000" target="_blank" rel="noopener">현대백화점 안내 보기</a></p></div>';
+    document.getElementById('layer').innerHTML = '<div class="stp vis" id="visp">' + pageTop('오시는 길', '#/') + secHead('store') +
+      '<div class="vsl"><a class="vmp" href="assets/b1-map-v3.png" target="_blank" rel="noopener"><img src="assets/b1-map-v3.png" alt="지하 1층 약도, 더블제이디 위치 표시"></a>' +
+      '<div class="vin"><div class="vgo"><a class="btn k" href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener">네이버 지도</a><a class="btn" href="https://map.kakao.com/?q=' + q + '" target="_blank" rel="noopener">카카오맵</a><a class="btn" href="tel:' + tel + '">전화 문의</a><a class="btn" href="' + smsLink('[더블제이디 천호점 문의]\n') + '">문자 문의</a></div>' +
+      '<dl><dt>지하철</dt><dd>5·8호선 천호역 3·4번 출구에서 백화점 지하 2층으로 바로 연결돼요. 에스컬레이터로 한 층 올라오시면 지하 1층이에요.</dd>' +
+      '<dt>버스</dt><dd>천호역2번출구·현대백화점, 천호역3번출구·현대백화점 정류장<br>간선 340, 지선 3318, 3321, 3324, 3411<br>주변 정류장 130, 341, 342, 3214, 3316, 4318 등</dd>' +
+      '<dt>주차</dt><dd>서울 강동구 천호대로 1005<br>최초 30분 무료, 3만원 이상 구매 1시간, 5만원 이상 2시간, 10만원 이상 3시간<br>주차관리실 02-2225-8713</dd>' +
+      '<dt>영업시간</dt><dd>월~목 10:30~20:00, 금~일 10:30~20:30<br>' + esc(openInfo().t.replace(' · ', ' ')) + '</dd></dl>' +
+      '<p class="pnote">주차와 교통 정보는 현대백화점 안내 기준이에요. <a href="https://www.ehyundai.com/newPortal/DP/WC/WC000000_V.do?branchCd=B00126000" target="_blank" rel="noopener">현대백화점 안내 보기</a></p></div></div>' + footHtml() + '</div>';
     document.body.style.overflow = 'hidden';
   }
 
+
+  // ---------- 소식 (#/news): 인스타그램 + 백화점 행사 ----------
+  function renderNews() {
+    document.getElementById('layer').innerHTML = '<div class="stp nws">' + pageTop('소식', '#/') + secHead('store') +
+      (D.ig && D.ig.length ? '<section class="pgs"><div class="hh"><h2>인스타그램</h2><a class="hgo" href="' + IG_HOME + '" target="_blank" rel="noopener">인스타 열기</a></div><div class="igg">' + D.ig.map(function (x) { return '<a class="hc" href="' + esc(x.u) + '" target="_blank" rel="noopener"><span class="hcp">' + imgTag(x.id, 700, x.t || '천호점 인스타 게시물') + '</span><b>' + (x.t ? esc(x.t) : '&nbsp;') + '</b><small>' + igDate(x.d) + '</small></a>'; }).join('') + '</div></section>' : '') +
+      '<section class="pgs"><div class="hh"><h2>백화점 행사</h2><a class="hgo" href="' + EV_PAGE + '" target="_blank" rel="noopener">모두 보기</a></div><div id="vev">' + evBody() + '</div></section>' + footHtml() + '</div>';
+    document.body.style.overflow = 'hidden';
+  }
 
   // ---------- 상세 ----------
   function renderDetail(code) {
@@ -6080,6 +6242,8 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
   var ICON_SEARCH = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
   var TAB_ICON = {
     home: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+    shop: '<path d="M8.500 4 3 7.500l2 4 2-1V20h10v-9.500l2 1 2-4L15.500 4a3.500 3.500 0 0 1-7 0z"/>',
+    ep: '<circle cx="6.500" cy="6.500" r="2.800"/><circle cx="17.500" cy="6.500" r="2.800"/><circle cx="12" cy="13" r="7.500" fill="#fff"/><path d="M7 10.500l10 4M17 10.500l-10 4"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
     fit: '<rect x="5" y="3" width="14" height="8" rx="2"/><rect x="5" y="13" width="14" height="8" rx="2"/>',
     store: '<path d="M4.5 10v10h15V10M3 9.5 5 4h14l2 5.5a2.6 2.6 0 0 1-4.5 1 2.9 2.9 0 0 1-4.5 0 2.9 2.9 0 0 1-4.5 0 2.6 2.6 0 0 1-4.5-1zM10 20v-5h4v5"/>',
@@ -6089,7 +6253,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
   var ICON_MSG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>';
   function renderFit(pick, scrollEnd) {
     var L = fitLists(), layer = document.getElementById('layer');
-    if (!L.tops.length || !L.bots.length) { layer.innerHTML = '<div class="stp">' + pageTop('코디해보기') + '<div class="pgs">' + empty('사진이 있는 상의·하의가 모이면 코디를 해볼 수 있어요.') + '</div></div>'; return; }
+    if (!L.tops.length || !L.bots.length) { layer.innerHTML = '<div class="stp">' + pageTop('골라 입기', '#/') + secBar('fit') + '<div class="pgs">' + empty('사진이 있는 상의·하의가 모이면 코디를 해볼 수 있어요.') + '</div></div>'; return; }
     if (pick) {
       var two = pick.split('+'), pp = byCode[two[0]];
       if (two[1]) setFit(L, two[0], two[1]);
@@ -6108,10 +6272,10 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
     }
     var wl = (function () {
       var grp = function (tt, ps) { ps = ps.filter(function (p) { return p.img; }); return ps.length ? '<div class="fxg"><b>' + tt + '</b><div class="fxl">' + ps.map(function (p) { var w2 = isTop(p) ? 't' : 'b', cur = (w2 === 't' ? t.c : b.c) === p.c; return '<button class="' + (cur ? 'on' : '') + '" data-rec="' + w2 + ':' + esc(p.c) + '" aria-label="' + esc(name(p)) + ' 입혀 보기">' + imgTag(p.img, 240, name(p)) + '</button>'; }).join('') + '</div></div>' : ''; };
-      return '<aside class="fxw"><h1>코디해보기</h1><p>' + ('ontouchstart' in window ? '사진을 옆으로 밀면 다음 옷, 폰을 흔들면 전부 섞여요.' : '화살표로 한 벌씩 넘기거나, 가운데 천호를 눌러 전부 섞어 보세요.') + '</p>' +
+      return '<aside class="fxw"><h1>골라 입기</h1><p>' + ('ontouchstart' in window ? '사진을 옆으로 밀면 다음 옷, 폰을 흔들면 전부 섞여요.' : '화살표로 한 벌씩 넘기거나, 가운데 천호를 눌러 전부 섞어 보세요.') + '</p>' +
         grp('어울리는 하의', recs(t, isBot, 3)) + grp('어울리는 상의', recs(b, isTop, 3)) + grp('찜한 옷', loadWish().map(function (c) { return byCode[c]; }).filter(function (p) { return p && p.img && (isTop(p) || isBot(p)); })) + '</aside>';
     })();
-    var fitHtml = '<div class="fxr fit2">' + pageTop('코디해보기') + '<div class="fxs">' + wl + half(t, 't', st.fitT, L.tops.length) + half(b, 'b', st.fitB, L.bots.length) +
+    var fitHtml = '<div class="fxr fit2">' + pageTop('골라 입기', '#/') + secBar('fit') + '<div class="fxs">' + wl + half(t, 't', st.fitT, L.tops.length) + half(b, 'b', st.fitB, L.bots.length) +
       '<button class="fxm" data-rnd="all" aria-label="상의와 하의 모두 섞기"><img src="assets/bear-cap.png" alt=""><span>섞기</span></button></div>' +
       '<div class="fxc"><button class="btn k" id="save">' + (on ? '저장했어요' : '이 코디 저장') + '</button><button class="btn" id="svopen">저장한 코디' + (saved.length ? ' ' + saved.length : '') + '</button><a class="btn" href="' + smsSet(t, b) + '">문자 문의</a></div></div>';
     var oldFit = layer.querySelector('.fit2'), fresh = !oldFit;
@@ -6369,7 +6533,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
         '<div class="dexsep"><span>무드</span></div><div class="dexh"><b>무드 배경화면</b><small>천호가 없는 분위기 배경</small></div>' + grp('mood') +
         '<div class="dexsep"><span>2026 크리스마스</span></div><div class="dexh"><b>2026 크리스마스</b><small>기념으로 남겨 둔 배경</small></div>' + grp('xmas');
     }
-    layer.innerHTML = '<div class="stp epg" id="epgp">' + pageTop('천호') + '<header class="cih"><div class="cin"><div class="cit"><h1>천호</h1><p class="ci1">더블제이디에 덥제가 있다면,<br>천호점에는 천호가 있어요.</p><p class="ci2">천호점에서 직접 만든, 천호점에만 있는 캐릭터예요. 매장에서 옷도 정리하고 가끔 이상한 손님도 데려와요.</p>' + nvChip() + '</div><img class="cib" src="assets/street/chunho.webp" alt="핑크, 보라, 흰색 조각 무늬에 눈이 큰 X인 곰 천호" width="768" height="723"></div></header>' + tabs + '<div class="epb ' + tab + '">' + body + '</div></div>';
+    layer.innerHTML = '<div class="stp epg" id="epgp">' + pageTop('천호') + '<header class="cih"><div class="cin"><div class="cit"><h1>천호</h1><p class="ci1">더블제이디에 덥제가 있다면,<br>천호점에는 천호가 있어요.</p><p class="ci2">천호점에서 직접 만든, 천호점에만 있는 캐릭터예요. 매장에서 옷도 정리하고 가끔 이상한 손님도 데려와요.</p>' + nvChip() + '</div><img class="cib" src="assets/street/chunho.webp" alt="핑크, 보라, 흰색 조각 무늬에 눈이 큰 X인 곰 천호" width="768" height="723"></div></header>' + tabs + '<div class="epb ' + tab + '">' + body + '</div>' + footHtml() + '</div>';
     document.body.style.overflow = 'hidden';
     [].forEach.call(layer.querySelectorAll('[data-emo]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var y = emoList()[+b.dataset.emo]; if (y) chSaveAsk({ u: y.u, t: y.t || '천호', q: '매장 천호를 저장할까요?', sub: '움직이는 이모티콘(GIF)으로 저장돼요' }); }; });
     [].forEach.call(layer.querySelectorAll('[data-dexf]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var F = dexF(), kv = b.dataset.dexf.split(':');
@@ -6567,7 +6731,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
     var x = byCode[sets[i][0]], y = byCode[sets[i][1]], key = x.c + '+' + y.c, saved = loadSaved().indexOf(key) >= 0;
     var no = ('0' + (i + 1)).slice(-2), again = !!document.getElementById('look');   // v109: 다음 코디로 넘길 땐 페이드 없이(메인이 비쳐 깜빡이던 것)
     var PP = function () { return window.__lkPause ? '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>'; };
-    layer.innerHTML = '<div class="lk2" id="look" style="--ms:' + LOOK_MS + 'ms"><div class="lkp">' + sets.map(function (_, k) { return '<i class="' + (k < i ? 'done' : k === i ? 'now' : '') + '"><em></em></i>'; }).join('') + '</div>' + pageTop('추천 코디') +
+    layer.innerHTML = '<div class="lk2" id="look" style="--ms:' + LOOK_MS + 'ms"><div class="lkp">' + sets.map(function (_, k) { return '<i class="' + (k < i ? 'done' : k === i ? 'now' : '') + '"><em></em></i>'; }).join('') + '</div>' + pageTop('추천 코디', '#/') + secBar('fit') +
       '<div class="fxs"><div class="lkw"><h1><span class="vh">추천 코디 </span><b>' + (i + 1) + '</b><small>/ ' + sets.length + '</small></h1><p class="lkn"><a href="#/p/' + esc(x.c) + '">' + esc(name(x)) + '</a><a href="#/p/' + esc(y.c) + '">' + esc(name(y)) + '</a></p></div>' +
       [x, y].map(function (p) { return '<div class="fxb">' + imgTag(p.img, 1200, name(p)).replace(' loading="lazy"', '') + heart(p.c, 'fxh') + '</div>'; }).join('') + '<button class="lkz l" data-lk="' + (i - 1) + '" aria-label="이전 코디">' + chev('l') + '</button><button class="lkz r" data-lk="' + (i + 1) + '" aria-label="다음 코디">' + chev('r') + '</button></div>' +
       '<div class="fxc"><a class="btn k" href="#/fit/' + esc(key) + '">바꿔 입어 보기</a><button class="btn" data-lksave="' + esc(key) + '">' + (saved ? '저장했어요' : '저장') + '</button><button class="btn sq" id="lkpp" aria-label="' + (window.__lkPause ? '재생' : '일시정지') + '">' + PP() + '</button><button class="btn sq" id="lksh" aria-label="이 코디 공유">' + ICON_SHARE + '</button></div></div>';
@@ -6600,7 +6764,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
   function renderSearch() {
     var layer = document.getElementById('layer');
     if (!document.getElementById('sq')) {
-      layer.innerHTML = '<div class="stp sch" id="schp">' + pageTop('찾기') + '<h1 class="vh">상품 찾기</h1><label class="sqf"><input id="sq" type="search" enterkeyhint="search" placeholder="무엇을 찾으세요?" autocomplete="off" aria-label="상품명, 품목, 품번으로 찾기"></label><div class="pgs" id="sbody"></div></div>';
+      layer.innerHTML = '<div class="stp sch" id="schp">' + pageTop('찾기') + '<h1 class="vh">상품 찾기</h1><label class="sqf"><input id="sq" type="search" enterkeyhint="search" placeholder="무엇을 찾으세요?" autocomplete="off" aria-label="상품명, 품목, 품번으로 찾기"></label><div class="pgs" id="sbody"></div>' + footHtml() + '</div>';
       var q = document.getElementById('sq');
       q.value = st.sq || '';
       q.addEventListener('input', function () { st.sq = q.value.trim(); renderSearchBody(); });
@@ -6627,7 +6791,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
       var its = {};
       D.items.slice().sort(newOrder).forEach(function (p) { if (p.it && p.img && !its[p.it]) its[p.it] = p; });
       var keys = Object.keys(its).sort(function (a, b) { return (cnt[b] || 0) - (cnt[a] || 0); });
-      if (keys.length) h += '<div class="bigw">' + keys.map(function (k) { return '<button data-sq="' + esc(k) + '">' + esc(k) + '<span>' + imgTag(its[k].img, 240, '') + '</span></button>'; }).join('') + '</div>';
+      if (keys.length) h += '<h2 class="ph2t">품목으로 찾기</h2><div class="ctg">' + keys.map(function (k) { return '<button data-sq="' + esc(k) + '"><span>' + imgTag(its[k].img, 400, '') + '</span><b>' + esc(k) + '</b><small>' + D.items.filter(function (p) { return p.it === k; }).length + '벌</small></button>'; }).join('') + '</div>';
     }
     el.innerHTML = h;
   }
@@ -6637,14 +6801,14 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
     var list = loadWish().map(function (c) { return byCode[c]; }).filter(Boolean);
     document.getElementById('layer').innerHTML = '<div class="stp" id="wshp">' + pageTop('찜한 옷') + '<header class="sth"><h1>찜한 옷' + (list.length ? ' ' + list.length : '') + '</h1>' + (list.length ? '' : '<p>마음에 드는 옷의 하트를 누르면 여기에 모여요. 이 기기에만 저장돼요.</p>') + '</header><div class="pgs nt0">' +
       (list.length ? '<div class="hgrid">' + list.map(hmCard).join('') + '</div><div class="wft"><a class="btn k" href="' + smsLink('[더블제이디 천호점 문의]\n찜한 상품\n' + list.slice(0, 15).map(function (p) { return '· ' + name(p) + ' (' + p.c + ')'; }).join('\n') + '\n') + '">' + list.length + '벌 한 번에 문의</a><button class="hgo" data-wclr="1">모두 지우기</button></div>'
-        : '<h2 class="ph2t">새로 걸린 옷</h2>' + rail(D.items.filter(function (p) { return p.img; }).sort(newOrder).slice(0, 10))) + '</div></div>';
+        : '<h2 class="ph2t">새로 걸린 옷</h2>' + rail(D.items.filter(function (p) { return p.img; }).sort(newOrder).slice(0, 10))) + '</div>' + footHtml() + '</div>';
     document.body.style.overflow = 'hidden';
   }
 
   // ---------- 하단 탭 ----------
   function tabBar() {
     if (document.getElementById('tabbar')) return markTab();
-    var tabs = [['home', '#/', '홈'], ['search', '#/search', '찾기'], ['fit', '#/fit', '코디'], ['store', '#/store', '매장'], ['ask', '', '문의']];
+    var tabs = [['home', '#/', '홈'], ['shop', '#/shop', '옷'], ['fit', '#/fit', '코디'], ['store', '#/store', '매장'], ['ep', '#/ep/dex', '천호']];
     var n = document.createElement('nav'); n.className = 'tabbar'; n.id = 'tabbar'; n.setAttribute('aria-label', '메뉴');
     n.innerHTML = '<div>' + tabs.map(function (t) {
       var ic = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' + TAB_ICON[t[0]] + '</svg>';
@@ -6655,7 +6819,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
     markTab();
   }
   function markTab() {
-    var r = document.body.dataset.r || 'home';
+    var r = secOf() || 'home';
     [].forEach.call(document.querySelectorAll('#tabbar [data-tab]'), function (a) { a.classList.toggle('on', a.dataset.tab === r); });
   }
   function openAsk() {
@@ -7958,10 +8122,12 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
       if (/^#\/fit/.test(location.hash) && 'ontouchstart' in window && !hinted && !ntSS('dj_shake')) { hinted = true; ntSS('dj_shake', '1');  }
     });
   })();
+  var NAVN = 0; addEventListener('hashchange', function () { NAVN++; });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.stop .bk'); if (b && NAVN > 0 && /^(detail|search|wish|spread)$/.test(document.body.dataset.r)) { e.preventDefault(); history.back(); } });
   function route() {
     var h = location.hash || '#/', m;
     [].forEach.call(document.querySelectorAll('body > .guide'), function (g) { g.remove(); });   // 화면을 옮기면 떠 있던 아래 창은 닫음
-    var r = h.indexOf('#/admin') === 0 ? 'admin' : h === '#/visit' ? 'visit' : h === '#/store' ? 'store' : h === '#/room' ? 'room' : h === '#/spread' ? 'spread' : h.indexOf('#/p/') === 0 ? 'detail' : h.indexOf('#/fit') === 0 ? 'fit' : h === '#/search' ? 'search' : h === '#/wish' ? 'wish' : h.indexOf('#/look') === 0 ? 'look' : h.indexOf('#/ep') === 0 ? 'ep' : 'home';
+    var r = h.indexOf('#/admin') === 0 ? 'admin' : h === '#/visit' ? 'visit' : h === '#/news' ? 'news' : h === '#/store' ? 'store' : h === '#/room' ? 'room' : h === '#/spread' ? 'spread' : h.indexOf('#/p/') === 0 ? 'detail' : h.indexOf('#/fit') === 0 ? 'fit' : h === '#/search' ? 'search' : h === '#/wish' ? 'wish' : h.indexOf('#/look') === 0 ? 'look' : h.indexOf('#/ep') === 0 ? 'ep' : 'home';
     var prevR = document.body.dataset.r;
     document.body.dataset.r = r; markTab(); setTimeout(ntSync, 0);
     // v142 메뉴 옮길 때 매장 천호(chHop) 안 나오게
@@ -7971,6 +8137,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
     if (r === 'admin') { if (h === '#/admin' || h === '#/admin/score') A.edit = null; renderAdmin(); return; }
     if (!D) return;
     if (r === 'visit') { renderVisit(); return; }
+    if (r === 'news') { renderNews(); return; }
     if (r === 'store') { renderStore(); return; }
     if (r === 'room') { renderRoom(); return; }
     if (r === 'spread') { renderSpread(); return; }
