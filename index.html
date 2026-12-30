@@ -2147,6 +2147,24 @@ body[data-r="ep"] .eptabs {max-width:900px;}
   #chbond .cbhv {right:-4px !important;}
   #mag {position:fixed; inset:0; z-index:10045; background:#0b0b0d; opacity:0; transform:scale(1.02); transition:opacity .25s ease, transform .25s ease;}
   #mag.on {opacity:1; transform:none;}
+  /* v185 첫 화면 팝업 공지: 결산 · 천호 새 에피소드 */
+  #ntc {position:fixed; inset:0; z-index:10044; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(10,10,10,.62); opacity:0; transition:opacity .2s ease;}
+  #ntc.on {opacity:1;}
+  #ntc .nbx {width:100%; max-width:340px; max-height:100%; overflow-y:auto; background:#fff; color:#0a0a0a; border-radius:3px;}
+  #ntc .nl {display:grid; gap:4px;}
+  #ntc .nl button {display:block; width:100%; padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer;}
+  #ntc .nl img {display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; background:#ececee;}
+  #ntc .nl span {display:block; padding:12px 16px 14px;}
+  #ntc .nl b {display:block; font-size:17px; font-weight:600; line-height:1.3; letter-spacing:-.02em;}
+  #ntc .nl small {display:block; margin-top:4px; font-size:13px; line-height:1.4; color:#55585f; word-break:keep-all;}
+  #ntc .nl button:hover b {text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px;}
+  #ntc .nf {display:grid; grid-template-columns:1fr 1fr; border-top:1px solid #dcdde0;}
+  #ntc .nf button {height:48px; border:0; background:none; color:#55585f; font:inherit; font-size:14px; white-space:nowrap; cursor:pointer;}
+  #ntc .nf button + button {border-left:1px solid #dcdde0; color:#0a0a0a; font-weight:600;}
+  #ntc button:focus-visible {outline:2px solid #2f6bff; outline-offset:-2px;}
+  @media (min-width:700px) { #ntc .nbx {max-width:680px;} #ntc .nl {grid-template-columns:1fr 1fr;} #ntc .nl span {padding:14px 18px 18px;} }
+  @media (max-height:620px) and (max-width:699px) { #ntc .nl img {aspect-ratio:21/9;} }
+  @media (prefers-reduced-motion: reduce) { #ntc {transition:none;} }
   #mag iframe {width:100%; height:100%; border:0; display:block;}
   .pbtn {cursor:pointer; font:inherit;}
   .pbtn.on {border-color:#03C75A !important; box-shadow:0 0 0 1px rgba(3,199,90,.35);}
@@ -5978,8 +5996,10 @@ body[data-look="d"] #app.hm .hbp .off {display:block; flex-basis:100%; font-weig
   // ---------- 261127 천호(천호점 캐릭터) 에피소드 ----------
   //  D.ep = [{ n:'EP.0', t:제목, d:설명, v:영상(assets/…·드라이브 ID·https), th:썸네일, at }] — 앱스 스크립트가 아직 안 주면 EP.0 기본값
   var EP_DEFAULT = [{ n: 'EP.0', t: '천호가 나타났다', d: '천호점에 수상한 곰이 이사 왔대요. 정체는 다음 화에서!', v: 'assets/chunho/ep0.mp4', th: 'assets/chunho/ep0.jpg', at: '2026.11.29' }];
-  function epList() { return D && D.ep && D.ep.length ? D.ep : EP_DEFAULT; }
-  var EP_SOON = [{ n: 'EP.1', t: '첫 번째 단서', d: '첫 번째 단서를 찾았다. 그런데 이 곰, 어디서 많이 봤는데?', th: 'assets/chunho/ep1-teaser_s.jpg' }];   // v120 다음 화 예고(준비 중) — 영상이 올라오면 같은 EP 번호는 자동으로 빠짐
+  // v185 홈페이지에 바로 넣은 회차 — 관리자에서 같은 EP 번호를 올리면 그쪽이 우선
+  var EP_ADD = [{ n: 'EP.1', t: '첫 번째 단서', d: '첫 번째 단서를 찾았다. 그런데 이 곰, 어디서 많이 봤는데?', v: 'assets/chunho/ep1.mp4', th: 'assets/chunho/ep1.jpg', at: '2026-12-30' }];
+  function epList() { var l = D && D.ep && D.ep.length ? D.ep : EP_DEFAULT; return l.concat(EP_ADD.filter(function (z) { return !l.some(function (y) { return y.n === z.n; }); })); }
+  var EP_SOON = [];   // v120 다음 화 예고(준비 중) — 영상이 올라오면 같은 EP 번호는 자동으로 빠짐
   // 천호 이모티콘: D.emo = [{u, t}] (앱스 스크립트가 아직 저장 안 했으면 기본 9종)
   function emoDefault() { return CH_ACT.map(function (x, i) { return { u: chSrc(i), t: ['행거 정리', '옷 개기', '코디 고민', '사이즈 찾기', '스팀', '바코드', '오픈', '실측', '빼꼼'][i] || '천호' }; }); }
   function emoList() { return D && Array.isArray(D.emo) ? D.emo : emoDefault(); }
@@ -6102,7 +6122,7 @@ body[data-look="d"] #app.hm .hbp .off {display:block; flex-basis:100%; font-weig
     if (tab === 'dex' && chIsAdm() && !CHST_LOADED) chStLoad(function () { if (/#\/ep\/dex/.test(location.hash)) dexRefresh(); });
     [].forEach.call(layer.querySelectorAll('[data-dexcall]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); chSummon(b.dataset.dexcall); }; });
     [].forEach.call(layer.querySelectorAll('[data-wall]'), function (b) { b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var w = WALLS[+b.dataset.wall]; if (w) chSaveAsk({ u: w.u, pv: w.s || w.u, t: '배경화면_' + w.t, q: w.t + ' 배경화면', sub: w.dl ? '원하는 화질을 골라 저장하세요' : '원본 화질로 저장돼요', wide: w.k === 'pc', tall: w.k !== 'pc', opts: w.dl }); }; });
-    var esh = layer.querySelector('[data-epsh]'); if (esh) esh.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var url = 'https://dbjd.ch/#/ep' + (i ? '/' + i : ''), d = { title: '천호 ' + (x.n || 'EP') + ' · ' + (x.t || ''), text: '더블제이디 천호점 천호 ' + (x.n || '') + ' ' + (x.t || ''), url: url };   // v137 에피소드 링크 공유
+    var esh = layer.querySelector('[data-epsh]'); if (esh) esh.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var url = 'https://dbjd.ch/#/ep/' + i, d = { title: '천호 ' + (x.n || 'EP') + ' · ' + (x.t || ''), text: '더블제이디 천호점 천호 ' + (x.n || '') + ' ' + (x.t || ''), url: url };   // v137 에피소드 링크 공유
       if (navigator.share) navigator.share(d).catch(function () {}); else { try { navigator.clipboard.writeText(url); toast('링크를 복사했어요'); } catch (er) { toast(url); } } };
     var dl = layer.querySelector('[data-epdl]'); if (dl) dl.onclick = function (e) { e.preventDefault(); e.stopPropagation(); emoGet({ u: epSrc(x.v), t: (x.n || 'EP') + '_' + (x.t || '천호') }); };
     if (tab !== 'ep') return;
@@ -7701,7 +7721,7 @@ body[data-look="d"] #app.hm .hbp .off {display:block; flex-basis:100%; font-weig
     if (r === 'search') { renderSearch(); return; }
     if (r === 'wish') { renderWish(); return; }
     if (r === 'look') { var lp = h.split('/'); renderLook(lp[2] === 's' ? { k: decodeURIComponent(lp[3] || '') } : +(lp[2] || 0)); return; }
-    if (r === 'ep') { var seg = h.split('/')[2] || ''; renderEp(seg === 'dex' || seg === 'wall' ? 0 : +seg || 0, seg === 'dex' || seg === 'wall' ? seg : 'ep'); return; }
+    if (r === 'ep') { var seg = h.split('/')[2] || ''; renderEp(seg === 'dex' || seg === 'wall' ? 0 : seg === '' ? epList().length - 1 : +seg || 0, seg === 'dex' || seg === 'wall' ? seg : 'ep'); return; }
     clearTimeout(lookTimer);
     if ((m = h.match(/^#\/p\/(J[A-Z]{3}\d{2}[0-9A-Z]\d{2})/))) { renderDetail(m[1]); return; }
     if ((m = h.match(/^#\/fit(?:\/(J[A-Z]{3}\d{2}[0-9A-Z]\d{2}(?:\+J[A-Z]{3}\d{2}[0-9A-Z]\d{2})?))?/))) { renderFit(m[1]); return; }
@@ -7859,10 +7879,38 @@ body[data-look="d"] #app.hm .hbp .off {display:block; flex-basis:100%; font-weig
     data.items.forEach(function (p) { byCode[p.c] = p; });
     return data;
   }
-  function start(data) { D = prep(data); renderHome(); route(); magOpen(); }
-  // v155 첫 화면 매거진 팝업(wrapped.html): 홈으로 들어왔을 때 한 번(탭을 닫기 전까지는 다시 안 뜸), ?nomag면 안 뜸
-  function magOpen(force) {
-    if (!force) { var h0 = location.hash || ''; if ((h0 && h0 !== '#/' && h0 !== '#') || /[?&]nomag/.test(location.search) || sessionStorage.getItem('dj_mag') || /[?&]code=/.test(location.search)) return; }
+  function start(data) { D = prep(data); renderHome(); route(); ntcOpen(); }
+  // v185 첫 화면 팝업 공지: 홈으로 들어왔을 때 한 번(탭을 닫기 전까지), [오늘 그만 보기]면 그날은 안 뜸, ?nomag면 안 뜸. 누르면 결산(wrapped.html) 또는 천호 새 에피소드
+  var NTC = [
+    { a: 'mag', img: 'assets/pop-recap.jpg', t: '2026 연말결산', d: '올해의 디자인과 연말 인기 상품을 모았어요' },
+    { a: 'EP.1', img: 'assets/chunho/ep1.jpg', t: '천호 EP.1 첫 번째 단서', d: '천호의 새 에피소드가 올라왔어요' }
+  ];
+  function ntcDay() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function ntcOpen() {
+    var h0 = location.hash || '', off = ''; try { off = localStorage.getItem('dj_ntc_off') || ''; if (sessionStorage.getItem('dj_mag')) return; } catch (e) {}
+    if ((h0 && h0 !== '#/' && h0 !== '#') || /[?&](nomag|code=)/.test(location.search) || off === ntcDay() || document.getElementById('ntc')) return;
+    try { sessionStorage.setItem('dj_mag', '1'); } catch (e) {}
+    var m = document.createElement('div'); m.id = 'ntc'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '공지');
+    m.innerHTML = '<div class="nbx"><div class="nl">' + NTC.map(function (x) { return '<button type="button" data-ntc="' + x.a + '"><img src="' + x.img + '" alt="" width="800" height="450"><span><b>' + x.t + '</b><small>' + x.d + '</small></span></button>'; }).join('') + '</div><div class="nf"><button type="button" data-ntc="off">오늘 그만 보기</button><button type="button" data-ntc="x">닫기</button></div></div>';
+    document.body.appendChild(m); document.body.style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden';
+    var close = function () { document.removeEventListener('keydown', key, true); m.classList.remove('on'); document.body.style.overflow = ''; document.documentElement.style.overflow = ''; setTimeout(function () { m.remove(); }, 220); };
+    var key = function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab') return;
+      var l = m.querySelectorAll('button'), a = document.activeElement, out = !m.contains(a);
+      if (out || (!e.shiftKey && a === l[l.length - 1])) { e.preventDefault(); l[0].focus(); } else if (e.shiftKey && a === l[0]) { e.preventDefault(); l[l.length - 1].focus(); }
+    };
+    document.addEventListener('keydown', key, true);
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ntc]'), a = b ? b.dataset.ntc : e.target === m ? 'x' : ''; if (!a) return;
+      if (a === 'off') { try { localStorage.setItem('dj_ntc_off', ntcDay()); } catch (er) {} }
+      close();
+      if (a === 'mag') magOpen(); else if (/^EP/.test(a)) { var k = epList().map(function (y) { return y.n; }).indexOf(a); location.hash = '#/ep/' + Math.max(0, k); }
+    });
+    requestAnimationFrame(function () { m.classList.add('on'); });
+  }
+  // v155 결산(wrapped.html) 전체 화면 — v185부터 팝업 공지에서 눌러서 열기
+  function magOpen() {
     try { sessionStorage.setItem('dj_mag', '1'); } catch (e) {}
     if (document.getElementById('mag')) return;
     var m = document.createElement('div'); m.id = 'mag'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', '2026 결산');
