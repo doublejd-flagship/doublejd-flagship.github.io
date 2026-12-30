@@ -4000,6 +4000,22 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   body[data-look="d"].shopon #app.hm #hometop > #newbox.hsec {margin:0 !important; padding:0 !important; border-radius:0 !important;}
   .fxa button:nth-child(2) {top:8px; left:8px; right:auto; bottom:auto; width:40px; height:40px;}
   @media (max-width:759px) { .epg .wallmix .wl.phone:first-child:not(:has(+ .wl.phone)) {width:100%;} }
+  /* ---------- v191 작은 천호점 이름표·말풍선 ---------- */
+  .rpin.on {z-index:3;} .rpin.on span {background:var(--ac);} .rpin.on i {background:var(--ac);}
+  .rpin.dot {z-index:1; padding:12px;} .rpin.dot span {display:none;} .rpin.dot i {width:12px; height:12px; box-sizing:border-box; background:#fff; border:3px solid #0a0a0a; border-radius:50% !important;}
+  .rbub {position:absolute; left:0; top:0; z-index:4; margin:0; padding:9px 14px; background:#fff; color:#0a0a0a; font-size:14px; line-height:1.35; font-weight:600; letter-spacing:-.03em; white-space:nowrap; pointer-events:none; margin-top:-10px;}
+  .rbub::after {content:""; position:absolute; left:50%; bottom:-8px; margin-left:-6px; border:solid transparent; border-width:9px 7px 0; border-top-color:#fff;}
+  .rbub[hidden] {display:none;}
+  #layer .room .rsh figcaption {display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:12px; padding:0 0 0 14px !important;}
+  .rsh figcaption b {min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .rpv {display:flex; flex:none;} .rpv button {width:48px; height:48px; border:0; border-left:1px solid #e2e4e7; border-radius:0 !important; background:#fff; color:#0a0a0a; display:grid; place-items:center; cursor:pointer;} .rpv button:hover {background:#0a0a0a; color:#fff;}
+  .room .stop {background:rgba(230,220,255,.96); z-index:6;} .room .secb {z-index:5;}
+  @media (min-width:1000px) { .pdp .pdi {background:#f3f3f1; padding:clamp(28px, 3.4vw, 52px) 0;} .pdp .pds {align-items:center; gap:18px;} .pdp .pf {box-sizing:border-box; width:min(460px, 78%); padding:10px; background:#fff;} }
+  @media (max-width:999px) { .room .rsh {top:auto; max-height:50vh;} .rsh .hpi {max-height:36vh;} .rsh .x {margin-bottom:0;} }
+  .rband, .stp .rband {background:#8fcbff;}
+  @media (max-width:759px) { .rband img, .stp .rband img {box-sizing:border-box; height:auto; padding:0 10px 18px; object-fit:contain;} #layer .igg > .hc:last-child:nth-child(odd) {display:none !important;} }
+  @media (min-width:560px) and (max-width:999px) { .pdp .pdi {background:#f3f3f1;} .pdp .pf {box-sizing:border-box; height:500px; aspect-ratio:auto; padding:18px; background:none;} .pdp .pf img {object-fit:contain;} }
+  @media (max-width:759px) { .stp .rband {margin-top:40px; margin-bottom:40px;} .stp .rband + .hang {margin-top:0;} }
 </style>
 </head>
 <body>
@@ -4788,7 +4804,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
       '<nav class="ftn" aria-label="전체 메뉴">' + Object.keys(SEC).map(function (k) { return '<div><b>' + SEC[k].t + '</b>' + SEC[k].k.map(function (y) { return '<a href="' + y[0] + '">' + y[1] + '</a>'; }).join('') + '</div>'; }).join('') + '</nav></div><p class="ftz">매장 재고는 수시로 바뀌어요. 방문 전에 매장에 물어봐 주세요.' + (D && atText(D.at) ? ' ' + atText(D.at) + ' 기준' : '') + '</p></footer>';
   }
   function pageTop(t, back) { return '<div class="stop"><a class="icb bk" href="' + (back || '#/') + '" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><b>' + t + '</b><a class="slg" href="#/" aria-label="더블제이디 천호 홈으로"><img class="sy" src="assets/street/cap.webp" alt="" width="54" height="40"><img src="assets/logo-dc-k.svg" alt="" width="186" height="23"></a><nav class="snv" aria-label="메뉴">' + gnav() + '</nav><a class="icb" href="#/search" aria-label="상품 찾기">' + ICON_SEARCH + '</a>' + wishBtn() + '</div>'; }
-  function roomBand() { return '<a class="rband" href="#/room"><img loading="lazy" src="assets/store/room3d-w.webp" alt="3D로 만든 작은 천호점"><span><b>작은 천호점</b><small>천호와 함께 3D 매장을 돌아다녀 보세요</small><em>들어가기</em></span></a>'; }
+  function roomBand() { return '<a class="rband" href="#/room"><picture><source media="(max-width:759px)" srcset="assets/store/room3d.webp"><img loading="lazy" src="assets/store/room3d-w.webp" alt="3D로 만든 작은 천호점"></picture><span><b>작은 천호점</b><small>천호와 함께 3D 매장을 돌아다녀 보세요</small><em>들어가기</em></span></a>'; }
   function renderStore() {
     var layer = document.getElementById('layer'), L = showAll().map(function (x) { return x; }), G = showRows(L.slice(1)), o = openInfo(), q = encodeURIComponent('더블제이디 현대백화점 천호점');
     layer.innerHTML = '<div class="stp" id="stp">' + pageTop('매장 사진', '#/') + secHead('store') +
@@ -4805,21 +4821,23 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     try { var q = indexedDB.open('dj_wall', 1); q.onupgradeneeded = function () { q.result.createObjectStore('p'); }; q.onsuccess = function () { try { var d = q.result, x = d.transaction('p', 'readonly').objectStore('p').get('img'); x.onsuccess = function () { d.close(); if (x.result && x.result.b) createImageBitmap(x.result.b).then(cb).catch(function () {}); }; } catch (e) {} }; } catch (e) {}
   }
   var ROOM = null;
-  var SPOTS = [{ id: 'top', t: '입구 마네킹', at: [-3, 2.4, 4.4], go: [-1.55, 5.2], yaw: -.7 }, { id: 'bag', t: '가방', at: [-1.35, 1.3, 3.6], go: [-.45, 4.3], yaw: -.35 }, { id: 'mirror', t: '거울', at: [-1.35, 2.2, 1.7], go: [-1.9, 2.3], yaw: -.6 }, { id: 'color', t: '색깔 행거', at: [.85, 1.95, 1.75], go: [-.3, 1.9], yaw: -1.1 }, { id: 'graffiti', t: '그래피티 벽', at: [-.06, 2.55, -1.15], go: [-1.4, -1.1], yaw: -1.4 }, { id: 'layer', t: '점퍼 마네킹', at: [-3.1, 2.4, -4.2], go: [-1.6, -4.2], yaw: -.9 }, { id: 'aisle', t: '아우터 행거', at: [.2, 1.95, -4.05], go: [-1.3, -3.2], yaw: -.9 }, { id: 'cap', t: '모자 선반', at: [3.9, 2.85, -3.8], go: [2.6, -3.7], yaw: -1.6 }, { id: 'knit', t: '니트 벽', at: [3.9, 2.85, 2], go: [2.75, 1.2], yaw: -1.2 }];
+  var SPOTS = [{ id: 'top', say: '빨간 니트가 제일 먼저 보이죠?', t: '입구 마네킹', at: [-3, 2.4, 4.4], go: [-1.55, 5.2], yaw: -.7 }, { id: 'bag', say: '가방은 여기 있어요', t: '가방', at: [-1.35, 1.3, 3.6], go: [-.45, 4.3], yaw: -.35 }, { id: 'mirror', say: '입어 보고 거울 봐요', t: '거울', at: [-1.35, 2.2, 1.7], go: [-1.9, 2.3], yaw: -.6 }, { id: 'color', say: '색깔별로 걸어 뒀어요', t: '색깔 행거', at: [.85, 1.95, 1.75], go: [-.3, 1.9], yaw: -1.1 }, { id: 'graffiti', say: '이 벽 앞에서 사진 찍어요', t: '그래피티 벽', at: [-.06, 2.55, -1.15], go: [-1.4, -1.1], yaw: -1.4 }, { id: 'layer', say: '점퍼는 이렇게 입어요', t: '점퍼 마네킹', at: [-3.1, 2.4, -4.2], go: [-1.6, -4.2], yaw: -.9 }, { id: 'aisle', say: '아우터는 이쪽이에요', t: '아우터 행거', at: [.2, 1.95, -4.05], go: [-1.3, -3.2], yaw: -.9 }, { id: 'cap', say: '모자도 골라 볼까요?', t: '모자 선반', at: [3.9, 2.85, -3.8], go: [2.6, -3.7], yaw: -1.6 }, { id: 'knit', say: '니트는 이 벽에 있어요', t: '니트 벽', at: [3.9, 2.85, 2], go: [2.75, 1.2], yaw: -1.2 }];
   function roomStop() { if (ROOM) { try { ROOM.stop(); } catch (e) {} ROOM = null; } }
   addEventListener('hashchange', function () { if (location.hash !== '#/room') roomStop(); });
   function renderRoom() {
     var layer = document.getElementById('layer'); roomStop(); document.body.style.overflow = 'hidden';
     layer.innerHTML = '<div class="room"><div class="rcv" id="rcv"></div>' + pageTop('작은 천호점', '#/store') + secBar('store') + '<p class="rhint" id="rhint">매장을 꾸미는 중이에요</p><div class="rsh" id="rsh" hidden></div><div class="rnav" id="rnav" hidden><button class="rgo" id="rgo">천호랑 한 바퀴</button><button class="rall" id="rall">전체 보기</button><div class="rsp" role="group" aria-label="매장 자리">' + SPOTS.map(function (x) { return '<button data-spot="' + x.id + '">' + x.t + '</button>'; }).join('') + '</div></div></div>';
-    var hint = document.getElementById('rhint'), sh = document.getElementById('rsh'), all = document.getElementById('rall'), nav = document.getElementById('rnav'), tgo = document.getElementById('rgo'), tour = -1, tt = 0, close = function () { sh.hidden = true; sh.innerHTML = ''; tipHide(); mark(''); };
+    var hint = document.getElementById('rhint'), sh = document.getElementById('rsh'), all = document.getElementById('rall'), nav = document.getElementById('rnav'), tgo = document.getElementById('rgo'), tour = -1, tt = 0, close = function () { sh.hidden = true; sh.innerHTML = ''; ROOM && ROOM.shift(0, 0); tipHide(); mark(''); };
     var mark = function (id) { [].forEach.call(nav.querySelectorAll('[data-spot]'), function (b) { var o = b.dataset.spot === id; b.classList.toggle('on', o); if (o) { var r = b.parentNode; r.scrollTo({ left: b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: REDUCE ? 'auto' : 'smooth' }); } }); };
     var halt = function () { clearTimeout(tt); tour = -1; tgo.textContent = '천호랑 한 바퀴'; }, next = function () { if (!ROOM || !nav.isConnected) return; if (++tour >= SPOTS.length) { halt(); close(); ROOM.home(); return; } close(); mark(SPOTS[tour].id); ROOM.pick(SPOTS[tour].id); };
-    import('./assets/room/room.js?v=190').then(function (m) {
+    import('./assets/room/room.js?v=191').then(function (m) {
       var cv = document.getElementById('rcv'); if (!cv || location.hash !== '#/room') return;
       ROOM = m.open(cv, { spots: SPOTS, onWalk: function () { halt(); close(); }, onHand: halt, onPin: function (s) { halt(); close(); mark(s.id); }, wall: wallShot, onSpot: function (s) {
         if (tour >= 0) { clearTimeout(tt); tt = setTimeout(next, 3800); } mark(s.id);
         var x = SHOW_DEF.filter(function (z) { return z.id === 'assets/store/' + s.id + '.webp'; })[0]; if (!x) return;
-        sh.innerHTML = '<button class="x" aria-label="사진 닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' + showPic(x) + showCap(x); sh.hidden = false; sh.querySelector('.x').onclick = function () { halt(); close(); };
+        sh.innerHTML = '<button class="x" aria-label="사진 닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' + showPic(x) + '<figcaption><b>' + esc(x.t || s.t) + '</b><span class="rpv"><button data-go="-1" aria-label="앞 자리">' + chev('l') + '</button><button data-go="1" aria-label="다음 자리">' + chev('r') + '</button></span></figcaption>'; sh.hidden = false;
+        var fitv = function () { if (sh.hidden || !ROOM) return; var r = sh.getBoundingClientRect(), v = cv.getBoundingClientRect(); if (innerWidth < 1000) ROOM.shift(0, v.height / 2 - (112 + r.top - v.top) / 2 - 20); else ROOM.shift(r.width * .55, 0); }; fitv(); [].forEach.call(sh.querySelectorAll('img'), function (m) { if (!m.complete) m.addEventListener('load', fitv, { once: true }); });
+        [].forEach.call(sh.querySelectorAll('.rpv button'), function (b) { b.onclick = function () { var n = SPOTS[(SPOTS.indexOf(s) + +b.dataset.go + SPOTS.length) % SPOTS.length]; halt(); close(); mark(n.id); ROOM.pick(n.id); }; }); sh.querySelector('.x').onclick = function () { halt(); close(); };
       } });
       hint.textContent = '바닥을 누르면 천호가 걸어가고, 이름표를 누르면 진짜 매장 사진이 나와요'; setTimeout(function () { hint.classList.add('off'); }, 9000);
       nav.hidden = false; all.onclick = function () { halt(); close(); ROOM && ROOM.home(); }; tgo.onclick = function () { if (tour >= 0) { halt(); return; } tgo.textContent = '그만 보기'; hint.classList.add('off'); next(); };

@@ -194,37 +194,58 @@ export function open(el, opt) {
     const s = []; let cur = [bear.position.x, bear.position.z], i = 0; while (i < o.length) { let k = o.length - 1; while (k > i && !cl(cur, o[k])) k--; s.push(o[k]); cur = o[k]; i = k + 1; } return s;
   }
   let way = [], then = null, face = null;
-  function go(x, z, cb, look) { way = path(x, z); then = cb || null; face = look || null; const e = way[way.length - 1]; if (e) { ring.position.set(e[0], .02, e[1]); ring.material.opacity = .8; } else if (then) { const f = then; then = null; f(); } dirty = 2; }
+  let roam = 0, rest = 0;
+  function go(x, z, cb, look, quiet) { roam = quiet ? 1 : 0; rest = 0; way = path(x, z); then = cb || null; face = look || null; const e = way[way.length - 1]; if (e) { ring.position.set(e[0], .02, e[1]); ring.material.opacity = quiet ? 0 : .8; } else if (then) { const f = then; then = null; f(); } dirty = 2; }
 
   // ---- 카메라 · 손짓 ----
-  const V = { yaw: -.62, pit: .62, d: 1, tx: 0, tz: .15, ty: .7 }, G = Object.assign({}, V);
+  const V = { yaw: -.62, pit: .62, d: 1, tx: 0, tz: .15, ty: .7, ox: 0, oy: 0 }, G = Object.assign({}, V);
   const fit = () => { const a = W() / H(), hf = Math.tan(cam.fov * Math.PI / 360); return Math.max((a < 1 ? 5.7 : 7) / hf / Math.min(a, 2) * (a < 1 ? 1.13 : 1), 6.6 / hf); };
   function size() { const w = W(), h = H(); if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = 3; }
-  const home = () => { G.yaw = W() < H() ? -.5 : -.72; G.pit = .6; G.d = 1; G.tx = .1; G.tz = W() < H() ? .2 : .3; G.ty = W() < H() ? -.4 : .05; };
-  const pins = opt.spots.map((s) => { const b = document.createElement('button'); b.className = 'rpin'; b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = s.t; b.onclick = () => { opt.onPin && opt.onPin(s); pick(s); }; el.appendChild(b); return { s, b, v: new T.Vector3(...s.at) }; });
-  function pick(s) { focus(s); go(s.go[0], s.go[1], () => { cheer = 1; opt.onSpot(s); }, [s.at[0], s.at[2]]); }
+  const home = () => { G.yaw = W() < H() ? -.5 : -.72; G.pit = .6; G.d = 1; cur = null; G.ox = G.oy = 0; G.tx = .1; G.tz = W() < H() ? .2 : .3; G.ty = W() < H() ? -.4 : .05; };
+  const pins = opt.spots.map((s) => { const b = document.createElement('button'); b.className = 'rpin'; b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = s.t; b.onclick = () => { opt.onPin && opt.onPin(s); pick(s); }; el.appendChild(b); return { s, b, i: b.firstChild, v: new T.Vector3(...s.at), l: 0, t: 0, dot: false }; });
+  document.fonts && document.fonts.ready.then(() => pins.forEach((p) => { p.hw = 0; }));
+  // 이름표: 서로 겹치면 줄기를 늘려 위로 올리고, 자리가 없으면 점으로 줄임. 고른 자리와 천호 말풍선이 먼저.
+  let cur = null, bub = null, bubT = 0;
+  if (!opt.still) { bub = document.createElement('p'); bub.className = 'rbub'; bub.setAttribute('aria-live', 'polite'); bub.hidden = true; el.appendChild(bub); }
+  function say(t, sec) { if (!bub || !t) return; bub.textContent = t; bub.hidden = false; bub._w = bub.offsetWidth / 2; bub._h = bub.offsetHeight; bubT = sec || 3.4; }
+  const LIFT = [0, 32, 64], hit = (a, b, g) => a[0] < b[2] + g && a[2] > b[0] - g && a[1] < b[3] + g && a[3] > b[1] - g;
+  function labels(dt) {
+    const w = W(), h = H(), top = w < 1000 ? 108 : 116, box = [];
+    if (bub && !bub.hidden) { bubT -= dt; if (bubT <= 0) bub.hidden = true; else { tmp.set(bear.position.x, 2.02 + bod.position.y, bear.position.z).project(cam); const x = Math.max(bub._w + 6, Math.min(w - bub._w - 6, (tmp.x + 1) / 2 * w)), y = Math.max(top + bub._h + 10, (1 - tmp.y) / 2 * h); bub.style.transform = 'translate(-50%,-100%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; box.push([x - bub._w, y - bub._h - 10, x + bub._w, y]); } }
+    pins.slice().sort((a, b) => (b.s === cur) - (a.s === cur)).forEach((p) => {
+      if (!p.hw) { p.b.classList.remove('dot'); p.dot = false; p.hw = p.b.offsetWidth / 2; }
+      tmp.copy(p.v).project(cam); const x0 = (tmp.x + 1) / 2 * w, y = (1 - tmp.y) / 2 * h, see = tmp.z < 1 && x0 > 8 && x0 < w - 8 && y > top + 12 && y < h; p.b.style.visibility = see ? 'visible' : 'hidden'; if (!see) return;
+      const hw = p.hw - 6, x = Math.max(hw + 4, Math.min(w - hw - 4, x0)), at = (l) => [x - hw, y - 45 - l, x + hw, y - 18 - l], stem = (l) => [x - 2, y - 18 - l, x + 2, y - 6], ok = (l, g) => { const b = at(l), c = stem(l); return b[1] > top && !box.some((o) => hit(b, o, g) || hit(c, o, 0)); };
+      let l = !p.dot && ok(p.t, 1) ? p.t : LIFT.find((v) => ok(v, 5)); const dot = l === undefined; if (dot !== p.dot) { p.dot = dot; p.b.classList.toggle('dot', dot); }
+      if (!dot) { p.t = l; box.push(at(l), stem(l)); } p.l += (p.t - p.l) * (calm ? 1 : Math.min(1, dt * 10)); p.i.style.height = dot ? '' : (12 + p.l).toFixed(1) + 'px';
+      p.b.classList.toggle('on', p.s === cur); p.b.style.transform = 'translate(-50%,' + (dot ? '-50%' : '-100%') + ') translate(' + (dot ? x0 : x).toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    });
+  }
+  function pick(s) { cur = s; focus(s); go(s.go[0], s.go[1], () => { cheer = 1; say(s.say); opt.onSpot(s); }, [s.at[0], s.at[2]]); }
   function focus(s) { const ph = W() < 760; G.tx = s.at[0] * (ph ? .95 : .8); G.tz = s.at[2] * (ph ? .92 : .7) + (ph ? 0 : .3); G.d = W() < 760 ? .5 : .6; G.ty = .95; G.pit = .42; G.yaw = s.yaw == null ? -.5 : s.yaw; }
   const pt2 = new Map(); let mv = 0, pd = 0; const cvs = R.domElement;
-  cvs.addEventListener('pointerdown', (e) => { opt.onHand && opt.onHand(); cvs.setPointerCapture(e.pointerId); pt2.set(e.pointerId, [e.clientX, e.clientY]); if (pt2.size === 1) mv = 0; pd = 0; cvs.style.cursor = 'grabbing'; });
+  cvs.addEventListener('pointerdown', (e) => { rest = 0; opt.onHand && opt.onHand(); cvs.setPointerCapture(e.pointerId); pt2.set(e.pointerId, [e.clientX, e.clientY]); if (pt2.size === 1) mv = 0; pd = 0; cvs.style.cursor = 'grabbing'; });
   cvs.addEventListener('pointermove', (e) => { const p = pt2.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pt2.set(e.pointerId, [e.clientX, e.clientY]); mv += Math.abs(dx) + Math.abs(dy);
     if (pt2.size === 1) { if (mv > 6) { G.yaw = Math.max(-1.75, Math.min(.75, G.yaw - dx * .006)); G.pit = Math.max(.14, Math.min(1.2, G.pit + dy * .005)); } } else { const a = [...pt2.values()], d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); if (pd) G.d = Math.max(.34, Math.min(1.25, G.d * pd / d)); pd = d; mv = 99; } dirty = 2; });
-  const upx = (e) => { const had = pt2.delete(e.pointerId); pd = 0; cvs.style.cursor = 'grab'; if (!had || mv > 8 || pt2.size || e.type !== 'pointerup') return; const r = cvs.getBoundingClientRect(); ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), cam); const t = new T.Vector3(); if (ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), 0), t) && Math.abs(t.x) < RX + .6 && Math.abs(t.z) < RZ + .6) { opt.onWalk && opt.onWalk(); go(t.x, t.z); } };
+  const upx = (e) => { const had = pt2.delete(e.pointerId); pd = 0; cvs.style.cursor = 'grab'; if (!had || mv > 8 || pt2.size || e.type !== 'pointerup') return; const r = cvs.getBoundingClientRect(); ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), cam); const t = new T.Vector3(); if (ray.ray.distanceToPoint(new T.Vector3(bear.position.x, .95, bear.position.z)) < .62) { cheer = 1; say(POKE[poke++ % POKE.length]); dirty = 2; return; } if (ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), 0), t) && Math.abs(t.x) < RX + .6 && Math.abs(t.z) < RZ + .6) { opt.onWalk && opt.onWalk(); cur = null; go(t.x, t.z); } };
   cvs.addEventListener('pointerup', upx); cvs.addEventListener('pointercancel', upx);
   cvs.addEventListener('wheel', (e) => { e.preventDefault(); G.d = Math.max(.34, Math.min(1.25, G.d * Math.exp(e.deltaY * .001))); dirty = 2; }, { passive: false });
 
+  const POKE = ['헤헤, 간지러워요', '저는 천호예요', '바닥을 누르면 거기로 갈게요', '오늘은 어떤 옷 보러 왔어요?']; let poke = 0;
   let dirty = 3, on = true, last = 0, step = 0, cheer = 0, idle = 0; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, tmp = new T.Vector3();
   function frame(t) {
     if (!on) return; requestAnimationFrame(frame); if (document.hidden) { last = t; return; } const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; idle += dt;
-    let walk = 0;
+    let walk = 0; if (!way.length && !calm && !opt.still && !cur && !pt2.size && (rest += dt) > 7) go((Math.random() * 2 - 1) * (RX - .8), (Math.random() * 2 - 1) * (RZ - .8), null, null, true);
     if (way.length) { const w = way[0], dx = w[0] - bear.position.x, dz = w[1] - bear.position.z, d = Math.hypot(dx, dz), v = 2.1 * dt; walk = 1; let a = Math.atan2(dx, dz) - bear.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); bear.rotation.y += a * Math.min(1, dt * 12); if (d <= v) { bear.position.x = w[0]; bear.position.z = w[1]; way.shift(); if (!way.length) { ring.material.opacity = 0; const f = then; then = null; if (f) f(); } } else { bear.position.x += dx / d * v; bear.position.z += dz / d * v; } }
     else if (face) { let a = Math.atan2(face[0] - bear.position.x, face[1] - bear.position.z) - bear.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); bear.rotation.y += a * Math.min(1, dt * 7); if (Math.abs(a) < .02) face = null; }
-    if (walk && V.d < 1.01 && W() < H()) { G.tx = bear.position.x * .75; G.tz = bear.position.z * .6; }
+    if (walk && !roam && !cur && V.d < 1.01 && W() < H()) { G.tx = bear.position.x * .75; G.tz = bear.position.z * .6; }
     step += dt * 11 * walk; const sw = Math.sin(step) * walk; leg[0].rotation.x = sw * .65; leg[1].rotation.x = -sw * .65; arm[0].rotation.x = -sw * .7; arm[1].rotation.x = sw * .7; bod.position.y = Math.abs(sw) * .035 + (cheer > 0 ? Math.abs(Math.sin(cheer * 9)) * .16 * cheer : 0); bod.rotation.z = sw * .05; if (cheer > 0) { cheer = Math.max(0, cheer - dt); arm[0].rotation.z = -.35 - cheer * 1.9; arm[1].rotation.z = .35 + cheer * 1.9; } head.rotation.z = calm ? 0 : Math.sin(idle * 1.6) * .045; head.rotation.y = calm ? 0 : Math.sin(idle * .7) * .16 * (1 - walk);
     let mvd = 0; for (const k in V) { const d = G[k] - V[k]; V[k] += d * (calm ? 1 : Math.min(1, dt * 6)); mvd += Math.abs(d); }
     if (calm && !walk && mvd < .001 && dirty <= 0 && !cheer) return; dirty--;
-    const D = fit() * V.d; cam.position.set(V.tx + Math.sin(V.yaw) * Math.cos(V.pit) * D, V.ty + Math.sin(V.pit) * D, V.tz + Math.cos(V.yaw) * Math.cos(V.pit) * D); cam.lookAt(V.tx, V.ty, V.tz); R.render(S, cam);
-    const w = W(), h = H(); pins.forEach((p) => { tmp.copy(p.v).project(cam); const x = (tmp.x + 1) / 2 * w, y = (1 - tmp.y) / 2 * h; const hw = (p.hw = p.hw || p.b.offsetWidth / 2) - 2; p.b.style.transform = 'translate(-50%,-100%) translate(' + (x > -20 && x < w + 20 ? Math.max(hw, Math.min(w - hw, x)) : x).toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; p.b.style.visibility = tmp.z < 1 && x > 8 && x < w - 8 && y > (w < 1000 ? 134 : 142) ? 'visible' : 'hidden'; });
+    const D = fit() * V.d; cam.position.set(V.tx + Math.sin(V.yaw) * Math.cos(V.pit) * D, V.ty + Math.sin(V.pit) * D, V.tz + Math.cos(V.yaw) * Math.cos(V.pit) * D); cam.lookAt(V.tx, V.ty, V.tz); if (Math.abs(V.ox) + Math.abs(V.oy) > .5) cam.setViewOffset(W(), H(), V.ox, V.oy, W(), H()); else if (cam.view && cam.view.enabled) cam.clearViewOffset(); R.render(S, cam);
+    labels(dt);
   }
+  setTimeout(() => say('어서 오세요!', 4), 900);
   size(); const ro = new ResizeObserver(size); ro.observe(el); requestAnimationFrame(frame);
-  return { home, pick: (id) => { const s = opt.spots.find((x) => x.id === id); if (s) pick(s); }, stop() { on = false; ro.disconnect(); S.traverse((o) => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach((m) => { if (m.map) m.map.dispose(); m.dispose(); }); }); R.dispose(); R.forceContextLoss(); el.innerHTML = ''; }, _: { G, V, bear, cam } };
+  return { home, shift(x, y) { G.ox = x; G.oy = y; dirty = 2; }, pick: (id) => { const s = opt.spots.find((x) => x.id === id); if (s) pick(s); }, stop() { on = false; ro.disconnect(); S.traverse((o) => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach((m) => { if (m.map) m.map.dispose(); m.dispose(); }); }); R.dispose(); R.forceContextLoss(); el.innerHTML = ''; }, _: { G, V, bear, cam } };
 }
