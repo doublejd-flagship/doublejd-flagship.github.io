@@ -3719,6 +3719,27 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
 .rsh {left:0; right:0; top:auto; bottom:calc(100px + env(safe-area-inset-bottom)); width:auto; max-height:58vh;}
 .rsh .hpi {max-height:46vh;}
 }
+
+  /* ---------- v188 심볼 곰, 로고 스크롤, 가벼운 안내줄 ---------- */
+  #app.hm > .hnav.topwrap.hcard, body[data-look="d"]:not(.nvs) #app.hm > .hnav.topwrap.hcard {background:#fff !important; border-bottom:1px solid rgba(10,10,10,calc(var(--ln, 0) * .1)) !important;}
+  #app.hm .sym {position:absolute; left:0; top:0; width:auto; aspect-ratio:480/357; transform-origin:0 0; will-change:transform; pointer-events:none; border-radius:0 !important; animation:symup .7s .25s cubic-bezier(.25,1.35,.4,1) backwards;}
+  @keyframes symup { from { clip-path:inset(0 0 100% 0); translate:0 62%; } to { clip-path:inset(-20% -20% -20% -20%); translate:0 0; } }
+  body.shopon #app.hm .sym {animation:none;}
+  #app.hm .hlg:has(.pc.ok) .k {opacity:1 !important;}
+  #app.hm .hlg .pc {transition:none;}
+  #app.hm .hlg .msk {inset:-2.2% -1.6% -9% -1.6%; opacity:var(--mk, 1);}
+  .msk.lg i {--t:16px;}
+  #app.hm .hbp, body[data-look="d"] #app.hm .hbp {background:transparent !important; color:#0a0a0a !important; padding:0 0 2px !important; font-size:15px;}
+  #app.hm .hbp *, body[data-look="d"] #app.hm .hbp a {color:inherit;}
+  #app.hm .wnv {border:0 !important; background:transparent !important; padding:0 !important; margin-left:-12px;}
+  #app.hm .wnv :is(a, button) {font-size:15px;}
+  body.wlon #app.hm .wnv {margin-left:0;}
+  body.wlon #app.hm :is(.hbp, .wnv) {background:#fff !important; padding:12px 16px !important;}
+  .stop .slg {align-items:center; gap:8px;}
+  .slg img.sy {width:54px; height:40px;}
+  @media (min-width:1000px) { .stop .slg {display:flex;} }
+  @media (max-width:759px) { .msk.lg i {--t:9px;} body[data-look="d"] #app.hm .hbp {font-size:14px;} }
+  @media (prefers-reduced-motion:reduce) { #app.hm .sym {animation:none;} }
 </style>
 </head>
 <body>
@@ -3937,7 +3958,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
     if (!document.getElementById('content')) {
       app.innerHTML =
         '<div class="topwrap hcard hnav"><nav class="nvl" aria-label="메뉴">' + gnav() + '</nav><a class="icb nvs1" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a><div class="hact"><a class="icb nvs2" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a>' + wishBtn() + '</div>' +
-        '<a class="brand hb hlg" href="#/" aria-label="더블제이디 현대백화점 천호점"><img class="w" src="assets/logo-dc-w.svg" alt=""><img class="k" src="assets/logo-dc-k.svg" alt=""><canvas class="pc" aria-hidden="true"></canvas></a></div><h1 class="vh" id="hmh1">더블제이디 천호</h1><div id="show"></div>' +
+        '<img class="sym" id="sym" src="assets/street/cap.webp" alt="" width="480" height="357"><a class="brand hb hlg" href="#/" aria-label="더블제이디 현대백화점 천호점"><img class="w" src="assets/logo-dc-w.svg" alt=""><img class="k" src="assets/logo-dc-k.svg" alt=""><canvas class="pc" aria-hidden="true"></canvas></a></div><h1 class="vh" id="hmh1">더블제이디 천호</h1><div id="show"></div>' +
         '<div id="hometop"></div><div id="manbox"></div><div id="sc1"></div><div id="rackbox"></div>' +
         '<div id="bestbox"><div id="content"></div></div><div id="sc2"></div><div id="hometop2"></div><div id="hmwx"></div><div id="sc3"></div><div id="content2"></div>'; app.classList.add('hm');
     }
@@ -4198,11 +4219,12 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
     var box = document.getElementById('hct'), bf = document.getElementById('wbf'); if (!box || !bf || !cv.width || !cv.clientWidth) return;
     var b = cv.getBoundingClientRect(), W = b.width, H = b.height, d = Math.min(1.5, devicePixelRatio || 1), m = W < 760; if (W * H * d * d > 9e6) d = Math.sqrt(9e6 / (W * H));
     bf.width = W * d; bf.height = H * d; var g = bf.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
-    var rn = RND(4127), roll = function (x, y, w, h, a) {   // 롤러 자국: 민 줄이 조금씩 어긋나고, 양 끝은 페인트가 말라 벽이 비침
-      var rh = m ? 40 : 74, k = Math.max(1, Math.round(h / (rh * .86))), i, q, e; g.fillStyle = '#fff';
-      for (i = 0; i < k; i++) { var hh = h / k + rh * .14, yy = y + i * (h / k) + (rn() - .5) * 5, l = x - rn() * (m ? 6 : 38), r = x + w + rn() * (m ? 6 : 44), D = m ? 16 : 58; g.globalAlpha = a; g.beginPath(); g.moveTo(l, yy);
-        for (q = 0; q <= hh; q += 3) g.lineTo(r + Math.sin(q * .9 + i * 5) * 2 + rn() * 5, yy + q); for (q = hh; q >= 0; q -= 3) g.lineTo(l - Math.sin(q * .7 + i * 3) * 2 - rn() * 5, yy + q); g.fill();
-        for (e = 0; e < 2; e++) for (q = 0; q < (m ? 260 : 900); q++) { var t = Math.pow(rn(), 2.2) * D, sz = (1 - t / D) * (m ? 2.2 : 3.6) + .5; g.globalAlpha = a * (1 - t / D) * .8; g.fillRect((e ? r : l) + (e ? t : -t) - sz, yy + rn() * hh, sz * (1.5 + rn() * 2.5), sz * .8); } } g.globalAlpha = 1; };
+    var rn = RND(4127), roll = function (x, y, w, h, a) {   // 넓은 붓으로 크게 휘둘러 덮은 자국: 결마다 길이가 달라 끝이 붓털처럼 빠지고, 전체가 완만하게 휨
+      var n = Math.round(h / (m ? 2.4 : 3.2)), hh = h / n, B = m ? 7 : 16, T = m ? 26 : 150, i, u, l, r, al, yy, k = 2 + rn() * 2, wv = rn() * 6; g.strokeStyle = '#fff'; g.lineCap = 'round';
+      for (i = 0; i <= n; i++) { u = i / n; var ed2 = Math.pow(Math.abs(u * 2 - 1), 3), nz = Math.sin(u * 9 + wv) * .5 + Math.sin(u * 23 + wv * 2) * .3 + (rn() - .5) * .9; l = x - T * (.42 - ed2 * .55) - nz * T * .3 - u * T * .25; r = x + w + T * (.42 - ed2 * .5) + nz * T * .34 + (1 - u) * T * .3; yy = y + u * h; al = a * (1 - ed2 * .25);
+        g.globalAlpha = al; g.lineWidth = hh * 1.7; g.beginPath(); g.moveTo(l, yy + B * .5); g.bezierCurveTo(l + w * .3, yy - B, r - w * .35, yy + B, r, yy - B * .7); g.stroke();
+        if (rn() < .55) { var e = rn() * T * .4; g.globalAlpha = al * .5; g.lineWidth = hh * .7; g.beginPath(); g.moveTo(r + 3, yy - B * .7); g.lineTo(r + e, yy - B * .7 - e * .05); g.moveTo(l - 3, yy + B * .5); g.lineTo(l - e * .8, yy + B * .5 + e * .03); g.stroke(); } }
+      g.globalAlpha = 1; };
     var ds = getComputedStyle(box), ed = parseFloat(ds.paddingLeft), top = parseFloat(ds.paddingTop) - (m ? 56 : 68), bar = box.querySelector('.hbp'), bb = bar ? bar.getBoundingClientRect() : null, end = bb ? bb.bottom - b.top : top;
     roll(ed - (m ? 10 : 34), m ? 14 : 12, W - ed * 2 + (m ? 20 : 68), end - (m ? 14 : 12) + (m ? 60 : 26), .95);
     logoPaths(function () { logoPiece(cv, W, H, end, m); });
@@ -4215,7 +4237,9 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
     // 글자 속: 벽에서 그림이 가장 많은 가로 띠를 골라 채움
     var th = document.createElement('canvas'), tw = 160, hh = Math.max(20, Math.round(tw * H / W)); th.width = tw; th.height = hh; var tg = th.getContext('2d', { willReadFrequently: true }); tg.drawImage(cv, 0, 0, tw, hh); var px = tg.getImageData(0, 0, tw, hh).data, bh = Math.min(hh, Math.max(6, Math.round(tw * (m ? .3 : .16)))), best = -1e9, by = 0, y, n; tw = tw | 0;
     for (y = 0; y + bh <= hh; y += 3) { n = 0; for (i = y * tw * 4 + 3; i < (y + bh) * tw * 4; i += 8) if (px[i] > 90) n += px[i - 3] + px[i - 2] + px[i - 1] < 190 ? -1.4 : 1; if (n > best) { best = n; by = y; } }
-    T(); g.save(); g.clip(A, 'evenodd'); g.fillStyle = '#fff'; g.fillRect(0, -140, 9500, 1160); if (best > -1e9) { g.drawImage(cv, 0, by / hh * cv.height, cv.width, bh / hh * cv.height, 30, -140, 9440, 1170); } g.lineWidth = m ? 52 : 40; g.strokeStyle = '#fff'; g.stroke(A); g.restore();
+    var s1 = document.createElement('canvas'), f1; s1.width = 18; s1.height = 3; f1 = s1.getContext('2d'); f1.fillStyle = '#fff'; f1.fillRect(0, 0, 18, 3); f1.imageSmoothingQuality = 'high'; f1.drawImage(th, 0, by, tw, bh, 0, 0, 18, 3);
+    var id = f1.getImageData(0, 0, 18, 3), q = id.data; for (i = 0; i < q.length; i += 4) { var mx = Math.max(q[i], q[i + 1], q[i + 2]), mn = Math.min(q[i], q[i + 1], q[i + 2]), md = (mx + mn) / 2, up = md < 118 ? 118 - md : 0; for (y = 0; y < 3; y++) q[i + y] = Math.max(0, Math.min(255, md + (q[i + y] - md) * 1.9 + up)); } f1.putImageData(id, 0, 0);
+    T(); g.save(); g.clip(A, 'evenodd'); g.fillStyle = '#fff'; g.fillRect(0, -140, 9500, 1160); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(s1, .5, .5, 17, 2, 30, -140, 9440, 1170); g.globalAlpha = .34; g.drawImage(cv, 0, by / hh * cv.height, cv.width, bh / hh * cv.height, 30, -140, 9440, 1170); g.globalAlpha = 1; g.lineWidth = m ? 46 : 34; g.strokeStyle = '#fff'; g.stroke(A); g.restore();
     g.fillStyle = '#e02a50'; g.fill(S); c.classList.add('ok');
   }
   function wallStop() { if (WL) WL.stop(); }
@@ -4248,9 +4272,9 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
     var wake = function () { clearTimeout(idle); if (on) idle = setTimeout(close, 25000); };
     // 마스킹 테이프: 뿌리는 동안 사진마다 비닐과 테이프를 붙이고, 튄 스프레이는 그 위에 묻음. 끝나면 떼어 냄
     var tapeUp = function () {
-      msk = [].filter.call(box.querySelectorAll('.edt a, .pht a, .hbp'), function (a) { return a.offsetWidth; }).map(function (a, i) {
-        var m = document.createElement('div'), w = a.offsetWidth, h = a.offsetHeight; m.className = 'msk' + (a.classList.contains('hbp') ? ' sm' : ''); m.style.setProperty('--d', (i % 5) * 45 + 'ms');
-        m.innerHTML = '<u></u><i class="t"></i><i class="r"></i><i class="b"></i><i class="l"></i><canvas width="' + (w + 16) + '" height="' + (h + 16) + '"></canvas>'; a.appendChild(m); return { a: a, m: m, g: null, c: m.lastChild };
+      msk = [].filter.call(document.querySelectorAll('#hct .edt a, #hct .pht a, #hct .hbp, #hct .wnv, #app .hlg'), function (a) { return a.offsetWidth; }).map(function (a, i) {
+        var m = document.createElement('div'), lg = a.classList.contains('hlg'); m.className = 'msk' + (lg ? ' lg' : a.matches('.hbp, .wnv') ? ' sm' : ''); m.style.setProperty('--d', (i % 5) * 45 + 'ms');
+        m.innerHTML = '<u></u><i class="t"></i><i class="r"></i><i class="b"></i><i class="l"></i><canvas></canvas>'; a.appendChild(m); var c = m.lastChild; c.width = m.offsetWidth + 16; c.height = m.offsetHeight + 16; return { a: a, m: m, g: null, c: c };
       });
     };
     var tapeOff = function () { var L = msk; msk = []; L.forEach(function (x, i) { x.m.style.setProperty('--d', (i % 6) * 55 + 'ms'); x.m.classList.add('off'); setTimeout(function () { x.m.remove(); }, REDUCE ? 0 : 1100); }); };
@@ -4259,7 +4283,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
     // 그리기
     var put = function (x, y, r, rn, i, c, an) {   // 벽과, 겹치는 마스킹 위에 같이 찍음
       wlDab(g, c, x, y, r, rn, i, an); if (!msk.length) return; var b = cv.getBoundingClientRect(), X = x + b.left, Y = y + b.top;
-      msk.forEach(function (k) { var q = k.rc; if (!q || X < q.left - r - 8 || X > q.right + r + 8 || Y < q.top - r - 8 || Y > q.bottom + r + 8) return; k.g = k.g || k.c.getContext('2d'); wlDab(k.g, c, X - q.left + 8, Y - q.top + 8, r, rn, i, an); });
+      msk.forEach(function (k) { var q = k.rc; if (!q || X < q.left - r - 8 || X > q.right + r + 8 || Y < q.top - r - 8 || Y > q.bottom + r + 8) return; k.g = k.g || k.c.getContext('2d'); var z = q.width / k.m.offsetWidth || 1; wlDab(k.g, c, (X - q.left) / z + 8, (Y - q.top) / z + 8, r / z, rn, i, an); });
     };
     var parse = function (s) { var a = s.split(',').map(Number), L = [], x = 0, y = 0, i; for (i = 4; i + 1 < a.length; i += 2) { x += a[i]; y += a[i + 1]; L.push([a[1] / 1e4 * W + x * F, a[2] / 1e4 * H + y * F]); } var t = Math.floor(a[0] / 100), o = { c: a[0] % 100, t: t, s: a[3], L: L }; if (t === 8) { o.sh = Math.abs(a[6] | 0) % WST.length; o.ro = a[7] | 0; L.length = 1; } return o; };
     var seg = function (o, p, q, r, rn, m, f) { var d = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.max(1, Math.ceil(d / (r * WT[o.t].s))), an = d > .5 ? Math.atan2(q[1] - p[1], q[0] - p[0]) : null, k; if (an != null && o.t === 6) { if (o.an != null) { var z = an - o.an; while (z > 3.1416) z -= 6.2832; while (z < -3.1416) z += 6.2832; an = o.an + (Math.abs(z) > 1.7 ? z : z * .45); } o.an = an; } for (k = 1; k <= n; k++) f(p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n, r, rn, ++m, o, an); return m; };
@@ -4308,7 +4332,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
     };
     // 손·마우스
     var xy = function (e) { var b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-    var begin = function (e) { var p = xy(e), t = Date.now(); msk.forEach(function (k) { k.rc = k.a.getBoundingClientRect(); });
+    var begin = function (e) { var p = xy(e), t = Date.now(); msk.forEach(function (k) { k.rc = k.m.getBoundingClientRect(); });
       if (!grp || t - grp.t > 6000 || Math.hypot(grp.x - p[0], grp.y - p[1]) > 700 * F) grp = { x: p[0], y: p[1] };
       cur = fresh(e.pointerId, p); hiss(true); clearInterval(hold);
       if (cur.t === 8) { cur.sh = shp; cur.ro = Math.round(Math.random() * 16 - 8); } put(p[0], p[1], WT[tool].r * F, cur.rn, 0, cur); if (cur.t === 8) { keep(); setTimeout(hiss, 160); return; }
@@ -4431,14 +4455,27 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
     var W = document.documentElement.clientWidth, H = h.offsetHeight, m = W < 760, ed = m ? 16 : Math.max(24, Math.min(72, W * .03)), w = W - ed * 2, hh = w * 1153 / 9398, bar = m ? 56 : 68, sw = m ? 156 : 186;
     NAV = { b: b, H: H, bar: bar, w: w, y0: H - hh - (m ? 22 : ed * .8), y1: (bar - sw * 1153 / 9398) / 2, x0: ed, x1: (W - sw) / 2, k: sw / w };
     var ds = LOOK === 'd' && document.querySelector('.hct');
-    if (ds) { ed = parseFloat(getComputedStyle(ds).paddingLeft); w = W - ed * 2; hh = w * 1153 / 9398; NAV = { b: b, bar: bar, w: w, y0: bar + 22, y1: (bar - sw * 1153 / 9398) / 2, x0: ed, x1: m || W < 1000 ? (W - sw) / 2 : ed, k: sw / w }; NAV.R = NAV.y0 + hh - NAV.y1; NAV.H = NAV.R + bar; }
+    if (ds) { ed = parseFloat(getComputedStyle(ds).paddingLeft); w = W - ed * 2; hh = w * 1153 / 9398; NAV = { b: b, bar: bar, w: w, y0: bar + 22, y1: (bar - sw * 1153 / 9398) / 2, x0: ed, k: sw / w }; var sh1 = m ? 30 : 40, sw1 = sh1 * 480 / 357, gp = m ? 5 : 8, lk = sw1 + gp + sw, l0 = m || W < 1000 ? (W - lk) / 2 : ed, big = m ? 58 : 88; NAV.x1 = l0 + sw1 + gp; NAV.R = NAV.y0 + hh - NAV.y1 - hh * NAV.k; NAV.H = NAV.R + bar;
+      NAV.s = { e: document.getElementById('sym'), h: big, x0: m || W < 1000 ? (W - big * 480 / 357) / 2 : ed + w * .008, y0: NAV.y0 - big * .9, x1: l0, y1: (bar - sh1) / 2, k: sh1 / big }; if (NAV.s.e) NAV.s.e.style.height = big + 'px'; }
     b.style.width = w + 'px'; h.style.setProperty('--lh', Math.round(ds ? hh : hh + (m ? 22 : ed * .8)) + 'px'); navTick();
   }
+  var NVP = null, NVR = 0, NVL = 0;
   function navTick() {
     var n = NAV; if (!n || !n.b.isConnected) return;
-    var shp = document.body.classList.contains('shopon'), s = Math.max(0, window.scrollY), p = shp ? 1 : Math.min(1, s / (n.R || n.y0 - n.y1)), e = 1 - Math.pow(1 - p, n.R ? 2.6 : 1.6);
-    n.b.style.transform = 'translate(' + (n.x0 + (n.x1 - n.x0) * e).toFixed(1) + 'px,' + (n.y0 + (n.y1 - n.y0) * p).toFixed(1) + 'px) scale(' + (1 + (n.k - 1) * e).toFixed(4) + ')';
-    n.b.style.setProperty('--pc', shp ? 0 : Math.max(0, Math.min(1, 1.9 - p * 2.6)).toFixed(3)); document.body.classList.toggle('nvs', shp || s > n.H - n.bar); document.body.classList.toggle('nvd', shp || s > n.H * .45);
+    var shp = document.body.classList.contains('shopon'), s = Math.max(0, window.scrollY), p = shp ? 1 : Math.min(1, s / (n.R || n.y0 - n.y1));
+    document.body.classList.toggle('nvs', shp || s > n.H - n.bar); document.body.classList.toggle('nvd', shp || s > n.H * .45);
+    if (NVP === null || REDUCE || n.b !== NVR.b) { NVP = p; if (!NVR) NVR = {}; NVR.b = n.b; navPaint(p); return; }
+    n.p = p; if (!NVR.on) { NVR.on = true; NVL = performance.now(); requestAnimationFrame(navStep); }
+  }
+  function navStep(t) {   // 휠 한 칸씩 끊기지 않게 살짝 뒤따라가며 붙음
+    var n = NAV, dt = Math.min(50, Math.max(1, t - NVL)); NVL = t; if (!n || !n.b.isConnected || n.p == null) { NVR.on = false; return; }
+    NVP += (n.p - NVP) * (1 - Math.exp(-dt / 62)); if (Math.abs(n.p - NVP) < .0012) NVP = n.p; navPaint(NVP); if (NVP === n.p) NVR.on = false; else requestAnimationFrame(navStep);
+  }
+  function navPaint(p) {
+    var n = NAV, L = function (a, b, t) { return a + (b - a) * t; }, y = n.s, q;
+    n.b.style.transform = 'translate(' + L(n.x0, n.x1, p).toFixed(2) + 'px,' + L(n.y0, n.y1, p).toFixed(2) + 'px) scale(' + L(1, n.k, p).toFixed(4) + ')';
+    q = Math.max(0, Math.min(1, (p - .6) / .32)); n.b.style.setProperty('--pc', (1 - q * q * (3 - 2 * q)).toFixed(3)); n.b.style.setProperty('--mk', Math.max(0, 1 - p * 4).toFixed(3)); n.b.parentNode.style.setProperty('--ln', q.toFixed(3));
+    if (y && y.e) { q = p * p * (3 - 2 * p); y.e.style.transform = 'translate(' + L(y.x0, y.x1, q).toFixed(2) + 'px,' + (L(y.y0, y.y1, q) - Math.sin(Math.PI * p) * 5).toFixed(2) + 'px) scale(' + L(1, y.k, q).toFixed(4) + ') rotate(' + (-Math.sin(Math.PI * p) * 13).toFixed(2) + 'deg)'; }
   }
   addEventListener('scroll', navTick, { passive: true }); addEventListener('resize', navFit);
   document.addEventListener('click', function (e) { var g = e.target.closest && e.target.closest('[data-go]'), t = g && document.getElementById(g.dataset.go); if (t && LOOK === 'd' && !document.body.classList.contains('shopon')) { location.hash = '#/shop/' + g.dataset.go.replace('box', ''); return; } if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 96, behavior: REDUCE ? 'auto' : 'smooth' }); });
@@ -4471,7 +4508,7 @@ body .epg .epbox {margin:0 calc(-1 * var(--ed)) !important; width:auto !importan
   function gnavOn() { var h = location.hash || ''; if (h === '#/shop') h = '#/shop/new'; if (/^#\/room/.test(h)) h = '#/store'; if (/^#\/look/.test(h)) h = '#/fit'; return h; }
   function gnav() { var h = gnavOn(); return GNAV.map(function (x) { return '<a href="' + x[0] + '"' + (h.indexOf(x[0]) === 0 ? ' class="on" aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join(''); }
   function gnavSync() { var h = gnavOn(); [].forEach.call(document.querySelectorAll('#app .nvl a'), function (a) { var o = h.indexOf(a.getAttribute('href')) === 0; a.classList.toggle('on', o); if (o) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
-  function pageTop(t, back) { return '<div class="stop"><a class="icb bk" href="' + (back || '#/') + '" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><b>' + t + '</b><a class="slg" href="#/" aria-label="더블제이디 천호 홈으로"><img src="assets/logo-dc-k.svg" alt="" width="186" height="23"></a><nav class="snv" aria-label="메뉴">' + gnav() + '</nav><a class="icb" href="#/search" aria-label="상품 찾기">' + ICON_SEARCH + '</a>' + wishBtn() + '</div>'; }
+  function pageTop(t, back) { return '<div class="stop"><a class="icb bk" href="' + (back || '#/') + '" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><b>' + t + '</b><a class="slg" href="#/" aria-label="더블제이디 천호 홈으로"><img class="sy" src="assets/street/cap.webp" alt="" width="54" height="40"><img src="assets/logo-dc-k.svg" alt="" width="186" height="23"></a><nav class="snv" aria-label="메뉴">' + gnav() + '</nav><a class="icb" href="#/search" aria-label="상품 찾기">' + ICON_SEARCH + '</a>' + wishBtn() + '</div>'; }
   function roomBand() { return '<a class="rband" href="#/room"><img loading="lazy" src="assets/store/room.webp" alt="3D로 만든 작은 천호점"><span><b>작은 천호점</b><small>천호와 함께 3D 매장을 돌아다녀 보세요</small><em>들어가기</em></span></a>'; }
   function renderStore() {
     var layer = document.getElementById('layer'), L = showAll().map(function (x) { return x; }), G = showRows(L.slice(1)), o = openInfo(), q = encodeURIComponent('더블제이디 현대백화점 천호점');
