@@ -194,8 +194,8 @@ export function open(el, opt) {
     const s = []; let cur = [bear.position.x, bear.position.z], i = 0; while (i < o.length) { let k = o.length - 1; while (k > i && !cl(cur, o[k])) k--; s.push(o[k]); cur = o[k]; i = k + 1; } return s;
   }
   let way = [], then = null, face = null;
-  let roam = 0, rest = 0;
-  function go(x, z, cb, look, quiet) { roam = quiet ? 1 : 0; rest = 0; way = path(x, z); then = cb || null; face = look || null; const e = way[way.length - 1]; if (e) { ring.position.set(e[0], .02, e[1]); ring.material.opacity = quiet ? 0 : .8; } else if (then) { const f = then; then = null; f(); } dirty = 2; }
+  let roam = 0, rest = 0, pace = 2.1;
+  function go(x, z, cb, look, quiet) { roam = quiet ? 1 : 0; rest = 0; way = path(x, z); let len = 0, q = [bear.position.x, bear.position.z]; way.forEach((w) => { len += Math.hypot(w[0] - q[0], w[1] - q[1]); q = w; }); pace = quiet ? 1.5 : Math.max(2.1, Math.min(5, len / 2.4)); then = cb || null; face = look || null; const e = way[way.length - 1]; if (e) { ring.position.set(e[0], .02, e[1]); ring.material.opacity = quiet ? 0 : .8; } else if (then) { const f = then; then = null; f(); } dirty = 2; }
 
   // ---- 카메라 · 손짓 ----
   const V = { yaw: -.62, pit: .62, d: 1, tx: 0, tz: .15, ty: .7, ox: 0, oy: 0 }, G = Object.assign({}, V);
@@ -234,12 +234,12 @@ export function open(el, opt) {
   const POKE = ['헤헤, 간지러워요', '저는 천호예요', '바닥을 누르면 거기로 갈게요', '오늘은 어떤 옷 보러 왔어요?']; let poke = 0;
   let dirty = 3, on = true, last = 0, step = 0, cheer = 0, idle = 0; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, tmp = new T.Vector3();
   function frame(t) {
-    if (!on) return; requestAnimationFrame(frame); if (document.hidden) { last = t; return; } const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; idle += dt;
+    if (!on) return; requestAnimationFrame(frame); if (document.hidden) { last = t; return; } const raw = (t - last) / 1000 || .016, dt = Math.min(.05, raw), wdt = Math.min(.25, raw); last = t; idle += dt;
     let walk = 0; if (!way.length && !calm && !opt.still && !cur && !pt2.size && (rest += dt) > 7) go((Math.random() * 2 - 1) * (RX - .8), (Math.random() * 2 - 1) * (RZ - .8), null, null, true);
-    if (way.length) { const w = way[0], dx = w[0] - bear.position.x, dz = w[1] - bear.position.z, d = Math.hypot(dx, dz), v = 2.1 * dt; walk = 1; let a = Math.atan2(dx, dz) - bear.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); bear.rotation.y += a * Math.min(1, dt * 12); if (d <= v) { bear.position.x = w[0]; bear.position.z = w[1]; way.shift(); if (!way.length) { ring.material.opacity = 0; const f = then; then = null; if (f) f(); } } else { bear.position.x += dx / d * v; bear.position.z += dz / d * v; } }
+    if (way.length) { const w = way[0], dx = w[0] - bear.position.x, dz = w[1] - bear.position.z, d = Math.hypot(dx, dz), v = pace * wdt; walk = 1; let a = Math.atan2(dx, dz) - bear.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); bear.rotation.y += a * Math.min(1, dt * 12); if (d <= v) { bear.position.x = w[0]; bear.position.z = w[1]; way.shift(); if (!way.length) { ring.material.opacity = 0; const f = then; then = null; if (f) f(); } } else { bear.position.x += dx / d * v; bear.position.z += dz / d * v; } }
     else if (face) { let a = Math.atan2(face[0] - bear.position.x, face[1] - bear.position.z) - bear.rotation.y; a = Math.atan2(Math.sin(a), Math.cos(a)); bear.rotation.y += a * Math.min(1, dt * 7); if (Math.abs(a) < .02) face = null; }
     if (walk && !roam && !cur && V.d < 1.01 && W() < H()) { G.tx = bear.position.x * .75; G.tz = bear.position.z * .6; }
-    step += dt * 11 * walk; const sw = Math.sin(step) * walk; leg[0].rotation.x = sw * .65; leg[1].rotation.x = -sw * .65; arm[0].rotation.x = -sw * .7; arm[1].rotation.x = sw * .7; bod.position.y = Math.abs(sw) * .035 + (cheer > 0 ? Math.abs(Math.sin(cheer * 9)) * .16 * cheer : 0); bod.rotation.z = sw * .05; if (cheer > 0) { cheer = Math.max(0, cheer - dt); arm[0].rotation.z = -.35 - cheer * 1.9; arm[1].rotation.z = .35 + cheer * 1.9; } head.rotation.z = calm ? 0 : Math.sin(idle * 1.6) * .045; head.rotation.y = calm ? 0 : Math.sin(idle * .7) * .16 * (1 - walk);
+    step += dt * 11 * walk * Math.min(1.6, pace / 2.1); const sw = Math.sin(step) * walk; leg[0].rotation.x = sw * .65; leg[1].rotation.x = -sw * .65; arm[0].rotation.x = -sw * .7; arm[1].rotation.x = sw * .7; bod.position.y = Math.abs(sw) * .035 + (cheer > 0 ? Math.abs(Math.sin(cheer * 9)) * .16 * cheer : 0); bod.rotation.z = sw * .05; if (cheer > 0) { cheer = Math.max(0, cheer - dt); arm[0].rotation.z = -.35 - cheer * 1.9; arm[1].rotation.z = .35 + cheer * 1.9; } head.rotation.z = calm ? 0 : Math.sin(idle * 1.6) * .045; head.rotation.y = calm ? 0 : Math.sin(idle * .7) * .16 * (1 - walk);
     let mvd = 0; for (const k in V) { const d = G[k] - V[k]; V[k] += d * (calm ? 1 : Math.min(1, dt * 6)); mvd += Math.abs(d); }
     if (calm && !walk && mvd < .001 && dirty <= 0 && !cheer) return; dirty--;
     const D = fit() * V.d; cam.position.set(V.tx + Math.sin(V.yaw) * Math.cos(V.pit) * D, V.ty + Math.sin(V.pit) * D, V.tz + Math.cos(V.yaw) * Math.cos(V.pit) * D); cam.lookAt(V.tx, V.ty, V.tz); if (Math.abs(V.ox) + Math.abs(V.oy) > .5) cam.setViewOffset(W(), H(), V.ox, V.oy, W(), H()); else if (cam.view && cam.view.enabled) cam.clearViewOffset(); R.render(S, cam);

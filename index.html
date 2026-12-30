@@ -4830,7 +4830,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     var hint = document.getElementById('rhint'), sh = document.getElementById('rsh'), all = document.getElementById('rall'), nav = document.getElementById('rnav'), tgo = document.getElementById('rgo'), tour = -1, tt = 0, close = function () { sh.hidden = true; sh.innerHTML = ''; ROOM && ROOM.shift(0, 0); tipHide(); mark(''); };
     var mark = function (id) { [].forEach.call(nav.querySelectorAll('[data-spot]'), function (b) { var o = b.dataset.spot === id; b.classList.toggle('on', o); if (o) { var r = b.parentNode; r.scrollTo({ left: b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: REDUCE ? 'auto' : 'smooth' }); } }); };
     var halt = function () { clearTimeout(tt); tour = -1; tgo.textContent = '천호랑 한 바퀴'; }, next = function () { if (!ROOM || !nav.isConnected) return; if (++tour >= SPOTS.length) { halt(); close(); ROOM.home(); return; } close(); mark(SPOTS[tour].id); ROOM.pick(SPOTS[tour].id); };
-    import('./assets/room/room.js?v=191').then(function (m) {
+    import('./assets/room/room.js?v=192').then(function (m) {
       var cv = document.getElementById('rcv'); if (!cv || location.hash !== '#/room') return;
       ROOM = m.open(cv, { spots: SPOTS, onWalk: function () { halt(); close(); }, onHand: halt, onPin: function (s) { halt(); close(); mark(s.id); }, wall: wallShot, onSpot: function (s) {
         if (tour >= 0) { clearTimeout(tt); tt = setTimeout(next, 3800); } mark(s.id);
