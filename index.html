@@ -3543,6 +3543,20 @@ body[data-look="d"] #app.hm .hbp .off {display:block; flex-basis:100%; font-weig
   @media (prefers-reduced-motion:reduce) {
 .msk, .msk * {animation:none !important;}
 }
+  /* v186 점검 고침: 상품 페이지 제목 가림, 인스타 줄 넘침, 색깔 행거 제목, 흐린 글씨, 작은 글씨·누르는 자리 */
+  body.shopon #app.hm {padding-top:84px !important;}
+  @media (min-width:1000px) { #app.hm #hometop2:has(#igbox) > #igbox .hrail {margin-right:0; padding-right:0;} }
+  body[data-look="d"] #app.hm #rackbox .rack .hh h2 {background:#0a0a0a !important; color:#fff !important;}
+  body[data-look="d"] #app.hm .hcp em:not(.lo) {background:#c4186c;}
+  body[data-look="d"] #app.hm :is(.tn, .hrk) .mv:is(.new, .up) {color:#b81438 !important;}
+  .epg .eprow .epx em u, .epg .epwait {color:#45434a !important;}
+  .tabbar a, .tabbar button, #chbond.intab .cbl {font-size:12px !important;}
+  #chbond .cbhv {font-size:11px;}
+  .epg .eprow .epnow {font-size:12px;}
+  .epg .epdl {min-height:44px;}
+  body[data-look="d"]:not(.shopon) #app.hm .fmenu :is(a, button) {display:inline-flex; align-items:center; min-height:44px; line-height:1.2;}
+  #app.hm .fmeta a[href^="tel:"] {display:inline-flex; align-items:center; min-height:44px; padding-right:16px;}
+  .vh {position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0;}
 </style>
 </head>
 <body>
@@ -3761,7 +3775,7 @@ body[data-look="d"] #app.hm .hbp .off {display:block; flex-basis:100%; font-weig
     if (!document.getElementById('content')) {
       app.innerHTML =
         '<div class="topwrap hcard hnav"><nav class="nvl"><button data-go="newbox">신상품</button><button data-go="bestbox">인기</button><button data-go="allbox">전체 상품</button><a href="#/store">매장</a><a class="x2" href="#/fit">코디해보기</a><a class="x2" href="#/ep/0">천호</a><a class="x2" href="#/visit">오시는 길</a></nav><a class="icb nvs1" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a><div class="hact"><a class="icb nvs2" href="#/search" aria-label="상품 검색">' + ICON_SEARCH + '</a>' + wishBtn() + '</div>' +
-        '<a class="brand hb hlg" href="#/" aria-label="더블제이디 현대백화점 천호점"><img class="w" src="assets/logo-dc-w.svg" alt=""><img class="k" src="assets/logo-dc-k.svg" alt=""></a></div><div id="show"></div>' +
+        '<a class="brand hb hlg" href="#/" aria-label="더블제이디 현대백화점 천호점"><img class="w" src="assets/logo-dc-w.svg" alt=""><img class="k" src="assets/logo-dc-k.svg" alt=""></a></div><h1 class="vh" id="hmh1">더블제이디 천호</h1><div id="show"></div>' +
         '<div id="hometop"></div><div id="manbox"></div><div id="sc1"></div><div id="rackbox"></div>' +
         '<div id="bestbox"><div id="content"></div></div><div id="sc2"></div><div id="hometop2"></div><div id="hmwx"></div><div id="sc3"></div><div id="content2"></div>'; app.classList.add('hm');
     }
@@ -4159,6 +4173,7 @@ body[data-look="d"] #app.hm .hbp .off {display:block; flex-basis:100%; font-weig
   var SHPH = '';
   function shopSw() {
     var h = location.hash || '#/', sh = LOOK === 'd' && /^#\/shop/.test(h), was = document.body.classList.contains('shopon'); if (LOOK !== 'd') return;
+    var t1 = document.getElementById('hmh1'); if (t1) t1.textContent = sh ? '더블제이디 천호 상품' : '더블제이디 천호 · 현대백화점 천호점';
     if (sh !== was) { document.body.classList.toggle('shopon', sh); if (sh) { rackDraw(); manDraw(); } navFit(); }
     if (sh === was && h === SHPH) return; var first = !SHPH && !sh; SHPH = h; if (first) return;
     var t = sh && document.getElementById({ best: 'bestbox', all: 'allbox' }[h.split('/')[2]] || ''); requestAnimationFrame(function () { window.scrollTo(0, t ? t.getBoundingClientRect().top + scrollY - 96 : 0); });
@@ -6312,7 +6327,7 @@ body[data-look="d"] #app.hm .hbp .off {display:block; flex-basis:100%; font-weig
     var no = ('0' + (i + 1)).slice(-2), again = !!document.getElementById('look');   // v109: 다음 코디로 넘길 땐 페이드 없이(메인이 비쳐 깜빡이던 것)
     var PP = function () { return window.__lkPause ? '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>'; };
     layer.innerHTML = '<div class="lk2" id="look" style="--ms:' + LOOK_MS + 'ms"><div class="lkp">' + sets.map(function (_, k) { return '<i class="' + (k < i ? 'done' : k === i ? 'now' : '') + '"><em></em></i>'; }).join('') + '</div>' + pageTop('추천 코디') +
-      '<div class="fxs"><div class="lkw"><h1><b>' + (i + 1) + '</b><small>/ ' + sets.length + '</small></h1><p class="lkn"><a href="#/p/' + esc(x.c) + '">' + esc(name(x)) + '</a><a href="#/p/' + esc(y.c) + '">' + esc(name(y)) + '</a></p></div>' +
+      '<div class="fxs"><div class="lkw"><h1><span class="vh">추천 코디 </span><b>' + (i + 1) + '</b><small>/ ' + sets.length + '</small></h1><p class="lkn"><a href="#/p/' + esc(x.c) + '">' + esc(name(x)) + '</a><a href="#/p/' + esc(y.c) + '">' + esc(name(y)) + '</a></p></div>' +
       [x, y].map(function (p) { return '<div class="fxb">' + imgTag(p.img, 1200, name(p)).replace(' loading="lazy"', '') + heart(p.c, 'fxh') + '</div>'; }).join('') + '<button class="lkz l" data-lk="' + (i - 1) + '" aria-label="이전 코디">' + chev('l') + '</button><button class="lkz r" data-lk="' + (i + 1) + '" aria-label="다음 코디">' + chev('r') + '</button></div>' +
       '<div class="fxc"><a class="btn k" href="#/fit/' + esc(key) + '">바꿔 입어 보기</a><button class="btn" data-lksave="' + esc(key) + '">' + (saved ? '저장했어요' : '저장') + '</button><button class="btn sq" id="lkpp" aria-label="' + (window.__lkPause ? '재생' : '일시정지') + '">' + PP() + '</button><button class="btn sq" id="lksh" aria-label="이 코디 공유">' + ICON_SHARE + '</button></div></div>';
     document.body.style.overflow = 'hidden';
@@ -6344,7 +6359,7 @@ body[data-look="d"] #app.hm .hbp .off {display:block; flex-basis:100%; font-weig
   function renderSearch() {
     var layer = document.getElementById('layer');
     if (!document.getElementById('sq')) {
-      layer.innerHTML = '<div class="stp sch" id="schp">' + pageTop('찾기') + '<label class="sqf"><input id="sq" type="search" enterkeyhint="search" placeholder="무엇을 찾으세요?" autocomplete="off" aria-label="상품명, 품목, 품번으로 찾기"></label><div class="pgs" id="sbody"></div></div>';
+      layer.innerHTML = '<div class="stp sch" id="schp">' + pageTop('찾기') + '<h1 class="vh">상품 찾기</h1><label class="sqf"><input id="sq" type="search" enterkeyhint="search" placeholder="무엇을 찾으세요?" autocomplete="off" aria-label="상품명, 품목, 품번으로 찾기"></label><div class="pgs" id="sbody"></div></div>';
       var q = document.getElementById('sq');
       q.value = st.sq || '';
       q.addEventListener('input', function () { st.sq = q.value.trim(); renderSearchBody(); });
