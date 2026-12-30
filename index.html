@@ -3943,6 +3943,10 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     #wdk .op {font-size:14px; padding-right:15px; gap:7px;} #wdk .cl2 {padding-left:4px; gap:2px;} body[data-look="d"][data-r="home"]:not(.shopon) #wdk:not(.on) {gap:6px;}
   }
   @media (prefers-reduced-motion:reduce) { #wdk .cl2 img, .cga img, #chc {transition:none;} }
+  /* v196 옷 정리 게임 */
+  body[data-r="sort"] :is(.tabbar, .totop) {display:none !important;}
+  .rnav .rsg {padding:0 18px; background:#ff5c9d; font-weight:700;}
+  @media (max-width:759px) { .rnav .rsg {flex:1; height:48px; padding:0 6px;} .rnav :is(.rgo, .rall) {padding:0 6px;} }
 </style>
 </head>
 <body>
@@ -4725,10 +4729,10 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   var SEC = {
     shop: { t: '옷', k: [['#/shop', '전체', '매장에 걸린 옷', '지금 천호점에서 입어볼 수 있는 옷이에요.'], ['#/shop/new', '신상품', '새로 들어온 옷', '가장 최근에 걸린 옷부터 보여드려요.'], ['#/shop/best', '인기', '이번 주 인기', '최근 1주 동안 많이 찾으신 순서예요.'], ['#/shop/color', '색깔로 찾기', '색깔 행거', '색 띠를 끌면 그 색 옷 앞으로 가요.']] },
     fit: { t: '코디', k: [['#/fit', '맞춰 입기'], ['#/man', '마네킹']] },
-    store: { t: '매장', k: [['#/store', '매장 사진', '매장 둘러보기', '사진 속 흰 점을 누르면 어떤 옷인지 알려드려요.'], ['#/room', '작은 천호점'], ['#/visit', '오시는 길', '오시는 길', '천호역에서 지하로 바로, 백화점 지하 1층 아이스토어 앞이에요.'], ['#/news', '소식', '천호점 소식', '인스타그램 새 글과 백화점 행사를 모았어요.']] },
+    store: { t: '매장', k: [['#/store', '매장 사진', '매장 둘러보기', '사진 속 흰 점을 누르면 어떤 옷인지 알려드려요.'], ['#/room', '작은 천호점'], ['#/sort', '옷 정리 게임'], ['#/visit', '오시는 길', '오시는 길', '천호역에서 지하로 바로, 백화점 지하 1층 아이스토어 앞이에요.'], ['#/news', '소식', '천호점 소식', '인스타그램 새 글과 백화점 행사를 모았어요.']] },
     ep: { t: '천호', k: [['#/ep/dex', '천호티콘'], ['#/ep', '에피소드'], ['#/ep/wall', '배경화면']] }
   };
-  function secOf(h) { h = h || location.hash || ''; var m = /^#\/(\w+)/.exec(h); m = m ? m[1] : ''; return { shop: 'shop', spread: 'shop', p: 'shop', fit: 'fit', look: 'fit', man: 'fit', store: 'store', room: 'store', visit: 'store', news: 'store', ep: 'ep' }[m] || ''; }
+  function secOf(h) { h = h || location.hash || ''; var m = /^#\/(\w+)/.exec(h); m = m ? m[1] : ''; return { shop: 'shop', spread: 'shop', p: 'shop', fit: 'fit', look: 'fit', man: 'fit', store: 'store', room: 'store', sort: 'store', visit: 'store', news: 'store', ep: 'ep' }[m] || ''; }
   function subOf(k) { var h = location.hash || '', b = 0, n = 0; if (/^#\/(spread|p\/)/.test(h)) return -1; SEC[k].k.forEach(function (x, i) { var u = x[0].replace(/\/0$/, ''); if ((h === u || h.indexOf(u + '/') === 0) && u.length > n) { b = i; n = u.length; } }); return b; }
   function gnav() { var c = secOf(); return Object.keys(SEC).map(function (k) { var x = SEC[k]; return '<span class="gi"><a href="' + x.k[0][0] + '" data-sec="' + k + '"' + (c === k ? ' class="on" aria-current="true"' : '') + '>' + x.t + '</a><span class="gp">' + x.k.map(function (y) { return '<a href="' + y[0] + '">' + y[1] + '</a>'; }).join('') + '</span></span>'; }).join(''); }
   function gnavSync() { var c = secOf(); [].forEach.call(document.querySelectorAll('#app .nvl [data-sec]'), function (a) { var o = a.dataset.sec === c; a.classList.toggle('on', o); if (o) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
@@ -4763,7 +4767,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   addEventListener('hashchange', function () { if (location.hash !== '#/room') roomStop(); });
   function renderRoom() {
     var layer = document.getElementById('layer'); roomStop(); document.body.style.overflow = 'hidden';
-    layer.innerHTML = '<div class="room"><div class="rcv" id="rcv"></div>' + pageTop('작은 천호점', '#/store') + secBar('store') + '<p class="rhint" id="rhint">매장을 꾸미는 중이에요</p><div class="rsh" id="rsh" hidden></div><div class="rnav" id="rnav" hidden><button class="rgo" id="rgo">천호랑 한 바퀴</button><button class="rall" id="rall">전체 보기</button><div class="rsp" role="group" aria-label="매장 자리">' + SPOTS.map(function (x) { return '<button data-spot="' + x.id + '">' + x.t + '</button>'; }).join('') + '</div></div></div>';
+    layer.innerHTML = '<div class="room"><div class="rcv" id="rcv"></div>' + pageTop('작은 천호점', '#/store') + secBar('store') + '<p class="rhint" id="rhint">매장을 꾸미는 중이에요</p><div class="rsh" id="rsh" hidden></div><div class="rnav" id="rnav" hidden><button class="rgo" id="rgo">천호랑 한 바퀴</button><button class="rall" id="rall">전체 보기</button><button class="rsg" data-sortgo="1">옷 정리 게임</button><div class="rsp" role="group" aria-label="매장 자리">' + SPOTS.map(function (x) { return '<button data-spot="' + x.id + '">' + x.t + '</button>'; }).join('') + '</div></div></div>';
     var hint = document.getElementById('rhint'), sh = document.getElementById('rsh'), all = document.getElementById('rall'), nav = document.getElementById('rnav'), tgo = document.getElementById('rgo'), tour = -1, tt = 0, close = function () { sh.hidden = true; sh.innerHTML = ''; ROOM && ROOM.shift(0, 0); tipHide(); mark(''); };
     var mark = function (id) { [].forEach.call(nav.querySelectorAll('[data-spot]'), function (b) { var o = b.dataset.spot === id; b.classList.toggle('on', o); if (o) { var r = b.parentNode; r.scrollTo({ left: b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2, behavior: REDUCE ? 'auto' : 'smooth' }); } }); };
     var halt = function () { clearTimeout(tt); tour = -1; tgo.textContent = '천호랑 한 바퀴'; }, next = function () { if (!ROOM || !nav.isConnected) return; if (++tour >= SPOTS.length) { halt(); close(); ROOM.home(); return; } close(); mark(SPOTS[tour].id); ROOM.pick(SPOTS[tour].id); };
@@ -4780,6 +4784,19 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
       nav.hidden = false; all.onclick = function () { halt(); close(); ROOM && ROOM.home(); }; tgo.onclick = function () { if (tour >= 0) { halt(); return; } tgo.textContent = '그만 보기'; hint.classList.add('off'); next(); };
       nav.onclick = function (e) { var b = e.target.closest('[data-spot]'); if (!b || !ROOM) return; halt(); close(); mark(b.dataset.spot); hint.classList.add('off'); ROOM.pick(b.dataset.spot); };
     }).catch(function (e) { hint.innerHTML = '이 기기에서는 3D 매장을 열 수 없어요. <a href="#/store">매장 사진 보기</a>'; if (window.console) console.warn(e); });
+  }
+  // ---- 옷 정리 게임 (#/sort, 오늘의 정리 #/sort/day): assets/sort/sort.js, 옷 그림은 assets/sort/wear.js ----
+  var SORT = null;
+  function sortStop() { if (SORT) { try { SORT.stop(); } catch (e) {} SORT = null; } }
+  addEventListener('hashchange', function () { if (location.hash.indexOf('#/sort') !== 0) sortStop(); });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-sortgo]')) location.hash = '#/sort'; });
+  function renderSort(day) {
+    var layer = document.getElementById('layer'); sortStop(); document.body.style.overflow = 'hidden';
+    layer.innerHTML = '<div class="stp srt" id="srt">' + pageTop('옷 정리 게임', '#/room') + secBar('store') + '<div class="srh"><h1></h1><div class="srg"></div><span class="srm"></span></div><div class="srb"><div class="srw"></div></div><div class="srn"><button data-s="undo">되돌리기</button><button data-s="hint">힌트</button><button data-s="snd">소리</button><button class="dk" data-s="lv">단계 고르기</button></div><div class="srs" role="status"></div></div>';
+    import('./assets/sort/sort.js?v=196').then(function (m) {
+      var el = document.getElementById('srt'); if (!el || location.hash.indexOf('#/sort') !== 0) return; sortStop();
+      SORT = m.open({ root: el, day: day, today: new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), toast: toast, gacha: gaOpen, hearts: function (n) { var a = hearts(); heartEarn(n); return hearts() - a; } }); window.__sort = SORT;
+    }).catch(function (e) { var el = document.getElementById('srt'); if (el) el.querySelector('.srb').innerHTML = '<p style="padding:60px 0; text-align:center">게임을 열지 못했어요. 새로고침해 주세요.</p>'; if (window.console) console.warn(e); });
   }
   // ---- 관리자: 매장 사진 ----
   function shwShrink(file) {   // 원래 비율 그대로(아주 길쭉한 것만 가운데로), 긴 쪽 1600. 조명 색을 살리려고 자동 보정은 안 함
@@ -5711,7 +5728,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
       gaT.push(setTimeout(gaFin, 3500));
     };
     var run = function (n) {
-      var cost = n === 6 ? G6 : G1; if (busy) return; if (hearts() < cost) { toast('하트가 ' + (cost - hearts()) + '개 부족해요. 천호를 만나면 쌓여요'); return; }
+      var cost = n === 6 ? G6 : G1; if (busy) return; if (hearts() < cost) { toast('하트가 ' + (cost - hearts()) + '개 부족해요. 천호를 만나거나 옷 정리 게임을 하면 쌓여요'); return; }
       lsN('dj_heart', hearts() - cost); gaPaint();
       var out = []; for (var i = 0; i < n; i++) out.push(gaRoll());
       reveal(out, n, cost);
@@ -8204,7 +8221,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   function route() {
     var h = location.hash || '#/', m;
     [].forEach.call(document.querySelectorAll('body > .guide'), function (g) { g.remove(); });   // 화면을 옮기면 떠 있던 아래 창은 닫음
-    var r = h.indexOf('#/admin') === 0 ? 'admin' : h === '#/visit' ? 'visit' : h === '#/news' ? 'news' : h === '#/store' ? 'store' : h === '#/room' ? 'room' : h === '#/spread' ? 'spread' : h.indexOf('#/p/') === 0 ? 'detail' : h.indexOf('#/fit') === 0 ? 'fit' : h === '#/search' ? 'search' : h === '#/wish' ? 'wish' : h.indexOf('#/look') === 0 ? 'look' : h.indexOf('#/ep') === 0 ? 'ep' : 'home';
+    var r = h.indexOf('#/admin') === 0 ? 'admin' : h === '#/visit' ? 'visit' : h === '#/news' ? 'news' : h === '#/store' ? 'store' : h === '#/room' ? 'room' : h.indexOf('#/sort') === 0 ? 'sort' : h === '#/spread' ? 'spread' : h.indexOf('#/p/') === 0 ? 'detail' : h.indexOf('#/fit') === 0 ? 'fit' : h === '#/search' ? 'search' : h === '#/wish' ? 'wish' : h.indexOf('#/look') === 0 ? 'look' : h.indexOf('#/ep') === 0 ? 'ep' : 'home';
     var prevR = document.body.dataset.r;
     document.body.dataset.r = r; markTab(); setTimeout(ntSync, 0);
     // v142 메뉴 옮길 때 매장 천호(chHop) 안 나오게
@@ -8217,6 +8234,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     if (r === 'news') { renderNews(); return; }
     if (r === 'store') { renderStore(); return; }
     if (r === 'room') { renderRoom(); return; }
+    if (r === 'sort') { renderSort(/^#\/sort\/day/.test(h)); return; }
     if (r === 'spread') { renderSpread(); return; }
     if (r === 'search') { renderSearch(); return; }
     if (r === 'wish') { renderWish(); return; }
