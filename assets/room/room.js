@@ -9,9 +9,9 @@ function rep(t, x, y) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(x, y)
 
 // ---- 무늬 ----
 const texTerrazzo = () => rep(canvas(512, 512, (g, w, h) => {
-  const r = rnd(7); g.fillStyle = '#a9a9ab'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 520; i++) { const x = r() * w, y = r() * h, s = 2 + r() * r() * 17, n = 5 + (r() * 3 | 0), a0 = r() * 6; g.fillStyle = ['#e4e3e1', '#d3d2d0', '#8b8c90', '#c3bfb9', '#f1f0ee'][r() * 5 | 0]; g.beginPath(); for (let k = 0; k < n; k++) { const a = a0 + k / n * 6.283, d = s * (.6 + r() * .5); g.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); } g.fill(); }
-}), 4, 3);
+  const r = rnd(7); g.fillStyle = '#c4c1bd'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 620; i++) { const x = r() * w, y = r() * h, s = 2 + r() * r() * 17, n = 5 + (r() * 3 | 0), a0 = r() * 6; g.fillStyle = ['#e4e3e1', '#d3d2d0', '#8b8c90', '#c3bfb9', '#f1f0ee'][r() * 5 | 0]; g.beginPath(); for (let k = 0; k < n; k++) { const a = a0 + k / n * 6.283, d = s * (.6 + r() * .5); g.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); } g.fill(); }
+}), 8, 6);
 const texTread = () => rep(canvas(128, 128, (g) => {
   g.fillStyle = '#6d7076'; g.fillRect(0, 0, 128, 128); g.lineCap = 'round';
   for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) for (let k = 0; k < 4; k++) { const x = a * 64, y = b * 64, o = 14 + k * 12; [['#3d4046', 7, 2], ['#d9dce0', 4, 0]].forEach(([c, l, d]) => { g.strokeStyle = c; g.lineWidth = l; g.beginPath(); if ((a + b) % 2) { g.moveTo(x + o, y + 12 + d); g.lineTo(x + o, y + 52 + d); } else { g.moveTo(x + 12, y + o + d); g.lineTo(x + 52, y + o + d); } g.stroke(); }); }
@@ -23,7 +23,7 @@ const texPlaid = (a, b) => rep(canvas(64, 64, (g) => { g.fillStyle = a; g.fillRe
 const texScarf = () => rep(canvas(16, 64, (g) => { g.fillStyle = '#b8241c'; g.fillRect(0, 0, 16, 64); g.fillStyle = '#f3e6dc'; g.fillRect(0, 6, 16, 7); }), 1, 5);
 // 천호: 핑크·보라·흰색 조각 무늬
 const texPatch = () => canvas(512, 256, (g, w, h) => {
-  const r = rnd(21), P = ['#ee7fb2', '#8258cc', '#fbf7f4', '#9a78d8', '#f19cc4', '#ffffff']; g.fillStyle = '#fbf7f4'; g.fillRect(0, 0, w, h);
+  const r = rnd(21), P = ['#e02f98', '#6f3fcf', '#fbf7f4', '#8657dd', '#ea4fa8', '#ffffff']; g.fillStyle = '#fbf7f4'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 64; i++) { const x = r() * w, y = r() * h, s = 22 + r() * 34, c = P[i % 6]; for (const ox of [-w, 0, w]) { g.fillStyle = c; g.beginPath(); for (let k = 0; k < 7; k++) { const a = k / 7 * 6.283, d = s * (.75 + ((i * 7 + k * 13) % 10) / 22); g.lineTo(x + ox + Math.cos(a) * d, y + Math.sin(a) * d); } g.closePath(); g.fill(); g.setLineDash([5, 4]); g.lineWidth = 1.6; g.strokeStyle = 'rgba(70,40,90,.35)'; g.stroke(); } }
 });
 
@@ -43,8 +43,8 @@ export function open(el, opt) {
   R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.12; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
   el.appendChild(R.domElement); R.domElement.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;cursor:grab';
   const S = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 120), ray = new T.Raycaster();
-  S.add(new T.HemisphereLight('#ffffff', '#8f96a5', 1.55));
-  const sun = new T.DirectionalLight('#fff4e4', 2.5); sun.position.set(-5, 11, 8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 8, bottom: -8, near: 1, far: 30 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; S.add(sun);
+  S.add(new T.HemisphereLight('#ffffff', '#b3a9c9', 1.9));
+  const sun = new T.DirectionalLight('#fff3e2', 2.3); sun.position.set(-5, 11, 8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 8, bottom: -8, near: 1, far: 30 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; sun.shadow.radius = 5; S.add(sun);
   const std = (o) => new T.MeshStandardMaterial(Object.assign({ roughness: .85 }, o));
   const steel = std({ color: '#c3c7cc', roughness: .32, metalness: .55 }), dark = std({ color: '#1d1e21', roughness: .7 }), conc = std({ color: '#9d9b98' }), white = std({ color: '#f3f2f0', roughness: .5 });
   const blueL = new T.MeshBasicMaterial({ color: '#2440ff', toneMapped: false }), redL = new T.MeshBasicMaterial({ color: '#ff2230', toneMapped: false });
@@ -58,8 +58,8 @@ export function open(el, opt) {
   const RX = 6.6, RZ = 4.7;
   box(RX * 2, .3, RZ * 2, [conc, conc, std({ map: texTerrazzo(), roughness: .55 }), conc, conc, conc], 0, -.15, 0);
   flat(add(new T.PlaneGeometry(60, 60), new T.ShadowMaterial({ opacity: .16 }), 0, -.31, 0)).rotation.x = -Math.PI / 2; S.children[S.children.length - 1].receiveShadow = true;
-  const glow = canvas(128, 128, (g) => { const l = g.createRadialGradient(64, 64, 4, 64, 64, 64); l.addColorStop(0, 'rgba(36,64,255,.95)'); l.addColorStop(.45, 'rgba(36,64,255,.42)'); l.addColorStop(1, 'rgba(36,64,255,0)'); g.fillStyle = l; g.fillRect(0, 0, 128, 128); });
-  const glowR = canvas(128, 128, (g) => { const l = g.createRadialGradient(64, 64, 4, 64, 64, 64); l.addColorStop(0, 'rgba(255,34,48,.8)'); l.addColorStop(1, 'rgba(255,34,48,0)'); g.fillStyle = l; g.fillRect(0, 0, 128, 128); });
+  const glow = canvas(128, 128, (g) => { g.shadowColor = 'rgba(46,84,255,.62)'; g.shadowBlur = 26; g.shadowOffsetX = 400; g.fillStyle = '#000'; for (let i = 0; i < 2; i++) g.fillRect(-400 + 30, 30, 68, 68); });
+  const glowR = canvas(128, 128, (g) => { g.shadowColor = 'rgba(255,60,80,.5)'; g.shadowBlur = 26; g.shadowOffsetX = 400; g.fillStyle = '#000'; for (let i = 0; i < 2; i++) g.fillRect(-400 + 30, 30, 68, 68); });
   const under = (x, z, w, d, t = glow) => { const m = flat(add(new T.PlaneGeometry(w, d), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }), x, .012, z)); m.rotation.x = -Math.PI / 2; return m; };
   const WALL = -RZ + .15;
   box(7.4, 2.5, .2, conc, 2.8, 1.25, WALL); block(2.8, WALL, 7.4, .9);
@@ -67,11 +67,14 @@ export function open(el, opt) {
   [[.75, 2.6], [3.55, 2.6]].forEach(([x, w], i) => {   // 골진 금속판 + 빨강·파랑 LED
     const bx = x + (i ? .35 : 0); box(w, 2.1, .06, rib, bx, 1.32, WALL + .14); box(w + .16, .09, .5, steel, bx, 2.42, WALL + .3); box(.08, 2.4, .08, steel, bx - w / 2 - .06, 1.2, WALL + .5); box(.08, 2.4, .08, steel, bx + w / 2 + .06, 1.2, WALL + .5);
     flat(box(.05, 2.05, .04, blueL, bx - w / 2 + .08, 1.32, WALL + .2)); flat(box(.05, 2.05, .04, redL, bx + w / 2 - .08, 1.32, WALL + .2));
-    box(w, .55, .55, conc, bx, .28, WALL + .4); box(.01, .5, .01, dark, bx, .28, WALL + .68); under(bx - w / 2, WALL + 1, 1.7, 1.3); under(bx + w / 2, WALL + 1, 1.7, 1.3, glowR);
+    box(w, .55, .55, conc, bx, .28, WALL + .4); box(.01, .5, .01, dark, bx, .28, WALL + .68); under(bx - w / 4, WALL + .72, w / 2 + .9, 1.15); under(bx + w / 4, WALL + .72, w / 2 + .9, 1.15, glowR).material.opacity = .6;
   });
   // 그래피티 벽 + 벽돌 기둥
   box(1.15, 3.1, .9, std({ map: texBrick() }), -1.9, 1.55, WALL - .1); const gw = new T.TextureLoader().load('assets/store/g3d.webp', () => { dirty = 3; }); gw.colorSpace = T.SRGBColorSpace; gw.anisotropy = 8;
   box(2.75, 2.12, .14, steel, -2.1, 1.08, WALL + .52); flat(add(new T.PlaneGeometry(2.62, 1.97), new T.MeshBasicMaterial({ map: gw, color: '#f0f0f0' }), -2.1, 1.09, WALL + .6)).receiveShadow = false; block(-2.1, WALL + .3, 2.9, 1);
+
+  // 손님들이 첫 화면 벽에 칠한 그래피티를 오른쪽 빈 벽에도
+  if (opt.wall) opt.wall((im) => { if (!on) return; const t = canvas(512, 900, (g, w, h) => { g.fillStyle = '#f1efec'; g.fillRect(0, 0, w, h); const k = Math.min(im.width / w, im.height / h); g.drawImage(im, im.width - w * k, 0, w * k, h * k, 0, 0, w, h); }); add(new T.PlaneGeometry(1.2, 2.12), std({ map: t, roughness: .95 }), 5.83, 1.3, WALL + .105).castShadow = false; dirty = 3; });
 
   // ---- 옷 ----
   const GM = {}; TOPS.forEach((k) => { GM[k] = GM[k] || wear(k, .74, .74, .32, .12); }); PANTS.forEach((k) => { GM[k] = wear(k, .74, .74, .42, .04); });
@@ -153,7 +156,7 @@ export function open(el, opt) {
   [1, -1].forEach((s) => { const pts = []; for (let i = 0; i <= 12; i++) { const u = i / 6 - 1; pts.push(onFace(u * .215, .045 + s * u * .105)); } add(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 24, .017, 8), blk, 0, 0, 0, head); });   // 얼굴을 가로지르는 큰 X 하나
   const ns = onFace(0, -.075); ball(.032, 1.2, .9, .7, 0, -.075, ns.z, head, blk);
   const arm = [-1, 1].map((s) => { const p = new T.Group(); p.position.set(s * .19, .54, 0); bod.add(p); ball(.075, 1, 1.75, 1, s * .035, -.1, 0, p); p.rotation.z = s * .35; return p; }), leg = [-1, 1].map((s) => { const p = new T.Group(); p.position.set(s * .105, .27, 0); bod.add(p); ball(.095, 1, 1.4, 1.08, 0, -.12, .01, p); return p; });
-  bear.position.set(-1.6, 0, 3.75); bear.rotation.y = .3;
+  bear.scale.setScalar(1.3); bear.position.set(-1.6, 0, 3.75); bear.rotation.y = .3;
   const ring = flat(add(new T.RingGeometry(.16, .2, 36), new T.MeshBasicMaterial({ color: '#0a0a0a', transparent: true, opacity: 0, depthWrite: false }), 0, .02, 0)); ring.rotation.x = -Math.PI / 2;
 
   // ---- 길찾기 ----
@@ -173,14 +176,14 @@ export function open(el, opt) {
 
   // ---- 카메라 · 손짓 ----
   const V = { yaw: .5, pit: .5, d: 1, tx: 0, tz: .15, ty: .7 }, G = Object.assign({}, V);
-  const fit = () => { const a = W() / H(), hf = Math.tan(cam.fov * Math.PI / 360); return Math.max(5.3 / hf / Math.min(a, 2) * (a < 1 ? .92 : 1), 4.35 / hf); };
+  const fit = () => { const a = W() / H(), hf = Math.tan(cam.fov * Math.PI / 360); return Math.max(5.9 / hf / Math.min(a, 2) * (a < 1 ? 1.13 : 1), 6.1 / hf); };
   function size() { const w = W(), h = H(); if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = 3; }
-  const home = () => { G.yaw = .5; G.pit = .5; G.d = 1; G.tx = 0; G.tz = .15; G.ty = .7; }; 
-  const pins = opt.spots.map((s) => { const b = document.createElement('button'); b.className = 'rpin'; b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = s.t; b.onclick = () => pick(s); el.appendChild(b); return { s, b, v: new T.Vector3(...s.at) }; });
+  const home = () => { G.yaw = .5; G.pit = .5; G.d = 1; G.tx = W() < H() ? 0 : .5; G.tz = W() < H() ? .15 : .5; G.ty = W() < H() ? -.7 : .1; }; 
+  const pins = opt.spots.map((s) => { const b = document.createElement('button'); b.className = 'rpin'; b.innerHTML = '<i></i><span></span>'; b.lastChild.textContent = s.t; b.onclick = () => { opt.onPin && opt.onPin(s); pick(s); }; el.appendChild(b); return { s, b, v: new T.Vector3(...s.at) }; });
   function pick(s) { focus(s); go(s.go[0], s.go[1], () => { cheer = 1; opt.onSpot(s); }, [s.at[0], s.at[2]]); }
   function focus(s) { G.tx = s.at[0] * .8; G.tz = s.at[2] * .7 + .3; G.d = W() < 760 ? .5 : .6; G.ty = .95; G.pit = .4; G.yaw = s.yaw == null ? .25 : s.yaw; }
   const pt2 = new Map(); let mv = 0, pd = 0; const cvs = R.domElement;
-  cvs.addEventListener('pointerdown', (e) => { cvs.setPointerCapture(e.pointerId); pt2.set(e.pointerId, [e.clientX, e.clientY]); if (pt2.size === 1) mv = 0; pd = 0; cvs.style.cursor = 'grabbing'; });
+  cvs.addEventListener('pointerdown', (e) => { opt.onHand && opt.onHand(); cvs.setPointerCapture(e.pointerId); pt2.set(e.pointerId, [e.clientX, e.clientY]); if (pt2.size === 1) mv = 0; pd = 0; cvs.style.cursor = 'grabbing'; });
   cvs.addEventListener('pointermove', (e) => { const p = pt2.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pt2.set(e.pointerId, [e.clientX, e.clientY]); mv += Math.abs(dx) + Math.abs(dy);
     if (pt2.size === 1) { if (mv > 6) { G.yaw = Math.max(-1.1, Math.min(1.35, G.yaw - dx * .006)); G.pit = Math.max(.14, Math.min(1.2, G.pit + dy * .005)); } } else { const a = [...pt2.values()], d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); if (pd) G.d = Math.max(.34, Math.min(1.25, G.d * pd / d)); pd = d; mv = 99; } dirty = 2; });
   const upx = (e) => { const had = pt2.delete(e.pointerId); pd = 0; cvs.style.cursor = 'grab'; if (!had || mv > 8 || pt2.size || e.type !== 'pointerup') return; const r = cvs.getBoundingClientRect(); ray.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), cam); const t = new T.Vector3(); if (ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), 0), t) && Math.abs(t.x) < RX + .6 && Math.abs(t.z) < RZ + .6) { opt.onWalk && opt.onWalk(); go(t.x, t.z); } };
@@ -198,7 +201,7 @@ export function open(el, opt) {
     let mvd = 0; for (const k in V) { const d = G[k] - V[k]; V[k] += d * (calm ? 1 : Math.min(1, dt * 6)); mvd += Math.abs(d); }
     if (calm && !walk && mvd < .001 && dirty <= 0 && !cheer) return; dirty--;
     const D = fit() * V.d; cam.position.set(V.tx + Math.sin(V.yaw) * Math.cos(V.pit) * D, V.ty + Math.sin(V.pit) * D, V.tz + Math.cos(V.yaw) * Math.cos(V.pit) * D); cam.lookAt(V.tx, V.ty, V.tz); R.render(S, cam);
-    const w = W(), h = H(); pins.forEach((p) => { tmp.copy(p.v).project(cam); const x = (tmp.x + 1) / 2 * w, y = (1 - tmp.y) / 2 * h; p.b.style.transform = 'translate(-50%,-100%) translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; p.b.style.visibility = tmp.z < 1 && x > 8 && x < w - 8 && y > 40 ? 'visible' : 'hidden'; });
+    const w = W(), h = H(); pins.forEach((p) => { tmp.copy(p.v).project(cam); const x = (tmp.x + 1) / 2 * w, y = (1 - tmp.y) / 2 * h; const hw = (p.hw = p.hw || p.b.offsetWidth / 2) - 2; p.b.style.transform = 'translate(-50%,-100%) translate(' + (x > -20 && x < w + 20 ? Math.max(hw, Math.min(w - hw, x)) : x).toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; p.b.style.visibility = tmp.z < 1 && x > 8 && x < w - 8 && y > 40 ? 'visible' : 'hidden'; });
   }
   size(); const ro = new ResizeObserver(size); ro.observe(el); requestAnimationFrame(frame);
   return { home, pick: (id) => { const s = opt.spots.find((x) => x.id === id); if (s) pick(s); }, stop() { on = false; ro.disconnect(); S.traverse((o) => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach((m) => { if (m.map) m.map.dispose(); m.dispose(); }); }); R.dispose(); R.forceContextLoss(); el.innerHTML = ''; }, _: { G, V, bear, cam } };
