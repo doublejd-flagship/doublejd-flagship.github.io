@@ -6312,7 +6312,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     var el = document.getElementById('fitp'); if (!el || !FT) return;
     var t = FT.L.tops[st.fitT], b = FT.L.bots[st.fitB], k = fitKey(), on = loadSaved().indexOf(k) >= 0, sig = k + on; if (el.dataset.k === sig) return; el.dataset.k = sig;
     var row = function (p, w, nm) {
-      var pr = p.now || p.tag, c = (p.col || []).length;
+      var pr = p.tag, c = (p.col || []).length;
       return '<div class="cpr"><a href="#/p/' + esc(p.c) + '"><small>' + nm + '</small><b>' + esc(name(p)) + '</b><span>' + [pr ? won(pr) : '', c ? c + '가지 색' : ''].filter(Boolean).join(', ') + '</span></a><span class="cpa"><button data-mv="' + w + ':-1" aria-label="이전 ' + nm + '">' + chev('l') + '</button><button data-mv="' + w + ':1" aria-label="다음 ' + nm + '">' + chev('r') + '</button></span></div>';
     };
     el.innerHTML = row(t, 't', '상의') + row(b, 'b', '하의') + '<p class="cpn">' + (fitPair(k) ? '천호점이 추천하는 조합이에요.' : '&nbsp;') + '</p>' +
