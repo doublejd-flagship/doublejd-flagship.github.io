@@ -1,7 +1,7 @@
 // 먼지 대청소(#/dust): 작은 천호점(room.js)을 빌려 쓰는 증분형 청소 게임. index.html의 renderDust()가 open()을 부름
 // 규칙: 먼지를 파서 봉투에 담고 → 쓰레기통에 비워 실리카겔을 벌고 → 도구를 키움. 다 치우면 별(힘·값 배수)을 받고 다음 날 더 센 먼지로 다시 시작
 import * as T from '../room/three.min.js';
-import { open as openRoom } from '../room/room.js?v=202';
+import { open as openRoom, warm } from '../room/room.js?v=203';
 
 // ---- 숫자(밸런스) ----
 const CS = .05, HM = 2.2, AM = 10000, K = .25;          // 칸 크기(m), 높이 최대(m), 1m³ = 먼지 몇 개, 천호 크기(매장은 그대로 두고 천호만 1/4로)
@@ -466,6 +466,6 @@ export function open(o) {
     // 화면이 버거우면 해상도를 한 단계 낮추고, 낮춰도 빨라지지 않으면(배터리 절약 등) 되돌리고 그만둠
     if (fr > 60 && raw < .2) { ema += (raw - ema) * .04; if (!stuck && fr - fr0 > 70) { if (before) { if (ema > before * .93) { ratio = ratio0; stuck = 1; R.setPixelRatio(ratio); size(); } before = 0; fr0 = fr; } else if (ema > .0195 && ratio > .75) { ratio0 = ratio; before = ema; ratio = Math.max(.75, ratio * .8); fr0 = fr; R.setPixelRatio(ratio); size(); } } }
   }
-  setup(false); if (G.story || G.map || G.day > 1) intro(); else story(1); size(); camera(0, true); const ro = new ResizeObserver(size); ro.observe(el); requestAnimationFrame(frame);
+  setup(false); if (G.story || G.map || G.day > 1) intro(); else story(1); size(); camera(0, true); const ro = new ResizeObserver(size); ro.observe(el); warm(R, S, cam, () => on, () => requestAnimationFrame(frame));
   return { stop() { leave(); removeEventListener('dj-dust', pull); on = false; ro.disconnect(); removeEventListener('keydown', kd); removeEventListener('keyup', ku); removeEventListener('blur', blur); removeEventListener('pagehide', leave); document.removeEventListener('visibilitychange', vis); SND.stop(); fz.dispose(); tex.dispose(); Z.stop(); }, _: { chunks, RACKED, packC, unpackC, h0, cloud, pull, look, story, RK, POS, CU, racks, openN, sale, road, get tale() { return tale; }, surf, G, P, h, kind, step, buy, shown, cost, begin, gust, grab, cap, get cool() { return cool; }, set press(v) { press = v; }, finish, setup, down, BIN, NX, NZ, cx, cz, val, L, robots, hid, gold, UP, BINS, get full() { return full; }, get over() { return over; }, get bag() { return [bagN, bagC]; }, left, R, freeAt, pause(v) { on = !v; } } };
 }

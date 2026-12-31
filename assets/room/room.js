@@ -44,6 +44,11 @@ function bearPart(k, px, py) {   // 점 자리는 관절(px, py) 기준, aR = �
 }
 const TOPS = ['crew', 'hood', 'knit', 'jack', 'puff', 'crew'], PANTS = ['pant', 'jean'];
 
+// 재질 준비(셰이더)를 화면을 멈추지 않고 뒤에서 끝낸 다음 첫 장면을 그림. 최대 8초, 안 되면 그냥 시작
+export function warm(R, S, cam, alive, go) {
+  R.debug.checkShaderErrors = false; try { R.compile(S, cam); } catch (e) { return go(); }
+  const t0 = performance.now(), wait = () => { if (!alive()) return; let ok = true; try { ok = R.info.programs.every((p) => p.isReady()); } catch (e) {} if (ok || performance.now() - t0 > 8000) go(); else setTimeout(wait, 16); }; wait();
+}
 export function open(el, opt) {
   const W = () => el.clientWidth, H = () => el.clientHeight;
   const R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!opt.still });
@@ -298,6 +303,6 @@ export function open(el, opt) {
     labels(dt);
   }
   setTimeout(() => say('어서 오세요!', 4), 900);
-  size(); const ro = new ResizeObserver(size); ro.observe(el); requestAnimationFrame(frame);
+  size(); const ro = new ResizeObserver(size); ro.observe(el); warm(R, S, cam, () => on, () => requestAnimationFrame(frame));
   return { home, shift(x, y) { G.ox = x; G.oy = y; dirty = 2; }, pick: (id) => { const s = opt.spots.find((x) => x.id === id); if (s) pick(s); }, stop() { on = false; ro.disconnect(); S.traverse((o) => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach((m) => { if (m.map) m.map.dispose(); m.dispose(); }); }); R.dispose(); R.forceContextLoss(); el.innerHTML = ''; }, _: { G, V, bear, cam, S, R, path, tick: () => { dirty = 3; } } };
 }
