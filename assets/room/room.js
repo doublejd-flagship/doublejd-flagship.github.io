@@ -101,7 +101,7 @@ export function open(el, opt) {
     const up = new T.Matrix4().makeTranslation(0, .1, 0); hooks.push(m.clone().multiply(up)); hangs.push(m.clone().multiply(new T.Matrix4().makeTranslation(0, .03, 0))); return [k, m];
   };
   const rr = rnd(99);
-  function rack(x, z, len, ry, list, h = 1.55, bl = 0) {   // bl: 파란 아크릴 받침이 있는 행거   // 행거 하나: list = ['t#색' | 'p#색' | 't:무늬']
+  const racks = []; function rack(x, z, len, ry, list, h = 1.55, bl = 0) { racks.push({ x, z, len, ry, h });   // bl: 파란 아크릴 받침이 있는 행거   // 행거 하나: list = ['t#색' | 'p#색' | 't:무늬']
     const g = new T.Group(); g.position.set(x, 0, z); g.rotation.y = ry; S.add(g);
     const rail = add(new T.CylinderGeometry(.022, .022, len, 10), steel, 0, h, 0, g); rail.rotation.z = Math.PI / 2;
     [-1, 1].forEach((s) => { box(.05, h + .06, .05, steel, s * (len / 2 - .06), (h + .06) / 2, 0, g); box(.05, .05, .72, steel, s * (len / 2 - .06), .03, 0, g); }); if (bl) box(len - .1, .03, .5, new T.MeshStandardMaterial({ color: '#1f3fc4', transparent: true, opacity: .75, roughness: .15 }), 0, .1, 0, g);
@@ -231,7 +231,7 @@ export function open(el, opt) {
   const ring = flat(add(new T.RingGeometry(.16, .2, 36), new T.MeshBasicMaterial({ color: '#0a0a0a', transparent: true, opacity: 0, depthWrite: false }), 0, .02, 0)); ring.rotation.x = -Math.PI / 2;
 
   // v199 먼지 대청소(assets/dust/dust.js)는 매장과 천호만 빌려 가고 조작·카메라·그리기는 따로 함
-  if (opt.raw) return { S, cam, R, sun, bear, bod, head, arm, leg, solid, RX, RZ, AP, add, box, std, rack, stop() { S.traverse((o) => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach((m) => { if (m.map) m.map.dispose(); m.dispose(); }); }); R.dispose(); R.forceContextLoss(); el.innerHTML = ''; } };
+  if (opt.raw) return { S, cam, R, sun, bear, bod, head, arm, leg, solid, racks, RX, RZ, AP, stop() { S.traverse((o) => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach((m) => { if (m.map) m.map.dispose(); m.dispose(); }); }); R.dispose(); R.forceContextLoss(); el.innerHTML = ''; } };
 
   // ---- 길찾기 ----
   const EX = RX + AP, EZ = RZ + AP, CS = .25, NX = Math.floor(EX * 2 / CS), NZ = Math.floor(EZ * 2 / CS), free = new Uint8Array(NX * NZ);
