@@ -32,10 +32,22 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://dbjd.ch/#site", "url": "https://dbjd.ch/", "name": "더블제이디 천호", "alternateName": ["더블제이디 현대백화점 천호점", "DOUBLEJD 천호", "DBJD 천호"], "inLanguage": "ko-KR"}, {"@type": "ClothingStore", "@id": "https://dbjd.ch/#store", "name": "더블제이디 현대백화점 천호점", "alternateName": ["더블제이디 천호", "DOUBLEJD 천호점"], "description": "현대백화점 천호점 지하 1층 더블제이디(DOUBLEJD) 매장. 새로 들어온 옷과 이번 주 인기 순위, 추천 코디, 사이즈별 재고를 보고 매장 사진과 3D 매장도 둘러보세요. 천호역 3·4번 출구에서 바로 연결돼요.", "url": "https://dbjd.ch/", "telephone": "+82-2-2225-8934", "image": ["https://dbjd.ch/assets/og-store2.jpg", "https://dbjd.ch/assets/store/front.webp", "https://dbjd.ch/assets/store/aisle.webp"], "logo": "https://dbjd.ch/assets/app-chunho-v3-512.png", "brand": {"@type": "Brand", "name": "더블제이디", "alternateName": "DOUBLEJD"}, "address": {"@type": "PostalAddress", "streetAddress": "천호대로 1005 현대백화점 천호점 지하 1층", "addressLocality": "강동구", "addressRegion": "서울특별시", "addressCountry": "KR"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "10:30", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday", "Sunday"], "opens": "10:30", "closes": "20:30"}]}]}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="더블제이디 천호">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
 <script>
   // ▼ 앱스 스크립트 웹 앱 주소(…/exec)
   window.HP_API = 'https://script.google.com/macros/s/AKfycbwH2g-V2rRrxohamc6uhoH8fLHupxrtYLxBXwxEGZSoKaIvhSaUkoDzfL0l_wnnRK6S/exec';
+  // v202 빨리 열기: 저장본이 없으면 문서를 읽는 동안 상품 자료부터 받고, 홈이면 첫 화면 그림·글꼴을 먼저 받음
+  (function () {
+    var h = location.hash || '#/', c = null; try { c = localStorage.getItem('dj_cache_v1'); } catch (e) {}
+    if (!c && window.fetch && h.indexOf('#/admin') !== 0) { window.__hp = fetch(window.HP_API + '?hp=1', { cache: 'no-store' }).then(function (r) { return r.json(); }); window.__hp.catch(function () {}); }
+    if (h === '#/') [['assets/street/brick.webp', 'image'], ['assets/street/cap.webp', 'image'], ['assets/street/bhs.woff2', 'font']].forEach(function (x) { var l = document.createElement('link'); l.rel = 'preload'; l.href = x[0]; l.as = x[1]; if (x[1] === 'font') { l.type = 'font/woff2'; l.crossOrigin = 'anonymous'; } document.head.appendChild(l); });
+  })();
+  // 움직이는 천호는 화면에 가벼운 webp(assets/chunho/g)로, 저장·공유는 원본 GIF로. webp가 없으면 원본으로 바꿔 보여 줌
+  window.GW = function (u) { return typeof u === 'string' ? u.replace(/^https:\/\/d8j0ntlcm91z4\.cloudfront\.net\/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G\/hf_2026(\d{4}_\d{6}_[0-9a-f-]+)\.gif/, 'assets/chunho/g/$1.webp') : u; };
+  window.GU = function (u) { return typeof u === 'string' ? u.replace(/^.*assets\/chunho\/g\/(\d{4}_\d{6}_[0-9a-f-]+)\.webp/, 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_2026$1.gif') : u; };
+  addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && /assets\/chunho\/g\//.test(t.src)) { e.stopImmediatePropagation(); t.src = GU(t.src); } }, true);
 </script>
 <style>
   :root {--bg:#0d0d0f; --ink:#f2f2f3; --sub:#a9a9af; --mute:#7c7c83; --line:rgba(255,255,255,.09); --soft:#1a1a1d; --blue:#6cb4ff; --pink:#ff4d8d; --card:rgba(14,14,16,.93); --solid:#111113; --stroke:rgba(255,255,255,.16); --on:#0d0d0f; color-scheme:dark;}
@@ -922,7 +934,7 @@
   body.ntsleep #nbear .knob img {transform:rotate(-14deg); filter:drop-shadow(0 4px 10px rgba(0,0,0,.6)) brightness(.9) hue-rotate(var(--caphue, 0deg));}
   @keyframes zz { 0% { opacity:0; transform:translateY(4px); } 30%,70% { opacity:1; } 100% { opacity:0; transform:translate(6px,-10px); } }
   body:not(.ntdark) #nbear.talk {display:block; left:auto; right:14px; margin:0; --nb2:calc(var(--tab-h) - 24px); animation:bob 1.2s ease-in-out infinite;}
-  body:not(.ntdark) #nbear.talk .knob img {content:url(assets/bear-cap.png);}
+  body:not(.ntdark) #nbear.talk .knob img {content:url(assets/bear-cap.webp);}
   body.ntadmin #nbear, body.ntadmin #nbar, body.ntadmin #lswg, body.ntadmin #nbub {display:none !important;}
   #nbear .say {position:absolute; bottom:100%; right:30%; margin-bottom:6px; white-space:nowrap; background:#fff; color:#111; font-size:13px; font-weight:700; padding:8px 12px; border-radius:12px 12px 2px 12px; box-shadow:0 6px 16px rgba(0,0,0,.4); opacity:0; transform:translateY(6px); transition:opacity .2s, transform .2s; pointer-events:none;}
   #nbear .say a {display:block; margin-top:4px; font-size:12px; color:#e5306e; text-decoration:none;}
@@ -3978,7 +3990,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
 </head>
 <body>
 <div class="app" id="app"><div class="loading big" id="boot"><div class="ldbear"><img id="ldimg" alt=""></div><i class="ldbar"></i></div></div>
-<script>(function(){var b="https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261129_",l=["041549_9a8931c0-a547-4a62-beb6-7c2f52da7467", "041549_0211aac2-64b3-4928-bdbb-fc8f97ab2101", "041552_f8a1f816-be91-493d-845a-6f6ee3ec4fa4", "041551_f39fb543-de46-401c-a9ca-4162451cb72f", "041551_3848aff1-d01c-4d34-ad3a-9d02e5915a73", "041551_0d46bde9-bf41-41cf-8d49-033688c39092", "041551_f9c94dc3-989e-4caa-b5c3-99b375680bd9", "041552_a017bcd2-aa67-4349-aba6-c1e31958a542", "041549_f7c48475-f6b8-41e7-b87b-09e9902456da"],im=document.getElementById("ldimg");if(!im)return;im.onerror=function(){im.onerror=null;im.src="assets/bear-cap.png";};im.src=b+l[Math.floor(Math.random()*l.length)]+".gif";})();</script>
+<script>(function(){var b="https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261129_",l=["041549_9a8931c0-a547-4a62-beb6-7c2f52da7467", "041549_0211aac2-64b3-4928-bdbb-fc8f97ab2101", "041552_f8a1f816-be91-493d-845a-6f6ee3ec4fa4", "041551_f39fb543-de46-401c-a9ca-4162451cb72f", "041551_3848aff1-d01c-4d34-ad3a-9d02e5915a73", "041551_0d46bde9-bf41-41cf-8d49-033688c39092", "041551_f9c94dc3-989e-4caa-b5c3-99b375680bd9", "041552_a017bcd2-aa67-4349-aba6-c1e31958a542", "041549_f7c48475-f6b8-41e7-b87b-09e9902456da"],im=document.getElementById("ldimg");if(!im)return;im.onerror=function(){im.onerror=null;im.src="assets/bear-cap.webp";};im.src=(location.hash||"#/")==="#/"?"assets/street/cap.webp":GW(b+l[Math.floor(Math.random()*l.length)]+".gif");})();</script>
 <div id="layer"></div>
 
 <script>
@@ -4146,13 +4158,13 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   }
   // 빈 화면: 곰돌이 + 제목 + 설명 + 버튼 + '이런 건 어때요?' 줄
   function emptyX(o) {
-    var h = '<div class="emx"><img class="bearimg" src="assets/bear-cap.png" alt=""><b>' + o.t + '</b>' + (o.s ? '<p>' + o.s + '</p>' : '') +
+    var h = '<div class="emx"><img class="bearimg" src="assets/bear-cap.webp" alt=""><b>' + o.t + '</b>' + (o.s ? '<p>' + o.s + '</p>' : '') +
       (o.acts && o.acts.length ? '<div class="emxa">' + o.acts.join('') + '</div>' : '') + '</div>';
     if (o.rec && o.rec.length) h += '<h2 class="ph2t">' + (o.rl || '이런 건 어때요?') + '</h2>' + rail(o.rec);
     return h;
   }
   function hotItems(n, not) { return D.items.filter(function (p) { return p.img && (!not || not.indexOf(p.c) < 0); }).sort(function (a, b) { return (a.ro || 999) - (b.ro || 999) || newOrder(a, b); }).slice(0, n); }
-  function empty(msg) { return '<div class="empty"><img class="bearimg" src="assets/bear-cap.png" alt="">' + msg + '</div>'; }
+  function empty(msg) { return '<div class="empty"><img class="bearimg" src="assets/bear-cap.webp" alt="">' + msg + '</div>'; }
 
   // ---------- 영업 중 표시 (월~목 10:30–20:00, 금~일 10:30–20:30) ----------
   //  백화점 달력(EV.cal: closed 휴점일 / ext 연장영업 분)이 있으면 그대로 따르고, 없으면 요일 규칙
@@ -4560,7 +4572,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
       }
       drips = drips.filter(function (d) { var v = Math.min(d.l - d.k, Math.max(.35, (d.l - d.k) * .035)); d.k += v; wlDrip(g, d.c, d.x, d.y, d.w, d.k); return d.l - d.k > .5; });
       if (todo.length || drips.length) kick();
-    }, kick = function () { if (!raf && !dead) raf = requestAnimationFrame(tick); };
+    }, kick = function () { if (raf || dead) return; if (inGame()) { clearTimeout(gt); gt = setTimeout(kick, 700); return; } raf = requestAnimationFrame(tick); }, gt = 0;
     var BASE = null, redraw = function (have) { if (lay) lay.width = lay.height = 0; lay = lg = null; rep = true; drips = []; todo = have ? list.filter(function (s) { return !have[s]; }) : list.slice(); if (!todo.length && BASE) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(BASE, 0, 0, cv.width, cv.height); g.setTransform(D1, 0, 0, D1, 0, 0); BASE = null; rep = false; show1(); } dirty = !have || todo.length > 0; kick(); };
     var add = function (L) { L.forEach(function (s) { if (seen[s] || !wlOk(s)) return; seen[s] = 1; list.push(s); dirty = true; if (W) todo.push(s); }); kick(); };
     // 기기에 담아 두는 사진 (IndexedDB 'dj_wall')
@@ -4833,7 +4845,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   function renderDust() {
     var layer = document.getElementById('layer'); dustStop(); document.body.style.overflow = 'hidden';
     layer.innerHTML = '<div class="room dust" id="dust"><div class="ducv"></div>' + pageTop('먼지 대청소', '#/room') + secBar('store') + '<div class="dutop"><div class="duleft"><span class="dud"></span><b class="dun">0</b><span class="dubar"><i></i></span><span class="dupc"></span><div class="dugoal"><span>목표</span><b class="dugt"></b><small class="durk"></small></div></div><div class="dumon"><b class="duco">0</b><span>실리카겔</span><div class="dubag"><span class="dubar"><i></i></span><span class="dubagt"></span></div><canvas class="dumap" role="button" tabindex="0" aria-label="매장 지도, 누르면 크게 보기" aria-pressed="false"></canvas></div></div><b class="duplus" aria-hidden="true"></b><p class="dusay" role="status"></p><div class="dust-st" hidden><i></i></div><div class="dubot"><div class="duact"><button class="dusnd"></button><button class="dupick" hidden>줍기</button><button class="dugust" hidden>바람 훅</button></div><div class="dushop"></div></div><div class="ducard"><p>먼지를 뿌리는 중이에요</p></div><div class="dutale" hidden></div></div>';
-    import('./assets/dust/dust.js?v=201').then(function (m) {
+    import('./assets/dust/dust.js?v=202').then(function (m) {
       var el = document.getElementById('dust'); if (!el || location.hash !== '#/dust') return; dustStop();
       DUST = m.open({ root: el, hearts: function (n) { var a = hearts(); heartEarn(n); return hearts() - a; } }); window.__dust = DUST;
     }).catch(function (e) { var c = document.querySelector('#dust .ducard'); if (c) c.innerHTML = '<p>이 기기에서는 게임을 열지 못했어요. 새로고침하거나 다른 브라우저로 열어 주세요.</p>'; if (window.console) console.warn(e); });
@@ -4914,7 +4926,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   }
   function renderTop() {
     var dr = document.getElementById('hmdoor'); if (dr && LOOK === 'd') { dr.innerHTML = doorHtml(); doorPlay(); wallEdge(); }
-    renderShow(); showLoad();
+    renderShow(); showLoad(); if (D.pre) return;
     var el = document.getElementById('hometop'); if (!el) return;
     var h = '', sk = stkTag();
     var news = D.items.slice().sort(newOrder).slice(0, 16), dn = LOOK === 'd' ? newDays() : [];
@@ -4945,6 +4957,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   }
 
   function renderContent() {
+    if (D.pre) return;
     if (st.cat === 'ACC') { st.cat = '전체'; st.sub = ''; renderFilters(); }
     var items = D.items.filter(match), own = st.best === 'own', rk = own ? 'ro' : 'ra', LIMIT = 10;
     var pop = items.filter(function (p) { return p[rk] > 0 && group(p) !== 'ACC'; }).sort(function (a, b) { return a[rk] - b[rk]; });
@@ -5196,7 +5209,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     h += facts ? '<div class="pfk">' + facts + '</div>' : '';
     if (DE.code === p.c && DE.mode === 'intro') h += '<div class="say"><span class="chav"><img src="' + CH_GLASS + '" alt="천호"></span><div class="bub de"><small>천호의 한마디 편집</small><textarea id="de_intro" rows="5" placeholder="손님께 보여줄 한마디 (줄바꿈 그대로 보여요)">' + esc(p.intro || '') + '</textarea><div class="debtn"><button class="pill" data-de="cancel">취소</button><button class="pill dark" data-de="save">완료</button></div></div></div>';
     else if (!p.intro && ADM) h += '<button class="deadd" data-de="intro">+ 천호의 한마디 넣기</button>';
-    else if (p.intro) h += '<div class="say"><span class="chav"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261130_031459_8180afcb-2451-46c3-9859-51a302d76c90.png" alt="천호" onerror="this.src=\'assets/bear-cap.png\'"></span><div class="bub"><small>천호의 한마디</small>' + (ADM ? '<button class="deb" data-de="intro" aria-label="편집" title="편집">' + ICON_PEN + '</button>' : '') + '<p class="intro">' + esc(p.intro) + '</p></div></div>';
+    else if (p.intro) h += '<div class="say"><span class="chav"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261130_031459_8180afcb-2451-46c3-9859-51a302d76c90.png" alt="천호" onerror="this.src=\'assets/bear-cap.webp\'"></span><div class="bub"><small>천호의 한마디</small>' + (ADM ? '<button class="deb" data-de="intro" aria-label="편집" title="편집">' + ICON_PEN + '</button>' : '') + '<p class="intro">' + esc(p.intro) + '</p></div></div>';
     if (DE.code === p.c && DE.mode === 'scale') h += scaleEdit();
     else { var sh = scaleHtml(p); h += sh ? (ADM ? '<div class="dewrap">' + sh + '<button class="deb abs" data-de="scale" aria-label="편집" title="편집">' + ICON_PEN + '</button></div>' : sh) : (ADM ? '<button class="deadd" data-de="scale">+ 핏·실루엣·도톰함·길이 넣기</button>' : ''); }
     var rows = '', s2 = sizeJson(p.size);
@@ -5530,9 +5543,9 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     ['041552_a017bcd2-aa67-4349-aba6-c1e31958a542', '실측 재는 중… 정확하게'],
     ['041549_f7c48475-f6b8-41e7-b87b-09e9902456da', '빼꼼… 구경 오셨어요?']
   ];
-  function chSrc(i) { return CH_BASE + CH_ACT[i][0] + '.gif'; }
+  function chSrc(i) { return GW(CH_BASE + CH_ACT[i][0] + '.gif'); }
   var rollCh = Math.floor(Math.random() * CH_ACT.length);
-  function rollBear() { return '<div class="roll bear ch" aria-hidden="true"><img src="' + chSrc(rollCh) + '" alt="" onerror="this.src=\'assets/bear-cap.png\';this.parentNode.classList.remove(\'ch\')"></div>'; }
+  function rollBear() { return '<div class="roll bear ch" aria-hidden="true"><img src="' + chSrc(rollCh) + '" alt="" onerror="this.src=\'assets/bear-cap.webp\';this.parentNode.classList.remove(\'ch\')"></div>'; }
   // 사이트 들어올 때 한 번(세션당): 왼쪽 아래에서 천호가 일하는 모습 + 한마디
   // 풍선 탄 천호: 가끔(45~150초) 매번 다른 곡선으로 두둥실 지나감. 한 번에 한 마리, 누르면 천호 페이지
   var ICON_CALL = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h10.5a5.5 5.5 0 1 1-5.4 6.5H5a2 2 0 0 1-2-2z"/><path d="M13 10V7h7v3"/><circle cx="13.6" cy="15.6" r="1.3"/><path d="M16.8 3.4l-.5 1.7M20.6 4.6l-1.3 1.2"/></svg>';
@@ -5649,7 +5662,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     var b = document.getElementById('chbond');
     if (!b) {
       b = document.createElement('button'); b.id = 'chbond'; b.type = 'button'; b.setAttribute('aria-label', '천호 부르기 · 친밀도'); b.title = '눌러서 천호 부르기';
-      b.innerHTML = '<i class="cbh" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg></i><b class="cbn"><span class="cbsw"><img class="cbme" src="' + CH_HF + '143254_ccd2d8de-de4b-4a5f-81f6-693dcc4b0a6d.gif" alt=""></span><svg class="cblp" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.5"/></svg><i class="cbhv" aria-hidden="true"></i></b><span class="cbt"><i class="cbf"></i><i class="cbg"></i></span><b class="cbl"></b><span class="cbtip"></span>';
+      b.innerHTML = '<i class="cbh" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg></i><b class="cbn"><span class="cbsw"><img class="cbme" src="assets/chunho/g/call.webp" alt=""></span><svg class="cblp" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.5"/></svg><i class="cbhv" aria-hidden="true"></i></b><span class="cbt"><i class="cbf"></i><i class="cbg"></i></span><b class="cbl"></b><span class="cbtip"></span>';
       b.onclick = function () {   // 누르면 원 안에서 기다리던 천호가 스윽 사라졌다가 화면에 등장, 다 지나가면 원 안으로 돌아옴
         if (b._busy) return;
         b.classList.remove('press', 'nope', 'back'); void b.offsetWidth;
@@ -5696,7 +5709,8 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   function heartEarn(add) { hearts(); var d = new Date().toDateString(), h = {}; try { h = JSON.parse(localStorage.getItem('dj_hday') || '{}') || {}; } catch (e) {} if (h.d !== d) h = { d: d, n: 0 };
     var g = Math.max(0, Math.min(add, HEART_DAY - h.n)); if (!g) return; h.n += g; try { localStorage.setItem('dj_hday', JSON.stringify(h)); } catch (e) {} lsN('dj_heart', hearts() + g); cbHeart(); var e = document.getElementById('gacha'); if (e) gaPaint(); }
   var GA_IMG = { idle: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_122312_86749c16-9c1d-4ab1-9aab-4cb349091698.gif', spin: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_122459_626a3529-f89c-4d9d-be22-4742612c44da.gif', open: 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261202_122312_b5ab3c3b-760b-466a-9a86-b90b2896025a.gif' }, GA_TINT = { C: 'grayscale(1) brightness(1.15)', B: 'hue-rotate(170deg) saturate(1.4)', A: 'hue-rotate(228deg) saturate(1.25)', S: 'none', SS: 'hue-rotate(292deg) saturate(1.5)' }, GA_B = {};
-  function gaGif(k) { if (!GA_B[k]) GA_B[k] = fetch(GA_IMG[k]).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return URL.createObjectURL(new Blob([k === 'idle' ? b : wxOnce(b)], { type: 'image/gif' })); }).catch(function () { return GA_IMG[k]; }); return GA_B[k]; }   // 돌리기·열기 GIF는 한 번만 재생
+  for (var gk in GA_IMG) if (gk === 'idle') GA_IMG[gk] = GW(GA_IMG[gk]);
+  function gaGif(k) { if (!GA_B[k]) GA_B[k] = fetch(GA_IMG[k]).then(function (r) { return r.arrayBuffer(); }).then(function (b) { return URL.createObjectURL(new Blob([k === 'idle' ? b : wxOnce(b)], { type: k === 'idle' ? 'image/webp' : 'image/gif' })); }).catch(function () { return GA_IMG[k]; }); return GA_B[k]; }   // 돌리기·열기 GIF는 한 번만 재생
   function gaPlay(img, k) { return gaGif(k).then(function (u) { return fetch(u).then(function (r) { return r.blob(); }).then(function (b) { var o = img._o; img._o = URL.createObjectURL(b); img.src = img._o; if (o) setTimeout(function () { URL.revokeObjectURL(o); }, 1500); }).catch(function () { img.src = u; }); }); }
   var GASND = (function () {   // v137 뽑기 효과음: 웹오디오로 직접 합성(파일 없음) — 부드러운 종소리 위주, 작게
     var ac = null, on = true; try { on = localStorage.getItem('dj_gasnd') !== '0'; } catch (e) {}
@@ -5914,7 +5928,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   // 지나가는 천호를 누르면: 이 천호 저장할지 물어봄(원래 화질 파일로 저장)
   function chDlAsk(mv) { chCard(mv.id); }
   // 크게 보여주고 '저장할까요?' 묻기 (지나가는 천호·매장 천호·배경화면 공통)
-  function chSaveAsk(o) {
+  function chSaveAsk(o) { o = Object.assign({}, o, { u: GU(o.u), pv: GU(o.pv) });
     var old = document.getElementById('chdl'); if (old) old.remove();
     var w = document.createElement('div');
     w.id = 'chdl'; w.className = o.wide ? 'wide' : o.tall ? 'tall' : ''; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', o.q);
@@ -6023,13 +6037,14 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     e.innerHTML = '<svg viewBox="' + (-R0 * 1.2) + ' ' + (-R0 * 1.2) + ' ' + R0 * 2.4 + ' ' + R0 * 2.4 + '" width="' + R0 * 2.4 + '" height="' + R0 * 2.4 + '"><path class="cs" d="' + d + ring + '"/><path class="cl" d="' + d + ring + '"/></svg><i class="cfl"></i>';
     document.body.appendChild(e); setTimeout(function () { e.classList.add('out'); }, 1500); setTimeout(function () { e.remove(); }, 2300);
   }
+  function gwMv(m) { var o = {}; Object.keys(m).forEach(function (k) { var v = m[k]; o[k] = k === 'dl' ? v : typeof v === 'string' ? GW(v) : Array.isArray(v) ? v.map(GW) : v; }); return o; }
   function flyby(forced) {
     var next = function () { clearTimeout(window.__flyT); var f = chWeather() === 'rain' || chWeather() === 'snow' ? .6 : 1; window.__flyT = setTimeout(flyby, (45000 + Math.random() * 105000) * f); };
     if (window.__flyOn) { if (!forced) next(); return false; }
     var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!forced && (rm || document.hidden || (typeof NT !== 'undefined' && NT.dark) || document.body.dataset.r !== 'home' || document.querySelector('.ov'))) { next(); return false; }
     clearTimeout(window.__flyT); window.__flyOn = true;
-    var mv = chPick(); if (window.__chForce) { mv = CH_MOVES.filter(function (m) { return m.id === window.__chForce; })[0] || mv; window.__chForce = null; } var inDex = document.body.dataset.r !== 'home'; if (mv.alt && inDex) mv = Object.assign({}, mv, mv.alt, { need: null }); if (mv.need && !mv.need()) { if (mv.alt) mv = Object.assign({}, mv, mv.alt, { need: null }); else mv = chPick(); } window.__flyLast = mv.id; chSeen(forced ? 2 : 1); chCnt(mv.id);
+    var mv = chPick(); if (window.__chForce) { mv = CH_MOVES.filter(function (m) { return m.id === window.__chForce; })[0] || mv; window.__chForce = null; } var inDex = document.body.dataset.r !== 'home'; if (mv.alt && inDex) mv = Object.assign({}, mv, mv.alt, { need: null }); if (mv.need && !mv.need()) { if (mv.alt) mv = Object.assign({}, mv, mv.alt, { need: null }); else mv = chPick(); } mv = gwMv(mv); window.__flyLast = mv.id; chSeen(forced ? 2 : 1); chCnt(mv.id);
     var W = innerWidth, H = innerHeight, small = W < 600, R2 = Math.random, ltr = mv.ltr || R2() < .5;
     var sz = mv.sz ? mv.sz[small ? 0 : 1] : mv.k === 'walk' || mv.k === 'walkspin' ? (small ? 100 : 124) : (small ? 86 : 112);
     var tb = document.querySelector('.tabbar'), tr = tb && getComputedStyle(tb).display !== 'none' ? tb.getBoundingClientRect() : null;
@@ -6589,10 +6604,10 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   function epList() { var l = D && D.ep && D.ep.length ? D.ep : EP_DEFAULT; return l.concat(EP_ADD.filter(function (z) { return !l.some(function (y) { return y.n === z.n; }); })); }
   var EP_SOON = [];   // v120 다음 화 예고(준비 중) — 영상이 올라오면 같은 EP 번호는 자동으로 빠짐
   // 천호 이모티콘: D.emo = [{u, t}] (앱스 스크립트가 아직 저장 안 했으면 기본 9종)
-  function emoDefault() { return CH_ACT.map(function (x, i) { return { u: chSrc(i), t: ['행거 정리', '옷 개기', '코디 고민', '사이즈 찾기', '스팀', '바코드', '오픈', '실측', '빼꼼'][i] || '천호' }; }); }
+  function emoDefault() { return CH_ACT.map(function (x, i) { return { u: GU(chSrc(i)), t: ['행거 정리', '옷 개기', '코디 고민', '사이즈 찾기', '스팀', '바코드', '오픈', '실측', '빼꼼'][i] || '천호' }; }); }
   function emoList() { return D && Array.isArray(D.emo) ? D.emo : emoDefault(); }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-epsoon]'); if (!b) return; e.preventDefault(); toast(b.dataset.epsoon + '는 준비 중이에요. 곧 공개돼요!'); });
-  function emoShare(x) {   // v115 이모티콘 공유: 휴대폰 공유창(카톡·메시지 등)에 GIF 파일째로, 안 되면 링크, 그것도 안 되면 링크 복사
+  function emoShare(x) { x = Object.assign({}, x, { u: GU(x.u) });   // v115 이모티콘 공유: 휴대폰 공유창(카톡·메시지 등)에 GIF 파일째로, 안 되면 링크, 그것도 안 되면 링크 복사
     var ext = (String(x.u).match(/\.(gif|webp|png|jpe?g|mp4|mov)(\?|$)/i) || [0, 'gif'])[1].toLowerCase(), name = '천호_' + String(x.t || '이모티콘').replace(/[\\/:*?"<>|\s]+/g, '_') + '.' + ext;
     var typ = ext === 'mp4' ? 'video/mp4' : ext === 'mov' ? 'video/quicktime' : ext === 'png' ? 'image/png' : /jpe?g/.test(ext) ? 'image/jpeg' : ext === 'webp' ? 'image/webp' : 'image/gif';
     var link = { title: '천호 · ' + (x.t || '이모티콘'), text: '더블제이디 천호점 천호 이모티콘', url: 'https://dbjd.ch/#/ep/dex' };
@@ -6604,7 +6619,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
       byLink();
     }).catch(byLink);
   }
-  function emoGet(x) {
+  function emoGet(x) { x = Object.assign({}, x, { u: GU(x.u) });
     var ext = (String(x.u).match(/\.(gif|webp|png|jpe?g|mp4|mov)(\?|$)/i) || [0, 'gif'])[1].toLowerCase(), name = '천호_' + String(x.t || '이모티콘').replace(/[\\/:*?"<>|\s]+/g, '_') + '.' + ext;
     (ext === 'gif' ? gifFile(x.u) : fetch(x.u).then(function (r) { if (!r.ok) throw 0; return r.blob(); })).then(function (b) {
       if (ext === 'gif' && (IS_IOS || IN_APP)) { var f = window.File && new File([b], name, { type: 'image/gif' });
@@ -6615,7 +6630,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     }).catch(function () { window.open(x.u, '_blank'); });
   }
   function epSrc(v) { return /^(assets\/|https:\/\/)/.test(v) ? v : 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(v) + '&export=download'; }
-  function epThumb(x) { return !x.th ? 'assets/bear-cap.png' : /^(assets\/|https:\/\/)/.test(x.th) ? x.th : img(x.th, 400); }
+  function epThumb(x) { return !x.th ? 'assets/bear-cap.webp' : /^(assets\/|https:\/\/)/.test(x.th) ? x.th : img(x.th, 400); }
   var WALLS = [   // 배경화면: u 원본(저장), s 미리보기, k phone|pc, g bear(천호)|mood(무드)
     { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/790c6cee-91fc-4e3e-b859-60a42d2aa60f.jpg', s: 'assets/wall/bear_platform_s.jpg', dl: [['일반', '1080×1928', '334KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/0599ec16-cc0e-47ca-8844-837def71f762.jpg'], ['고화질', '2160×3856', '777KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/790c6cee-91fc-4e3e-b859-60a42d2aa60f.jpg']], t: '천호역', k: 'phone', g: 'bear' },
     { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/c16cf52d-dd4c-4e57-a109-751953faefb7.jpg', s: 'assets/wall/bear_duo_s.jpg', dl: [['일반', '1928×1080', '317KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/dcf6e8e9-f4c3-4a4d-a007-84e13f4644e8.jpg'], ['고화질', '3856×2160', '742KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/c16cf52d-dd4c-4e57-a109-751953faefb7.jpg']], t: '천호와 덥제', k: 'pc', g: 'bear' },
@@ -6869,9 +6884,9 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   }
   function wxBear() {
     var c = WX.code, rain = (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95, snow = (c >= 71 && c <= 77) || c === 85 || c === 86;
-    if (snow) return '<span class="wxbear"><img src="assets/bear-cap.png" alt=""><i>❄️</i></span>';
-    if (rain) return '<span class="wxbear"><img src="assets/bear-cap.png" alt=""><i>☂️</i></span>';
-    if (WX.temp < 0) return '<span class="wxbear cold"><img src="assets/bear-cap.png" alt=""><i>후~</i></span>';
+    if (snow) return '<span class="wxbear"><img src="assets/bear-cap.webp" alt=""><i>❄️</i></span>';
+    if (rain) return '<span class="wxbear"><img src="assets/bear-cap.webp" alt=""><i>☂️</i></span>';
+    if (WX.temp < 0) return '<span class="wxbear cold"><img src="assets/bear-cap.webp" alt=""><i>후~</i></span>';
     return '';
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-wxq]'); if (!b) return; e.preventDefault(); st.sq = b.dataset.wxq; saveRecent(st.sq); var q = document.getElementById('sq'); if (q) q.value = st.sq; location.hash = '#/search'; });   // v88 날씨 → 품목 검색
@@ -7005,7 +7020,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
       return;
     }
     if (!A.items) {
-      layer.innerHTML = admWrap(admHead('불러오는 중') + '<div class="loading"><img src="assets/bear-cap.png" alt=""><span>불러오는 중…</span></div>');
+      layer.innerHTML = admWrap(admHead('불러오는 중') + '<div class="loading"><img src="assets/bear-cap.webp" alt=""><span>불러오는 중…</span></div>');
       post({ op: 'hpadmin' }).then(function (j) { A.items = j.items; A.ig = j.ig || []; A.stk = j.stk; A.ep = j.ep || []; A.emo = j.emo; A.emoForm = null; A.order = null; renderAdmin(); }).catch(function (e) { toast(e.message); if (/비밀번호/.test(e.message)) admLogout(); });
       return;
     }
@@ -7094,7 +7109,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
         .catch(function (e) { S.busy = false; S.err = e.message; if (A.stats === S) renderStats(); });
     }
     var R = S.d, body;
-    if (!R) body = S.err ? '<p class="meta">' + esc(S.err) + ' — 앱스 스크립트를 새 버전으로 배포했는지 확인해 주세요.</p>' : '<div class="loading"><img src="assets/bear-cap.png" alt=""><span>집계하는 중…</span></div>';
+    if (!R) body = S.err ? '<p class="meta">' + esc(S.err) + ' — 앱스 스크립트를 새 버전으로 배포했는지 확인해 주세요.</p>' : '<div class="loading"><img src="assets/bear-cap.webp" alt=""><span>집계하는 중…</span></div>';
     else {
       var pr = function (list, isCode) {
         if (!list || !list.length) return '<p class="meta" style="margin:6px 0">아직 기록이 없어요.</p>';
@@ -7247,7 +7262,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   }
   function epBusy(t) {
     var ov = document.createElement('div'); ov.className = 'busy';
-    ov.innerHTML = '<div><img src="assets/bear-cap.png" alt=""><b>' + t + '</b><span>창을 닫지 말고 잠시 기다려 주세요</span><i><em style="width:60%"></em></i></div>';
+    ov.innerHTML = '<div><img src="assets/bear-cap.webp" alt=""><b>' + t + '</b><span>창을 닫지 말고 잠시 기다려 주세요</span><i><em style="width:60%"></em></i></div>';
     document.body.appendChild(ov); return ov;
   }
   // ---- 관리자: 천호 이모티콘 (움직이는 GIF·WebP·PNG, 홈페이지 저장소에 올림) ----
@@ -7342,7 +7357,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     A.igSync && A.igSync();
     A.busy = true; A.igRow = i;
     var ov = document.createElement('div'); ov.className = 'busy';
-    ov.innerHTML = '<div><img src="assets/bear-cap.png" alt=""><b>사진 올리는 중</b><span>창을 닫지 말고 잠시 기다려 주세요</span><i><em style="width:60%"></em></i></div>';
+    ov.innerHTML = '<div><img src="assets/bear-cap.webp" alt=""><b>사진 올리는 중</b><span>창을 닫지 말고 잠시 기다려 주세요</span><i><em style="width:60%"></em></i></div>';
     document.body.appendChild(ov);
     shrink(file).then(function (data) { return post({ op: 'hpigimg', data: data }); })
       .then(function (j) { A.igForm[i].id = j.id; toast('사진을 넣었어요. 저장을 눌러야 홈에 보여요'); })
@@ -7889,7 +7904,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     if (!miss.length) { toast('이미 모두 양쪽으로 맞춰져 있어요'); return; }
     if (!confirm('한쪽에만 들어 있는 추천 조합 ' + miss.length + '개를 상대 상품에도 넣을까요?')) return;
     var ov = document.createElement('div'); ov.className = 'busy'; var k = 0;
-    var setOv = function () { ov.innerHTML = '<div><img src="assets/bear-cap.png" alt=""><b>추천 조합 맞추는 중 ' + k + ' / ' + miss.length + '</b><span>창을 닫지 말고 잠시 기다려 주세요</span><i><em style="width:' + Math.round(k / miss.length * 100) + '%"></em></i></div>'; };
+    var setOv = function () { ov.innerHTML = '<div><img src="assets/bear-cap.webp" alt=""><b>추천 조합 맞추는 중 ' + k + ' / ' + miss.length + '</b><span>창을 닫지 말고 잠시 기다려 주세요</span><i><em style="width:' + Math.round(k / miss.length * 100) + '%"></em></i></div>'; };
     setOv(); document.body.appendChild(ov);
     miss.reduce(function (pr, m) {
       return pr.then(function () { return syncLinks(m[1], [{ c: m[0], add: true }]); }).then(function () { k++; setOv(); });
@@ -7903,7 +7918,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     A.busy = true; renderEdit();
     var n = files.length, k = 0;
     var ov = document.createElement('div'); ov.className = 'busy';
-    var setOv = function () { ov.innerHTML = '<div><img src="assets/bear-cap.png" alt=""><b>사진 올리는 중 ' + Math.min(k + 1, n) + ' / ' + n + '</b><span>창을 닫지 말고 잠시 기다려 주세요</span><i><em style="width:' + Math.round(k / n * 100) + '%"></em></i></div>'; };
+    var setOv = function () { ov.innerHTML = '<div><img src="assets/bear-cap.webp" alt=""><b>사진 올리는 중 ' + Math.min(k + 1, n) + ' / ' + n + '</b><span>창을 닫지 말고 잠시 기다려 주세요</span><i><em style="width:' + Math.round(k / n * 100) + '%"></em></i></div>'; };
     setOv(); document.body.appendChild(ov);
     files.reduce(function (pr, file) {
       return pr.then(function () { setOv(); return shrink(file); }).then(function (data) { return post({ op: 'hpphoto', code: p.c, data: data }); }).then(function (j) { f.ph.push(j.id); p.ph = f.ph.slice(); last = j.id; k++; setOv(); });
@@ -7986,7 +8001,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     var w = document.createElement('div'); w.id = 'nfx';
     w.innerHTML = '<div class="nl" id="nwarm"></div><div class="nl" id="ndark"></div><svg id="nbeam" aria-hidden="true"><defs><linearGradient id="nbg" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe6aa" stop-opacity=".30"/><stop offset="1" stop-color="#ffe6aa" stop-opacity=".04"/></linearGradient></defs><polygon id="nbp" fill="url(#nbg)"/></svg><div class="nl" id="nglow"></div><div class="nl" id="ndust"></div>' +
       '<div id="nbar" role="status"></div>' +
-      '<div id="nbear"><span class="ring"></span><i class="ar u"></i><i class="ar d"></i><i class="ar l"></i><i class="ar r"></i><small class="hint">곰돌이를 잡고 움직여 보세요</small><span class="knob"><img src="assets/bear-torch.png" alt="" draggable="false"><i class="zz">Z<b>z</b><b>z</b></i></span><span class="say"></span></div>' +
+      '<div id="nbear"><span class="ring"></span><i class="ar u"></i><i class="ar d"></i><i class="ar l"></i><i class="ar r"></i><small class="hint">곰돌이를 잡고 움직여 보세요</small><span class="knob"><img src="assets/bear-torch.webp" alt="" draggable="false"><i class="zz">Z<b>z</b><b>z</b></i></span><span class="say"></span></div>' +
       '<span id="lswg" role="switch" tabindex="0" aria-label="백화점 몰래 전등 켜기"><span class="lever"></span></span><div id="nbub" role="status"></div>';
     document.body.appendChild(w);
     var bear = document.getElementById('nbear'), knob = bear.querySelector('.knob');
@@ -8178,12 +8193,12 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   function floorHtml() {
     return '<div class="floor" id="floor"></div>';
   }
-  var PEEK_UP = 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_093929_68ba9313-13aa-4db8-975c-55822051a0d8.gif', PEEK_HOLD = 'https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_093437_7ed022c7-0630-4f9b-8e12-1c1ece13d90f.gif', PEEK_RUM = 2050, PEEK_BOW = PEEK_HOLD;   // v92: 품에서 대빵 큰 선물 상자 꺼내 번쩍
+  var PEEK_UP = GW('https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_093929_68ba9313-13aa-4db8-975c-55822051a0d8.gif'), PEEK_HOLD = GW('https://d8j0ntlcm91z4.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/hf_20261201_093437_7ed022c7-0630-4f9b-8e12-1c1ece13d90f.gif'), PEEK_RUM = 2050, PEEK_BOW = PEEK_HOLD;   // v92: 품에서 대빵 큰 선물 상자 꺼내 번쩍
   function peekEl() {
     var pk = document.getElementById('peek');
     if (!pk) {
       pk = document.createElement('div'); pk.id = 'peek'; pk.setAttribute('aria-hidden', 'true');
-      pk.innerHTML = '<img class="chp" src="' + PEEK_UP + '" alt=""><em>전부 봐줘서 고마워!<br>내 마음이야 🎁</em>'; (new Image()).src = PEEK_HOLD;
+      pk.innerHTML = '<img class="chp" alt=""><em>전부 봐줘서 고마워!<br>내 마음이야 🎁</em>'; 
       pk.querySelector('.chp').addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); chAtlasAsk(); });
       document.body.appendChild(pk);
       window.addEventListener('hashchange', function () { document.body.classList.remove('peekon'); });
@@ -8194,6 +8209,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     var f = document.getElementById('floor'); if (!f || f.dataset.w) return;
     f.dataset.w = '1';
     var pk = peekEl();
+    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting && D && !D.pre) { o.disconnect(); [PEEK_UP, PEEK_HOLD].forEach(function (u) { (new Image()).src = u; }); } }, { rootMargin: '1400px' }).observe(f);   // 가까워질 때 미리 받음
     var on = function (v) {
       if (v && !document.body.classList.contains('peekon')) peekIdle(pk);
       document.body.classList.toggle('peekon', !!v && (document.body.dataset.r || 'home') === 'home');
@@ -8269,7 +8285,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     if (r !== 'admin') { try { sessionStorage.setItem('dj_last', h || '#/'); } catch (e) {} }
     if (h !== '#/admin/score') A.mood = null;
     if (r === 'admin') { if (h === '#/admin' || h === '#/admin/score') A.edit = null; renderAdmin(); return; }
-    if (!D) return;
+    if (!D || (D.pre && r !== 'home')) return;
     if (r === 'visit') { renderVisit(); return; }
     if (r === 'news') { renderNews(); return; }
     if (r === 'store') { renderStore(); return; }
@@ -8392,7 +8408,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   function standalone() { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); instEvt = e; instInit(); });
   window.addEventListener('appinstalled', function () { instEvt = null; instInit(); toast('홈 화면에 추가했어요'); });
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+  if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', function () { setTimeout(function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }, 1500); });
   function instInit() {
     var b = document.getElementById('inst'); if (!b) return;
     if (standalone()) { b.hidden = true; return; }
@@ -8420,11 +8436,12 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     var l = el.scrollLeft > 2, r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
     el.classList.toggle('fl', l); el.classList.toggle('fr', r);
   }
+  function inGame() { return /^(dust|room|sort)$/.test(document.body.dataset.r || ''); }   // 전체 화면 게임을 하는 동안 뒤 화면은 쉼
   function edgesAll() { Array.prototype.forEach.call(document.querySelectorAll('.hs'), edge); }
   document.addEventListener('scroll', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('hs')) edge(t); }, true);
   window.addEventListener('resize', edgesAll);
   var edgeQ = 0;
-  new MutationObserver(function () { if (!edgeQ) edgeQ = requestAnimationFrame(function () { edgeQ = 0; edgesAll(); }); }).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(function () { if (!edgeQ && !inGame()) edgeQ = setTimeout(function () { edgeQ = 0; if (!inGame()) edgesAll(); }, 90); }).observe(document.body, { childList: true, subtree: true });
 
   // ---------- 불러오기 ----------
   function prep(data) {
@@ -8440,6 +8457,8 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     data.items.forEach(function (p) { byCode[p.c] = p; });
     return data;
   }
+  // v202 처음 온 손님: 상품 자료를 기다리지 않고 첫 화면(벽·사진·메뉴)부터 그림. 자료가 오면 start가 아래를 채움
+  function pre() { D = prep({ items: [] }); D.pre = 1; renderHome(); route(); ntcOpen(); }
   function start(data) { D = prep(data); renderHome(); route(); ntcOpen(); }
   // v185 첫 화면 팝업 공지: 홈으로 들어왔을 때 한 번(탭을 닫기 전까지), [오늘 그만 보기]면 그날은 안 뜸, ?nomag면 안 뜸. 누르면 결산(wrapped.html) 또는 천호 새 에피소드
   var NTC = [
@@ -8490,7 +8509,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     var m = (location.hash || '').match(/^#\/p\/(J[A-Z]{3}\d{2}[0-9A-Z]\d{2})/);
     if (m && byCode[m[1]]) { var sc = document.querySelector('.pdp'), top = sc ? sc.scrollTop : 0; renderDetail(m[1]); var sc2 = document.querySelector('.pdp'); if (sc2) { sc2.style.animation = 'none'; sc2.scrollTop = top; } }
   }
-  function fail(msg) { if (D && document.getElementById('content')) return; document.getElementById('app').innerHTML = '<header class="top"><a class="brand" href="#/"><img src="assets/logo-dc-k.svg" alt="더블제이디 천호"></a></header>' + empty(msg); }
+  function fail(msg) { if (D && D.pre) { var ht = document.getElementById('hometop'); if (ht) ht.innerHTML = empty(msg); return; } if (D && document.getElementById('content')) return; document.getElementById('app').innerHTML = '<header class="top"><a class="brand" href="#/"><img src="assets/logo-dc-k.svg" alt="더블제이디 천호"></a></header>' + empty(msg); }
   if ((location.hash || '').indexOf('#/admin') === 0) route();
   // ---------- 상품 자료: 이 기기에 저장해 두고(바로 보여 줌) 10분 넘었으면 뒤에서 새로 받음 ----------
   //  저장본이 있으면 '불러오는 중' 없이 바로 보여 주고, 12시간이 지났으면 뒤에서 새로 받아 조용히 바꿈
@@ -8500,9 +8519,9 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   function cacheSet(d) { try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {} }
   function cacheDrop() { try { localStorage.removeItem(CACHE_KEY); localStorage.removeItem(CACHE_KEY + '_ev'); } catch (e) {} }
   function fetchData() {
-    return fetch(API + (API.indexOf('?') >= 0 ? '&' : '?') + 'hp=1', { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (d) { if (!d || !d.ok) throw new Error(); cacheSet(d); return d; });
+    var hp = window.__hp; window.__hp = null;
+    return (hp ? hp.catch(function () { return get(); }) : get()).then(function (d) { if (!d || !d.ok) throw new Error(); cacheSet(d); return d; });
+    function get() { return fetch(API + (API.indexOf('?') >= 0 ? '&' : '?') + 'hp=1', { cache: 'no-store' }).then(function (r) { return r.json(); }); }
   }
   var cached = cacheGet();
   if (cached) {
@@ -8510,6 +8529,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     loadEvents();
     if (Date.now() - cached.t > CACHE_MS) fetchData().then(refresh).catch(function () {});
   } else {
+    if ((location.hash || '#/') === '#/') try { pre(); } catch (e) { console.error(e); D = null; }
     fetchData().then(function (d) { start(d); loadEvents(); })
       .catch(function (e) { console.error(e); fail('상품을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'); });
   }
