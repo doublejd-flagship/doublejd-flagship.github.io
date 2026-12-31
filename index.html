@@ -4084,10 +4084,17 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
 
   // ---------- 영업 중 표시 (월~목 10:30–20:00, 금~일 10:30–20:30) ----------
   //  백화점 달력(EV.cal: closed 휴점일 / ext 연장영업 분)이 있으면 그대로 따르고, 없으면 요일 규칙
+  // 휴점 달력: 백화점 행사 자료를 못 받는 날에도 마지막으로 받은 달력 + 확정된 휴점일(FIX_OFF)은 지킴
+  var FIX_OFF = ['20270101'], CALC = null;
+  function calNow() {
+    var c = EV && EV.ok && EV.cal; if (CALC && CALC.src === c) return CALC;
+    if (!c) { try { c = ((JSON.parse(localStorage.getItem('dj_cache_v1_ev') || 'null') || {}).d || {}).cal; } catch (e) {} }
+    return CALC = { src: EV && EV.ok && EV.cal, closed: (c && c.closed || []).concat(FIX_OFF), ext: c && c.ext || {} };
+  }
   function ymd(dt) { return dt.getFullYear() + ('0' + (dt.getMonth() + 1)).slice(-2) + ('0' + dt.getDate()).slice(-2); }
   function openInfo() {
     var n = new Date(), d = n.getDay(), m = n.getHours() * 60 + n.getMinutes(), today = ymd(n);
-    var tm = new Date(n.getTime() + 86400000), cal = EV && EV.ok && EV.cal ? EV.cal : null;
+    var tm = new Date(n.getTime() + 86400000), cal = calNow();
     var closedDay = function (k) { return !!(cal && cal.closed && cal.closed.indexOf(k) >= 0); };
     var open = 10 * 60 + 30, close = 20 * 60;
     if (cal && cal.ext && cal.ext[today] != null) close += cal.ext[today];
@@ -4612,7 +4619,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   }
   function showRows(L) { var G = [], g = [], s = 0; L.forEach(function (x) { var r = +x.r || .8; if (g.length && s + r > 2.3) { G.push(g); g = []; s = 0; } g.push(x); s += r; }); if (g.length) G.push(g); return G; }
   // 맨 위: 첫 장. 가로 사진이면 폰에서는 목록의 첫 세로 사진을 대신 씀. 그다음 6장은 상품 줄 사이, 나머지는 매장 페이지(#/store)에만
-  function barIn() { var o = openInfo(), nt = storeNotice(); return '<a href="#/store">현대백화점 천호점 지하 1층</a><span class="' + (o.on ? 'on' : '') + '">' + esc(o.t.replace(' · ', ' ')) + '</span>' + (nt ? '<span class="nt' + (/휴점/.test(nt) ? ' off' : '') + '">' + esc(nt) + '</span>' : ''); }
+  function barIn() { var o = openInfo(), nt = storeNotice(); if (/휴점/.test(o.t) && /^(오늘|내일) 백화점 휴점일$/.test(nt)) nt = ''; return '<a href="#/store">현대백화점 천호점 지하 1층</a><span class="' + (o.on ? 'on' : '') + '">' + esc(o.t.replace(' · ', ' ')) + '</span>' + (nt ? '<span class="nt' + (/휴점/.test(nt) ? ' off' : '') + '">' + esc(nt) + '</span>' : ''); }
   // 휴점 달력을 받은 뒤와 1분마다 안내 줄만 다시 씀(벽 그림은 안 건드림). 뿌리는 동안은 테이프가 붙어 있어 건너뜀
   function barFit() { var b = document.querySelector('#show .hbar'), h; if (!b || !D || b.querySelector('.msk')) return; h = barIn(); if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; } }
   setInterval(barFit, 60000);
@@ -5379,7 +5386,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   function holdCols(p) { return (p.col || []).filter(function (c) { return c.s && c.s.length; }); }
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
   function holdDays() {
-    var cal = EV && EV.ok && EV.cal ? EV.cal : null, out = [], d = new Date(), o = openInfo();
+    var cal = calNow(), out = [], d = new Date(), o = openInfo();
     for (var i = 0; out.length < 4 && i < 10; i++, d = new Date(d.getTime() + 86400000)) {
       if (cal && cal.closed && cal.closed.indexOf(ymd(d)) >= 0) continue;
       if (i === 0 && !o.on && !/영업 전/.test(o.t)) continue;      // 오늘 영업이 끝났으면 내일부터
@@ -6501,7 +6508,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   // 띠 안내: 영업시간은 평소엔 안 보이고, 7일 안에 휴점일·연장영업·공휴일이 있을 때만
   var KR_HOLI = { '20261225': '성탄절', '20270101': '새해 첫날', '20270206': '설 연휴', '20270207': '설날', '20270208': '설 연휴', '20270209': '대체공휴일', '20270301': '삼일절', '20270505': '어린이날', '20270513': '부처님오신날', '20270606': '현충일', '20270815': '광복절', '20270816': '대체공휴일', '20270914': '추석 연휴', '20270915': '추석', '20270916': '추석 연휴', '20271003': '개천절', '20271004': '대체공휴일', '20271009': '한글날', '20271011': '대체공휴일', '20271225': '성탄절' };
   function storeNotice() {
-    var cal = EV && EV.ok && EV.cal ? EV.cal : null, out = [], n = new Date();
+    var cal = calNow(), out = [], n = new Date();
     var hm = function (x) { return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); };
     for (var i = 0; i < 7; i++) {
       var d = new Date(n.getTime() + i * 86400000), k = ymd(d), w = d.getDay();
@@ -7942,7 +7949,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   function ntTalk() { var l = document.getElementById('nlamp'); if (!l) return; l.classList.add('open'); clearTimeout(NT.t); NT.t = setTimeout(function () { l.classList.remove('open'); }, 4200); }
   // 오늘 마감·오픈 시각(분)
   function ntHours() {
-    var n = new Date(), d = n.getDay(), today = ymd(n), cal = EV && EV.ok && EV.cal ? EV.cal : null;
+    var n = new Date(), d = n.getDay(), today = ymd(n), cal = calNow();
     var close = 20 * 60;
     if (cal && cal.ext && cal.ext[today] != null) close += cal.ext[today]; else if (d === 5 || d === 6 || d === 0) close += 30;
     return { m: n.getHours() * 60 + n.getMinutes(), open: 10 * 60 + 30, close: close, off: !!(cal && cal.closed && cal.closed.indexOf(today) >= 0) };
