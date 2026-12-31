@@ -58,6 +58,7 @@ export function open(el, opt) {
   const add = (g, m, x = 0, y = 0, z = 0, p = S) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
   const box = (w, h, d, m, x, y, z, p) => add(new T.BoxGeometry(w, h, d), m, x, y, z, p);
   const flat = (o) => { o.castShadow = o.receiveShadow = false; return o; };
+  let dirty = 3;
   const solid = [];   // 천호가 못 지나가는 자리 [x0,z0,x1,z1]
   const block = (x, z, w, d) => solid.push([x - w / 2, z - d / 2, x + w / 2, z + d / 2]);
 
@@ -106,7 +107,7 @@ export function open(el, opt) {
     [-1, 1].forEach((s) => { box(.05, h + .06, .05, steel, s * (len / 2 - .06), (h + .06) / 2, 0, g); box(.05, .05, .72, steel, s * (len / 2 - .06), .03, 0, g); }); if (bl) box(len - .1, .03, .5, new T.MeshStandardMaterial({ color: '#1f3fc4', transparent: true, opacity: .75, roughness: .15 }), 0, .1, 0, g);
     const n = list.length, c = Math.cos(ry), s = Math.sin(ry);
     let end; list.forEach((it, i) => { const u = (i - (n - 1) / 2) * ((len - .3) / Math.max(1, n - 1)), last = i === n - 1; end = place(it[0] === 'p' ? 'pants' : 'top', it[1] === ':' ? it.slice(2) : it.slice(1), x + u * c, h - .13, z - u * s, ry + Math.PI / 2 + (rr() - .5) * .16 - (last ? .35 : 0), .97 + rr() * .06); });
-    const w = Math.abs(c) * len + Math.abs(s) * .9, d = Math.abs(s) * len + Math.abs(c) * .9; block(x, z, w, d); if (bl) under(x, z, w + .5, d + .5).material.opacity = .4; return end;
+    const w = Math.abs(c) * len + Math.abs(s) * .9, d = Math.abs(s) * len + Math.abs(c) * .9; if (opt.raw) [-1, 1].forEach((k) => block(x + k * c * (len / 2 - .06), z - k * s * (len / 2 - .06), .1, .1)); else block(x, z, w, d); if (bl) under(x, z, w + .5, d + .5).material.opacity = .4; return end;
   }
   const NS = -Math.PI / 2;   // 앞뒤로 길게: 목록 끝 = 앞 통로 쪽(정면으로 보이는 옷)
   // 앞줄: 왼쪽 무대 옆 하나, 두 개씩 세 묶음, 오른쪽 무대 위 하나
@@ -229,6 +230,9 @@ export function open(el, opt) {
   bear.scale.setScalar(KY); bear.position.set(.9, 0, 2.9); bear.rotation.y = .3;
   const ring = flat(add(new T.RingGeometry(.16, .2, 36), new T.MeshBasicMaterial({ color: '#0a0a0a', transparent: true, opacity: 0, depthWrite: false }), 0, .02, 0)); ring.rotation.x = -Math.PI / 2;
 
+  // v199 먼지 대청소(assets/dust/dust.js)는 매장과 천호만 빌려 가고 조작·카메라·그리기는 따로 함
+  if (opt.raw) return { S, cam, R, sun, bear, bod, head, arm, leg, solid, RX, RZ, AP, add, box, std, rack, stop() { S.traverse((o) => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach((m) => { if (m.map) m.map.dispose(); m.dispose(); }); }); R.dispose(); R.forceContextLoss(); el.innerHTML = ''; } };
+
   // ---- 길찾기 ----
   const EX = RX + AP, EZ = RZ + AP, CS = .25, NX = Math.floor(EX * 2 / CS), NZ = Math.floor(EZ * 2 / CS), free = new Uint8Array(NX * NZ);
   const cx = (i) => -EX + (i + .5) * CS, cz = (j) => -EZ + (j + .5) * CS;
@@ -280,7 +284,7 @@ export function open(el, opt) {
   cvs.addEventListener('wheel', (e) => { e.preventDefault(); G.d = Math.max(.34, Math.min(1.25, G.d * Math.exp(e.deltaY * .001))); dirty = 2; }, { passive: false });
 
   const POKE = ['헤헤, 간지러워요', '저는 천호예요', '바닥을 누르면 거기로 갈게요', '오늘은 어떤 옷 보러 왔어요?']; let poke = 0;
-  let dirty = 3, on = true, last = 0, step = 0, cheer = 0, idle = 0; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, tmp = new T.Vector3();
+  let on = true, last = 0, step = 0, cheer = 0, idle = 0; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, tmp = new T.Vector3();
   function frame(t) {
     if (!on) return; requestAnimationFrame(frame); if (document.hidden) { last = t; return; } const raw = (t - last) / 1000 || .016, dt = Math.min(.05, raw), wdt = Math.min(.25, raw); last = t; idle += dt;
     let walk = 0; if (!way.length && !calm && !opt.still && !cur && !pt2.size && (rest += dt) > 7) go((Math.random() * 2 - 1) * (EX - .5), (Math.random() * 2 - 1) * (EZ - .5), null, null, true);
