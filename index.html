@@ -3864,6 +3864,7 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   #chdl.wide img, #chdl.tall img {border-radius:0 !important;}
   .epg .wallmix + .dexh {margin-top:44px;}
   @media (max-width:759px) { #layer .epg .dexf.cust.adm .dfr2 {gap:6px !important;} #layer .epg .dexf.cust.adm .dseg {width:100% !important;} #layer .epg .dexf.cust.adm .dseg button {flex:1; padding:0 2px; font-size:12px !important;} }
+  @media (min-width:760px) { .epg .wallmix.g-ny .wl:is(.phone, .pc) {height:auto; width:calc(25% - 9px);} .epg .wallmix.g-ny .wl.pc {width:calc(50% - 6px);} }
   /* v203 셔터·손전등 */
   #nnight {position:fixed; left:0; top:0; z-index:9990; pointer-events:none; display:none; will-change:transform; background:radial-gradient(circle at 50% 50%, rgba(19,13,46,0) 0, rgba(19,13,46,0) calc(var(--fr) * .80), rgba(19,13,46,.30) calc(var(--fr) * .95), rgba(19,13,46,.58) calc(var(--fr) * 1.08), rgba(16,11,40,.76) calc(var(--fr) * 1.5));}
   body.ntdark #nnight {display:block;}
@@ -6546,7 +6547,17 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
   }
   function epSrc(v) { return /^(assets\/|https:\/\/)/.test(v) ? v : 'https://drive.usercontent.google.com/download?id=' + encodeURIComponent(v) + '&export=download'; }
   function epThumb(x) { return !x.th ? 'assets/bear-cap.webp' : /^(assets\/|https:\/\/)/.test(x.th) ? x.th : img(x.th, 400); }
-  var WALLS = [   // 배경화면: u 원본(저장), s 미리보기, k phone|pc, g bear(천호)|mood(무드)
+  var WALLS = [   // 배경화면: u 원본(저장), s 미리보기, k phone|pc, g ny(2027 새해)|bear(천호)|mood(무드)|xmas
+    { u: 'assets/wall/ny_hi_4k.jpg', s: 'assets/wall/ny_hi_t.jpg', t: '새해 인사', k: 'phone', g: 'ny', dl: [['일반', '1080×1928', '410KB', 'assets/wall/ny_hi.jpg'], ['고화질', '2160×3856', '1.1MB', 'assets/wall/ny_hi_4k.jpg']] },
+    { u: 'assets/wall/ny_bow_4k.jpg', s: 'assets/wall/ny_bow_t.jpg', t: '세배', k: 'phone', g: 'ny', dl: [['일반', '1080×1928', '407KB', 'assets/wall/ny_bow.jpg'], ['고화질', '2160×3856', '1.1MB', 'assets/wall/ny_bow_4k.jpg']] },
+    { u: 'assets/wall/ny_kite_4k.jpg', s: 'assets/wall/ny_kite_t.jpg', t: '연날리기', k: 'phone', g: 'ny', dl: [['일반', '1080×1928', '354KB', 'assets/wall/ny_kite.jpg'], ['고화질', '2160×3856', '1.0MB', 'assets/wall/ny_kite_4k.jpg']] },
+    { u: 'assets/wall/ny_soup_4k.jpg', s: 'assets/wall/ny_soup_t.jpg', t: '떡국 한 그릇', k: 'phone', g: 'ny', dl: [['일반', '1080×1928', '362KB', 'assets/wall/ny_soup.jpg'], ['고화질', '2160×3856', '1.0MB', 'assets/wall/ny_soup_4k.jpg']] },
+    { u: 'assets/wall/ny_sheep_4k.jpg', s: 'assets/wall/ny_sheep_t.jpg', t: '붉은 양 천호', k: 'phone', g: 'ny', dl: [['일반', '1080×1928', '345KB', 'assets/wall/ny_sheep.jpg'], ['고화질', '2160×3856', '973KB', 'assets/wall/ny_sheep_4k.jpg']] },
+    { u: 'assets/wall/ny_count_4k.jpg', s: 'assets/wall/ny_count_t.jpg', t: '카운트다운', k: 'phone', g: 'ny', dl: [['일반', '1080×1928', '492KB', 'assets/wall/ny_count.jpg'], ['고화질', '2160×3856', '1.3MB', 'assets/wall/ny_count_4k.jpg']] },
+    { u: 'assets/wall/ny_sun_4k.jpg', s: 'assets/wall/ny_sun_t.jpg', t: '첫 해돋이', k: 'phone', g: 'ny', dl: [['일반', '1080×1928', '318KB', 'assets/wall/ny_sun.jpg'], ['고화질', '2160×3856', '933KB', 'assets/wall/ny_sun_4k.jpg']] },
+    { u: 'assets/wall/ny_pat_4k.jpg', s: 'assets/wall/ny_pat_t.jpg', t: '설날 스티커', k: 'phone', g: 'ny', dl: [['일반', '1080×1928', '479KB', 'assets/wall/ny_pat.jpg'], ['고화질', '2160×3856', '1.2MB', 'assets/wall/ny_pat_4k.jpg']] },
+    { u: 'assets/wall/ny_trio_4k.jpg', s: 'assets/wall/ny_trio_t.jpg', t: '새해 인사', k: 'pc', g: 'ny', dl: [['일반', '1928×1080', '425KB', 'assets/wall/ny_trio.jpg'], ['고화질', '3856×2160', '1.1MB', 'assets/wall/ny_trio_4k.jpg']] },
+    { u: 'assets/wall/ny_flock_4k.jpg', s: 'assets/wall/ny_flock_t.jpg', t: '붉은 양 셋', k: 'pc', g: 'ny', dl: [['일반', '1928×1080', '429KB', 'assets/wall/ny_flock.jpg'], ['고화질', '3856×2160', '1.1MB', 'assets/wall/ny_flock_4k.jpg']] },
     { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/790c6cee-91fc-4e3e-b859-60a42d2aa60f.jpg', s: 'assets/wall/bear_platform_s.jpg', dl: [['일반', '1080×1928', '334KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/0599ec16-cc0e-47ca-8844-837def71f762.jpg'], ['고화질', '2160×3856', '777KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/790c6cee-91fc-4e3e-b859-60a42d2aa60f.jpg']], t: '천호역', k: 'phone', g: 'bear' },
     { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/c16cf52d-dd4c-4e57-a109-751953faefb7.jpg', s: 'assets/wall/bear_duo_s.jpg', dl: [['일반', '1928×1080', '317KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/dcf6e8e9-f4c3-4a4d-a007-84e13f4644e8.jpg'], ['고화질', '3856×2160', '742KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/c16cf52d-dd4c-4e57-a109-751953faefb7.jpg']], t: '천호와 덥제', k: 'pc', g: 'bear' },
     { u: 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/4cef886d-38a2-4f6d-b7ab-3f0dd0102435.jpg', s: 'assets/wall/mood_platform_s.jpg', dl: [['일반', '1080×1928', '311KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/983f0019-f1d4-4696-b23b-64fadc3dffe1.jpg'], ['고화질', '2160×3856', '745KB', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3L3GJ0EM0DbH53f9P6pXwgnQC5G/4cef886d-38a2-4f6d-b7ab-3f0dd0102435.jpg']], t: '승강장', k: 'phone', g: 'mood' },
@@ -6628,8 +6639,9 @@ body.shopon #app.hm #newbox .hrail {grid-template-columns:repeat(2, minmax(0,1fr
     } else {
       var card = function (w) { return '<button class="wl ' + w.k + '" data-wall="' + WALLS.indexOf(w) + '"><img src="' + esc((w.s || w.u).replace(/^(assets\/wall\/.*)_s\.jpg$/, '$1.jpg')) + '" alt="' + esc(w.t) + '" loading="lazy"><span>' + esc(w.t) + '<i>저장</i></span></button>'; },
         grp = function (g) { var ph = WALLS.filter(function (w) { return w.g === g && w.k === 'phone'; }), pc = WALLS.filter(function (w) { return w.g === g && w.k === 'pc'; });
-          return '<div class="wallmix">' + ph.concat(pc).map(card).join('') + '</div>'; };
-      body = '<div class="dexh"><b>천호 배경화면</b><small>눌러서 원본 저장 · 세로는 폰, 가로는 PC</small></div>' + grp('bear') +
+          return '<div class="wallmix g-' + g + '">' + ph.concat(pc).map(card).join('') + '</div>'; };
+      body = '<div class="dexh"><b>2027 새해 배경화면</b><small>천호, 덥제, 비숑의 새해 인사. 세로는 폰, 가로는 PC</small></div>' + grp('ny') +
+        '<div class="dexh"><b>천호 배경화면</b><small>눌러서 원본 저장</small></div>' + grp('bear') +
         '<div class="dexh"><b>무드 배경화면</b><small>천호가 없는 분위기 배경</small></div>' + grp('mood') +
         '<div class="dexh"><b>2026 크리스마스</b><small>기념으로 남겨 둔 배경</small></div>' + grp('xmas');
     }
